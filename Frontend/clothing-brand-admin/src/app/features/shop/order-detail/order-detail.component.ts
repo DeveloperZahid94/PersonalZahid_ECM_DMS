@@ -456,7 +456,7 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
                     }
                     <div class="invoice-brand-info">
                       <h1 class="brand-name">{{ themeService.getBrandName() || 'ARN-ME' }}</h1>
-                      <p class="brand-tagline">Premium Fashion Store</p>
+                      <p class="brand-tagline">Premium Dry Fruits, Saffron & Shilajit</p>
                     </div>
                   </div>
                   <div class="invoice-title-section">

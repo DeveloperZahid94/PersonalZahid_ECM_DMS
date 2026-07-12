@@ -333,8 +333,8 @@ export interface ErrorLogPagination {
 }
 
 export const DEFAULT_BRAND_THEME: BrandTheme = {
-  brandName: 'ARN-ME',
-  brandTagline: 'Your Fashion Destination',
+  brandName: 'Crimson N Nuts',
+  brandTagline: 'Wholesale & Retail Dealers in Dry Fruits, 100% Pure Saffron & Shilajit',
   primaryColor: '#f2ca50',
   primaryDark: '#d4af37',
   primaryLight: '#ffe088',

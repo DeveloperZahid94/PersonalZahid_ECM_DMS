@@ -375,7 +375,7 @@ interface ContactForm {
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, #0c0c0b 0%, #131313 100%);
-      background-image: url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?w=1920&h=800&fit=crop');
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQNsznAuokZYzo3qtUrMHuqmGkhRqeca-gOA2u0r0mLx3TFhLXtLy4O52gYDx08y_m_DSw2NA7Esx9YYg2bMlvuLE46RpoyJlbMFY5SfAQUdczwf4aNqZmoNLrFL1lzLD5XBAXnXmUrMX3FX2pXxUhvS03MFvE2_5c3GWn3PjVGYCzDMiCKkiAxLzkzrbbzJG3mlW07_ArA8rH85_2ZrYFIfQV1n82X15UG7hlgGdygNSifKKfn0M8');
       background-size: cover;
       background-position: center;
       overflow: hidden;
@@ -900,7 +900,7 @@ interface ContactForm {
       width: 100%;
       height: 100%;
       background: linear-gradient(135deg, #0c0c0b 0%, #131313 100%);
-      background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1920&h=600&fit=crop');
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3M84JRpraS7VMfxwnumuVbYTLGltJqQ2U349HchjJ-3acwOL9Qo83SKsPuaTpi1cy7Sn0jugGUwr42Qqf9f2nwr5Wts8AvlsXgPLVCnoPDmaWTWYzFTyiDvVIaLp5PtYLoYr7gA1QkgOXPUdFaBwBY8Gw9c5ixzMiicCxjZ8ZhHSjADloJwMpp9wKclXB8tQtgebJ9_86ruRgUSO_5WwYHOTxCpKs5pRRLzdLrSVqfs15zwfWVTXs');
       background-size: cover;
       background-position: center;
     }

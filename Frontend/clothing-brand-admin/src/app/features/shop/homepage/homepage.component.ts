@@ -50,7 +50,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
                       {{ banner.buttonText || 'Shop Collection' }}
                     </button>
                     <button class="btn-secondary-hero" [routerLink]="banner.secondaryButtonLink || '/shop/featured'">
-                      {{ banner.secondaryButtonText || 'View Lookbook' }}
+                      {{ banner.secondaryButtonText || 'Our Reserve' }}
                     </button>
                   </div>
                 </div>
@@ -87,15 +87,15 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
           <div class="hero-background" [style.background-image]="defaultHeroBackground"></div>
           <div class="hero-overlay"></div>
           <div class="hero-content">
-            <span class="hero-subtitle">Fall / Winter 2024</span>
-            <h1 class="hero-title">The Autumnal Edit</h1>
-            <p class="hero-description">Discover timeless silhouettes and essential textures designed for the modern wardrobe.</p>
+            <span class="hero-subtitle">Nature's Finest Reserve</span>
+            <h1 class="hero-title">The Kashmir Harvest</h1>
+            <p class="hero-description">Premium dry fruits, 100% pure saffron and Himalayan Shilajit &mdash; hand-picked and cured in the orchards of the valley.</p>
             <div class="hero-buttons">
               <button class="btn-primary-hero" [routerLink]="['/shop/products']">
-                Shop Collection
+                Shop Dry Fruits
               </button>
               <button class="btn-secondary-hero" [routerLink]="['/shop/featured']">
-                View Lookbook
+                Our Reserve
               </button>
             </div>
           </div>
@@ -172,21 +172,21 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       <section class="editorial-section go-reveal">
         <div class="editorial-container">
           <div class="editorial-content">
-            <span class="editorial-label">Editorial Perspective</span>
-            <h2 class="editorial-title">Trending Now:<br/>Minimalist Layering</h2>
+            <span class="editorial-label">The Origin Story</span>
+            <h2 class="editorial-title">Harvested with<br/>Scientific Integrity</h2>
             <p class="editorial-description">
-              An editorial deep-dive into this season's shift towards understated luxury.
-              Discover how to master the silhouette with fine knits, structured outerwear,
-              and sustainable craftsmanship.
+              From the high-altitude orchards and saffron fields of Kashmir to your table.
+              Every batch of nuts, saffron and Shilajit is hand-selected, cured with care,
+              and graded for purity, aroma and freshness.
             </p>
             <div class="editorial-features">
               <div class="feature-item">
                 <div class="feature-icon">
-                  <i class="bi bi-recycle"></i>
+                  <i class="bi bi-tree"></i>
                 </div>
                 <div class="feature-text">
-                  <h4>Sustainable Craft</h4>
-                  <p>Every piece is crafted with longevity and the planet in mind, using 100% recycled fibers.</p>
+                  <h4>Ethically Sourced</h4>
+                  <p>Directly partnered with valley farmers, so every harvest is traceable to its orchard.</p>
                 </div>
               </div>
               <div class="feature-item">
@@ -194,8 +194,8 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
                   <i class="bi bi-stars"></i>
                 </div>
                 <div class="feature-text">
-                  <h4>Modern Tailoring</h4>
-                  <p>Redefining the classic suit with fluid fabrics and relaxed proportions for every day.</p>
+                  <h4>Artisan Curation</h4>
+                  <p>Hand-picked at peak season and cured naturally to preserve vital oils and nutrients.</p>
                 </div>
               </div>
             </div>
@@ -206,18 +206,18 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
           <div class="editorial-images">
             <div class="image-column column-offset">
               <div class="editorial-image image-tall">
-                <div class="image-bg" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=600&fit=crop')"></div>
+                <div class="image-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3M84JRpraS7VMfxwnumuVbYTLGltJqQ2U349HchjJ-3acwOL9Qo83SKsPuaTpi1cy7Sn0jugGUwr42Qqf9f2nwr5Wts8AvlsXgPLVCnoPDmaWTWYzFTyiDvVIaLp5PtYLoYr7gA1QkgOXPUdFaBwBY8Gw9c5ixzMiicCxjZ8ZhHSjADloJwMpp9wKclXB8tQtgebJ9_86ruRgUSO_5WwYHOTxCpKs5pRRLzdLrSVqfs15zwfWVTXs')"></div>
               </div>
               <div class="editorial-image image-square">
-                <div class="image-bg" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop')"></div>
+                <div class="image-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuACUs9zTIJzTmKjWpZdQSXK2irWy07A1k2eDlxvGlY-pJFnkKoGCjwnFRvJCm6fgZ9yilYjPi9N9b0Pv0mtX2_-l2uYMdjBJC-YOi-Wxu0UbZ7i13R4CbL23QVoy672ErKnR_ozb-BY7EVpZoHQZF3qAekChWlPJ1ENOsTJBSif2fE4JwJLy-EaKiUThlgM1rQvekBX89p3JSDFZjIu-HQoQTuvAPL-HNHa32c5K0QplTqtVoRoXTw1')"></div>
               </div>
             </div>
             <div class="image-column">
               <div class="editorial-image image-square">
-                <div class="image-bg" style="background-image: url('https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=400&fit=crop')"></div>
+                <div class="image-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAwpl3e8V8sEUP_w3yEYsC_ooGIJF4H6ERDKeQ_Wnw64WOj7C2V_GENHtyt2pZgCM6COGEakNiwET-02OUz0U967zCKghJaycXAiQkHqL9bmS12rnW8tc7TBnORrWVOhqnHQA1Qt3uU__0jS00hXdODrnRqHdJBWnY_mBFgLLz3uN1pD_Hzh6uT4TVTGfPSRHleLJ3dIb1gSBb3t_yNMDtD3af4gZlZ7YDuQainefUxiNI1l39UFriG')"></div>
               </div>
               <div class="editorial-image image-tall">
-                <div class="image-bg" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=600&fit=crop')"></div>
+                <div class="image-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQNsznAuokZYzo3qtUrMHuqmGkhRqeca-gOA2u0r0mLx3TFhLXtLy4O52gYDx08y_m_DSw2NA7Esx9YYg2bMlvuLE46RpoyJlbMFY5SfAQUdczwf4aNqZmoNLrFL1lzLD5XBAXnXmUrMX3FX2pXxUhvS03MFvE2_5c3GWn3PjVGYCzDMiCKkiAxLzkzrbbzJG3mlW07_ArA8rH85_2ZrYFIfQV1n82X15UG7hlgGdygNSifKKfn0M8')"></div>
               </div>
             </div>
           </div>
@@ -231,8 +231,8 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
             <i class="bi bi-envelope"></i>
           </div>
           <span class="newsletter-eyebrow">Private Correspondence</span>
-          <h2 class="newsletter-title">Join the Collective</h2>
-          <p class="newsletter-subtitle">Subscribe for early access to new collections and exclusive editorial content.</p>
+          <h2 class="newsletter-title">Join the Reserve</h2>
+          <p class="newsletter-subtitle">Subscribe for early access to fresh harvests, saffron drops and exclusive offers.</p>
           <div class="newsletter-form">
             <input type="email"
                    [(ngModel)]="newsletterEmail"
@@ -1795,7 +1795,7 @@ export class HomepageComponent implements OnInit, OnDestroy {
   private carouselInterval: ReturnType<typeof setInterval> | null = null;
 
   // Default hero background
-  defaultHeroBackground = "url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&h=1080&fit=crop')";
+  defaultHeroBackground = "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQNsznAuokZYzo3qtUrMHuqmGkhRqeca-gOA2u0r0mLx3TFhLXtLy4O52gYDx08y_m_DSw2NA7Esx9YYg2bMlvuLE46RpoyJlbMFY5SfAQUdczwf4aNqZmoNLrFL1lzLD5XBAXnXmUrMX3FX2pXxUhvS03MFvE2_5c3GWn3PjVGYCzDMiCKkiAxLzkzrbbzJG3mlW07_ArA8rH85_2ZrYFIfQV1n82X15UG7hlgGdygNSifKKfn0M8')";
 
   // Computed properties
   activeBanners = computed(() => {

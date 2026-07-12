@@ -282,7 +282,7 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
                 {{ themeService.getBrandName() }}
               </h5>
               <p class="footer-text">
-                {{ themeService.theme()?.brandTagline || 'Your one-stop destination for premium quality clothing and fashion accessories. We bring you the latest trends at the best prices.' }}
+                {{ themeService.theme()?.brandTagline || 'Wholesale & retail dealers in premium Kashmiri dry fruits, 100% pure saffron and Shilajit. Purity you can taste, straight from the valley.' }}
               </p>
               @if (themeService.storeInfo()?.storeAddress) {
                 <p class="footer-text mt-2">

@@ -17,7 +17,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
           <span class="hero-badge">Our Story</span>
           <h1 class="hero-title">About {{ themeService.getBrandName() }}</h1>
           <p class="hero-subtitle">
-            {{ storeInfo()?.brandTagline || 'Crafting exceptional experiences through quality and style' }}
+            {{ storeInfo()?.brandTagline || 'Bringing the purest treasures of Kashmir from our orchards to your table' }}
           </p>
         </div>
         <div class="scroll-indicator">
@@ -32,10 +32,10 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
             <div class="story-images">
               <div class="image-stack">
                 <div class="story-image image-1">
-                  <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=800&fit=crop" alt="Our Store">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3M84JRpraS7VMfxwnumuVbYTLGltJqQ2U349HchjJ-3acwOL9Qo83SKsPuaTpi1cy7Sn0jugGUwr42Qqf9f2nwr5Wts8AvlsXgPLVCnoPDmaWTWYzFTyiDvVIaLp5PtYLoYr7gA1QkgOXPUdFaBwBY8Gw9c5ixzMiicCxjZ8ZhHSjADloJwMpp9wKclXB8tQtgebJ9_86ruRgUSO_5WwYHOTxCpKs5pRRLzdLrSVqfs15zwfWVTXs" alt="Kashmiri saffron harvest">
                 </div>
                 <div class="story-image image-2">
-                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=500&fit=crop" alt="Fashion Details">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuACUs9zTIJzTmKjWpZdQSXK2irWy07A1k2eDlxvGlY-pJFnkKoGCjwnFRvJCm6fgZ9yilYjPi9N9b0Pv0mtX2_-l2uYMdjBJC-YOi-Wxu0UbZ7i13R4CbL23QVoy672ErKnR_ozb-BY7EVpZoHQZF3qAekChWlPJ1ENOsTJBSif2fE4JwJLy-EaKiUThlgM1rQvekBX89p3JSDFZjIu-HQoQTuvAPL-HNHa32c5K0QplTqtVoRoXTw1" alt="Premium dry fruits">
                 </div>
                 <div class="experience-badge">
                   <span class="years">10+</span>
@@ -45,7 +45,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
             </div>
             <div class="story-content">
               <span class="section-label">Who We Are</span>
-              <h2 class="section-title">A Passion for Fashion, A Commitment to Quality</h2>
+              <h2 class="section-title">A Passion for Purity, A Commitment to Quality</h2>
 
               @if (loading()) {
                 <div class="content-skeleton">
@@ -58,19 +58,19 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
               } @else {
                 <div class="about-content">
                   <p>
-                    Welcome to {{ themeService.getBrandName() }}, where fashion meets purpose. Founded with a vision to
-                    redefine modern style, we've grown from a small boutique into a destination for those who
-                    appreciate quality craftsmanship and timeless design.
+                    Welcome to {{ themeService.getBrandName() }}, where nature meets purity. Rooted in the valley
+                    of Kashmir, we have grown from a family trade into a trusted wholesale and retail source for
+                    premium dry fruits, saffron and Shilajit.
                   </p>
                   <p>
-                    Our journey began with a simple belief: that everyone deserves access to exceptional fashion
-                    that doesn't compromise on quality or values. Today, we continue to honor that commitment by
-                    carefully curating collections that blend contemporary trends with enduring elegance.
+                    Our journey began with a simple belief: that everyone deserves access to authentic, unadulterated
+                    produce. Today, we honour that commitment by carefully sourcing each harvest directly from
+                    orchards and farmers across the region.
                   </p>
                   <p>
-                    Every piece in our collection tells a story of meticulous attention to detail, sustainable
-                    practices, and a deep respect for the art of fashion. We work with talented artisans and
-                    ethical manufacturers who share our vision for a more beautiful, responsible world.
+                    Every item in our reserve tells a story of meticulous attention to detail, natural curing, and a
+                    deep respect for the land. We work with local growers who share our vision for purity, freshness
+                    and fair trade.
                   </p>
                 </div>
               }
@@ -145,11 +145,11 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
           <div class="vision-content">
             <div class="vision-text">
               <span class="section-label">Our Vision</span>
-              <h2 class="section-title">Building the Future of Fashion</h2>
+              <h2 class="section-title">Bringing Kashmir's Purest to Your Table</h2>
               <p class="vision-description">
-                We envision a world where fashion is accessible, sustainable, and empowering.
-                Where every purchase makes a positive impact, and every customer feels confident
-                in their style choices.
+                We envision a world where premium dry fruits, saffron and Shilajit are pure, traceable
+                and accessible. Where every purchase supports local growers, and every customer enjoys
+                nature's finest with complete confidence.
               </p>
               <p class="vision-description">
                 Our mission is to continue innovating, growing, and inspiring while staying true
@@ -161,7 +161,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
               </a>
             </div>
             <div class="vision-image">
-              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&h=600&fit=crop" alt="Our Vision">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwpl3e8V8sEUP_w3yEYsC_ooGIJF4H6ERDKeQ_Wnw64WOj7C2V_GENHtyt2pZgCM6COGEakNiwET-02OUz0U967zCKghJaycXAiQkHqL9bmS12rnW8tc7TBnORrWVOhqnHQA1Qt3uU__0jS00hXdODrnRqHdJBWnY_mBFgLLz3uN1pD_Hzh6uT4TVTGfPSRHleLJ3dIb1gSBb3t_yNMDtD3af4gZlZ7YDuQainefUxiNI1l39UFriG" alt="Our Vision">
               <div class="image-accent"></div>
             </div>
           </div>
@@ -266,7 +266,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, #0c0c0b 0%, #131313 100%);
-      background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=1080&fit=crop');
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQNsznAuokZYzo3qtUrMHuqmGkhRqeca-gOA2u0r0mLx3TFhLXtLy4O52gYDx08y_m_DSw2NA7Esx9YYg2bMlvuLE46RpoyJlbMFY5SfAQUdczwf4aNqZmoNLrFL1lzLD5XBAXnXmUrMX3FX2pXxUhvS03MFvE2_5c3GWn3PjVGYCzDMiCKkiAxLzkzrbbzJG3mlW07_ArA8rH85_2ZrYFIfQV1n82X15UG7hlgGdygNSifKKfn0M8');
       background-size: cover;
       background-position: center;
       overflow: hidden;
