@@ -1,0 +1,23 @@
+# Angular Admin Frontend Implementation Plan
+
+## Project Overview
+
+Building a professional Angular Admin Dashboard for the ClothingBrand E-Commerce API with comprehensive management capabilities.
+
+
+## Implementation Rules to Follow 
+Angular Material as primary UI framework
+Bootstrap only for grid/responsive layout (no Bootstrap components)
+Left fixed collapsible sidenav using Angular Material
+Professional theme: light grey, black, minimal, flat design
+Use Angular Material tables with sorting, pagination, filtering
+Use MatDialog for popups
+Use MatSnackBar for toast alerts
+Reactive forms with Angular Material inputs
+Central layout architecture
+Global loader, interceptors, guards
+Global Error Handling 
+Responsive using Bootstrap grid + BreakpointObserver
+Create reusable componenets like create a component for table and reuse accross application 
+create common modal and reuse 
+create a component for button lets define every button and reuse ..

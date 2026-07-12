@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Checkout | Luxe Clothing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="border-b border-solid border-slate-200 dark:border-[#232f48] bg-background-light dark:bg-background-dark sticky top-0 z-50">
+<div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] uppercase">Luxe Clothing</h2>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    Back to Cart
+                </button>
+<div class="w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-semibold">Alex Rivera</p>
+<p class="text-[10px] text-slate-500">Premium Member</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border-2 border-primary/20" data-alt="User profile avatar of a customer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEWesCqZvlWIV7qBl7et0Qbkns4ZKK2I-Ag0iUUYBPnDxmiT8oHnZMNDo4e0NkmpBv_S1W8QUtMDF0ZlqUrwJYfpOokAOrC0qhhIuVmh7bw1nROCOhg9dZPTpp2cZaYoDGbdeERJn14Hd4EZe8be3weuGkQGrFAl2OM6fZdT-wp5imyJWE_cUdCwvKhKuY5ocGfO9qvnT_DEeLhwdh7E5f7282zg0sZgGW_0Sm2qFSw4BwF0VMDMWm-Jn3K0fzbKobeh0wdnz4qhU");'>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-6 py-8">
+<!-- Progress Bar Section -->
+<div class="mb-10 max-w-[800px]">
+<div class="flex flex-col gap-3">
+<div class="flex gap-6 justify-between items-end">
+<div>
+<h1 class="text-3xl font-bold tracking-tight">Checkout</h1>
+<p class="text-slate-500 dark:text-[#92a4c9] text-sm mt-1">Shipping, Delivery, &amp; Payment</p>
+</div>
+<div class="text-right">
+<p class="text-primary text-base font-bold leading-normal">Step 2: Payment</p>
+<p class="text-slate-500 dark:text-[#92a4c9] text-xs font-normal">66% Complete</p>
+</div>
+</div>
+<div class="rounded-full bg-slate-200 dark:bg-[#324467] h-2.5 w-full overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500" style="width: 66%;"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-12">
+<!-- Left Side: Forms -->
+<div class="flex-1 space-y-4">
+<!-- Accordion: Shipping Address -->
+<details class="group border border-slate-200 dark:border-[#324467] rounded-xl bg-white dark:bg-[#111722] overflow-hidden">
+<summary class="flex cursor-pointer items-center justify-between p-5 list-none">
+<div class="flex items-center gap-4">
+<span class="flex items-center justify-center size-8 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">1</span>
+<p class="text-sm font-semibold uppercase tracking-wide">Shipping Address</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs text-green-500 font-medium hidden group-not-open:block">Saved: 123 Fashion Ave...</span>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</div>
+</summary>
+<div class="px-5 pb-6 border-t border-slate-100 dark:border-slate-800 pt-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase">First Name</label>
+<input class="w-full bg-transparent border border-slate-300 dark:border-[#324467] rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary" type="text" value="Alex"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase">Last Name</label>
+<input class="w-full bg-transparent border border-slate-300 dark:border-[#324467] rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary" type="text" value="Rivera"/>
+</div>
+<div class="md:col-span-2 space-y-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase">Address Line 1</label>
+<input class="w-full bg-transparent border border-slate-300 dark:border-[#324467] rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary" placeholder="Street name and number" type="text"/>
+</div>
+</div>
+</div>
+</details>
+<!-- Accordion: Delivery Method -->
+<details class="group border border-slate-200 dark:border-[#324467] rounded-xl bg-white dark:bg-[#111722] overflow-hidden">
+<summary class="flex cursor-pointer items-center justify-between p-5 list-none">
+<div class="flex items-center gap-4">
+<span class="flex items-center justify-center size-8 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">2</span>
+<p class="text-sm font-semibold uppercase tracking-wide">Delivery Method</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-6 border-t border-slate-100 dark:border-slate-800 pt-6">
+<div class="space-y-3">
+<label class="flex items-center justify-between p-4 border border-primary bg-primary/5 rounded-lg cursor-pointer">
+<div class="flex items-center gap-3">
+<input checked="" class="text-primary focus:ring-primary bg-transparent border-slate-400" name="delivery" type="radio"/>
+<div>
+<p class="text-sm font-bold">Express Delivery</p>
+<p class="text-xs text-slate-500">1-2 Business Days</p>
+</div>
+</div>
+<p class="text-sm font-bold">$15.00</p>
+</label>
+<label class="flex items-center justify-between p-4 border border-slate-200 dark:border-[#324467] rounded-lg cursor-pointer hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-primary bg-transparent border-slate-400" name="delivery" type="radio"/>
+<div>
+<p class="text-sm font-bold">Standard Shipping</p>
+<p class="text-xs text-slate-500">3-5 Business Days</p>
+</div>
+</div>
+<p class="text-sm font-bold">Free</p>
+</label>
+</div>
+</div>
+</details>
+<!-- Accordion: Payment Details (ACTIVE) -->
+<details class="group border border-slate-200 dark:border-primary rounded-xl bg-white dark:bg-[#111722] overflow-hidden" open="">
+<summary class="flex cursor-pointer items-center justify-between p-5 list-none bg-primary/5">
+<div class="flex items-center gap-4">
+<span class="flex items-center justify-center size-8 rounded-full bg-primary text-white text-xs font-bold">3</span>
+<p class="text-sm font-semibold uppercase tracking-wide">Payment Details</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6">
+<p class="text-slate-500 dark:text-[#92a4c9] text-sm mb-6">Select your preferred payment method and enter details securely.</p>
+<!-- Radio List for Payment Type -->
+<div class="flex flex-wrap gap-3 mb-8">
+<label class="flex-1 min-w-[120px] text-sm font-medium flex items-center justify-center gap-2 rounded-lg border border-[#324467] px-4 h-12 text-white has-[:checked]:border-[2px] has-[:checked]:bg-primary/10 has-[:checked]:border-primary relative cursor-pointer transition-all">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+                                Card
+                                <input checked="" class="invisible absolute" name="payment_method" type="radio"/>
+</label>
+<label class="flex-1 min-w-[120px] text-sm font-medium flex items-center justify-center gap-2 rounded-lg border border-[#324467] px-4 h-12 text-white has-[:checked]:border-[2px] has-[:checked]:bg-primary/10 has-[:checked]:border-primary relative cursor-pointer transition-all">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+                                PayPal
+                                <input class="invisible absolute" name="payment_method" type="radio"/>
+</label>
+<label class="flex-1 min-w-[120px] text-sm font-medium flex items-center justify-center gap-2 rounded-lg border border-[#324467] px-4 h-12 text-white has-[:checked]:border-[2px] has-[:checked]:bg-primary/10 has-[:checked]:border-primary relative cursor-pointer transition-all">
+<span class="material-symbols-outlined text-[20px]">phone_iphone</span>
+                                Apple
+                                <input class="invisible absolute" name="payment_method" type="radio"/>
+</label>
+</div>
+<!-- Card Details Form -->
+<div class="space-y-5">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase">Cardholder Name</label>
+<input class="w-full bg-transparent border border-slate-300 dark:border-[#324467] rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary" placeholder="Johnathan Doe" type="text"/>
+</div>
+<div class="space-y-1.5 relative">
+<label class="text-xs font-semibold text-slate-500 uppercase">Card Number</label>
+<div class="relative">
+<input class="w-full bg-transparent border border-slate-300 dark:border-[#324467] rounded-lg px-4 py-2.5 pl-12 focus:ring-primary focus:border-primary" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">lock</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase">Expiry Date</label>
+<input class="w-full bg-transparent border border-slate-300 dark:border-[#324467] rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary" placeholder="MM/YY" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-slate-500 uppercase">CVV</label>
+<input class="w-full bg-transparent border border-slate-300 dark:border-[#324467] rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary" placeholder="***" type="password"/>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<input class="rounded text-primary focus:ring-primary bg-transparent border-slate-400" id="save-card" type="checkbox"/>
+<label class="text-sm text-slate-400" for="save-card">Save card details for future purchases</label>
+</div>
+</div>
+</div>
+</details>
+</div>
+<!-- Right Side: Order Review Sidebar -->
+<div class="w-full lg:w-[380px]">
+<div class="sticky top-24 space-y-6">
+<div class="bg-white dark:bg-[#111722] border border-slate-200 dark:border-[#324467] rounded-xl overflow-hidden">
+<div class="p-5 border-b border-slate-100 dark:border-[#232f48]">
+<h3 class="font-bold text-lg">Order Review</h3>
+</div>
+<!-- Item List -->
+<div class="p-5 space-y-4">
+<div class="flex gap-4">
+<div class="size-20 rounded-lg bg-slate-100 dark:bg-slate-800 bg-cover bg-center shrink-0" data-alt="Minimalist black tailored coat on white background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8iO9pyp07Pg7IXexfIRAkDkItkVVx7UySdsNjHCXs1j_WqwQYlWg_otbH0KGrJWdfX_uliAm6XlIuCRuBd5uksl-4QfJvCaqOG04oTM0nJDkUEHp_5Bg9aZOuWMXabgN0wybLNrN5Pgkcj5uUCsoONkpcWbVRppDAQvIPic-F1O5l5DyFo1BpOMjjtW2frT_nAADo2o4DGLaR8nvSHAJxB3omGj1VI0keHOJUv4o0NU1Jtpz2xg0Hh3tfv857XwBybniFWkD7vIM");'>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Tailored Wool Coat</p>
+<p class="text-xs text-slate-500">Midnight Black / XL</p>
+<p class="text-sm font-semibold mt-2">$299.00</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-20 rounded-lg bg-slate-100 dark:bg-slate-800 bg-cover bg-center shrink-0" data-alt="Premium leather Chelsea boots" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCmd8UH-svYMvc2iE0nZHbI41_iTBqdbqVfJIYZje02_uwzCctDHRNqlKuq-DzA8chtv07K4W4Qsg_bsVVNCabvJQHhXn5K66mjrgC74B8fjalUQg9nSR_YZkjSyEg0jQhp_NLCn9174yhkyyu7Zj_SajWP5IW6ESf4Gek5aSUE5ZjKVML7HM5cktm1Miui-bfrMViV0eTpMdVS0PSt0a7nyQ5sGHzon88UIpV2wtRzNCk3nJhfSqnrOc7rR0Uig94LBl9wMRAFE4I");'>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Chelsea Boots</p>
+<p class="text-xs text-slate-500">Onyx Leather / 11</p>
+<p class="text-sm font-semibold mt-2">$185.00</p>
+</div>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="px-5 py-4 bg-slate-50 dark:bg-slate-800/30">
+<div class="flex gap-2">
+<input class="flex-1 text-sm bg-white dark:bg-[#111722] border border-slate-200 dark:border-[#324467] rounded-lg px-3 py-2" placeholder="Promo Code" type="text"/>
+<button class="bg-slate-800 dark:bg-[#232f48] text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-700 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Pricing Summary -->
+<div class="p-5 space-y-3">
+<div class="flex justify-between text-sm text-slate-500">
+<span>Subtotal</span>
+<span>$484.00</span>
+</div>
+<div class="flex justify-between text-sm text-slate-500">
+<span>Shipping (Express)</span>
+<span>$15.00</span>
+</div>
+<div class="flex justify-between text-sm text-slate-500">
+<span>Estimated Tax</span>
+<span>$38.72</span>
+</div>
+<div class="border-t border-slate-100 dark:border-[#232f48] pt-3 flex justify-between">
+<span class="font-bold text-lg">Total</span>
+<span class="font-bold text-lg text-primary">$537.72</span>
+</div>
+</div>
+<div class="p-5">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+                                Complete Purchase
+                            </button>
+<div class="mt-4 flex items-center justify-center gap-2 text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                                Secure 128-bit SSL Encryption
+                            </div>
+</div>
+</div>
+<!-- Trust Badges -->
+<div class="flex justify-center items-center gap-6 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="size-8 bg-contain bg-center bg-no-repeat" data-alt="Visa Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_nNdkRINQ8aT2hOhwUygjJbpYtMbLBY-vR4k_1Du3bvg1d0tE5LQ6j5JuFIY6PB5mO845egSSVZUNlz4XWpfFDvi0h539xvQqkDflXemqMR7w9C6CqNlgOuj5i_kjrGYwG84T-jaFB9j4VKl2h3CmHOK6Lioo_3BcsaYfxml8D7wce-jWwVkWX8DA68jPu93HB9LARNveMDJBj5c6ns3sREbjq2MclRPb9J55LNQg20E8ZuvNxVwaAZa3fcY8nWlxEW6GrpbYXYU')"></div>
+<div class="size-8 bg-contain bg-center bg-no-repeat" data-alt="Mastercard Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBk59xTwNqLramrMKgRSbjkYV_JjdnLSHsA6vIkcpGuwj4JPJoZAvymxDQeALU8Wjr4mJLHOyO5v_gPH6I49Sl9Exe6L9BoL-L64Pp6d56TlUv_CLUIrzAkPaUodez7uBE7l__g0umEQkTbPtdz8WeCom5mJP-_sWuTe243LPtg_naci21Xj1rnJz2aBYzZXzJTa-pwEvg2p0Ouws5Amwd6ZZlHCyUSpN49uMgUixTji-MF-LWduOGdDM5RPFiiXkZGJBP-mzAp1pE')"></div>
+<div class="size-8 bg-contain bg-center bg-no-repeat" data-alt="PayPal Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCamm3mC1ilqAvdnn-62fWEuMC_tLiTbhWt49CVCGMipYOlqtJ8k15YCas98YXS0iNk5v_EKilJIPfDfUo2kXklgHb-Z76ZrMRX2Yk0qhJ0ehCTxSXT_VIytluM0Ac0rl7YHK2M8Lt8IEb-VOoiov6fCTMz33zbAxRahMsnnjDMcIiopdtRNS1EUA9qSqCmeAgCKbNnGBNz6zoYtYlqMhpjEPk_qZVGfg5RtT_iL6T1QqT17mAE8_TuLOhbGkhSBVKTkcriU-4SLrQ')"></div>
+<div class="size-8 bg-contain bg-center bg-no-repeat" data-alt="Apple Pay Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDs43BaTgHg25_0Og_dqX0t30kta7Rc2_OXbxy3OIt_gqOWdCR15idW0T_ThOxRx89-gELTB5PYIXmUGFfFBAESLAWyIsrUnLA7Woq8Y1QDpWNptrzPSaGJgZux2Ph-TforE3rVM1HMogugvkl4n1H4O28Z_Cy2hpAR8Zma3PzOa-Vz2BbCD-SdTdHxthR78vhJH3heVFVivQrgEjIHoDlu4vpsNJbHpXe_Y-V0OciBFyAk3H4THVsrkcggTack_s3rxb2PkyNVW2M')"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-20 border-t border-slate-200 dark:border-[#232f48] py-10">
+<div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-500 text-xs">
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+<p>© 2024 LUXE CLOTHING INC. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+</body></html>

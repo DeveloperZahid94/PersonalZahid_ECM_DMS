@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopping Cart Overview | LUXE Apparel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 md:px-10 py-3">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="text-primary size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-black tracking-tight">LUXE</h2>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">New Arrivals</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Men</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Women</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Sale</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1.5 border border-transparent focus-within:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-slate-400" placeholder="Search brands..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute top-1 right-1 bg-primary text-white text-[10px] font-bold px-1 rounded-full min-w-[16px] h-4 flex items-center justify-center">3</span>
+</button>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
+<img class="w-full h-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO4UHTGMfKPF15K1n4LXuynbz_UbxoK8E8MvsSGNwMpHc_3OERpj6-8A9w9aEstzDUe64XuwQvFtUd0ild0dsEvFNHvBv3K2t3v1NY2FuqjXoCSwU6mWVNlrtYzL-dMh422DhAWAyqlMik48aleLQ08B2SXxx1xSvm_WauAqvUATC9c7skAi7yiZmFYNphRQZsQuvRABsvuPrxQ5bajzigrSi69RSMTXxHpGdAfQJAQ74tww7vN-EIUNFYJWUfGUOd5ImzoBjPsEY"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 md:px-10 py-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-6 text-sm">
+<a class="text-slate-500 hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-slate-300">/</span>
+<span class="font-medium text-slate-900 dark:text-slate-100">Shopping Cart</span>
+</nav>
+<!-- Page Heading -->
+<div class="mb-10">
+<h1 class="text-4xl font-black tracking-tight text-slate-900 dark:text-slate-50">Shopping Cart</h1>
+<p class="text-slate-500 mt-2">You have 3 items in your cart.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Product List Column -->
+<div class="lg:col-span-8">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Product</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-center">Quantity</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-right">Price</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Item 1 -->
+<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-6">
+<div class="flex items-center gap-4">
+<div class="w-20 h-24 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Charcoal colored high quality wool coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNDRXQKJLd-jb6onOdNMSBwXODkuM5iudMIhnitRSoxrpPg3O1jcoSaSmLlLy97-TpXFKInoltvSOE1zYEPH3kPleQjKC0AK_9-p05F5qBNoo4GSY9Ivt4JsaMQpL3SGBtonS1-8XVMizjZ5uiJV7a69DcKxJ1dL_KWdkFQf6BsgK2W7fxMTUZsnamJNNuEG4AtgTVeCDtIrX_ffwJJmNyKhn7vBIoFKKLJvDe_t_n6nY89pODl_nQ8ES3KnAIBJq9uaYi6yvdGYE"/>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Premium Wool Overcoat</h3>
+<p class="text-sm text-slate-500 mt-1">Size: M • Color: Charcoal</p>
+<p class="text-xs text-slate-400 mt-0.5">SKU: LUX-4920</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center justify-center">
+<div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="px-4 font-semibold text-sm">1</span>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</td>
+<td class="px-6 py-6 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">$249.00</span>
+</td>
+<td class="px-6 py-6 text-right">
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-6">
+<div class="flex items-center gap-4">
+<div class="w-20 h-24 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Classic minimalist cream colored cotton tee" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4XLC-RFAduJ1aos9O7-zCUH8kDe_X13KW7kK5wgHpGpGDbdyLmcZYHdBigKhBV2BsIlXTmrzivFK2O8HM80zK_Gul0ockQgnP53uJ2DyiiTLH1UsPVGwsKDMUCVZTjgd2UgkHFiwQp4DdBh5o8sUf0ZoJgZg3NoSZfPoPfX_DzQW-i05Wo2-3hm_o0-v1Og-hNb3zV3jTa-NPU0CAc7SDyzJIpbFRyJ2icmQrJmLfOxbKkvQbGA478WXjw-_FP0xwJHj4c33NfZ0"/>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Essential Cotton Tee</h3>
+<p class="text-sm text-slate-500 mt-1">Size: L • Color: Cream</p>
+<p class="text-xs text-slate-400 mt-0.5">SKU: LUX-1022</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center justify-center">
+<div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="px-4 font-semibold text-sm">2</span>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</td>
+<td class="px-6 py-6 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">$90.00</span>
+<p class="text-[10px] text-slate-400">$45.00 ea</p>
+</td>
+<td class="px-6 py-6 text-right">
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-6">
+<div class="flex items-center gap-4">
+<div class="w-20 h-24 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Modern red performance running sneakers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvE4GlqJYzWnoaXHBBHsdSnTl7cB_nHXq5gVuqweSY1S2vblr_rbV0gRfrRQ543J9QXpMgEf3gdamhIgkJj0s-OujEMx_ObZOlPbRXgU6SVvnCjXF74GQD1zIGOrPIS1ODCd1pbSHjv40bGCNhMfskAYTnLVZATDfyFlp_4fEkjohHm0LJ73toZ1DGQ0-Y6xY8tvA0IGDLIgCZFstmPHgP8MXDxTmrHuT2qXcVAubzw_wCUyvPxtMRo7O3-QIYVVruKA1qi-m-vR4"/>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-slate-100">Performance Sneaker</h3>
+<p class="text-sm text-slate-500 mt-1">Size: 42 • Color: Red/White</p>
+<p class="text-xs text-slate-400 mt-0.5">SKU: LUX-9912</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center justify-center">
+<div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="px-4 font-semibold text-sm">1</span>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</td>
+<td class="px-6 py-6 text-right">
+<span class="font-bold text-slate-900 dark:text-slate-100">$125.00</span>
+</td>
+<td class="px-6 py-6 text-right">
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-8 flex justify-between items-center">
+<button class="flex items-center gap-2 text-primary font-bold text-sm hover:underline underline-offset-4">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Continue Shopping
+                    </button>
+<button class="text-slate-500 text-sm hover:text-slate-900 dark:hover:text-white transition-colors">
+                        Clear Cart
+                    </button>
+</div>
+</div>
+<!-- Order Summary Column -->
+<div class="lg:col-span-4 sticky top-28">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<h2 class="text-xl font-bold mb-6">Order Summary</h2>
+<div class="space-y-4 text-sm">
+<div class="flex justify-between">
+<span class="text-slate-500 font-medium">Subtotal</span>
+<span class="font-semibold">$464.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500 font-medium flex items-center gap-1">
+                                Estimated Shipping
+                                <span class="material-symbols-outlined text-[16px] text-slate-400 cursor-help" title="Standard shipping rates apply">info</span>
+</span>
+<span class="font-semibold">$12.00</span>
+</div>
+<div class="flex justify-between">
+<span class="text-slate-500 font-medium">Estimated Tax</span>
+<span class="font-semibold">$37.12</span>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4">
+<div class="flex justify-between items-end mb-2">
+<span class="text-lg font-bold">Total</span>
+<span class="text-2xl font-black text-primary">$513.12</span>
+</div>
+</div>
+<!-- Promo Code -->
+<div class="pt-6">
+<p class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-3">Promotional Code</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="Enter code" type="text"/>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 font-bold text-sm rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Apply</button>
+</div>
+</div>
+<!-- Checkout Button -->
+<div class="pt-8">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                                Proceed to Checkout
+                                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<div class="mt-6 flex flex-col items-center gap-4">
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-[0.2em]">Secure Checkout Guaranteed</p>
+<div class="flex items-center gap-4 grayscale opacity-60">
+<div class="h-6 w-10 bg-slate-200 dark:bg-slate-800 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">credit_card</span>
+</div>
+<div class="h-6 w-10 bg-slate-200 dark:bg-slate-800 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+</div>
+<div class="h-6 w-10 bg-slate-200 dark:bg-slate-800 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Shipping Hint -->
+<div class="mt-6 p-4 bg-primary/5 dark:bg-primary/10 rounded-xl border border-primary/10 flex gap-3">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<div>
+<p class="text-xs font-bold text-primary uppercase">Free Shipping Alert</p>
+<p class="text-[12px] text-slate-600 dark:text-slate-400 mt-0.5">Add <strong>$36.00</strong> more to your cart to qualify for free shipping!</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-20 border-t border-slate-200 dark:border-slate-800 py-10 bg-white dark:bg-background-dark">
+<div class="max-w-7xl mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3 opacity-50">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-sm font-bold tracking-tight">LUXE</h2>
+</div>
+<p class="text-slate-400 text-sm">© 2024 LUXE Apparel Inc. All rights reserved.</p>
+<div class="flex gap-6 text-sm text-slate-500">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

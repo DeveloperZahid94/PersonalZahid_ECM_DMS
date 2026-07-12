@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Clothing Homepage</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ae6113",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#211911",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Work Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#1b140e] dark:text-[#fcfaf8] transition-colors duration-300">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Navigation Bar -->
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f3ede7] dark:border-b-[#3a2e24] px-10 py-4 sticky top-0 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-primary">
+<div class="size-6">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"></path>
+</svg>
+</div>
+<h2 class="text-[#1b140e] dark:text-[#fcfaf8] text-xl font-bold leading-tight tracking-[-0.015em]">LUXE</h2>
+</div>
+<div class="hidden md:flex items-center gap-9">
+<a class="text-[#1b140e] dark:text-[#fcfaf8] text-sm font-medium hover:text-primary transition-colors" href="#">Men</a>
+<a class="text-[#1b140e] dark:text-[#fcfaf8] text-sm font-medium hover:text-primary transition-colors" href="#">Women</a>
+<a class="text-[#1b140e] dark:text-[#fcfaf8] text-sm font-medium hover:text-primary transition-colors" href="#">Accessories</a>
+<a class="text-[#1b140e] dark:text-[#fcfaf8] text-sm font-medium hover:text-primary transition-colors" href="#">Lookbook</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-6">
+<label class="hidden lg:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#97734e] flex border-none bg-primary/10 items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-primary/10 text-[#1b140e] dark:text-[#fcfaf8] focus:outline-0 focus:ring-0 placeholder:text-[#97734e] px-4 rounded-r-lg pl-2 text-sm font-normal" placeholder="Search brands..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-[#1b140e] dark:text-[#fcfaf8] hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-[#1b140e] dark:text-[#fcfaf8] hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-col flex-1 px-4 md:px-20 lg:px-40 py-8">
+<!-- Hero Section -->
+<div class="@container w-full mb-12">
+<div class="flex min-h-[560px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-xl items-start justify-center px-8 md:px-20" data-alt="Editorial fashion photography showing models in luxury autumn attire" style='background-image: linear-gradient(rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5hmU5bTyrsJ84Y7TyyKJCaLAqhPew74bpBNARkdDUH4z8mm79y7YcRM5J3tTeGWE_eMLRN_dk4h-nRuUtAIN156zFbTeea3WNfe26PeL1NAdTDoVBJiVU-6KkwzvrHFzJHRiKZIsDfikvHR-5HCCj5MXrcxGEFMEhq_jyupa7SA3pbNxh8vRRblRNtEdBJu2BSgf23htnH-I6jlJezqseqpyWjSgo1tZmZxkVUmfDpoGc3xy0PgJFj8Fyrf2HMof_SylUTCktv4U");'>
+<div class="flex flex-col gap-4 text-left max-w-xl">
+<h1 class="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight">
+                                The Autumn Collection
+                            </h1>
+<p class="text-white/90 text-lg md:text-xl font-normal leading-relaxed">
+                                Sustainable luxury for the modern individual. Experience the pinnacle of European craftsmanship and timeless design.
+                            </p>
+<div class="flex gap-4 mt-4">
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-8 bg-primary text-white text-base font-bold hover:scale-105 transition-transform active:scale-95">
+                                    Shop Men
+                                </button>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-8 bg-white text-primary text-base font-bold hover:scale-105 transition-transform active:scale-95">
+                                    Shop Women
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header: New Arrivals -->
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-[#1b140e] dark:text-[#fcfaf8] text-2xl md:text-3xl font-bold leading-tight tracking-[-0.015em] py-5">New Arrivals</h2>
+<a class="text-primary font-medium flex items-center gap-1 hover:underline" href="#">
+                        View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-4">
+<!-- Product 1 -->
+<div class="flex flex-col gap-4 group cursor-pointer">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-110" data-alt="Premium camel cashmere overcoat on model" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBmSt97PT5N5xec0KT8aXcl8ergsVc7m9sHcbjyvLWQuj6vxkZajwDGTZO2CBTcs6izxi6LQDzE1-4vxJf1nLw0b--6cGRkaFHoweCOJZQ6LES7326C6Vc2wSi5ZfkrF9qIlzxxLJZE8xrdpZ-dMN6uUy2eJ6OD2n4Nc9347_PiZHAq7Sr1MehrgbhFoQc2ghX1e-kHxHFfEwUJ5PdqE5IPEILjckRh8I_5XjJ3SFPcWJubUmRNU2yVZ-yI80TdrwYIyN6L9tnykxY");'></div>
+<div class="absolute top-4 right-4 bg-white px-2 py-1 rounded text-[10px] font-bold tracking-widest uppercase">New</div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[#1b140e] dark:text-[#fcfaf8] text-lg font-semibold group-hover:text-primary transition-colors">Cashmere Overcoat</h3>
+<div class="flex items-center justify-between mt-1">
+<p class="text-primary text-base font-bold">$450.00</p>
+<p class="text-[#97734e] text-sm font-normal">Camel</p>
+</div>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="flex flex-col gap-4 group cursor-pointer">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-110" data-alt="Elegant white silk blouse close up" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBczyEy9TVuQ8VOAbXEdpUBUh0M-YR8YB1eAUg-Uh5qG591GjcgwuhCQc9GHS4jzShlVQz_iI68QHp3nnt1W9aFarpiU8jrbLJHrInGSgZrwR4xdRCQ6nGEcYg6JjnCXKoHrq7KKsJv-ollzQY84MDm3gMplumJUdEZjKg8hrRtnYtlsG_j-XFPUfJzDT5vGXqJKsTuwQWN70l4Ux6xL3YEhRFeKkH8zkW45UzzEgg_ncRKb63eDezSTGJk1Vn5h8k1Zg3HhO2n07w");'></div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[#1b140e] dark:text-[#fcfaf8] text-lg font-semibold group-hover:text-primary transition-colors">Silk Blouse</h3>
+<div class="flex items-center justify-between mt-1">
+<p class="text-primary text-base font-bold">$180.00</p>
+<p class="text-[#97734e] text-sm font-normal">Pearl</p>
+</div>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="flex flex-col gap-4 group cursor-pointer">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-110" data-alt="Polished black leather chelsea boots" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBL8P4xnhfVBrTF5C7iTq4zm5W8sANi8Qf9cue2x6FcpKoBX3b8sdYmK4IQ5UIhomSOeZ9Nf7SZSaoosFHibaOPl8cW0si4nG8DrQK8KQLXUEBW4ovMzubiI5So_7CucmrIJxxem7nIbzqLVDArAWWjHSBIJ6v4g3ie0xBI_aMsYx5aB9VYj2yn7OHnHv9jY9LPdXxrqRrF1kJXGONvPS8_EYU110YC4AQrhuMP0FURarGUSgi4Vbo4JUKJNLAcmndcjOmPdYaHCxo");'></div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[#1b140e] dark:text-[#fcfaf8] text-lg font-semibold group-hover:text-primary transition-colors">Leather Chelsea Boots</h3>
+<div class="flex items-center justify-between mt-1">
+<p class="text-primary text-base font-bold">$320.00</p>
+<p class="text-[#97734e] text-sm font-normal">Black</p>
+</div>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="flex flex-col gap-4 group cursor-pointer">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-110" data-alt="Tailored charcoal wool trousers" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZoIDEBntnZKtEqgMWnNlNwVqVpckTTJze5fRtmh-p5fmNbzBB-sqZlBRo5YN8DJH29ubIq47t5_Ofmy3M0kAjIK4Mn0UVhKSV-Q-z8RlCsrAz40pbp7T7BFcCcfLApTLv41W3PTzIhTFxrvjRZsHFiL_4xUtzG27mB-1JQGgnDq5ZRA6wjcpaGlkiyhd-gLTAZzjx-WgpqQEPGtmqTK6lnq22CLBbk1Dnz4dB4wCGQnZQDeNAGzu9CAoN_gwlfSlmCKw8F2D8kk8");'></div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[#1b140e] dark:text-[#fcfaf8] text-lg font-semibold group-hover:text-primary transition-colors">Wool Trousers</h3>
+<div class="flex items-center justify-between mt-1">
+<p class="text-primary text-base font-bold">$210.00</p>
+<p class="text-[#97734e] text-sm font-normal">Charcoal</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial Lookbook Section -->
+<div class="mt-20 @container">
+<div class="flex flex-col md:flex-row bg-[#f3ede7] dark:bg-[#2d241b] rounded-2xl overflow-hidden min-h-[450px]">
+<div class="md:w-1/2 flex flex-col justify-center p-12 md:p-20 gap-6">
+<span class="text-primary font-bold tracking-widest uppercase text-xs">Editorial</span>
+<h2 class="text-[#1b140e] dark:text-[#fcfaf8] text-4xl md:text-5xl font-black leading-tight">The Lookbook</h2>
+<p class="text-[#1b140e]/70 dark:text-[#fcfaf8]/70 text-lg leading-relaxed">
+                                Explore our curated seasonal styles and editorial stories. A deep dive into the craftsmanship behind our latest collection.
+                            </p>
+<div>
+<button class="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary text-white text-base font-bold hover:shadow-lg transition-all">
+                                    Explore Collection
+                                </button>
+</div>
+</div>
+<div class="md:w-1/2 h-[300px] md:h-auto bg-center bg-cover" data-alt="Minimalist clothing flatlay with coffee and notebook" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDAh5TOE5-QsmbuxXg8YYlq6uCLafYup3xgg-GeckLxQTOJ5_p-zrg0UnKHz2ib6a4BqoI6wTKRbjNfo9_dC8UOOjqDiTEeZFytp5FD_UnZFLENd9LZ_mDXVC6uSfG2oBsbf4T7aiXtc7c7WHRxuJw2EPySVbjPjVBENRQMZFFFeSEXjAMl0y3oItbCFjhOwg43ckxjf9JTip2mUVsqbcx8cVTdpnAAh1lpF3K0_3iaLuZ6_moMaWBT64rzUUirxTEB-DsHZ61frH4");'>
+</div>
+</div>
+</div>
+<!-- Featured Categories -->
+<div class="mt-24">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="relative h-[400px] rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-center bg-cover group-hover:scale-105 transition-transform duration-500" data-alt="Mens classic collection" style='background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUOPtcCHuE9VADLtjX8Y8xrtki5ODt8B7e2UvzCtyA8o10kQMzPbaCsnhrWXzL2bv4xe0YUhf0JyLjxGnmjqs-y21jeh2ak-lQEBdKDNz1qxc1JQCb2aGD-G2FZ-khei3V2FVHDdCv8XZFburcVn7Qyxg_q1vehnAh7KtuUFIlc7L3poI5ZsWKJcrJrqtgHUmuwICkWSVtF6atQAB_wOb05kb3EIN5DIAEpTtuQeoMe7Q_BhStQXAHXiVBOnqlrJkAjwEJ40-VNAU");'></div>
+<div class="absolute bottom-8 left-8 text-white">
+<h4 class="text-2xl font-bold">The Modern Man</h4>
+<a class="mt-2 inline-block border-b border-white text-sm pb-1 hover:border-primary transition-colors" href="#">Shop Collection</a>
+</div>
+</div>
+<div class="relative h-[400px] rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-center bg-cover group-hover:scale-105 transition-transform duration-500" data-alt="Womens minimalist style" style='background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDYu_ObpYmGbMSvcfJfaWZNCMbhLUf8ve8gQdB1QdQaNkhqDu_5HOk5XlRBbYZWJfUQLV5WA-J2icqZzwRRYhskn645Gx7G6mTiQq6ZFKP9wyY9-9na6zjlalxxRVzFY_N-xbj3SyCQ2bPn_IMHEwZqplbPhErdHmrBEQRWxM9c9oVv5S548DX7U5YN8LMgB2DTQu8h19p-GIvu5Qv6nYZm3rmE0Tfzs-FBWN_ljma3kqxlGC3hbWZRor_6FQ8719PylPfuTcwkU7A");'></div>
+<div class="absolute bottom-8 left-8 text-white">
+<h4 class="text-2xl font-bold">The Minimalist Woman</h4>
+<a class="mt-2 inline-block border-b border-white text-sm pb-1 hover:border-primary transition-colors" href="#">Shop Collection</a>
+</div>
+</div>
+<div class="relative h-[400px] rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-center bg-cover group-hover:scale-105 transition-transform duration-500" data-alt="Premium leather accessories" style='background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4sLO8-hkisJNEdIc8P6-67j6CpzvESvaDNT-ePnUoRkVe1AoZSrbmsAkZdiZCx-o3TtfMJokhqYxVC-vSLrN8l1EiNa7a_rsEZ4Psxpgi3muk3IyM-d8uq8-7ej0KqOUHV8e35-ZFwdb75Y75Tsk_K9drCqeRKNrbL3J9r-lIqAva98ll9FEnq_5mepnZ2koL6dCk2RKlJm7x4ZaCLSQC3HmYPRqg3KDQwOXXGrSbr9EG0mpnGEt03v4kdxEcKF7NF8wFhfe89ik");'></div>
+<div class="absolute bottom-8 left-8 text-white">
+<h4 class="text-2xl font-bold">Essential Accents</h4>
+<a class="mt-2 inline-block border-b border-white text-sm pb-1 hover:border-primary transition-colors" href="#">Shop Accessories</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Newsletter Section -->
+<div class="mt-24 mb-16 py-16 border-t border-b border-[#f3ede7] dark:border-[#3a2e24]">
+<div class="max-w-2xl mx-auto text-center">
+<h2 class="text-3xl font-bold mb-4">Join the Inner Circle</h2>
+<p class="text-[#1b140e]/60 dark:text-[#fcfaf8]/60 mb-8">Sign up for early access to new drops and exclusive editorial content.</p>
+<form class="flex flex-col sm:flex-row gap-2">
+<input class="flex-1 rounded-lg border-[#f3ede7] dark:border-[#3a2e24] bg-white dark:bg-[#2d241b] focus:ring-primary focus:border-primary h-12 px-6 text-sm" placeholder="Enter your email" type="email"/>
+<button class="bg-primary text-white font-bold h-12 px-10 rounded-lg hover:brightness-110 transition-all">Subscribe</button>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-background-light dark:bg-background-dark border-t border-[#f3ede7] dark:border-[#3a2e24] px-10 py-16">
+<div class="max-w-[960px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 text-primary">
+<div class="size-5">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"></path>
+</svg>
+</div>
+<h2 class="text-[#1b140e] dark:text-[#fcfaf8] text-lg font-bold">LUXE</h2>
+</div>
+<p class="text-sm text-[#1b140e]/60 dark:text-[#fcfaf8]/60 leading-relaxed">Defining the future of modern luxury through conscious design and craftsmanship.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-sm font-bold uppercase tracking-widest text-primary">Shop</h5>
+<ul class="flex flex-col gap-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Men</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Women</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Accessories</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Best Sellers</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-sm font-bold uppercase tracking-widest text-primary">Company</h5>
+<ul class="flex flex-col gap-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-sm font-bold uppercase tracking-widest text-primary">Connect</h5>
+<ul class="flex flex-col gap-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Instagram</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">TikTok</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Twitter</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-[960px] mx-auto mt-16 pt-8 border-t border-[#f3ede7] dark:border-[#3a2e24] flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-[#1b140e]/40 dark:text-[#fcfaf8]/40">© 2024 LUXE Apparel Group. All rights reserved.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-lg text-[#1b140e]/40">payment</span>
+<span class="material-symbols-outlined text-lg text-[#1b140e]/40">verified_user</span>
+<span class="material-symbols-outlined text-lg text-[#1b140e]/40">local_shipping</span>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

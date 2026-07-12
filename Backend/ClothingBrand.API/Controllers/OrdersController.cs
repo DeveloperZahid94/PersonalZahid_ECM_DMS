@@ -1,0 +1,517 @@
+using ClothingBrand.API.DTO;
+using ClothingBrand.API.ServicesRepo.IServiceRepo;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ClothingBrand.API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Produces("application/json")]
+    public class OrdersController : ApiControllerBase
+    {
+        private readonly IOrder _orderService;
+        private readonly ILogger<OrdersController> _logger;
+
+        public OrdersController(IOrder orderService, ILogger<OrdersController> logger)
+        {
+            _orderService = orderService;
+            _logger = logger;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllOrders()
+        {
+            try
+            {
+                var orders = await _orderService.GetAllOrdersAsync();
+
+                // Map to frontend-expected format
+                var mappedOrders = orders.Select(o => new
+                {
+                    id = o.Id,
+                    orderNumber = o.OrderNumber,
+                    userId = o.UserId,
+                    customerName = o.UserName,
+                    customerEmail = o.UserEmail,
+                    isGuest = o.IsGuest,
+                    status = o.OrderStatus,
+                    subtotal = o.TotalAmount,
+                    taxAmount = o.TaxAmount,
+                    shippingAmount = o.ShippingAmount,
+                    discountAmount = o.DiscountAmount,
+                    totalAmount = o.FinalAmount,
+                    paymentMethod = o.PaymentMethod,
+                    paymentStatus = o.PaymentStatus,
+                    shippingAddress = BuildShippingAddress(o),
+                    billingAddress = !string.IsNullOrEmpty(o.BillingAddress) ? ParseAddress(o.BillingAddress) : null,
+                    notes = o.CustomerNotes,
+                    items = o.OrderItems?.Select(i => new
+                    {
+                        id = i.Id,
+                        productId = i.ProductId,
+                        productName = i.ProductName,
+                        productSku = i.ProductSku,
+                        productImage = i.ProductImage,
+                        quantity = i.Quantity,
+                        unitPrice = i.UnitPrice,
+                        totalPrice = i.TotalPrice,
+                        size = i.Size,
+                        color = i.Color
+                    }).ToList(),
+                    createdAt = o.OrderDate
+                }).ToList();
+
+                return Ok(new { success = true, data = new { orders = mappedOrders, totalCount = mappedOrders.Count } });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching orders");
+                return await LogErrorAndReturn(ex, "Error fetching orders");
+            }
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetOrderById(Guid id)
+        {
+            try
+            {
+                var order = await _orderService.GetOrderByIdAsync(id);
+                if (order == null)
+                    return NotFound(new { success = false, message = "Order not found" });
+
+                // Map to frontend-expected format
+                var mappedOrder = new
+                {
+                    id = order.Id,
+                    orderNumber = order.OrderNumber,
+                    userId = order.UserId,
+                    customerName = order.UserName,
+                    customerEmail = order.UserEmail,
+                    isGuest = order.IsGuest,
+                    status = order.OrderStatus,
+                    subtotal = order.TotalAmount,
+                    taxAmount = order.TaxAmount,
+                    shippingAmount = order.ShippingAmount,
+                    discountAmount = order.DiscountAmount,
+                    totalAmount = order.FinalAmount,
+                    paymentMethod = order.PaymentMethod,
+                    paymentStatus = order.PaymentStatus,
+                    shippingAddress = BuildShippingAddress(order),
+                    billingAddress = !string.IsNullOrEmpty(order.BillingAddress) ? ParseAddress(order.BillingAddress) : null,
+                    notes = order.CustomerNotes,
+                    items = order.OrderItems?.Select(i => new
+                    {
+                        id = i.Id,
+                        productId = i.ProductId,
+                        productName = i.ProductName,
+                        productSku = i.ProductSku,
+                        productImage = i.ProductImage,
+                        quantity = i.Quantity,
+                        unitPrice = i.UnitPrice,
+                        totalPrice = i.TotalPrice,
+                        size = i.Size,
+                        color = i.Color
+                    }).ToList(),
+                    createdAt = order.OrderDate,
+                    // Status timestamps
+                    confirmedAt = order.ConfirmedAt,
+                    processingAt = order.ProcessingAt,
+                    shippedAt = order.ShippedAt,
+                    deliveredAt = order.DeliveredAt,
+                    cancelledAt = order.CancelledAt
+                };
+
+                return Ok(new { success = true, data = mappedOrder });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching order");
+                return await LogErrorAndReturn(ex, "Error fetching order");
+            }
+        }
+
+        [HttpGet("order-number/{orderNumber}")]
+        public async Task<IActionResult> GetOrderByOrderNumber(string orderNumber)
+        {
+            try
+            {
+                var order = await _orderService.GetOrderByOrderNumberAsync(orderNumber);
+                if (order == null)
+                    return NotFound(new { success = false, message = "Order not found" });
+
+                return Ok(new { success = true, data = order });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching order");
+                return await LogErrorAndReturn(ex, "Error fetching order");
+            }
+        }
+
+        [HttpGet("user/{userId}")]
+        public async Task<IActionResult> GetOrdersByUserId(Guid userId)
+        {
+            try
+            {
+                var orders = await _orderService.GetOrdersByUserIdAsync(userId);
+
+                // Map to frontend-expected format
+                var mappedOrders = orders.Select(o => new
+                {
+                    id = o.Id,
+                    orderNumber = o.OrderNumber,
+                    userId = o.UserId,
+                    customerName = o.UserName,
+                    customerEmail = o.UserEmail,
+                    isGuest = o.IsGuest,
+                    status = o.OrderStatus,
+                    subtotal = o.TotalAmount,
+                    taxAmount = o.TaxAmount,
+                    shippingAmount = o.ShippingAmount,
+                    discountAmount = o.DiscountAmount,
+                    totalAmount = o.FinalAmount,
+                    paymentMethod = o.PaymentMethod,
+                    paymentStatus = o.PaymentStatus,
+                    shippingAddress = BuildShippingAddress(o),
+                    billingAddress = !string.IsNullOrEmpty(o.BillingAddress) ? ParseAddress(o.BillingAddress) : null,
+                    notes = o.CustomerNotes,
+                    items = o.OrderItems?.Select(i => new
+                    {
+                        id = i.Id,
+                        productId = i.ProductId,
+                        productName = i.ProductName,
+                        productSku = i.ProductSku,
+                        productImage = i.ProductImage,
+                        quantity = i.Quantity,
+                        unitPrice = i.UnitPrice,
+                        totalPrice = i.TotalPrice,
+                        size = i.Size,
+                        color = i.Color
+                    }).ToList(),
+                    createdAt = o.OrderDate,
+                    // Status timestamps
+                    confirmedAt = o.ConfirmedAt,
+                    processingAt = o.ProcessingAt,
+                    shippedAt = o.ShippedAt,
+                    deliveredAt = o.DeliveredAt,
+                    cancelledAt = o.CancelledAt
+                }).ToList();
+
+                return Ok(new { success = true, data = new { orders = mappedOrders, totalCount = mappedOrders.Count } });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching user orders");
+                return await LogErrorAndReturn(ex, "Error fetching user orders");
+            }
+        }
+
+        // Build the structured shipping address straight from the joined Addresses
+        // row (includes phone + full lines). Falls back to parsing the legacy
+        // concatenated string for older orders that lack the structured columns.
+        private object? BuildShippingAddress(OrderDto o)
+        {
+            if (!string.IsNullOrEmpty(o.ShippingFullName) || !string.IsNullOrEmpty(o.ShippingAddressLine1))
+            {
+                return new
+                {
+                    fullName = o.ShippingFullName ?? "",
+                    phone = o.ShippingPhone ?? "",
+                    addressLine1 = o.ShippingAddressLine1 ?? "",
+                    addressLine2 = o.ShippingAddressLine2 ?? "",
+                    city = o.ShippingCity ?? "",
+                    state = o.ShippingState ?? "",
+                    postalCode = o.ShippingPostalCode ?? "",
+                    country = string.IsNullOrEmpty(o.ShippingCountry) ? "India" : o.ShippingCountry
+                };
+            }
+            return ParseAddress(o.ShippingAddress);
+        }
+
+        private object? ParseAddress(string? addressStr)
+        {
+            if (string.IsNullOrEmpty(addressStr)) return null;
+
+            // Parse address string format: "FullName, AddressLine1, City, State PostalCode"
+            var parts = addressStr.Split(new[] { ", " }, StringSplitOptions.None);
+            if (parts.Length >= 4)
+            {
+                var cityStateZip = parts[3].Split(' ');
+                return new
+                {
+                    fullName = parts[0],
+                    addressLine1 = parts[1],
+                    city = parts[2],
+                    state = cityStateZip.Length > 0 ? cityStateZip[0] : "",
+                    postalCode = cityStateZip.Length > 1 ? cityStateZip[1] : "",
+                    country = "India",
+                    phone = ""
+                };
+            }
+            return new { fullName = addressStr, addressLine1 = "", city = "", state = "", postalCode = "", country = "", phone = "" };
+        }
+
+        [HttpGet("status/{status}")]
+        public async Task<IActionResult> GetOrdersByStatus(string status)
+        {
+            try
+            {
+                var orders = await _orderService.GetOrdersByStatusAsync(status);
+                return Ok(new { success = true, data = orders, count = orders.Count() });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching orders by status");
+                return await LogErrorAndReturn(ex, "Error fetching orders");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateOrder([FromBody] OrderCreateDto orderDto)
+        {
+            try
+            {
+                var orderId = await _orderService.CreateOrderAsync(orderDto);
+                return CreatedAtAction(nameof(GetOrderById), new { id = orderId }, new { success = true, message = "Order created successfully", data = new { id = orderId } });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating order");
+                return await LogErrorAndReturn(ex, "Error creating order");
+            }
+        }
+
+        /// <summary>
+        /// Process checkout with direct address input
+        /// </summary>
+        [HttpPost("checkout")]
+        public async Task<IActionResult> Checkout([FromBody] CheckoutDto checkoutDto)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return BadRequest(new { success = false, message = "Invalid checkout data", errors = ModelState });
+
+                if (checkoutDto.Items == null || !checkoutDto.Items.Any())
+                    return BadRequest(new { success = false, message = "Cart is empty" });
+
+                _logger.LogInformation("Processing checkout for user: {UserId}, Items: {Count}",
+                    checkoutDto.UserId, checkoutDto.Items.Count);
+
+                var result = await _orderService.ProcessCheckoutAsync(checkoutDto);
+
+                if (!result.Success)
+                {
+                    _logger.LogWarning("Checkout failed: {Message}", result.Message);
+                    return BadRequest(new { success = false, message = result.Message });
+                }
+
+                _logger.LogInformation("Order placed successfully: {OrderNumber}", result.OrderNumber);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Order placed successfully",
+                    data = new
+                    {
+                        orderId = result.OrderId,
+                        orderNumber = result.OrderNumber
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error processing checkout for user: {UserId}", checkoutDto.UserId);
+                return await LogErrorAndReturn(ex, "Error processing checkout");
+            }
+        }
+
+        [HttpPut("{id}/status")]
+        public async Task<IActionResult> UpdateOrderStatus(Guid id, [FromBody] OrderUpdateStatusDto statusDto)
+        {
+            try
+            {
+                var success = await _orderService.UpdateOrderStatusAsync(id, statusDto);
+                if (!success)
+                    return NotFound(new { success = false, message = "Order not found" });
+
+                return Ok(new { success = true, message = "Order status updated successfully" });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error updating order status");
+                return await LogErrorAndReturn(ex, "Error updating order status");
+            }
+        }
+
+        /// <summary>
+        /// Mark an order's payment as received (Paid). Allowed only once the
+        /// order is Delivered - typically used to record COD cash collected.
+        /// </summary>
+        [HttpPut("{id}/mark-paid")]
+        public async Task<IActionResult> MarkPaymentReceived(Guid id)
+        {
+            try
+            {
+                var (ok, error) = await _orderService.MarkPaymentReceivedAsync(id);
+                if (!ok)
+                    return BadRequest(new { success = false, message = error ?? "Could not mark payment received" });
+
+                return Ok(new { success = true, message = "Payment marked as received" });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error marking payment received");
+                return await LogErrorAndReturn(ex, "Error updating payment status");
+            }
+        }
+
+        [HttpPut("{id}/cancel")]
+        public async Task<IActionResult> CancelOrder(Guid id)
+        {
+            try
+            {
+                var success = await _orderService.CancelOrderAsync(id);
+                if (!success)
+                    return NotFound(new { success = false, message = "Order not found" });
+
+                return Ok(new { success = true, message = "Order cancelled successfully" });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error cancelling order");
+                return await LogErrorAndReturn(ex, "Error cancelling order");
+            }
+        }
+
+        [HttpGet("dashboard/stats")]
+        public async Task<IActionResult> GetDashboardStats()
+        {
+            try
+            {
+                var stats = await _orderService.GetDashboardStatsAsync();
+                return Ok(new { success = true, data = stats });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching dashboard stats");
+                return await LogErrorAndReturn(ex, "Error fetching dashboard stats");
+            }
+        }
+
+        /// <summary>
+        /// Process guest checkout without requiring authentication
+        /// </summary>
+        [HttpPost("guest-checkout")]
+        public async Task<IActionResult> GuestCheckout([FromBody] GuestCheckoutDto guestCheckoutDto)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return BadRequest(new { success = false, message = "Invalid checkout data", errors = ModelState });
+
+                if (guestCheckoutDto.Items == null || !guestCheckoutDto.Items.Any())
+                    return BadRequest(new { success = false, message = "Cart is empty" });
+
+                if (string.IsNullOrWhiteSpace(guestCheckoutDto.GuestEmail))
+                    return BadRequest(new { success = false, message = "Email is required for guest checkout" });
+
+                _logger.LogInformation("Processing guest checkout for email: {Email}, Items: {Count}",
+                    guestCheckoutDto.GuestEmail, guestCheckoutDto.Items.Count);
+
+                var result = await _orderService.ProcessGuestCheckoutAsync(guestCheckoutDto);
+
+                if (!result.Success)
+                {
+                    _logger.LogWarning("Guest checkout failed: {Message}", result.Message);
+                    return BadRequest(new { success = false, message = result.Message });
+                }
+
+                _logger.LogInformation("Guest order placed successfully: {OrderNumber}", result.OrderNumber);
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Order placed successfully",
+                    data = new
+                    {
+                        orderId = result.OrderId,
+                        orderNumber = result.OrderNumber
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error processing guest checkout for email: {Email}", guestCheckoutDto.GuestEmail);
+                return await LogErrorAndReturn(ex, "Error processing guest checkout");
+            }
+        }
+
+        /// <summary>
+        /// Lookup guest order by email OR order number (or both for more specific match)
+        /// </summary>
+        [HttpPost("guest-order-lookup")]
+        public async Task<IActionResult> GuestOrderLookup([FromBody] GuestOrderLookupDto lookupDto)
+        {
+            try
+            {
+                // Require at least one search criteria
+                if (string.IsNullOrWhiteSpace(lookupDto.Email) && string.IsNullOrWhiteSpace(lookupDto.OrderNumber))
+                    return BadRequest(new { success = false, message = "Please provide either email or order number" });
+
+                var order = await _orderService.GetGuestOrderAsync(lookupDto.Email, lookupDto.OrderNumber);
+
+                if (order == null)
+                    return NotFound(new { success = false, message = "Order not found. Please check your details." });
+
+                // Map to frontend-expected format
+                var mappedOrder = new
+                {
+                    id = order.Id,
+                    orderNumber = order.OrderNumber,
+                    userId = order.UserId,
+                    customerName = order.UserName,
+                    customerEmail = order.UserEmail,
+                    isGuest = order.IsGuest,
+                    status = order.OrderStatus,
+                    subtotal = order.TotalAmount,
+                    taxAmount = order.TaxAmount,
+                    shippingAmount = order.ShippingAmount,
+                    discountAmount = order.DiscountAmount,
+                    totalAmount = order.FinalAmount,
+                    paymentMethod = order.PaymentMethod,
+                    paymentStatus = order.PaymentStatus,
+                    shippingAddress = BuildShippingAddress(order),
+                    billingAddress = !string.IsNullOrEmpty(order.BillingAddress) ? ParseAddress(order.BillingAddress) : null,
+                    notes = order.CustomerNotes,
+                    items = order.OrderItems?.Select(i => new
+                    {
+                        id = i.Id,
+                        productId = i.ProductId,
+                        productName = i.ProductName,
+                        productSku = i.ProductSku,
+                        productImage = i.ProductImage,
+                        quantity = i.Quantity,
+                        unitPrice = i.UnitPrice,
+                        totalPrice = i.TotalPrice,
+                        size = i.Size,
+                        color = i.Color
+                    }).ToList(),
+                    createdAt = order.OrderDate,
+                    confirmedAt = order.ConfirmedAt,
+                    processingAt = order.ProcessingAt,
+                    shippedAt = order.ShippedAt,
+                    deliveredAt = order.DeliveredAt,
+                    cancelledAt = order.CancelledAt
+                };
+
+                return Ok(new { success = true, data = mappedOrder });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error looking up guest order");
+                return await LogErrorAndReturn(ex, "Error looking up order");
+            }
+        }
+    }
+}

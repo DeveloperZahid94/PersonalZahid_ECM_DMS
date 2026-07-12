@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Returns Portal | Luxe Clothing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0d40a5",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              "display": ["Newsreader", "serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-[#0d121b] dark:text-white transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7ebf3] dark:border-white/10 px-10 py-3 bg-white dark:bg-background-dark">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#0d121b] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] uppercase">Luxe Clothing</h2>
+</div>
+<div class="hidden md:flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">New Arrivals</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Collections</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Men</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Women</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#4c669a] flex border-none bg-[#e7ebf3] dark:bg-white/5 items-center justify-center pl-4 rounded-l-lg" data-icon="search">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-[#e7ebf3] dark:bg-white/5 text-[#0d121b] dark:text-white focus:ring-0 h-full placeholder:text-[#4c669a] px-4 rounded-r-lg pl-2 text-base" placeholder="Search" value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7ebf3] dark:bg-white/5 text-[#0d121b] dark:text-white hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7ebf3] dark:bg-white/5 text-[#0d121b] dark:text-white hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col items-center py-12 px-6">
+<div class="max-w-[1000px] w-full">
+<!-- Headline Section -->
+<div class="text-center mb-12">
+<h1 class="text-[#0d121b] dark:text-white tracking-tight text-[42px] md:text-[52px] font-bold leading-tight mb-4">Returns &amp; Exchanges</h1>
+<p class="text-[#4c669a] dark:text-gray-400 text-lg font-normal max-w-2xl mx-auto">
+                            We offer a seamless returns process within 30 days of delivery. Enter your order details below to get started with your return or exchange.
+                        </p>
+</div>
+<!-- Tabs Component -->
+<div class="flex justify-center mb-10">
+<div class="flex border-b border-[#cfd7e7] dark:border-white/10 w-full max-w-lg">
+<a class="flex-1 flex flex-col items-center justify-center border-b-[3px] border-primary text-primary pb-[13px] pt-4 transition-all" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Start a Return</p>
+</a>
+<a class="flex-1 flex flex-col items-center justify-center border-b-[3px] border-transparent text-[#4c669a] dark:text-gray-400 pb-[13px] pt-4 hover:text-primary transition-all" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Track a Return</p>
+</a>
+</div>
+</div>
+<!-- Dual Portal Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+<!-- Left Column: Start Return -->
+<div class="bg-white dark:bg-white/5 p-8 rounded-xl shadow-sm border border-[#e7ebf3] dark:border-white/10">
+<h2 class="text-[#0d121b] dark:text-white text-2xl font-bold mb-2">Start a Return</h2>
+<p class="text-[#4c669a] dark:text-gray-400 text-sm mb-8">Ready to return an item? We'll guide you through the process.</p>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#0d121b] dark:text-gray-200">Order Number</label>
+<input class="w-full h-12 px-4 rounded-lg bg-background-light dark:bg-background-dark border-none focus:ring-2 focus:ring-primary/50 text-[#0d121b] dark:text-white" placeholder="e.g. LUX-1234567" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-medium text-[#0d121b] dark:text-gray-200">Shipping Zip Code</label>
+<input class="w-full h-12 px-4 rounded-lg bg-background-light dark:bg-background-dark border-none focus:ring-2 focus:ring-primary/50 text-[#0d121b] dark:text-white" placeholder="e.g. 90210" type="text"/>
+</div>
+<button class="w-full h-12 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg tracking-wide transition-all shadow-md" type="button">
+                                    FIND ORDER
+                                </button>
+</form>
+<div class="mt-8 pt-8 border-t border-[#e7ebf3] dark:border-white/10 space-y-4">
+<div class="flex items-center gap-3 text-sm text-[#4c669a] dark:text-gray-400">
+<span class="material-symbols-outlined text-primary text-xl">verified</span>
+<span>30-day effortless return window</span>
+</div>
+<div class="flex items-center gap-3 text-sm text-[#4c669a] dark:text-gray-400">
+<span class="material-symbols-outlined text-primary text-xl">local_shipping</span>
+<span>Free exchanges on all domestic orders</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Info & Resources -->
+<div class="space-y-8">
+<div>
+<h3 class="text-lg font-bold mb-4 uppercase tracking-wider text-[#0d121b] dark:text-white">Quick Help</h3>
+<div class="space-y-4">
+<a class="group flex items-center justify-between p-4 rounded-lg border border-[#e7ebf3] dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition-all" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#4c669a]">policy</span>
+<span class="font-medium">Read Return Policy</span>
+</div>
+<span class="material-symbols-outlined text-[#4c669a] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-lg border border-[#e7ebf3] dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition-all" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#4c669a]">quiz</span>
+<span class="font-medium">Returns FAQ</span>
+</div>
+<span class="material-symbols-outlined text-[#4c669a] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between p-4 rounded-lg border border-[#e7ebf3] dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition-all" href="#">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#4c669a]">support_agent</span>
+<span class="font-medium">Contact Customer Support</span>
+</div>
+<span class="material-symbols-outlined text-[#4c669a] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</div>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-xl border border-primary/20">
+<h3 class="font-bold text-primary mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined">info</span>
+                                    International Returns
+                                </h3>
+<p class="text-sm text-[#4c669a] dark:text-gray-300 leading-relaxed">
+                                    Currently, our automated portal only supports domestic returns within the United States. For international orders, please contact our global support team for assistance.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Footer Help -->
+<div class="mt-20 py-10 border-t border-[#e7ebf3] dark:border-white/10 text-center">
+<p class="text-[#4c669a] dark:text-gray-400 text-sm mb-4">How it works:</p>
+<div class="flex flex-wrap justify-center gap-12">
+<div class="flex flex-col items-center max-w-[150px]">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-white/5 flex items-center justify-center mb-3 shadow-sm border border-[#e7ebf3] dark:border-white/10">
+<span class="material-symbols-outlined text-primary">edit_document</span>
+</div>
+<p class="text-xs font-bold uppercase tracking-tighter">1. Register</p>
+</div>
+<div class="flex flex-col items-center max-w-[150px]">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-white/5 flex items-center justify-center mb-3 shadow-sm border border-[#e7ebf3] dark:border-white/10">
+<span class="material-symbols-outlined text-primary">print</span>
+</div>
+<p class="text-xs font-bold uppercase tracking-tighter">2. Print Label</p>
+</div>
+<div class="flex flex-col items-center max-w-[150px]">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-white/5 flex items-center justify-center mb-3 shadow-sm border border-[#e7ebf3] dark:border-white/10">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+<p class="text-xs font-bold uppercase tracking-tighter">3. Ship Back</p>
+</div>
+<div class="flex flex-col items-center max-w-[150px]">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-white/5 flex items-center justify-center mb-3 shadow-sm border border-[#e7ebf3] dark:border-white/10">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<p class="text-xs font-bold uppercase tracking-tighter">4. Get Refund</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Footer (Minimalist) -->
+<footer class="bg-white dark:bg-background-dark border-t border-[#e7ebf3] dark:border-white/10 py-8 px-10">
+<div class="max-w-[1000px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-[#4c669a] text-sm">
+<p>© 2024 Luxe Clothing Co. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

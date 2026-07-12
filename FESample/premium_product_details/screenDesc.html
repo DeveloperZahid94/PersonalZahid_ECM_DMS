@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<title>Premium Product Details</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 lg:px-20 py-3">
+<div class="max-w-7xl mx-auto flex items-center justify-between gap-8">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl">diamond</span>
+<h2 class="text-slate-900 dark:text-white text-xl font-black leading-tight tracking-tight uppercase">Luxe</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">New Arrivals</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Men</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Women</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Accessories</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end items-center gap-4 lg:gap-6">
+<div class="relative hidden sm:block w-full max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg border-none bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary text-sm" placeholder="Search products..."/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+</button>
+</div>
+<div class="size-10 rounded-full bg-center bg-no-repeat bg-cover border border-slate-200 dark:border-slate-700" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9PyU77HxIPta_YFeDzGxrAq3OCGh98YHEvRKrKe9U6VPysVFKOAISD4XiQ-GbbpFqAto6U9lq8DvUC-10e_ixukWF0N2K252QJZ8Vf8ynri-OIsyWlsQIRm8EFmtZKA6mq_HWTpv8z-zg1Ap9DKrCYxva4SL0upDtxFxfSzoiTGma0N68Nu7GGCLAYxfrXP7hNbd4pFG9UOkOuP2iarpbudSRtQqEEMY6qHVd_QJFCGbNyuWjMaEE7SIF-fYhkwMBcpZ1I65zNOw");'></div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 lg:px-20 py-6 lg:py-10">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8 overflow-x-auto scrollbar-hide whitespace-nowrap">
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="#">Home</a>
+<span class="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="#">Men</a>
+<span class="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
+<a class="text-slate-500 hover:text-primary text-sm font-medium" href="#">Apparel</a>
+<span class="material-symbols-outlined text-slate-400 text-sm">chevron_right</span>
+<span class="text-slate-900 dark:text-white text-sm font-bold">Signature Tech Blazer</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Side: Image Gallery -->
+<div class="lg:col-span-7 flex flex-col-reverse lg:flex-row gap-4">
+<!-- Thumbnails -->
+<div class="flex lg:flex-col gap-3 overflow-x-auto lg:overflow-y-auto lg:w-20 scrollbar-hide">
+<button class="flex-shrink-0 size-20 rounded-lg border-2 border-primary overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Blazer front view thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuATuPTTrEjdo2WaYy1JFM0BU1etVqzCPLP9Z7jNEFImOk5WWSpdqfG-AFU4udGJFunPx4NynG8L_yBlfj1zXFsOvWvQ9teZigtraaUMWzawZF4Sf2bY-_b03D4o4HtGkZA_YAsOpAnAk4Muq5uIBiGHrl8j92TFxh108AIoutz7-HNAfbvmFEjnIQX9DC4KKt8hgUQLhDs2d7-ZJRtBa5AdUhXd9JYO0F0Df2WqPncJYJDxo3h_n4e3MxTYbep5In5BrNCHpIKYiqE");'></div>
+</button>
+<button class="flex-shrink-0 size-20 rounded-lg border-2 border-transparent hover:border-slate-300 dark:hover:border-slate-600 overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Blazer back view thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByQVVgARcoHpRVwREqjNspzkHZkuKB-7fGonaJylpZt5kbM4vLfFm-PBDnIkX9zewQbevUdT--nAlCb6zRgz_UuYdP0a7SLc1Qqjwn8qjUVrFGs3zh5Pd5Isa56vGgxRdiyWH6w0AgCr_elsmU32bEqwbF0dUEdq0UAcJSY_Ajm6AHzapgeL7rAo2AWPCqoBNvO6rX5PPnjxeXRVD72BIMtme0wV1Q9niT3ZDvheHhhWXF-0ZZEe7_GyGKpwq0gfE6X4-Y4rRvPoU");'></div>
+</button>
+<button class="flex-shrink-0 size-20 rounded-lg border-2 border-transparent hover:border-slate-300 dark:hover:border-slate-600 overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Blazer fabric detail thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCI2t-1fhBiCEvTzNSRmUMQtOYTVxBC_5UyGqpzBZirbLMPsrWDWeZ5KPzIevQOrPkdS4FACMM3O3ZE3Rs-FWOoG8mnIneJae5JKH9qNsu9KX1XvI0OC0vZm0Qm5LkGdfQh00TTJwYzLK_AchMVrIl0XupsmtrQWlyc213P_RlnG2XmssDci7Yt0DAgwVnO7zDzRsqkXaEOVi8_71QiiUJx4V2W0eM-30sGGVB7h5WcXRpwI_N83jMuw4_N_cJr0iVZQn1Oile51l8");'></div>
+</button>
+<button class="flex-shrink-0 size-20 rounded-lg border-2 border-transparent hover:border-slate-300 dark:hover:border-slate-600 overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Blazer model full shot thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIRpox0BV9QzxTN7I81p4pd784HGBJ5AXJ2cfrwRMvc8fTMwbYfWPhkvvJRotjm6f_LOXA1z-9EE3jnq6WbvaN9Dm6CiD6YwiSFv8bXmULiTMNqSiXHu662qg5WDZu1zR5e7Adzja0GoCSGPdt3gXfvJkzoTVMY3GJSvi7J_awP8UaBjZfs7bOhxGWKvvSn6QDi622aklXEzzo2dggpfGsWj7V4Z04ipRuWViV3VkWw_1TCvhRM7n9iv-ny1OCM7CyYSSofi8pctE");'></div>
+</button>
+</div>
+<!-- Main Image -->
+<div class="flex-1 bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden aspect-[3/4] group cursor-zoom-in relative">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Full view of Signature Tech Blazer in navy" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFoJo4Y4x8Fzzdluo03JiAo98YXSBKNxlD6ioYFdg8tn0QPFtDQ5NV7RSS4dJzGCj00E_pjMpBoQSUImJIvkTva8p7Qb-zyQWxDNr_WFjtVvt0pTXSbQXPbQcf2tYhP2HL2Q8U2H5XCgRED5qtvHLfK2IfIbb82zzTyinQK3y6JsDno29FYG4UaGr10Z7bvIXvYy-XvXN-M-Hy19s6IHe5VR66zSt8CeEfbWvcBfVaUY85oXIwAqbNd8G7TkiioTuKAGvuBJeEvuE");'></div>
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+<button class="bg-white/90 dark:bg-slate-900/90 p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">zoom_in</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Side: Product Details (Sticky) -->
+<div class="lg:col-span-5 lg:sticky lg:top-24 space-y-8">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span class="material-symbols-outlined text-[20px]">star_half</span>
+</div>
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-widest">(128 Reviews)</span>
+</div>
+<h1 class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-3">Signature Tech Blazer</h1>
+<div class="flex items-baseline gap-3">
+<span class="text-2xl font-bold text-slate-900 dark:text-white">$249.00</span>
+<span class="text-lg text-slate-400 line-through">$320.00</span>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded">Save 22%</span>
+</div>
+</div>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Designed for the modern professional, the Signature Tech Blazer blends classic tailoring with performance fabrics. Water-resistant, breathable, and featuring 4-way stretch for all-day comfort.
+                </p>
+<!-- Color Selection -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Color: Midnight Navy</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="size-9 rounded-full bg-[#1e293b] ring-2 ring-primary ring-offset-2 ring-offset-background-light dark:ring-offset-background-dark"></button>
+<button class="size-9 rounded-full bg-[#0f172a] hover:ring-2 hover:ring-slate-300 transition-all"></button>
+<button class="size-9 rounded-full bg-[#334155] hover:ring-2 hover:ring-slate-300 transition-all"></button>
+<button class="size-9 rounded-full bg-[#1a1a1a] hover:ring-2 hover:ring-slate-300 transition-all"></button>
+</div>
+</div>
+<!-- Size Selection -->
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+<span>Select Size</span>
+<button class="text-primary hover:underline lowercase font-normal">Size Guide</button>
+</div>
+<div class="grid grid-cols-5 gap-2">
+<button class="h-11 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-sm font-semibold hover:border-primary transition-colors">S</button>
+<button class="h-11 rounded-lg border-2 border-primary bg-primary/5 flex items-center justify-center text-sm font-bold">M</button>
+<button class="h-11 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-sm font-semibold hover:border-primary transition-colors">L</button>
+<button class="h-11 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center text-sm font-semibold hover:border-primary transition-colors">XL</button>
+<button class="h-11 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/50 text-slate-400 flex items-center justify-center text-sm font-semibold cursor-not-allowed opacity-50 relative overflow-hidden">
+                            XXL
+                            <div class="absolute inset-0 bg-transparent flex items-center justify-center">
+<div class="w-full h-[1px] bg-slate-300 dark:bg-slate-700 -rotate-45"></div>
+</div>
+</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-4">
+<button class="flex-1 h-14 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Add to Cart
+                    </button>
+<button class="size-14 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-xl flex items-center justify-center transition-all">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<!-- Expandable Info -->
+<div class="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-4">
+<div class="group border-b border-slate-100 dark:border-slate-800 pb-4 cursor-pointer">
+<div class="flex justify-between items-center text-slate-900 dark:text-white">
+<span class="font-bold">Product Details &amp; Fabric</span>
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+<div class="mt-4 text-sm text-slate-600 dark:text-slate-400 space-y-2">
+<p>• 70% Italian Merino Wool, 30% Tech-Nylon</p>
+<p>• Water-repellent Nanotech finish</p>
+<p>• Internal passport pocket</p>
+</div>
+</div>
+<div class="group flex justify-between items-center text-slate-900 dark:text-white cursor-pointer">
+<span class="font-bold">Shipping &amp; Returns</span>
+<span class="material-symbols-outlined">add</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommendations Section -->
+<section class="mt-24">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="text-2xl font-black text-slate-900 dark:text-white mb-2 uppercase">Complete the Look</h3>
+<p class="text-slate-500 text-sm">Specially curated items that complement this piece</p>
+</div>
+<div class="flex gap-2">
+<button class="size-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="size-10 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Matching slim tech trousers in midnight navy" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA89cRgWAXsjLhoCthUbHcaxJD5BXeh-TYPYXH9c9lODVhKrlvlziwQEV47JThp7MkEXtshdN9aoure9fzFYmJs5oSlo1rz5emfCGhGP1gFknUNB9Xv8ZFLnw09C8PJWWunWXdsrQlqpTlt6Et4mW-rDSnTtMNKg7ne3UGpNU5fSjlrVG231_HIyCsX5E5LWybsQqIWXyV4zztXRJfEAOaS_Sg-s8pKt3aJc7DXFrSWUOgWw4Kf5gVWi-Wv7ckNARnvUUoDSsIPNvk");'></div>
+<button class="absolute bottom-4 right-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-2 rounded-lg opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-xl">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">Slim Tech Trousers</h4>
+<p class="text-slate-500 text-sm">$149.00</p>
+</div>
+<!-- Card 2 -->
+<div class="group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="White premium oxford cotton shirt" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGe-2sil445ASZKh5pLKFP1J7Ka9XcCyPj6bFK0h9r3KHs42Y2UUoWFyvuE4UabEQzdTyQMBnbvHYC74NqeJYUJ7ujXzCvXBBC4bAtoXzNAtFaIVTHq6iu8ljy7Q9se8u0ZefO3cQYecP59fS-c6eyu_Jux3rF4m-ZN_0AbOS568MBl5GfHHiv6lT_mNZEyrvUUZyiyx70IFFCke2IomfZzMecEwfQQ3WJSdMu1qB7lziu3w7EJlOnI7LaT2S4v9yZtvvA26V8dcM");'></div>
+<button class="absolute bottom-4 right-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-2 rounded-lg opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-xl">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">Premium Oxford Shirt</h4>
+<p class="text-slate-500 text-sm">$89.00</p>
+</div>
+<!-- Card 3 -->
+<div class="group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Brown leather minimalist dress belt" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA_NUXHtQSji6sv3uv6BZXzyMkIfOPcFbqr3DLcbrHz4yNoZ0xtmikR3hmt3SDMi2XbHGksHrtG5lZHvpkF-BZ6i2_EIRGw8ZS6ezvWFAYpr68eC7zg-7_StBf5RfwxoJ39b8zgeV8I5fpuaZH0h4gk6DtvrbE3aHnEqfp2I8d87Z_9otYIsADRpOkIJIxOHMc-fRk06rQJ-TStuYIyI-jEBvB9Di04aBCM4Aqy3Krn2WEO7qjd-fShTOFczd4Vs0e8sze72BiUO8Y");'></div>
+<button class="absolute bottom-4 right-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-2 rounded-lg opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-xl">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">Minimalist Dress Belt</h4>
+<p class="text-slate-500 text-sm">$55.00</p>
+</div>
+<!-- Card 4 -->
+<div class="group">
+<div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Dark navy silk pocket square with pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHO0rhkXOf-XhjPesaoah3Gf87Uup2cODLVqSqjQ5tf69l_ZqmVTB17gAab8mZns91yzuc7hK_9sYsuGg-yOuRBtoSdMd_96pua4wyBtqQO0FBf6IVxsRJLsBaZmqnXwtFrRk-dAGZP_wQw9JeK4pYIzzr2LTgVgdoCVfe1hD9l7AT98tn1WVec5-cnsy9m9TAXGbgNIXAW5ECTXz6_VpcymFmhlT5xlPL9chv1KUfrE0DjRro71iL4Gay8Ye0D0ZbdAABGpgckgc");'></div>
+<button class="absolute bottom-4 right-4 bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-2 rounded-lg opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-xl">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">Silk Pocket Square</h4>
+<p class="text-slate-500 text-sm">$45.00</p>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="mt-24 pt-24 border-t border-slate-200 dark:border-slate-800">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+<!-- Review Summary -->
+<div class="space-y-6">
+<h3 class="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Customer Reviews</h3>
+<div class="flex items-center gap-4">
+<div class="text-5xl font-black text-slate-900 dark:text-white">4.8</div>
+<div class="space-y-1">
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="text-sm text-slate-500 font-medium">Based on 128 reviews</p>
+</div>
+</div>
+<!-- Rating Bars -->
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-500 w-4">5</span>
+<div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full"></div>
+</div>
+<span class="text-sm text-slate-500 w-8 text-right">85%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-500 w-4">4</span>
+<div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[10%] rounded-full"></div>
+</div>
+<span class="text-sm text-slate-500 w-8 text-right">10%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-500 w-4">3</span>
+<div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[3%] rounded-full"></div>
+</div>
+<span class="text-sm text-slate-500 w-8 text-right">3%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-500 w-4">2</span>
+<div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%] rounded-full"></div>
+</div>
+<span class="text-sm text-slate-500 w-8 text-right">1%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-500 w-4">1</span>
+<div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[1%] rounded-full"></div>
+</div>
+<span class="text-sm text-slate-500 w-8 text-right">1%</span>
+</div>
+</div>
+<button class="w-full py-4 border-2 border-slate-200 dark:border-slate-800 rounded-xl font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Write a Review</button>
+</div>
+<!-- Individual Reviews -->
+<div class="lg:col-span-2 space-y-10">
+<!-- Review Item 1 -->
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<h5 class="text-sm font-bold text-slate-900 dark:text-white">James D.</h5>
+<p class="text-xs text-slate-500 uppercase font-semibold">Verified Purchase</p>
+</div>
+</div>
+<span class="text-xs text-slate-400">Oct 24, 2023</span>
+</div>
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            The fit is impeccable. I've worn it to three business meetings this week and received compliments every time. The tech fabric doesn't wrinkle even after a long flight.
+                        </p>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Helpful (12)
+                            </button>
+</div>
+</div>
+<!-- Review Item 2 -->
+<div class="space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">ML</div>
+<div>
+<h5 class="text-sm font-bold text-slate-900 dark:text-white">Marcus L.</h5>
+<p class="text-xs text-slate-500 uppercase font-semibold">Verified Purchase</p>
+</div>
+</div>
+<span class="text-xs text-slate-400">Oct 12, 2023</span>
+</div>
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            A bit pricier than my usual blazers but absolutely worth it. The water resistance actually works – got caught in light rain and it beaded right off.
+                        </p>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Helpful (5)
+                            </button>
+</div>
+</div>
+<button class="text-primary font-bold hover:underline flex items-center gap-2">
+                        View All 128 Reviews <span class="material-symbols-outlined">trending_flat</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Simple Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-16 px-4 lg:px-20 mt-20">
+<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12">
+<div class="space-y-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">diamond</span>
+<h2 class="text-slate-900 dark:text-white text-lg font-black uppercase">Luxe</h2>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed">Redefining modern luxury through technical innovation and timeless tailoring.</p>
+</div>
+<div class="space-y-4">
+<h5 class="text-sm font-black uppercase text-slate-900 dark:text-white">Shop</h5>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">New Arrivals</a></li>
+<li><a class="hover:text-primary" href="#">Men's Apparel</a></li>
+<li><a class="hover:text-primary" href="#">Accessories</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="text-sm font-black uppercase text-slate-900 dark:text-white">Support</h5>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary" href="#">Shipping Info</a></li>
+<li><a class="hover:text-primary" href="#">Returns &amp; Exchanges</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="text-sm font-black uppercase text-slate-900 dark:text-white">Newsletter</h5>
+<div class="flex gap-2">
+<input class="w-full h-10 px-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:ring-primary" placeholder="Your email" type="text"/>
+<button class="px-4 bg-primary text-white rounded-lg font-bold text-sm">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-16 mt-16 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 font-medium">
+            © 2024 LUXE CLOTHING CO. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+</body></html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fashion Product Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .product-card:hover .quick-add { opacity: 1; transform: translateY(0); }
+        .quick-add { opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-300">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-solid border-slate-200 dark:border-[#232f48] bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 md:px-10 lg:px-20 py-3">
+<div class="mx-auto flex max-w-[1440px] items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">apparel</span>
+</div>
+<h2 class="text-xl font-black leading-tight tracking-tighter uppercase">Fashion</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">New Arrivals</a>
+<a class="text-sm font-medium hover:text-primary transition-colors underline underline-offset-8 decoration-primary decoration-2" href="#">Collections</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Sale</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Journal</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-6">
+<div class="hidden lg:flex w-full max-w-xs items-stretch rounded-lg bg-slate-100 dark:bg-[#232f48]">
+<div class="flex items-center justify-center pl-4 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full border-none bg-transparent px-3 text-sm focus:ring-0 placeholder:text-slate-400" placeholder="Search products..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-[#232f48] transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="relative flex size-10 items-center justify-center rounded-lg hover:bg-slate-200 dark:hover:bg-[#232f48] transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">3</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-20 py-8">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 mb-6">
+<a class="text-slate-500 dark:text-[#92a4c9] text-sm font-medium hover:text-primary" href="#">Home</a>
+<span class="text-slate-400 dark:text-[#92a4c9] text-sm">/</span>
+<span class="text-slate-900 dark:text-white text-sm font-medium">Summer 2024 Collection</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+<div class="flex flex-col gap-1">
+<h1 class="text-4xl md:text-5xl font-black leading-tight tracking-tight">Summer Essentials</h1>
+<p class="text-slate-500 dark:text-[#92a4c9] text-base">Curated minimalist staples for the modern wardrobe • 48 items</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm font-medium text-slate-500">Sort by:</span>
+<button class="flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-[#232f48] px-4 py-2 text-sm font-semibold">
+                        Featured <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-10">
+<!-- Sidebar Filters -->
+<aside class="w-full lg:w-64 shrink-0">
+<div class="sticky top-28 flex flex-col gap-8 bg-white dark:bg-[#101622] border border-slate-200 dark:border-[#232f48] p-6 rounded-xl">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold">Filters</h3>
+<button class="text-xs font-bold text-primary hover:underline">Clear All</button>
+</div>
+<!-- Category -->
+<div class="flex flex-col gap-4">
+<p class="text-xs font-bold uppercase tracking-wider text-slate-400">Category</p>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm font-medium group-hover:text-primary transition-colors">Jackets</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm font-medium group-hover:text-primary transition-colors">Shirts</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm font-medium group-hover:text-primary transition-colors">Trousers</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-sm font-medium group-hover:text-primary transition-colors">Accessories</span>
+</label>
+</div>
+</div>
+<!-- Size -->
+<div class="flex flex-col gap-4">
+<p class="text-xs font-bold uppercase tracking-wider text-slate-400">Size</p>
+<div class="grid grid-cols-3 gap-2">
+<button class="h-10 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-primary hover:text-primary">XS</button>
+<button class="h-10 rounded border border-primary bg-primary/10 text-xs font-bold text-primary">S</button>
+<button class="h-10 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-primary hover:text-primary">M</button>
+<button class="h-10 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-primary hover:text-primary">L</button>
+<button class="h-10 rounded border border-slate-200 dark:border-slate-700 text-xs font-bold hover:border-primary hover:text-primary">XL</button>
+</div>
+</div>
+<!-- Color -->
+<div class="flex flex-col gap-4">
+<p class="text-xs font-bold uppercase tracking-wider text-slate-400">Color</p>
+<div class="flex flex-wrap gap-3">
+<button class="size-8 rounded-full bg-black ring-2 ring-offset-2 ring-primary dark:ring-offset-[#101622]"></button>
+<button class="size-8 rounded-full bg-slate-800"></button>
+<button class="size-8 rounded-full bg-amber-100"></button>
+<button class="size-8 rounded-full bg-slate-400"></button>
+<button class="size-8 rounded-full bg-blue-900"></button>
+</div>
+</div>
+<!-- Price Range -->
+<div class="flex flex-col gap-4">
+<p class="text-xs font-bold uppercase tracking-wider text-slate-400">Price Range</p>
+<div class="space-y-4">
+<input class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary" max="1000" min="0" type="range" value="450"/>
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold">$0</span>
+<span class="text-sm font-bold">$450</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Product Grid Area -->
+<div class="flex-1">
+<!-- Active Filter Chips -->
+<div class="flex flex-wrap gap-2 mb-8">
+<div class="flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-[#232f48] px-3 py-1.5 text-xs font-medium">
+                            Category: Jackets
+                            <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span>
+</div>
+<div class="flex items-center gap-2 rounded-lg bg-slate-100 dark:bg-[#232f48] px-3 py-1.5 text-xs font-medium">
+                            Size: S
+                            <span class="material-symbols-outlined text-[16px] cursor-pointer">close</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
+<!-- Product Card 1 -->
+<div class="product-card group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<img class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist black tech blazer hanging" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYo0fNgJAMBcdBILHtw7Az_lZnL3mU0Xn9BpqceZZdiHdIT_M94vkUNo7L4NHQmKxmHITlrz0vg-RjRS8Ny-K6MHeL9U-0u4SfoH7aow3UPrWdLPa4BrKVnK5NYpUWO3Bxkn_6-H4fiKBK5Ao1iHifH9vl4L0j57_ETIybTNQP50jKRuv5Al3NiHcBOSuqlgvqAa2nluV0XycghKgO1XDGiAleOlcbPDtC1CP_5cKxp1U_O_PMFrUM8HcXY6u7h-8gH_92TOLZoVA"/>
+<div class="quick-add absolute inset-x-4 bottom-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+</div>
+<button class="absolute top-4 right-4 size-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<h3 class="text-base font-semibold">Tech-Knit Lightweight Blazer</h3>
+<p class="text-base font-bold text-primary">$285.00</p>
+</div>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9]">Performance Fabric / Black</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="product-card group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<img class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110" data-alt="Modern beige linen shirt close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEuuxs2UUXJgyljofxjyDcf0yRycarCjcmdSZEyjiuKv-MEkj1WPk2Qnz0Kiw6Nx5sOL0Z0AxTCkThZat28OAeRnU6qSEfLQosLm30aAWMtHXd-rdb3FnQFUYlQVtagOXc1hVSFdLfRCUHaq1gDyJ2DQ7Ie3P51lj4q7zY7H-B-qH-RJ7yxYQ1aeFjtuGoXMEG3jcQzfQdU0xphOP1XNBrVlAoBluS-5IU0dht4Qnsv7Ex4HC9wE5OfZ_FypzoTrnR-JhyqWYX_Og"/>
+<div class="quick-add absolute inset-x-4 bottom-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+</div>
+<button class="absolute top-4 right-4 size-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<h3 class="text-base font-semibold">Minimalist Linen Shirt</h3>
+<p class="text-base font-bold text-primary">$120.00</p>
+</div>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9]">Breathable Cotton-Linen / Sand</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="product-card group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<img class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110" data-alt="Structured navy field jacket" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ43YcWnN_9Ls2tcIuaeNM4fTtsUEIZBDkrkJRkQvATy-8onV3-x-959J12u4TLHdrZJNGyNJUPbvFo5-Dh2gzgHS0SlG6vnW8gvITr3AUcrHIi7Oki262acu0yya_6Gs-aNUslZ9Ya5n3vbsMYbTWJhYUjnwfTDKB0T9VG54PWYAkpemSkUty6N6q3S9IJbWZaDRdOFKgG49lpWgK5q_lhw584lynm3V-uVx2DSUtWZknwvcIeZRihVNeKUXvbEvto10sKj6krYE"/>
+<div class="quick-add absolute inset-x-4 bottom-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+</div>
+<button class="absolute top-4 right-4 size-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<h3 class="text-base font-semibold">Structured Utility Overcoat</h3>
+<p class="text-base font-bold text-primary">$340.00</p>
+</div>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9]">Water Resistant / Navy</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="product-card group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<img class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110" data-alt="Charcoal tailored trousers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW7c1TT2Jdud-CQLHxwQowkiFo1ZbR8k1C4Yf3T32LNpsSTGr49ccnEy7dl7aFXrSN0z8Pk_HpqgEUsUQ7xHuHOc72yDT0ydHMURteD8AsV0jVAGLTf6-UUQGZfb_zmEaoon8fteOXew7uujbnspZ-MUft4k-wHLlTWRXN4pHfqf-1xy6JvBdehpjr8ZK39lrpgV54NbFMvtuZF61_Pnr8ApGJl9RDRkmOnUfxqyv5dY-7d3Z7ghu-7lkwp9DOiGKg-hE6naKAIRs"/>
+<div class="quick-add absolute inset-x-4 bottom-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+</div>
+<button class="absolute top-4 right-4 size-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<h3 class="text-base font-semibold">Tailored Chino Trousers</h3>
+<p class="text-base font-bold text-primary">$180.00</p>
+</div>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9]">Slim Fit / Charcoal</p>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="product-card group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<img class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110" data-alt="Premium white silk blend shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZGQcofNAk0pD6wzXD3O87eilWMAk5ajb7M6uPBGMJq4UP11iY1wCD3roq08NVXLKssyYON1u0uu-vMmFBzGfnT6sqrv9ZgBOEspT_HlVDyTvIeFUb3j6X5QGVprUhd36ogIe7wW6GsTlEY2xGYba-HD9ogQ-7iAss0iz6J0fTbI62j-d2lkEDR1tGYnIIGdhGMDP3IaPwPOWtzrW4fFVF-RkFX2RjO3XW-8SfjeAjc9yFVbwykkhEKO-Esne8QSnnHRYF2oyz_f4"/>
+<div class="quick-add absolute inset-x-4 bottom-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+</div>
+<button class="absolute top-4 right-4 size-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<h3 class="text-base font-semibold">Silk-Blend Evening Shirt</h3>
+<p class="text-base font-bold text-primary">$210.00</p>
+</div>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9]">Premium Silk / Off-White</p>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="product-card group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<img class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110" data-alt="Geometric print accessories bundle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAULAiQfKJyXe3XXmWOecoTpOL8SBN-qhSfnG943ghMY_x3PG_obDwS7nn9YOWh_peeR6nA3ZuCfqGmXw4NNN_z25j6bPy4TolvRb-iU5R8hp46mCPQK4W5IvdvcFa1F07CZRYVgGtjfCpZG0bXEda9LJ7MyhmRMZIZpwwdhSLIGqqrPjwMhTd1PodoQb8TSWnrOFxO0NXqrBXbH6QGuUGFhkyN4gvdD5VYV4i_KUpeKLL6_h8Hr15625OFJpQ1HJES_CA0VSnm92U"/>
+<div class="quick-add absolute inset-x-4 bottom-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                                        Quick Add
+                                    </button>
+</div>
+<button class="absolute top-4 right-4 size-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between">
+<h3 class="text-base font-semibold">Wool Herringbone Scarf</h3>
+<p class="text-base font-bold text-primary">$85.00</p>
+</div>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9]">100% Merino / Grey Herringbone</p>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex items-center justify-center gap-4">
+<button class="flex size-10 items-center justify-center rounded-lg border border-slate-200 dark:border-[#232f48] hover:bg-slate-100 dark:hover:bg-[#232f48]">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="flex size-10 items-center justify-center rounded-lg border border-slate-200 dark:border-[#232f48] hover:bg-slate-100 dark:hover:bg-[#232f48]">2</button>
+<button class="flex size-10 items-center justify-center rounded-lg border border-slate-200 dark:border-[#232f48] hover:bg-slate-100 dark:hover:bg-[#232f48]">3</button>
+<span class="px-2">...</span>
+<button class="flex size-10 items-center justify-center rounded-lg border border-slate-200 dark:border-[#232f48] hover:bg-slate-100 dark:hover:bg-[#232f48]">8</button>
+<button class="flex size-10 items-center justify-center rounded-lg border border-slate-200 dark:border-[#232f48] hover:bg-slate-100 dark:hover:bg-[#232f48]">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-20 border-t border-slate-200 dark:border-[#232f48] bg-white dark:bg-[#101622] px-6 lg:px-20 py-12">
+<div class="mx-auto max-w-[1440px] grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">apparel</span>
+</div>
+<h2 class="text-lg font-black uppercase">Fashion</h2>
+</div>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] leading-relaxed">Defining modern elegance through minimalist design and sustainable craftsmanship since 2012.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold">Shop</h4>
+<nav class="flex flex-col gap-2 text-sm text-slate-500 dark:text-[#92a4c9]">
+<a class="hover:text-primary" href="#">Men</a>
+<a class="hover:text-primary" href="#">Women</a>
+<a class="hover:text-primary" href="#">Accessories</a>
+<a class="hover:text-primary" href="#">Collections</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold">Support</h4>
+<nav class="flex flex-col gap-2 text-sm text-slate-500 dark:text-[#92a4c9]">
+<a class="hover:text-primary" href="#">Contact Us</a>
+<a class="hover:text-primary" href="#">Shipping &amp; Returns</a>
+<a class="hover:text-primary" href="#">Size Guide</a>
+<a class="hover:text-primary" href="#">FAQ</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold">Newsletter</h4>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9]">Join the list for exclusive access to new drops.</p>
+<div class="flex gap-2">
+<input class="w-full bg-slate-100 dark:bg-[#232f48] border-none rounded-lg text-sm px-4 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white px-4 rounded-lg font-bold text-sm">Join</button>
+</div>
+</div>
+</div>
+<div class="mx-auto max-w-[1440px] mt-12 pt-8 border-t border-slate-200 dark:border-[#232f48] flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-slate-400">© 2024 FASHION RETAIL CORP. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer">public</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer">photo_camera</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-primary cursor-pointer">chat</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

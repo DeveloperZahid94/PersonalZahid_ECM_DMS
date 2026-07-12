@@ -1,0 +1,228 @@
+using ClothingBrand.API.Data;
+using ClothingBrand.API.Hubs;
+using ClothingBrand.API.Middleware;
+using ClothingBrand.API.Services;
+using ClothingBrand.API.ServicesRepo.IServiceRepo;
+using ClothingBrand.API.ServicesRepo.Repositories;
+using ClothingBrand.API.ServicesRepo.EmailProviders;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Serilog;
+using System.Text;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Extensions.FileProviders;
+
+// Configure Serilog
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(new ConfigurationBuilder()
+        .SetBasePath(Directory.GetCurrentDirectory())
+        .AddJsonFile("appsettings.json")
+        .Build())
+    .CreateLogger();
+
+try
+{
+    Log.Information("Starting ClothingBrand API");
+
+    var builder = WebApplication.CreateBuilder(args);
+
+    // Add Serilog
+    builder.Host.UseSerilog();
+
+    // Add services to the container
+    builder.Services.AddControllers();
+    builder.Services.AddEndpointsApiExplorer();
+
+    // Configure Swagger/OpenAPI
+    builder.Services.AddSwaggerGen(options =>
+    {
+        // Enable XML comments for better documentation
+        var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+        var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+        if (File.Exists(xmlPath))
+        {
+            options.IncludeXmlComments(xmlPath);
+        }
+    });
+
+    // Add Dapper Context
+    builder.Services.AddSingleton<DapperContext>();
+
+    // Configure JWT Authentication
+    var jwtSettings = builder.Configuration.GetSection("JwtSettings");
+    var secretKey = jwtSettings["SecretKey"] ?? throw new InvalidOperationException("JWT SecretKey is not configured");
+
+    builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    })
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = jwtSettings["Issuer"],
+            ValidAudience = jwtSettings["Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey)),
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
+    builder.Services.AddAuthorization();
+
+    // Configure CORS for Angular frontend
+    var allowedOrigins = builder.Configuration.GetValue<string>("AllowedOrigins") ?? "http://localhost:4200";
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("AllowAngular", policy =>
+        {
+            policy.WithOrigins(allowedOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                  .AllowAnyHeader()
+                  .AllowAnyMethod()
+                  .AllowCredentials();
+        });
+    });
+
+    // Add Response Caching
+    builder.Services.AddResponseCaching();
+
+    // SignalR for in-app chat
+    builder.Services.AddSignalR();
+
+    // Background sweep that auto-purges stale chat conversations on a timer.
+    builder.Services.AddHostedService<ChatCleanupHostedService>();
+
+    // Add HTTP Context Accessor
+    builder.Services.AddHttpContextAccessor();
+
+    // Register repositories and services
+    builder.Services.AddScoped<ICategory, CategoryRepo>();
+    builder.Services.AddScoped<IProduct, ProductRepo>();
+    builder.Services.AddScoped<IUser, UserRepo>();
+    builder.Services.AddScoped<IOrder, OrderRepo>();
+    builder.Services.AddScoped<ICart, CartRepo>();
+    builder.Services.AddScoped<IReview, ReviewRepo>();
+    builder.Services.AddScoped<IReturn, ReturnRepo>();
+    builder.Services.AddScoped<IDatabaseAdmin, DatabaseAdminRepo>();
+    builder.Services.AddScoped<IReports, ReportsRepo>();
+    builder.Services.AddScoped<INotification, NotificationRepo>();
+    builder.Services.AddScoped<IBrandSettings, BrandSettingsRepo>();
+    builder.Services.AddScoped<IErrorLog, ErrorLogRepo>();
+    builder.Services.AddScoped<IBanner, BannerRepo>();
+    builder.Services.AddScoped<IMenuAccess, MenuAccessRepo>();
+    builder.Services.AddScoped<IDelivery, DeliveryRepo>();
+    builder.Services.AddScoped<ITaxClass, TaxClassRepo>();
+    builder.Services.AddScoped<IChat, ChatRepo>();
+    builder.Services.AddScoped<IContactMessage, ContactMessageRepo>();
+    builder.Services.AddScoped<IStockNotification, StockNotificationRepo>();
+    builder.Services.AddScoped<ISizeChart, SizeChartRepo>();
+
+    // Payment gateways — abstraction lets us plug in Stripe/PayU/Cashfree later
+    // by adding a new IPaymentProvider implementation here. PaymentProviderFactory
+    // discovers all of them automatically by enumerating the DI container.
+    builder.Services.AddDataProtection();
+    builder.Services.AddSingleton<IPaymentSecretProtector, PaymentSecretProtector>();
+    builder.Services.AddScoped<IPaymentGateway, PaymentGatewayRepo>();
+    builder.Services.AddScoped<IPaymentProvider, RazorpayProvider>();
+    builder.Services.AddScoped<IPaymentProviderFactory, PaymentProviderFactory>();
+
+    // Promo codes (per-product, validated server-side at apply + checkout time)
+    builder.Services.AddScoped<IPromoCode, PromoCodeRepo>();
+
+    // Email Service - HTTP Clients for email providers
+    builder.Services.AddHttpClient("Brevo");
+    builder.Services.AddHttpClient("Resend");
+
+    // Email Service - Providers and main service
+    builder.Services.AddScoped<BrevoEmailProvider>();
+    builder.Services.AddScoped<ResendEmailProvider>();
+    builder.Services.AddScoped<IEmailService, EmailServiceRepo>();
+
+    var app = builder.Build();
+
+    // ADD THIS: Configure Forwarded Headers //Added on 2024-06-15 to handle reverse proxy scenarios (e.g., Nginx, Apache)
+    app.UseForwardedHeaders(new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+    });
+
+    // 1. Get the path to wwwroot/uploads
+    // This automatically points to /var/www/dotnet-api/wwwroot/uploads on Linux
+    var uploadsPath = Path.Combine(app.Environment.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"), "uploads");
+
+    // 2. Ensure the directory exists
+    if (!Directory.Exists(uploadsPath))
+    {
+        Directory.CreateDirectory(uploadsPath);
+    }
+
+    // 3. Serve the files from that specific folder
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(uploadsPath),
+        RequestPath = "/uploads" // This means your URL will be domain.com/uploads/image.jpg
+    });
+
+    // Also keep the default UseStaticFiles so your Angular/Static files in wwwroot still work
+    app.UseStaticFiles(); 
+
+    // Configure the HTTP request pipeline
+    // Add custom middleware for error handling and logging
+    app.UseMiddleware<ErrorHandlingMiddleware>();
+    app.UseMiddleware<RequestLoggingMiddleware>();
+
+    // Enable Swagger in all environments for now
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Clothing Brand API v1");
+        options.RoutePrefix = string.Empty; // Set Swagger UI at app root
+    });
+
+    // Temporarily disable HTTPS redirection for development
+    // app.UseHttpsRedirection();
+
+    // Add Serilog request logging
+    app.UseSerilogRequestLogging();
+
+    // Enable static files
+    app.UseStaticFiles();
+
+    app.UseCors("AllowAngular");
+
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+    app.UseResponseCaching();
+
+    app.MapControllers();
+    app.MapHub<ChatHub>("/hubs/chat");
+
+    // Health check endpoint
+    app.MapGet("/api/health", () => Results.Ok(new
+    {
+        status = "Healthy",
+        timestamp = DateTime.UtcNow,
+        service = "ClothingBrand API",
+        version = "1.0.0"
+    }))
+    .WithName("HealthCheck")
+    .WithTags("Health");
+
+    Log.Information("ClothingBrand API started successfully");
+
+    app.Run();
+}
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Application start-up failed");
+    throw;
+}
+finally
+{
+    Log.CloseAndFlush();
+}

@@ -1,0 +1,591 @@
+// Angular Material Theme
+@use '@angular/material' as mat;
+
+// Custom theme colors
+$primary-palette: mat.$azure-palette;
+$accent-palette: mat.$orange-palette;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: $primary-palette,
+      tertiary: $accent-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+// Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+// Root Variables - These will be dynamically updated by ThemeService
+:root {
+  // Brand Colors
+  --primary-color: #53d22d;
+  --primary-dark: #3fa822;
+  --primary-light: #7de55e;
+  --secondary-color: #152012;
+  --accent-color: #ff9800;
+
+  // Button Colors
+  --btn-primary-bg: #53d22d;
+  --btn-primary-text: #152012;
+  --btn-secondary-bg: #18181b;
+  --btn-secondary-text: #ffffff;
+
+  // Status Colors
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+
+  // Layout Colors
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #94a3b8;
+  --sidebar-hover: #334155;
+  --sidebar-active: var(--primary-color);
+  --header-bg: #ffffff;
+  --body-bg: #f5f5f5;
+
+  // Legacy
+  --dark-color: #343a40;
+  --light-color: #f8f9fa;
+
+  // Typography
+  --font-family: 'Manrope', 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+// Global Styles
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  color-scheme: light;
+  background-color: #f5f5f5;
+  color: #212529;
+}
+
+// --- Mobile responsiveness guard ---
+// Stop any single over-wide element from triggering the browser's "shrink to
+// fit" behaviour on phones, which renders the whole storefront at desktop width
+// and makes tap targets (e.g. the header burger) hard to hit. `overflow-x: clip`
+// is used instead of `hidden` because `hidden` would create a scroll container
+// and break the `position: sticky` customer header.
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+// Images should never push past their container (a frequent mobile overflow source).
+img {
+  max-width: 100%;
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+// Angular Material Customizations
+.mat-mdc-card {
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.mat-mdc-dialog-container {
+  border-radius: 8px !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+.mat-mdc-dialog-surface {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+// Custom Dialog Container with Animations
+.custom-dialog-container {
+  .mat-mdc-dialog-container {
+    animation: dialogSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 8px !important;
+  }
+
+  .mat-mdc-dialog-surface {
+    border-radius: 8px !important;
+  }
+
+  // Ensure text is visible in dialog
+  h2, span, button, label {
+    visibility: visible !important;
+    display: inline-block !important;
+    opacity: 1 !important;
+  }
+
+  .modal-title {
+    color: #111827 !important;
+    font-size: 1.25rem !important;
+    visibility: visible !important;
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  .btn,
+  .btn * {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .btn-save {
+    background: #3b82f6 !important;
+    color: #ffffff !important;
+
+    *, span, .button-text {
+      color: #ffffff !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      display: inline !important;
+    }
+  }
+
+  .btn-cancel {
+    background: #ffffff !important;
+    color: #374151 !important;
+
+    *, span, .button-text {
+      color: #374151 !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      display: inline !important;
+    }
+  }
+
+  // Dialog buttons - extra specificity
+  .dialog-footer {
+    .btn {
+      span, .button-text {
+        visibility: visible !important;
+        opacity: 1 !important;
+        display: inline !important;
+      }
+    }
+  }
+}
+
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+// Dialog Backdrop
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.mat-mdc-table {
+  width: 100%;
+
+  .mat-mdc-row:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+// Bootstrap Customizations
+.card {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+
+  &:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+  }
+}
+
+// Sidebar Styles
+.sidebar {
+  background-color: var(--sidebar-bg);
+  min-height: 100vh;
+  width: 260px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+
+  .nav-link {
+    color: var(--sidebar-text);
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 4px 12px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--sidebar-hover);
+      color: #fff;
+    }
+
+    &.active {
+      background-color: var(--sidebar-active);
+      color: #fff;
+    }
+
+    i {
+      width: 24px;
+      margin-right: 12px;
+    }
+  }
+}
+
+.sidebar-collapsed {
+  width: 72px;
+
+  .nav-link {
+    text-align: center;
+    padding: 12px;
+
+    i {
+      margin-right: 0;
+    }
+
+    span {
+      display: none;
+    }
+  }
+}
+
+// Main Content Area (Admin Layout only - scoped to .admin-layout)
+.admin-layout > .main-content,
+.sidebar + .main-content {
+  margin-left: 260px;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar-collapsed + .main-content {
+  margin-left: 72px;
+}
+
+// Customer Layout - no left margin
+.customer-layout > .main-content {
+  margin-left: 0;
+}
+
+// Header/Navbar
+.top-navbar {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+// Page Container
+.page-container {
+  padding: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+// Stats Cards
+.stats-card {
+  border-left: 4px solid var(--primary-color);
+
+  &.success {
+    border-left-color: var(--success-color);
+  }
+
+  &.warning {
+    border-left-color: var(--warning-color);
+  }
+
+  &.danger {
+    border-left-color: var(--danger-color);
+  }
+
+  &.info {
+    border-left-color: var(--info-color);
+  }
+}
+
+// Status Badges
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.pending {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+
+  &.confirmed {
+    background-color: #cce5ff;
+    color: #004085;
+  }
+
+  &.shipped {
+    background-color: #e2d5f1;
+    color: #6f42c1;
+  }
+
+  &.delivered {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  &.cancelled {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+}
+
+// Data Tables
+.data-table {
+  .table {
+    margin-bottom: 0;
+
+    th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    td {
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+  }
+}
+
+// Forms
+.form-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+// Modal Styles
+.modal-content {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  border-bottom: 1px solid #e9ecef;
+  background-color: #f8f9fa;
+  border-radius: 12px 12px 0 0;
+}
+
+.modal-footer {
+  border-top: 1px solid #e9ecef;
+  background-color: #f8f9fa;
+  border-radius: 0 0 12px 12px;
+}
+
+// Responsive Utilities
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+
+    &.show {
+      transform: translateX(0);
+    }
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+// Loading Overlay
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+// Animation utilities
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Avatar styles
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+
+  &.avatar-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  &.avatar-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+  }
+}
+
+// Empty State
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #6c757d;
+
+  i {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  h5 {
+    margin-bottom: 8px;
+  }
+}
+
+// Dropdown menu customization
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 8px;
+
+  .dropdown-item {
+    border-radius: 6px;
+    padding: 10px 16px;
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+  }
+}
+
+// Quick Signup Modal Dialog
+.quick-signup-dialog {
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
+    border-radius: 1.5rem !important;
+    overflow: hidden !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .mat-mdc-dialog-surface {
+    border-radius: 1.5rem !important;
+    background: transparent !important;
+    overflow: hidden !important;
+  }
+
+  .mdc-dialog__surface {
+    border-radius: 1.5rem !important;
+    overflow: hidden !important;
+  }
+}
+
+// Quick Signup Dialog Backdrop
+.cdk-overlay-container {
+  .quick-signup-dialog + .cdk-overlay-backdrop,
+  .cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+// Payment Modal Dialog
+.payment-dialog {
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
+    border-radius: 1rem !important;
+    overflow: hidden !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .mat-mdc-dialog-surface {
+    border-radius: 1rem !important;
+    background: transparent !important;
+    overflow: hidden !important;
+  }
+
+  .mdc-dialog__surface {
+    border-radius: 1rem !important;
+    overflow: hidden !important;
+  }
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Confirmation | Stitch &amp; Style</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col font-display">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between border-b border-solid border-slate-200 dark:border-slate-800 px-4 md:px-40 py-3 bg-white dark:bg-background-dark sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary dark:text-white">
+<div class="size-8 flex items-center justify-center bg-primary text-white rounded-lg">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Stitch &amp; Style</h2>
+</div>
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden">
+<div class="text-slate-400 dark:text-[#92a4c9] flex border-none bg-slate-100 dark:bg-[#232f48] items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-[#232f48] focus:ring-0 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#92a4c9] text-sm px-4 pl-2" placeholder="Search orders" value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Support</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Account</a>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4M9iMlky-FpfwoZejiVDiKJaPPpM-kp6gunGC2zxehqoeX4gmqXf6lBtO1Dvctwh0-D0Df0A35JmvcEZ2i1CqWtYERP_YiBar0yg_UxPpxxVPcA7a-_GC0r3BPRjvFj_5W0Ny0tU87fg8tewCVcMX7PXyFd-0ZW6Vi2DT3k00fedNjG_QyWZ7TqHBFzPxPM_POv2jT2hvwMkjsCbOW7eatjkYpG-isoxdX6SQNXFnrnY4c42-TRuKDNosPt5m63zjRY-NWCwwZkE");'></div>
+</div>
+</header>
+<main class="flex-1 px-4 py-10 flex flex-col items-center">
+<div class="max-w-[800px] w-full space-y-8">
+<!-- Success Message Section -->
+<div class="text-center space-y-4">
+<div class="inline-flex items-center justify-center p-4 bg-green-500/10 text-green-500 rounded-full mb-2">
+<span class="material-symbols-outlined text-5xl">verified</span>
+</div>
+<!-- HeadlineText -->
+<h1 class="text-slate-900 dark:text-white tracking-tight text-[32px] md:text-[40px] font-bold leading-tight">Thank you for your order, Alex!</h1>
+<!-- MetaText -->
+<p class="text-slate-500 dark:text-[#92a4c9] text-base font-normal leading-normal">
+                    We've received your order and we're getting it ready for shipment. <br/>
+                    Order ID: <span class="text-primary font-medium">#ORD-992834</span> | Placed on October 20, 2023
+                </p>
+<div class="flex flex-wrap justify-center gap-4 pt-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-xl font-semibold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined">local_shipping</span>
+                        Track Order
+                    </button>
+<button class="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white px-8 py-3 rounded-xl font-semibold transition-all">
+                        Continue Shopping
+                    </button>
+</div>
+</div>
+<!-- Order Content Card -->
+<div class="bg-white dark:bg-[#192233] border border-slate-200 dark:border-[#324467] rounded-2xl shadow-sm overflow-hidden">
+<!-- SectionHeader -->
+<div class="border-b border-slate-200 dark:border-[#324467] px-6 py-5 flex justify-between items-center bg-slate-50/50 dark:bg-transparent">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">Order Summary</h2>
+<button class="text-primary text-sm font-semibold flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-lg">print</span> Print Receipt
+                    </button>
+</div>
+<!-- Table / Items List -->
+<div class="px-2 md:px-6 py-4">
+<div class="overflow-hidden rounded-xl border border-slate-100 dark:border-[#324467] bg-white dark:bg-[#111722]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-[#1c263a]">
+<th class="px-4 py-4 text-slate-900 dark:text-white text-sm font-semibold">Product</th>
+<th class="px-4 py-4 text-slate-900 dark:text-white text-sm font-semibold">Quantity</th>
+<th class="px-4 py-4 text-right text-slate-900 dark:text-white text-sm font-semibold">Price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-slate-100 dark:border-[#324467]">
+<td class="px-4 py-4">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg w-14 h-14 border border-slate-200 dark:border-slate-800" data-alt="High-quality black cotton t-shirt" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARQU1sUVsEwXg5Hh76ELdt1grfTr5TReJkW5Zs02MbLqAOHwFKLTlmYvGdJwNpCUTuvoscBuUBc8DfN6Vkp5mJCrRdJU11OvRh_mhFjF1U8g3VxEPwO5Xg1yOmwzDzKRJtnD9cTRu3kHYhnvkLKd5jkU5UU6yHZZ4qNJC5qjQZHXVWGjY1uDO5D9Vdf2BBBeTwm5kJWMjSmLb70c1_JHQkMyn4M45fTOmGyEEmjWupz1P4nmUTRNlhHRye8jJApi5ps2VKlC9LSuM");'></div>
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-medium">Premium Cotton Tee</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Size: XL | Color: Midnight Black</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 text-sm">1</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white text-sm font-semibold">$45.00</td>
+</tr>
+<tr class="border-t border-slate-100 dark:border-[#324467]">
+<td class="px-4 py-4">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg w-14 h-14 border border-slate-200 dark:border-slate-800" data-alt="Modern casual denim jacket" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZJSmP5_qVhw7n6PMKJBmI99_BFHmSAwHO2ERzXmT4v-YVKNEMpO8ym_Kxrs-BNlGj5IJ84oNrSsLOT4BVmD8-2EsxP_h5UE1NTuA7OwvItPE7-YwtGW4nkxwxL3axA0UyXO1o3O-0wgf_mcHmDUWPogYsDI2LlFv-rOBzOZrvJ_51lws-CdyY7CqWlsauy334PHxD6ByJvzIbIZ3yvXIJWTlmN-VOP4jjjwlA_S_v8AwLJ5WE8PXXLpWN9gEf0lyX5sM8UkuEPw8");'></div>
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-medium">Modern Denim Jacket</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Size: L | Color: Vintage Indigo</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-slate-600 dark:text-slate-300 text-sm">1</td>
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white text-sm font-semibold">$120.00</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="border-t border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30">
+<td class="px-4 py-3 text-right text-slate-500 dark:text-slate-400 text-sm" colspan="2">Subtotal</td>
+<td class="px-4 py-3 text-right text-slate-900 dark:text-white text-sm">$165.00</td>
+</tr>
+<tr class="bg-slate-50/50 dark:bg-slate-800/30">
+<td class="px-4 py-3 text-right text-slate-500 dark:text-slate-400 text-sm" colspan="2">Shipping</td>
+<td class="px-4 py-3 text-right text-slate-900 dark:text-white text-sm">Free</td>
+</tr>
+<tr class="bg-slate-50/50 dark:bg-slate-800/30">
+<td class="px-4 py-4 text-right text-slate-900 dark:text-white font-bold" colspan="2">Total</td>
+<td class="px-4 py-4 text-right text-primary font-bold text-lg">$165.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Shipping & Logistics Grid -->
+<div class="grid md:grid-cols-2 gap-px bg-slate-200 dark:bg-[#324467] border-t border-slate-200 dark:border-[#324467]">
+<div class="bg-white dark:bg-[#192233] p-6 space-y-3">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">home_pin</span>
+<span class="text-xs font-bold uppercase tracking-wider">Shipping Address</span>
+</div>
+<div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+<p class="font-bold text-slate-900 dark:text-white">Alex Johnson</p>
+<p>1234 Commerce Way, Suite 400</p>
+<p>San Francisco, CA 94103</p>
+<p>United States</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#192233] p-6 space-y-3">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-xs font-bold uppercase tracking-wider">Estimated Delivery</span>
+</div>
+<div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+<p class="font-bold text-slate-900 dark:text-white text-lg">Oct 24 - Oct 26, 2023</p>
+<p>Standard Home Delivery</p>
+<div class="flex items-center gap-2 mt-2 text-primary bg-primary/10 w-fit px-3 py-1 rounded-full text-xs font-medium">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                                Processing Fast
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Help & Support -->
+<div class="text-center pt-4">
+<p class="text-slate-500 dark:text-slate-400 text-sm">
+                    Have questions? Visit our <a class="text-primary hover:underline font-medium" href="#">Help Center</a> or email <a class="text-primary hover:underline font-medium" href="mailto:support@stitchstyle.com">support@stitchstyle.com</a>
+</p>
+<div class="flex justify-center gap-6 mt-6 grayscale opacity-50">
+<span class="material-symbols-outlined text-3xl">payments</span>
+<span class="material-symbols-outlined text-3xl">shield_locked</span>
+<span class="material-symbols-outlined text-3xl">support_agent</span>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto py-8 text-center text-xs text-slate-400 dark:text-slate-600">
+        © 2023 Stitch &amp; Style. All rights reserved. 
+        <div class="flex justify-center gap-4 mt-2">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Return Policy</a>
+</div>
+</footer>
+</body></html>

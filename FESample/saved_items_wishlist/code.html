@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Items Wishlist - LUXE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d121b] dark:text-white transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar Component -->
+<header class="flex items-center justify-between border-b border-solid border-[#e7ebf3] dark:border-[#2a3447] bg-white dark:bg-[#161e2d] px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-[#0d121b] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] font-serif">LUXE</h2>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#0d121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">New Arrivals</a>
+<a class="text-[#0d121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Men</a>
+<a class="text-[#0d121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Women</a>
+<a class="text-[#0d121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Accessories</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden lg:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden">
+<div class="text-[#4c669a] flex border-none bg-[#e7ebf3] dark:bg-[#2a3447] items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-[#e7ebf3] dark:bg-[#2a3447] text-[#0d121b] dark:text-white focus:ring-0 placeholder:text-[#4c669a] pl-2 text-sm" placeholder="Search products..." value=""/>
+</div>
+</label>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7ebf3] dark:bg-[#2a3447] text-[#0d121b] dark:text-white hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7ebf3] dark:bg-[#2a3447] text-[#0d121b] dark:text-white hover:bg-primary/10 transition-colors relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold px-1.5 rounded-full border-2 border-white dark:border-[#161e2d]">2</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-gray-200 dark:border-gray-700" data-alt="User profile avatar portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJzeEb9uBQfEOrivAxgW3YczlVlWJWwQ5ldiZdwdt63NN6NhRSxwHQe1qWlfDhKYN5z7qP2qr9ZPx1anoNDU_FYHIqP251dDhTb6nO_JNM-_5JzJr0hPCFwacxPgd43tjPsSEcIs11iF-ylLTutv2U4r2KKR8UMVNP3oTAYo6RKNvckqB8pN2Nrr54fJvnbQKDKCQR-ofbh5PeEcN-5FYIglEP6xnwP13pgclMylA66XMgMCtxusErBpATxkv8c_oIWNMJ0rPjUm4");'></div>
+</div>
+</header>
+<main class="flex-1 max-w-[1200px] mx-auto w-full px-4 md:px-10 py-10">
+<!-- PageHeading Component -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 px-4">
+<div class="flex flex-col gap-2">
+<h1 class="text-[#0d121b] dark:text-white text-5xl font-bold leading-tight tracking-[-0.033em] font-serif">Saved Items</h1>
+<p class="text-[#4c669a] dark:text-gray-400 text-lg font-normal">Manage your favorite pieces — 12 Items</p>
+</div>
+<div class="flex gap-4">
+<!-- ActionsBar Component Part -->
+<button class="flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-white dark:bg-[#2a3447] border border-[#e7ebf3] dark:border-gray-700 text-[#0d121b] dark:text-white text-sm font-bold hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-[20px]">share</span>
+<span>Share Wishlist</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-12 px-8 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all">
+                            Move All to Bag
+                        </button>
+</div>
+</div>
+<!-- ImageGrid & Card Components -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 p-4">
+<!-- Product Card 1 -->
+<div class="group flex flex-col gap-4">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-gray-100">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Model wearing luxury charcoal wool overcoat" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADZKcHZyDFKgqrPYoDu__Gs4e6FmFyBhJKTQsWl8zg9U8OPUOxYUvbvDo_1qARHw6QUMOp9y0Ozg0LW9mXrjSkeAvT_929FhW4UPLMw0ZTwJVrvi_yDwH_9s8-me9UHK7HHh_uuKkZz8Fvzi74TgxNaYdJyUVUS4dlwWRc4XavLT3dZ23bCbn7pYLSNgbmIOx5GYWgDAXvVXMNoyPAjkjFzmkNmtKvpMmGrVCkhXX-o-aILKGZGTl13V8a1zymiAMCQSkv12P4NPs");'></div>
+<button class="absolute top-4 right-4 h-9 w-9 bg-white/80 backdrop-blur-sm dark:bg-[#101622]/80 text-[#0d121b] dark:text-white flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<span class="bg-white/90 dark:bg-primary/90 text-primary dark:text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full">In Stock</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#0d121b] dark:text-white text-base font-semibold leading-normal">Luxury Wool Overcoat</p>
+<p class="text-[#4c669a] dark:text-gray-400 text-sm font-normal">Charcoal Grey • L</p>
+<p class="text-primary font-bold mt-1 text-lg">$295.00</p>
+</div>
+<button class="w-full h-11 bg-primary/10 hover:bg-primary text-primary hover:text-white rounded-lg font-bold text-sm transition-all duration-200">
+                            Add to Bag
+                        </button>
+</div>
+<!-- Product Card 2 -->
+<div class="group flex flex-col gap-4">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-gray-100">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Beige cashmere turtleneck sweater detail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMgCw5auUd0OeTTV0cwFLIt_dEH3DKGRBOE98oaye_IZppKwuliBqVZOisKiCAGUv7kp8rfV3u3sWZbvj8GHDXfUGHssK50hbUNcFiajr5PqOhvS8JIbtiucJflI8Afp2hNpku6-mfhCzG8PjBb_SmRQAq-IEMKjm7ip4hTMVDUi5Ig2s5H6KFVhP97E0jF6JeRd7BhQAgJjp_E1vRkW82-BvutrZuVBricPLZOJ2_G2HO0G9OzBB2ypIqOoQQbtsiwk3638SV_lY");'></div>
+<button class="absolute top-4 right-4 h-9 w-9 bg-white/80 backdrop-blur-sm dark:bg-[#101622]/80 text-[#0d121b] dark:text-white flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<span class="bg-white/90 dark:bg-primary/90 text-primary dark:text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full">In Stock</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#0d121b] dark:text-white text-base font-semibold leading-normal">Cashmere Turtleneck</p>
+<p class="text-[#4c669a] dark:text-gray-400 text-sm font-normal">Cream • M</p>
+<p class="text-primary font-bold mt-1 text-lg">$150.00</p>
+</div>
+<button class="w-full h-11 bg-primary/10 hover:bg-primary text-primary hover:text-white rounded-lg font-bold text-sm transition-all duration-200">
+                            Add to Bag
+                        </button>
+</div>
+<!-- Product Card 3 -->
+<div class="group flex flex-col gap-4">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-gray-100">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Slim fit navy tailored trousers" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCboNNYiSuGNOaXlI6iOjV5F-GFyfKy5bw2YQ9lmdEzOkRp-8u-BwhaNEJi60urOqDq5pB33dYyUz5GpuvdgdMpfUPn6Rbv5mjlpAk6zziAcA84HMVFIGKNEH2V6nCLzP8-5bcqFI_VOMQF12uVhLG71k8AtMEu05iFf9ZazkrIh4GWfI0mz_4qTjfRB0hdXuEQc79qLb81lIIJMu6Hl02c79XLR3G0GzxQCF_y8cQrq0BXrhp2mM56EkbNZtx4YQDngyisb8srEbc");'></div>
+<button class="absolute top-4 right-4 h-9 w-9 bg-white/80 backdrop-blur-sm dark:bg-[#101622]/80 text-[#0d121b] dark:text-white flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<span class="bg-orange-100/90 dark:bg-orange-900/90 text-orange-600 dark:text-orange-200 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full">Low Stock</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#0d121b] dark:text-white text-base font-semibold leading-normal">Tailored Trousers</p>
+<p class="text-[#4c669a] dark:text-gray-400 text-sm font-normal">Navy Blue • 32</p>
+<p class="text-primary font-bold mt-1 text-lg">$180.00</p>
+</div>
+<button class="w-full h-11 bg-primary/10 hover:bg-primary text-primary hover:text-white rounded-lg font-bold text-sm transition-all duration-200">
+                            Add to Bag
+                        </button>
+</div>
+<!-- Product Card 4 -->
+<div class="group flex flex-col gap-4">
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-gray-100">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Elegant black silk midi dress" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAsL3KI29dnM9mN51Y0BB7wqZX7Ld0tB2b6UVW1gPnfuZZ12XcTjKAZ33hhYOCtnDKGZsk8dprIeLErmJaOHfkHbEjgqmyFaiJT7Fh_o76oJbjlUHslNujaLOATOWhIvhjyjC9OnQgAHkRIzhP9zQpBScwj-NL8nbT7i_mvcfT3Ssrm13LEoKyEz7rxgcHrCRLNwN1Hf65KGYOmBGK7kZi6uLr6vlHm196GWUboQbESKy9z8muX347pRrJ1Cod6dXVRHGIAYu5zVw4");'></div>
+<button class="absolute top-4 right-4 h-9 w-9 bg-white/80 backdrop-blur-sm dark:bg-[#101622]/80 text-[#0d121b] dark:text-white flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="absolute bottom-4 left-4">
+<span class="bg-white/90 dark:bg-primary/90 text-primary dark:text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full">In Stock</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[#0d121b] dark:text-white text-base font-semibold leading-normal">Silk Midi Dress</p>
+<p class="text-[#4c669a] dark:text-gray-400 text-sm font-normal">Midnight Black • S</p>
+<p class="text-primary font-bold mt-1 text-lg">$320.00</p>
+</div>
+<button class="w-full h-11 bg-primary/10 hover:bg-primary text-primary hover:text-white rounded-lg font-bold text-sm transition-all duration-200">
+                            Add to Bag
+                        </button>
+</div>
+</div>
+<!-- Pagination or Load More (Additional Design) -->
+<div class="flex justify-center mt-12">
+<button class="px-8 py-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 dark:hover:bg-[#161e2d] transition-colors">
+                        Load More Items
+                    </button>
+</div>
+</main>
+<!-- Footer Section (Additional Design) -->
+<footer class="bg-white dark:bg-[#161e2d] border-t border-[#e7ebf3] dark:border-[#2a3447] py-12 px-10">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col gap-2 items-center md:items-start">
+<h2 class="text-xl font-bold font-serif text-primary">LUXE</h2>
+<p class="text-sm text-[#4c669a] dark:text-gray-400">© 2024 Luxe Apparel Group. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary" href="#">Support</a>
+<a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary" href="#">Shipping</a>
+<a class="text-sm text-[#4c669a] dark:text-gray-400 hover:text-primary" href="#">Privacy Policy</a>
+</div>
+<div class="flex gap-4">
+<div class="size-8 rounded-full bg-gray-100 dark:bg-[#2a3447] flex items-center justify-center text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+<div class="size-8 rounded-full bg-gray-100 dark:bg-[#2a3447] flex items-center justify-center text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

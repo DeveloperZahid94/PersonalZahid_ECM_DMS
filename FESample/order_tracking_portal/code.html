@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Tracking Portal | Luxe E-Commerce</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active .step-icon { background-color: #135bec; color: white; }
+        .step-active .step-line { background-color: #135bec; }
+        .step-pending .step-icon { background-color: #e7ebf3; color: #4c669a; }
+        .step-pending .step-line { background-color: #e7ebf3; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#0d121b] dark:text-white transition-colors duration-200">
+<!-- Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-6 lg:px-40 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+<path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0d121b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] uppercase">Luxe Portal</h2>
+</div>
+<div class="hidden md:flex items-center gap-9">
+<a class="text-[#0d121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-[#0d121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Collections</a>
+<a class="text-primary text-sm font-semibold border-b-2 border-primary" href="#">Track Order</a>
+<a class="text-[#0d121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden border border-gray-200 dark:border-gray-700">
+<div class="text-[#4c669a] flex bg-gray-50 dark:bg-gray-800 items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-gray-50 dark:bg-gray-800 text-[#0d121b] dark:text-white focus:ring-0 placeholder:text-gray-400 text-sm" placeholder="Search products" value=""/>
+</div>
+</label>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-gray-200" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDl7Br_5YmzdBkfhS7sfBi6oasluccX22d5iv862u63i6U4JWMz_AaDfA3l3T41VocepgaUTIhGPBfC9OPedvd8MpRFzWdJlIQy31TcvapbBOclaRxjH6f971FcluoFHsSNHqtTkios-2G_erLvksiCrIdO9vpuwZF524FB_Ngi3v1t7A1AXvosDrM8nuN2w51mUfgQoN1PFNMuLCm6UWBPErGX17XHLrPT2Vl64ZlaJjQXruz2XtFeijYDmu2tTqWFIeti11IbQ_0");'></div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-6 py-12">
+<!-- Page Heading -->
+<div class="mb-10 text-center">
+<h1 class="text-[#0d121b] dark:text-white text-4xl lg:text-5xl font-black leading-tight tracking-[-0.033em] mb-4">Track Your Order</h1>
+<p class="text-[#4c669a] dark:text-gray-400 text-lg max-w-2xl mx-auto">Stay updated with real-time tracking of your premium clothing order. Enter your details below to see your package's journey.</p>
+</div>
+<!-- Search Section -->
+<section class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-8 mb-12 max-w-[800px] mx-auto">
+<div class="flex flex-col md:flex-row items-end gap-6">
+<label class="flex flex-col flex-1">
+<p class="text-[#0d121b] dark:text-gray-200 text-sm font-semibold mb-2">Order Number</p>
+<input class="form-input w-full rounded-lg text-[#0d121b] dark:text-white border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 h-14 placeholder:text-gray-400 focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all p-4 text-base" placeholder="e.g. #LX-88291" value="#LX-88291"/>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-[#0d121b] dark:text-gray-200 text-sm font-semibold mb-2">Email Address</p>
+<input class="form-input w-full rounded-lg text-[#0d121b] dark:text-white border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 h-14 placeholder:text-gray-400 focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all p-4 text-base" placeholder="yourname@email.com" value="alex.walker@example.com"/>
+</label>
+<button class="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 rounded-lg transition-all flex items-center justify-center gap-2 group shrink-0">
+<span>Track Package</span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Tracking Results (Conditional State) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Status & Timeline -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Status Header -->
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="p-6 border-b border-gray-50 dark:border-gray-800 flex flex-wrap justify-between items-center gap-4">
+<div>
+<span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">In Transit</span>
+<h2 class="text-2xl font-bold mt-2">Order #LX-88291</h2>
+</div>
+<div class="text-right">
+<p class="text-gray-500 dark:text-gray-400 text-sm">Estimated Delivery</p>
+<p class="text-lg font-bold">Oct 24, 2023</p>
+</div>
+</div>
+<!-- Progress Stepper -->
+<div class="p-8">
+<div class="relative flex justify-between items-start">
+<!-- Background line -->
+<div class="absolute top-6 left-0 w-full h-1 bg-gray-100 dark:bg-gray-800 z-0"></div>
+<!-- Step 1: Placed -->
+<div class="relative z-10 flex flex-col items-center group step-active">
+<div class="size-12 rounded-full flex items-center justify-center step-icon mb-3 shadow-md">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<p class="text-sm font-bold text-center">Order Placed</p>
+<p class="text-xs text-gray-400 mt-1">Oct 18, 09:12 AM</p>
+</div>
+<!-- Step 2: Processing -->
+<div class="relative z-10 flex flex-col items-center group step-active">
+<div class="size-12 rounded-full flex items-center justify-center step-icon mb-3 shadow-md">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<p class="text-sm font-bold text-center">Processing</p>
+<p class="text-xs text-gray-400 mt-1">Oct 19, 02:45 PM</p>
+</div>
+<!-- Step 3: Shipped -->
+<div class="relative z-10 flex flex-col items-center group step-active">
+<div class="size-12 rounded-full flex items-center justify-center step-icon mb-3 shadow-md border-4 border-white dark:border-gray-900 ring-4 ring-primary/20">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<p class="text-sm font-bold text-center text-primary">Shipped</p>
+<p class="text-xs text-gray-400 mt-1">Oct 21, 11:30 AM</p>
+</div>
+<!-- Step 4: Out for Delivery -->
+<div class="relative z-10 flex flex-col items-center group step-pending">
+<div class="size-12 rounded-full flex items-center justify-center step-icon mb-3">
+<span class="material-symbols-outlined">delivery_dining</span>
+</div>
+<p class="text-sm font-medium text-center text-gray-400">Out for Delivery</p>
+<p class="text-xs text-gray-400 mt-1">—</p>
+</div>
+<!-- Step 5: Delivered -->
+<div class="relative z-10 flex flex-col items-center group step-pending">
+<div class="size-12 rounded-full flex items-center justify-center step-icon mb-3">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<p class="text-sm font-medium text-center text-gray-400">Delivered</p>
+<p class="text-xs text-gray-400 mt-1">—</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Section -->
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="p-6 flex justify-between items-center border-b border-gray-50 dark:border-gray-800">
+<h3 class="font-bold text-lg">Current Location</h3>
+<span class="text-sm text-gray-500 flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> Chicago, IL Distribution Center</span>
+</div>
+<div class="h-[400px] w-full bg-gray-200 relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Stylized modern light map showing shipping route" data-location="Chicago" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDN3nfHA88hOv1EbMESjkzJE8lJBnVZ2rSDN2nIpqrRYtnnDuVXoH8t1q904WVupwy1vdu6qEkkB_9R_RP_V1EuKEUQaAbsVxrXFkP7NaNogvn14xrQjNuULs_h0VdVYB0mBZiyXZ5GamYRNjm7cZJAcsykJoXaqXRpe7gi5mDi_80HRRmjjGt_f-37C1XcUmc1oS029ZLzx6Q3GU_aGzD7S5sxPXLXqfWkqei6FdjRBauXnbR4kxK99Uvowp1DPx3BRvx_vgnwbpo');">
+<!-- Overlay to make it feel more 'app-like' -->
+<div class="absolute inset-0 bg-primary/5"></div>
+<!-- Marker -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative">
+<div class="absolute -inset-4 rounded-full bg-primary/20 animate-ping"></div>
+<div class="relative size-8 bg-primary rounded-full border-2 border-white flex items-center justify-center text-white shadow-xl">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Details -->
+<div class="space-y-8">
+<!-- Order Details Card -->
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+<h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+                        Order Summary
+                    </h3>
+<div class="space-y-4 mb-6">
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-lg bg-gray-100 overflow-hidden border border-gray-200 dark:border-gray-700 shrink-0">
+<img class="w-full h-full object-cover" data-alt="Grey minimalist wool coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5n5T0KnEsCm6t43NBUi26ANEWmL-Kv8-3Mz0nR9hpDt06MqdqHVWF3TJhkzsiM045FqsU5jzzn6jMBBIpCaAeVWoDTrzBW6w2QFRx96-fHy9sRjDGIbEwyXSXtUATxrctOiMUve4n4-EPe0W2BXDR5oT1qSv9_sbBfweO-dxAEsbOFkkEC2soe_3VP-LIwiFB2MbRCTcRhQZx51itcrEvpnlzp4GmKKBxfoRz3o-pymtQMG3ptna87AflOdnEtBER_j6hikN5eMY"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Minimalist Wool Coat</p>
+<p class="text-xs text-gray-500">Size: M | Color: Charcoal</p>
+</div>
+<p class="text-sm font-bold">$249.00</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-lg bg-gray-100 overflow-hidden border border-gray-200 dark:border-gray-700 shrink-0">
+<img class="w-full h-full object-cover" data-alt="Black leather Chelsea boots" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVl1dEZagGuqTi4xHgAMHGzoiW17zhg9rxFfWzH8HO2W9rYgWrTz3pperqxxLAeC8sHlDQXe-2in9iRmPq0dNCvFZpLMwqk8DlqhS0tHhvmDsf4M60L-76AqPGVesM-gPWRjKw_Y-9CqcMdLpZyeCBvAS8_jjtk-DdBItbupuLM2MBThHlSVM2Srw5ZnpTm-5qWkw_YMfwL3bmfiklS1rCeXsgmRzJmwgHMZ41Auqbw2_3VAwLRliYkaraY-pRjaNag0DW4ZQii-E"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Chelsea Boots</p>
+<p class="text-xs text-gray-500">Size: 10 | Color: Black</p>
+</div>
+<p class="text-sm font-bold">$185.00</p>
+</div>
+</div>
+<div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-gray-500">Subtotal</span>
+<span>$434.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-gray-500">Shipping</span>
+<span class="text-green-600 font-medium">Free</span>
+</div>
+<div class="flex justify-between text-lg font-black pt-2">
+<span>Total</span>
+<span>$434.00</span>
+</div>
+</div>
+</div>
+<!-- Shipping Address Card -->
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+<h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">location_on</span>
+                        Delivery Address
+                    </h3>
+<div class="text-sm text-gray-600 dark:text-gray-300 space-y-1">
+<p class="font-bold text-[#0d121b] dark:text-white">Alex Walker</p>
+<p>1245 North Shore Dr, Apt 4B</p>
+<p>Chicago, IL 60611</p>
+<p>United States</p>
+</div>
+</div>
+<!-- Activity Log -->
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+<h3 class="font-bold text-lg mb-6">Recent Updates</h3>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gray-100 dark:before:bg-gray-800">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 size-[24px] rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+</div>
+<p class="text-sm font-bold">Departed Facility</p>
+<p class="text-xs text-gray-500">Chicago, IL • Oct 22, 2023 08:30 AM</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 size-[24px] rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined text-[14px]">home</span>
+</div>
+<p class="text-sm font-bold">Arrived at Hub</p>
+<p class="text-xs text-gray-500">Indianapolis, IN • Oct 21, 2023 11:20 PM</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 size-[24px] rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined text-[14px]">package_2</span>
+</div>
+<p class="text-sm font-bold">Picked Up</p>
+<p class="text-xs text-gray-500">New York, NY • Oct 21, 2023 09:15 AM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="mt-20 border-t border-gray-200 dark:border-gray-800 py-10 px-6">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3 opacity-50">
+<div class="size-6">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill-rule="evenodd"></path>
+<path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-sm font-bold uppercase tracking-widest">Luxe E-Comm</span>
+</div>
+<p class="text-sm text-gray-500">© 2023 Luxe Premium Apparel. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-xs text-gray-500 hover:text-primary underline" href="#">Privacy Policy</a>
+<a class="text-xs text-gray-500 hover:text-primary underline" href="#">Terms of Service</a>
+<a class="text-xs text-gray-500 hover:text-primary underline" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

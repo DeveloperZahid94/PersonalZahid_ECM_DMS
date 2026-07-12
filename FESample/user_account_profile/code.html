@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Account Profile - LUXE Apparel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#135bec",
+                "background-light": "#f6f6f8",
+                "background-dark": "#101622",
+                "surface-dark": "#1a2235",
+              },
+              fontFamily: {
+                "display": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#232f48] bg-background-light dark:bg-background-dark px-6 py-3 lg:px-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">LUXE Apparel</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-white text-sm font-medium hover:text-primary transition-colors" href="#">Shop</a>
+<a class="text-slate-600 dark:text-white text-sm font-medium hover:text-primary transition-colors" href="#">Collections</a>
+<a class="text-slate-600 dark:text-white text-sm font-medium hover:text-primary transition-colors" href="#">New Arrivals</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-400 dark:text-[#92a4c9] flex border-none bg-slate-100 dark:bg-[#232f48] items-center justify-center pl-4 rounded-l-lg" data-icon="search">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-[#232f48] focus:ring-0 h-full placeholder:text-slate-400 dark:placeholder:text-[#92a4c9] px-4 rounded-r-lg text-sm" placeholder="Search" value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-[#232f48] text-slate-600 dark:text-white">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+<button class="relative flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-[#232f48] text-slate-600 dark:text-white">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-primary"></span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 dark:border-slate-700" data-alt="User profile thumbnail image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCV5Cl2Zdd_AKxbx9je2ipDpTsjRW2Gs1k00ddO56u74n1yji4o4Ycr23bRD7v9LLqV1S3QuJxLyPZ_e78CTrhk8M9CyTnsB4vtuguBcg6M_yhDnIRiH8Kg-nSI0vulNymHZK3XP3L4g5FzS4QeTML32QzrfA-ydPMrmDqmaRS1ZjRsWkIAPQdsyoL1f8NpxXf_xjEWvjn-LdOQIaUZH-gglLC-RmJYgjwsC3SFbCupNilwrjeSrIxqR2TaWfYTtaAJlVVAkM3ljqQ");'></div>
+</div>
+</header>
+<main class="flex flex-1 max-w-[1440px] mx-auto w-full px-6 lg:px-20 py-8 gap-8">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col w-72 shrink-0 gap-8">
+<div class="flex flex-col gap-6 bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-[#232f48]">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" data-alt="Main user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJKmidMB9ovNi-TMyDCV7ILCj5i_hqL7tJRbqSJPX357l3v0ke622IBT_0y2FXDVlCgiVaKtELjW-MY8bX4lf0g__KDzH_at8ab0CQXYCzG0S-8FKs24w861kAHEGJ0N_TcLIaXk5xZLo_GTq0QyjbKtbHok5EM_-PTj9CylnPA6Um6ic5UeHEVk7-5bB2VeyexS51vyu3K8c4-9RqjLRMBf_NQDagmQ2loSIdCzKmx6h8YrSSOQGptY-TLt7Ho8fK5wv_XTvlRI0");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold">Alex Thompson</h1>
+<p class="text-primary text-xs font-semibold tracking-wider uppercase">Gold Member</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white" href="#">
+<span class="material-symbols-outlined text-xl filled">person</span>
+<p class="text-sm font-medium">Profile Information</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-[#92a4c9] hover:bg-slate-50 dark:hover:bg-[#232f48] transition-all" href="#">
+<span class="material-symbols-outlined text-xl">package_2</span>
+<p class="text-sm font-medium">Order History</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-[#92a4c9] hover:bg-slate-50 dark:hover:bg-[#232f48] transition-all" href="#">
+<span class="material-symbols-outlined text-xl">location_on</span>
+<p class="text-sm font-medium">Saved Addresses</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-[#92a4c9] hover:bg-slate-50 dark:hover:bg-[#232f48] transition-all" href="#">
+<span class="material-symbols-outlined text-xl">credit_card</span>
+<p class="text-sm font-medium">Payment Methods</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-[#92a4c9] hover:bg-slate-50 dark:hover:bg-[#232f48] transition-all" href="#">
+<span class="material-symbols-outlined text-xl text-red-500">favorite</span>
+<p class="text-sm font-medium">Wishlist</p>
+</a>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-white text-sm font-bold transition-all hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span>Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2">
+<a class="text-slate-400 dark:text-[#92a4c9] text-sm font-medium hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-slate-300 text-base">chevron_right</span>
+<a class="text-slate-400 dark:text-[#92a4c9] text-sm font-medium hover:text-primary" href="#">Account</a>
+<span class="material-symbols-outlined text-slate-300 text-base">chevron_right</span>
+<span class="text-slate-900 dark:text-white text-sm font-bold">Profile Settings</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div class="flex flex-col">
+<h2 class="text-slate-900 dark:text-white text-3xl font-black tracking-tight">Profile Information</h2>
+<p class="text-slate-500 dark:text-[#92a4c9] text-sm">Manage your account details and preferences.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-[#232f48] rounded-lg text-sm font-bold dark:text-white hover:bg-slate-200 dark:hover:bg-[#2e3e5e] transition-all border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-lg">visibility</span>
+                    Public Profile
+                </button>
+</div>
+<!-- Profile Activity Summary -->
+<div class="bg-primary/10 border border-primary/20 dark:bg-primary/5 dark:border-primary/20 p-4 rounded-xl flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-primary/20 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-wider text-primary">Active Order Status</p>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-200">#ORD-55291 is currently <span class="text-primary font-bold">Out for Delivery</span></p>
+</div>
+</div>
+<a class="text-sm font-bold text-primary underline underline-offset-4 decoration-2" href="#">Track Order</a>
+</div>
+<!-- Account Details Card -->
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-[#232f48] rounded-xl overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<div class="flex flex-col sm:flex-row gap-6 items-center">
+<div class="relative group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-28 border-4 border-slate-50 dark:border-slate-800 shadow-xl" data-alt="Large user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCmDfPaCziMvQKhubFCCb_yt6BZDJnW2zLHhHNWmXQ2y13l6dlRepPTz3Lj792YYJ4F0XfV25hmimY7Z2fdmF1FKEGbcJfO7R2pvdNed3jVoKS4GuLx7i0YNcZxN6SvDMUaaf8a79Kd6jpN1MgRGEVsP0k0h6XuY_8etgTiQetIOdhG-8QD0eKfj2krhr-ihqRW5VINA35bwmIjqiYiCZYLoNhf82bdjS03va-im0RGrGppEB6Et3FfUzr2_B2LanM5hN4gr1dEXpY");'></div>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div class="text-center sm:text-left">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">Alex Thompson</h3>
+<p class="text-slate-500 dark:text-[#92a4c9] text-sm">Member since January 2023</p>
+<div class="mt-3 flex flex-wrap justify-center sm:justify-start gap-2">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full border border-primary/20">VERIFIED</span>
+<span class="bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-bold px-2 py-0.5 rounded-full">GOLD TIER</span>
+</div>
+</div>
+<div class="sm:ml-auto">
+<button class="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-600 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Change Photo</button>
+</div>
+</div>
+</div>
+<div class="p-6">
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-600 dark:text-[#92a4c9]">Full Name</label>
+<input class="bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#232f48] rounded-lg focus:ring-primary focus:border-primary dark:text-white px-4 py-2.5 text-sm" type="text" value="Alex Thompson"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-600 dark:text-[#92a4c9]">Email Address</label>
+<div class="relative">
+<input class="w-full bg-slate-100 dark:bg-[#1b2331] border-slate-200 dark:border-[#232f48] rounded-lg dark:text-slate-400 px-4 py-2.5 text-sm cursor-not-allowed" disabled="" type="email" value="alex.thompson@example.com"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-green-500 text-lg">verified</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-600 dark:text-[#92a4c9]">Phone Number</label>
+<input class="bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#232f48] rounded-lg focus:ring-primary focus:border-primary dark:text-white px-4 py-2.5 text-sm" type="tel" value="+1 (555) 000-1234"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-slate-600 dark:text-[#92a4c9]">Country / Region</label>
+<select class="bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#232f48] rounded-lg focus:ring-primary focus:border-primary dark:text-white px-4 py-2.5 text-sm">
+<option>United States</option>
+<option>Canada</option>
+<option>United Kingdom</option>
+<option>Australia</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<label class="text-sm font-semibold text-slate-600 dark:text-[#92a4c9] flex items-center gap-2 mb-2">
+                                Biography
+                                <span class="text-[10px] font-normal opacity-60">(Visible on public profile)</span>
+</label>
+<textarea class="w-full bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#232f48] rounded-lg focus:ring-primary focus:border-primary dark:text-white px-4 py-2.5 text-sm resize-none" rows="3">Style enthusiast based in NY. I love minimalist luxury and high-quality fabrics.</textarea>
+</div>
+</form>
+</div>
+<div class="px-6 py-4 bg-slate-50 dark:bg-[#1b2331] border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+<button class="px-5 py-2 text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors">Discard Changes</button>
+<button class="px-6 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition-all shadow-lg shadow-primary/20">Save Changes</button>
+</div>
+</div>
+<!-- Account Security Section -->
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-[#232f48] rounded-xl p-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Account Security</h3>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] mb-6">Update your password and secure your account.</p>
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-slate-50 dark:bg-[#111722] rounded-lg border border-slate-100 dark:border-slate-800 gap-4">
+<div class="flex gap-3">
+<div class="bg-slate-200 dark:bg-[#232f48] p-2 rounded-lg text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Password</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Last changed 4 months ago</p>
+</div>
+</div>
+<button class="px-4 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-xs font-bold text-slate-600 dark:text-white hover:bg-slate-50">Change Password</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="mt-12 border-t border-slate-200 dark:border-slate-800 py-8 px-6 lg:px-20 text-center">
+<p class="text-sm text-slate-400 dark:text-[#92a4c9]">© 2024 LUXE Apparel Inc. All rights reserved.</p>
+</footer>
+</body></html>
