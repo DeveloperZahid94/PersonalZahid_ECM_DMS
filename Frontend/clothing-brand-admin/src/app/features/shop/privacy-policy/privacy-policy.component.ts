@@ -122,16 +122,18 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
       </p>
 
       <h2>10. Contact</h2>
-      <p>
-        Questions about this policy or about your personal data?
-        Email <a [href]="'mailto:' + supportEmail()">{{ supportEmail() }}</a>
-        @if (supportPhone()) {
-          or call <a [href]="'tel:' + supportPhone()">{{ supportPhone() }}</a>.
+      <div class="policy-note go-heritage-border">
+        <p>
+          Questions about this policy or about your personal data?
+          Email <a [href]="'mailto:' + supportEmail()">{{ supportEmail() }}</a>
+          @if (supportPhone()) {
+            or call <a [href]="'tel:' + supportPhone()">{{ supportPhone() }}</a>.
+          }
+        </p>
+        @if (storeAddress()) {
+          <p><strong>Registered office:</strong> {{ storeAddress() }}</p>
         }
-      </p>
-      @if (storeAddress()) {
-        <p><strong>Registered office:</strong> {{ storeAddress() }}</p>
-      }
+      </div>
     </app-policy-shell>
   `
 })

@@ -334,19 +334,21 @@ interface ContactForm {
        CONTACT PAGE STYLES
        ========================================== */
     :host {
-      --luxury-gold: #c9a96e;
-      --luxury-gold-light: #d4bc8e;
-      --luxury-dark: #0a0a0a;
-      --luxury-charcoal: #1a1a1a;
-      --luxury-cream: #faf8f5;
-      --luxury-warm-white: #fefdfb;
-      --text-primary: #111111;
-      --text-secondary: #5a5a5a;
-      --text-muted: #8a8a8a;
-      --border-subtle: rgba(0, 0, 0, 0.06);
-      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
-      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.1);
-      --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.15);
+      /* Gilded Orchard — dark + gold tokens (mapped onto the existing var names) */
+      --luxury-gold: var(--go-gold, #f2ca50);
+      --luxury-gold-light: var(--go-gold-dim, #e9c349);
+      --luxury-on-gold: var(--go-on-gold, #3c2f00);
+      --luxury-dark: var(--go-surface-lowest, #080807);
+      --luxury-charcoal: var(--go-surface-low, #1c1b1b);
+      --luxury-cream: var(--go-surface-container, #1a1918);
+      --luxury-warm-white: var(--go-bg, #0f0f0e);
+      --text-primary: var(--go-on-surface, #e5e2e1);
+      --text-secondary: var(--go-on-surface-variant, #d0c5af);
+      --text-muted: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
+      --border-subtle: var(--go-hairline, rgba(242, 202, 80, 0.12));
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.5);
+      --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.55);
       --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -372,7 +374,7 @@ interface ContactForm {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #0c0c0b 0%, #131313 100%);
       background-image: url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?w=1920&h=800&fit=crop');
       background-size: cover;
       background-position: center;
@@ -398,15 +400,15 @@ interface ContactForm {
 
     .hero-badge {
       display: inline-block;
-      color: var(--luxury-gold-light);
-      font-size: 0.75rem;
+      color: var(--luxury-gold);
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.4em;
       margin-bottom: 1.5rem;
-      font-weight: 500;
+      font-weight: 600;
       padding: 0.5rem 1.5rem;
-      border: 1px solid rgba(201, 169, 110, 0.3);
-      background: rgba(201, 169, 110, 0.05);
+      border: 1px solid rgba(242, 202, 80, 0.3);
+      background: rgba(242, 202, 80, 0.08);
       backdrop-filter: blur(10px);
     }
 
@@ -433,7 +435,7 @@ interface ContactForm {
        ========================================== */
     .contact-section {
       padding: 6rem 0;
-      background: white;
+      background: var(--go-surface-dim, #0c0c0b);
     }
 
     .contact-grid {
@@ -445,9 +447,9 @@ interface ContactForm {
 
     /* Form Container */
     .form-container {
-      background: var(--luxury-cream);
+      background: var(--go-surface-container, #1a1918);
       padding: 3rem;
-      border-radius: 20px;
+      border-radius: 4px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -458,6 +460,7 @@ interface ContactForm {
     .form-header h2 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.75rem;
+      font-style: italic;
       color: var(--text-primary);
       margin-bottom: 0.5rem;
     }
@@ -490,13 +493,15 @@ interface ContactForm {
     }
 
     .form-group label {
-      font-size: 0.875rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--luxury-gold);
     }
 
     .required {
-      color: #dc3545;
+      color: var(--go-error, #ffb4ab);
     }
 
     .input-wrapper {
@@ -507,8 +512,9 @@ interface ContactForm {
 
     .input-wrapper i {
       position: absolute;
-      left: 1rem;
-      color: var(--text-muted);
+      left: 0.25rem;
+      color: var(--luxury-gold);
+      opacity: 0.7;
       font-size: 1rem;
       pointer-events: none;
       z-index: 1;
@@ -518,12 +524,13 @@ interface ContactForm {
     .input-wrapper select,
     .input-wrapper textarea {
       width: 100%;
-      padding: 0.875rem 1rem 0.875rem 2.75rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      padding: 0.75rem 0.25rem 0.75rem 2rem;
+      border: 0;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0;
       font-size: 0.9375rem;
       color: var(--text-primary);
-      background: white;
+      background: transparent;
       transition: all 0.3s var(--transition-smooth);
     }
 
@@ -531,28 +538,36 @@ interface ContactForm {
     .input-wrapper select:focus,
     .input-wrapper textarea:focus {
       outline: none;
-      border-color: var(--luxury-gold);
-      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+      border-bottom-color: var(--luxury-gold);
+      box-shadow: 0 1px 0 0 var(--luxury-gold);
     }
 
     .input-wrapper input.error,
     .input-wrapper select.error,
     .input-wrapper textarea.error {
-      border-color: #dc3545;
+      border-bottom-color: var(--go-error, #ffb4ab);
     }
 
     .input-wrapper input::placeholder,
     .input-wrapper textarea::placeholder {
-      color: #a0aec0;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
+      opacity: 0.5;
+      font-style: italic;
     }
 
     .input-wrapper select {
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%238a8a8a' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23f2ca50' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 1rem center;
-      padding-right: 2.5rem;
+      background-position: right 0.5rem center;
+      padding-right: 2rem;
+    }
+
+    /* Dark dropdown option list */
+    .input-wrapper select option {
+      background: var(--go-surface-container, #1a1918);
+      color: var(--text-primary);
     }
 
     .textarea-wrapper {
@@ -560,7 +575,7 @@ interface ContactForm {
     }
 
     .textarea-wrapper i {
-      top: 1rem;
+      top: 0.75rem;
     }
 
     .textarea-wrapper textarea {
@@ -570,7 +585,7 @@ interface ContactForm {
 
     .error-message {
       font-size: 0.8125rem;
-      color: #dc3545;
+      color: var(--go-error, #ffb4ab);
     }
 
     .submit-btn {
@@ -578,33 +593,35 @@ interface ContactForm {
       align-items: center;
       justify-content: center;
       gap: 0.75rem;
-      padding: 1rem 2rem;
-      background: var(--luxury-dark);
-      color: white;
+      padding: 1rem 2.5rem;
+      background: var(--luxury-gold);
+      color: var(--luxury-on-gold);
       border: none;
-      border-radius: 10px;
-      font-size: 0.9375rem;
-      font-weight: 600;
+      border-radius: 2px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
       cursor: pointer;
       transition: all 0.3s var(--transition-smooth);
       margin-top: 1rem;
     }
 
     .submit-btn:hover:not(:disabled) {
-      background: var(--luxury-gold);
+      filter: brightness(1.1);
       transform: translateY(-2px);
     }
 
     .submit-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
     .spinner {
       width: 18px;
       height: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-top-color: white;
+      border: 2px solid rgba(60, 47, 0, 0.3);
+      border-top-color: var(--luxury-on-gold);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -621,8 +638,8 @@ interface ContactForm {
     }
 
     .info-card {
-      background: white;
-      border-radius: 16px;
+      background: var(--go-surface-container, #1a1918);
+      border-radius: 4px;
       padding: 2rem;
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-soft);
@@ -630,12 +647,14 @@ interface ContactForm {
     }
 
     .info-card:hover {
+      border-color: rgba(242, 202, 80, 0.35);
       box-shadow: var(--shadow-medium);
     }
 
     .info-card.main-card {
-      background: linear-gradient(135deg, var(--luxury-dark) 0%, var(--luxury-charcoal) 100%);
-      color: white;
+      background: linear-gradient(135deg, var(--go-surface-lowest, #080807) 0%, var(--go-surface-low, #1c1b1b) 100%);
+      border-color: rgba(242, 202, 80, 0.22);
+      color: var(--text-primary);
     }
 
     .card-header {
@@ -654,7 +673,8 @@ interface ContactForm {
       align-items: center;
       justify-content: center;
       background: var(--luxury-gold);
-      border-radius: 12px;
+      color: var(--luxury-on-gold);
+      border-radius: 4px;
       font-size: 1.5rem;
     }
 
@@ -738,9 +758,10 @@ interface ContactForm {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--luxury-cream);
-      border-radius: 10px;
-      color: var(--text-secondary);
+      background: var(--go-surface-high, #242321);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      color: var(--luxury-gold);
       font-size: 1.125rem;
       text-decoration: none;
       transition: all 0.3s var(--transition-smooth);
@@ -748,7 +769,8 @@ interface ContactForm {
 
     .social-link:hover {
       background: var(--luxury-gold);
-      color: white;
+      color: var(--luxury-on-gold);
+      border-color: var(--luxury-gold);
       transform: translateY(-3px);
     }
 
@@ -794,6 +816,7 @@ interface ContactForm {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(1.75rem, 4vw, 2.5rem);
       font-weight: 400;
+      font-style: italic;
       color: var(--text-primary);
     }
 
@@ -806,8 +829,8 @@ interface ContactForm {
     }
 
     .faq-item {
-      background: white;
-      border-radius: 12px;
+      background: var(--go-surface-container, #1a1918);
+      border-radius: 4px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
       cursor: pointer;
@@ -815,7 +838,12 @@ interface ContactForm {
     }
 
     .faq-item:hover {
+      border-color: rgba(242, 202, 80, 0.35);
       box-shadow: var(--shadow-soft);
+    }
+
+    .faq-item.open {
+      border-color: rgba(242, 202, 80, 0.35);
     }
 
     .faq-question {
@@ -833,7 +861,7 @@ interface ContactForm {
     }
 
     .faq-question i {
-      color: var(--text-muted);
+      color: var(--luxury-gold);
       font-size: 1rem;
       transition: transform 0.3s var(--transition-smooth);
     }
@@ -871,7 +899,7 @@ interface ContactForm {
     .map-placeholder {
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #0c0c0b 0%, #131313 100%);
       background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1920&h=600&fit=crop');
       background-size: cover;
       background-position: center;
@@ -901,6 +929,7 @@ interface ContactForm {
     .map-content h3 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 2rem;
+      font-style: italic;
       margin-bottom: 0.5rem;
     }
 
@@ -914,24 +943,27 @@ interface ContactForm {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.875rem 1.75rem;
+      padding: 0.875rem 2rem;
       background: var(--luxury-gold);
-      color: white;
+      color: var(--luxury-on-gold);
       text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 600;
-      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-radius: 2px;
       transition: all 0.3s var(--transition-smooth);
     }
 
     .directions-btn:hover {
       background: var(--luxury-gold-light);
+      filter: brightness(1.08);
       transform: translateY(-2px);
     }
 
     .directions-btn i {
       font-size: 1rem;
-      color: white;
+      color: var(--luxury-on-gold);
       margin: 0;
     }
 

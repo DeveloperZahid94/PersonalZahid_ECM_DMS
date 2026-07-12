@@ -549,7 +549,8 @@ interface ReviewVm {
   styles: [`
     /* Base Styles */
     .product-detail-page {
-      background: #f6f6f8;
+      background: var(--go-bg, #0f0f0e);
+      color: var(--go-on-surface, #e5e2e1);
       min-height: calc(100vh - 200px);
       padding: 1rem;
     }
@@ -648,11 +649,11 @@ interface ReviewVm {
     }
 
     .thumbnail-button:hover {
-      border-color: #cbd5e1;
+      border-color: var(--go-outline, #99907c);
     }
 
     .thumbnail-button.active {
-      border-color: #135bec;
+      border-color: var(--go-gold, #f2ca50);
     }
 
     .thumbnail-image {
@@ -664,12 +665,13 @@ interface ReviewVm {
 
     .main-image-wrapper {
       flex: 1;
-      background: #e2e8f0;
-      border-radius: 0.75rem;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0.5rem;
       overflow: hidden;
       aspect-ratio: auto;
       position: relative;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
       width: 100%;
       max-width: 100%;
     }
@@ -733,22 +735,24 @@ interface ReviewVm {
     .zoom-button {
       width: 48px;
       height: 48px;
-      background: rgba(255, 255, 255, 0.9);
-      border: none;
+      background: rgba(15, 15, 14, 0.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--go-hairline, rgba(242,202,80,.12));
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       font-size: 1.25rem;
-      color: #0f172a;
+      color: var(--go-gold, #f2ca50);
       transition: all 0.2s;
     }
 
     .zoom-button:hover {
       transform: scale(1.1);
-      background: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .no-image {
@@ -758,7 +762,7 @@ interface ReviewVm {
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
     }
 
     .no-image i {
@@ -793,7 +797,7 @@ interface ReviewVm {
     .stars {
       display: flex;
       gap: 2px;
-      color: #fbbf24;
+      color: var(--go-gold, #f2ca50);
     }
 
     .stars.small i {
@@ -806,19 +810,20 @@ interface ReviewVm {
 
     .review-count {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-weight: 600;
       letter-spacing: 0.05em;
     }
 
     .product-title {
-      font-size: 1.75rem;
-      font-weight: 900;
-      color: #0f172a;
-      line-height: 1.2;
+      font-size: 2rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--go-on-surface, #e5e2e1);
+      line-height: 1.15;
       letter-spacing: -0.02em;
       margin-bottom: 0.75rem;
-      font-family: 'Inter', 'Manrope', sans-serif;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
       word-break: break-word;
       overflow-wrap: break-word;
     }
@@ -844,22 +849,26 @@ interface ReviewVm {
     }
 
     .current-price {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--go-gold, #f2ca50);
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     .original-price {
       font-size: 1.125rem;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
       text-decoration: line-through;
     }
 
     .save-badge {
-      background: rgba(19, 91, 236, 0.1);
-      color: #135bec;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--go-gold, #f2ca50);
+      border: 1px solid var(--go-hairline, rgba(242,202,80,.12));
       font-size: 0.75rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       padding: 0.25rem 0.5rem;
       border-radius: 0.25rem;
     }
@@ -870,19 +879,23 @@ interface ReviewVm {
       gap: 0.5rem;
       margin-bottom: 1.25rem;
       padding: 0.5rem 0.85rem;
-      background: #ecfdf5;
-      border: 1px dashed #34d399;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px dashed var(--go-outline, #99907c);
       border-radius: 0.5rem;
-      color: #047857;
+      color: var(--go-gold, #f2ca50);
       font-size: 0.875rem;
     }
+
+    .promo-badge strong { color: var(--go-primary-fixed, #ffe088); }
 
     .promo-badge i { font-size: 1rem; }
 
     .product-description {
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       line-height: 1.6;
       margin-bottom: 2rem;
+      font-style: italic;
+      font-weight: 300;
     }
 
     /* Selection Sections */
@@ -898,21 +911,22 @@ interface ReviewVm {
     }
 
     .section-label {
-      font-size: 0.875rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #0f172a;
+      letter-spacing: 0.15em;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .size-guide-link {
       background: none;
       border: none;
-      color: #135bec;
-      font-size: 0.875rem;
-      font-weight: 500;
+      color: var(--go-gold, #f2ca50);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       cursor: pointer;
-      text-transform: none;
     }
 
     .size-guide-link:hover {
@@ -940,8 +954,8 @@ interface ReviewVm {
     }
 
     .color-swatch.active {
-      border-color: #135bec;
-      box-shadow: 0 0 0 2px #f6f6f8, 0 0 0 4px #135bec;
+      border-color: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 2px var(--go-bg, #0f0f0e), 0 0 0 4px var(--go-gold, #f2ca50);
     }
 
     /* Size Options */
@@ -953,12 +967,12 @@ interface ReviewVm {
 
     .size-button {
       height: 44px;
-      border-radius: 0.5rem;
-      border: 1px solid #e2e8f0;
-      background: white;
+      border-radius: 0.25rem;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      background: var(--go-surface-container, #1a1918);
       font-size: 0.875rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
       cursor: pointer;
       transition: all 0.2s;
       position: relative;
@@ -966,18 +980,20 @@ interface ReviewVm {
     }
 
     .size-button:hover:not(.disabled) {
-      border-color: #135bec;
+      border-color: var(--go-gold, #f2ca50);
+      color: var(--go-gold, #f2ca50);
     }
 
     .size-button.active {
-      border: 2px solid #135bec;
-      background: rgba(19, 91, 236, 0.05);
+      border: 1px solid var(--go-gold, #f2ca50);
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--go-gold, #f2ca50);
       font-weight: 700;
     }
 
     .size-button.disabled {
-      background: #f1f5f9;
-      color: #cbd5e1;
+      background: var(--go-surface-dim, #0c0c0b);
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
       cursor: not-allowed;
       opacity: 0.5;
     }
@@ -988,7 +1004,7 @@ interface ReviewVm {
       left: 0;
       right: 0;
       height: 1px;
-      background: #cbd5e1;
+      background: var(--go-outline, #99907c);
       transform: rotate(-45deg);
     }
 
@@ -1006,7 +1022,7 @@ interface ReviewVm {
       gap: 0.5rem;
       font-size: 0.875rem;
       font-weight: 500;
-      color: #059669;
+      color: var(--go-success, #7fce8c);
     }
 
     .stock-status i {
@@ -1023,21 +1039,22 @@ interface ReviewVm {
     .qty-btn {
       width: 40px;
       height: 40px;
-      border: 1px solid #e2e8f0;
-      background: white;
-      border-radius: 0.5rem;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      background: var(--go-surface-container, #1a1918);
+      border-radius: 0.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: all 0.2s;
       font-size: 1.125rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .qty-btn:hover:not(:disabled) {
-      background: #f8fafc;
-      border-color: #cbd5e1;
+      background: var(--go-surface-high, #242321);
+      border-color: var(--go-gold, #f2ca50);
+      color: var(--go-gold, #f2ca50);
     }
 
     .qty-btn:disabled {
@@ -1048,18 +1065,19 @@ interface ReviewVm {
     .qty-input {
       width: 60px;
       height: 40px;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.5rem;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      background: var(--go-surface-container, #1a1918);
+      border-radius: 0.25rem;
       text-align: center;
       font-size: 1rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .qty-input:focus {
       outline: none;
-      border-color: #135bec;
-      box-shadow: 0 0 0 3px rgba(19, 91, 236, 0.1);
+      border-color: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 3px var(--go-gold-soft, rgba(242,202,80,.1));
     }
 
     /* Action Buttons */
@@ -1072,29 +1090,31 @@ interface ReviewVm {
     .add-to-cart-btn {
       flex: 1;
       height: 56px;
-      background: #135bec;
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
-      border-radius: 0.75rem;
-      font-size: 1rem;
+      border-radius: 0.25rem;
+      font-size: 0.8125rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 8px 24px rgba(19, 91, 236, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .add-to-cart-btn:hover:not(:disabled) {
-      background: #0e4fcc;
+      filter: brightness(1.1);
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(19, 91, 236, 0.35);
+      box-shadow: 0 12px 32px rgba(242, 202, 80, 0.2);
     }
 
     .add-to-cart-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
@@ -1102,29 +1122,32 @@ interface ReviewVm {
     .notify-me-btn {
       flex: 1;
       height: 56px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: white;
-      border: none;
-      border-radius: 0.75rem;
-      font-size: 1rem;
+      background: transparent;
+      color: var(--go-gold, #f2ca50);
+      border: 1px solid var(--go-gold, #f2ca50);
+      border-radius: 0.25rem;
+      font-size: 0.8125rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
     }
 
     .notify-me-btn:hover:not(:disabled) {
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.4);
     }
 
     .notify-me-btn:disabled {
-      background: linear-gradient(135deg, #34d399 0%, #059669 100%);
-      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.25);
+      background: var(--go-surface-container, #1a1918);
+      border-color: var(--go-outline-variant, #4d4635);
+      color: var(--go-success, #7fce8c);
       opacity: 1;
       cursor: default;
     }
@@ -1137,7 +1160,7 @@ interface ReviewVm {
     .notify-modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(8, 8, 7, 0.75);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -1154,12 +1177,13 @@ interface ReviewVm {
 
     .notify-modal {
       position: relative;
-      background: white;
-      border-radius: 1rem;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0.5rem;
       padding: 2rem 1.75rem 1.75rem;
       max-width: 420px;
       width: 100%;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
       text-align: center;
       animation: notify-slide-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -1175,10 +1199,10 @@ interface ReviewVm {
       right: 0.75rem;
       width: 36px;
       height: 36px;
-      background: #f1f5f9;
+      background: var(--go-surface-high, #242321);
       border: none;
       border-radius: 50%;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1187,16 +1211,17 @@ interface ReviewVm {
     }
 
     .notify-close:hover {
-      background: #e2e8f0;
-      color: #0f172a;
+      background: var(--go-surface-highest, #353534);
+      color: var(--go-gold, #f2ca50);
     }
 
     .notify-icon {
       width: 64px;
       height: 64px;
       margin: 0 auto 1rem;
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      color: #d97706;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      border: 1px solid var(--go-hairline, rgba(242,202,80,.12));
+      color: var(--go-gold, #f2ca50);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1206,45 +1231,52 @@ interface ReviewVm {
 
     .notify-modal h3 {
       margin: 0 0 0.5rem;
-      font-size: 1.25rem;
+      font-size: 1.375rem;
       font-weight: 700;
-      color: #0f172a;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .notify-subtitle {
       margin: 0 0 1.5rem;
       font-size: 0.9375rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       line-height: 1.5;
     }
+
+    .notify-subtitle strong { color: var(--go-gold, #f2ca50); }
 
     .notify-input {
       width: 100%;
       height: 48px;
       padding: 0 1rem;
-      border: 2px solid #e2e8f0;
-      border-radius: 0.625rem;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0.25rem;
       font-size: 0.9375rem;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
       margin-bottom: 0.875rem;
       outline: none;
     }
 
     .notify-input:focus {
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+      border-color: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 4px var(--go-gold-soft, rgba(242,202,80,.1));
     }
 
     .notify-submit {
       width: 100%;
       height: 48px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
-      border-radius: 0.625rem;
-      font-size: 0.9375rem;
+      border-radius: 0.25rem;
+      font-size: 0.8125rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1255,7 +1287,7 @@ interface ReviewVm {
 
     .notify-submit:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+      filter: brightness(1.1);
     }
 
     .notify-submit:disabled {
@@ -1266,10 +1298,10 @@ interface ReviewVm {
     .wishlist-btn {
       width: 56px;
       height: 56px;
-      background: #f1f5f9;
-      color: #0f172a;
-      border: none;
-      border-radius: 0.75rem;
+      background: var(--go-surface-container, #1a1918);
+      color: var(--go-on-surface, #e5e2e1);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1279,22 +1311,22 @@ interface ReviewVm {
     }
 
     .wishlist-btn:hover {
-      background: #fee2e2;
-      color: #ef4444;
+      border-color: var(--go-gold, #f2ca50);
+      color: var(--go-gold, #f2ca50);
     }
 
     .wishlist-btn .bi-heart-fill {
-      color: #ef4444;
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Expandable Sections */
     .expandable-sections {
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--go-outline-variant, #4d4635);
       padding-top: 1.5rem;
     }
 
     .expandable-section {
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--go-hairline, rgba(242,202,80,.12));
       padding-bottom: 1rem;
       margin-bottom: 1rem;
     }
@@ -1308,28 +1340,37 @@ interface ReviewVm {
       border: none;
       padding: 0;
       cursor: pointer;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
+    }
+
+    .section-toggle:hover .toggle-title,
+    .section-toggle:hover i {
+      color: var(--go-gold, #f2ca50);
     }
 
     .toggle-title {
       font-size: 1rem;
       font-weight: 700;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      transition: color 0.2s;
     }
 
     .section-toggle i {
       font-size: 1.25rem;
+      color: var(--go-gold, #f2ca50);
+      transition: color 0.2s;
     }
 
     .section-content {
       margin-top: 1rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.875rem;
       line-height: 1.6;
     }
 
     .content-subtitle {
       font-weight: 600;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
       margin-top: 1rem;
       margin-bottom: 0.5rem;
     }
@@ -1350,7 +1391,7 @@ interface ReviewVm {
       content: "•";
       position: absolute;
       left: 0;
-      color: #135bec;
+      color: var(--go-gold, #f2ca50);
       font-weight: 700;
     }
 
@@ -1368,16 +1409,19 @@ interface ReviewVm {
     }
 
     .section-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #0f172a;
-      letter-spacing: 0.025em;
+      font-size: 1.875rem;
+      font-weight: 700;
+      font-style: italic;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      color: var(--go-on-surface, #e5e2e1);
+      letter-spacing: 0.01em;
       margin-bottom: 0.5rem;
     }
 
     .section-subtitle {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.875rem;
+      font-style: italic;
     }
 
     .carousel-controls {
@@ -1389,8 +1433,9 @@ interface ReviewVm {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid #e2e8f0;
-      background: white;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      background: var(--go-surface-container, #1a1918);
+      color: var(--go-on-surface, #e5e2e1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1399,7 +1444,9 @@ interface ReviewVm {
     }
 
     .carousel-btn:hover {
-      background: #f1f5f9;
+      background: var(--go-surface-high, #242321);
+      border-color: var(--go-gold, #f2ca50);
+      color: var(--go-gold, #f2ca50);
     }
 
     .related-products-grid {
@@ -1421,17 +1468,19 @@ interface ReviewVm {
     .related-image-wrapper {
       position: relative;
       aspect-ratio: 3/4;
-      border-radius: 0.75rem;
+      border-radius: 0.5rem;
       overflow: hidden;
-      background: #e2e8f0;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
       margin-bottom: 1rem;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s;
     }
 
     .related-image-wrapper:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border-color: var(--go-hairline, rgba(242,202,80,.12));
     }
 
     .related-image {
@@ -1452,17 +1501,17 @@ interface ReviewVm {
       right: 1rem;
       width: 40px;
       height: 40px;
-      background: white;
-      color: #0f172a;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
-      border-radius: 0.5rem;
+      border-radius: 0.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
       transform: translateY(0.5rem);
       transition: all 0.3s;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
       cursor: pointer;
     }
 
@@ -1477,26 +1526,28 @@ interface ReviewVm {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
       font-size: 2rem;
     }
 
     .related-name {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 1.125rem;
+      font-weight: 600;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      color: var(--go-on-surface, #e5e2e1);
       margin-bottom: 0.25rem;
       cursor: pointer;
       transition: color 0.2s;
     }
 
     .related-name:hover {
-      color: #135bec;
+      color: var(--go-gold, #f2ca50);
     }
 
     .related-price {
-      color: #64748b;
-      font-size: 0.875rem;
+      color: var(--go-gold, #f2ca50);
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1rem;
       margin: 0;
     }
 
@@ -1505,7 +1556,7 @@ interface ReviewVm {
       max-width: 1280px;
       margin: 6rem auto 0;
       padding-top: 6rem;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .reviews-grid {
@@ -1527,10 +1578,12 @@ interface ReviewVm {
     }
 
     .summary-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #0f172a;
-      letter-spacing: 0.025em;
+      font-size: 1.875rem;
+      font-weight: 700;
+      font-style: italic;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      color: var(--go-on-surface, #e5e2e1);
+      letter-spacing: 0.01em;
     }
 
     .rating-display {
@@ -1541,13 +1594,14 @@ interface ReviewVm {
 
     .rating-number {
       font-size: 3rem;
-      font-weight: 900;
-      color: #0f172a;
+      font-weight: 700;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      color: var(--go-gold, #f2ca50);
       line-height: 1;
     }
 
     .review-count-text {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.875rem;
       font-weight: 500;
       margin-top: 0.25rem;
@@ -1567,28 +1621,28 @@ interface ReviewVm {
 
     .rating-num {
       font-size: 0.875rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       width: 8px;
     }
 
     .bar-bg {
       flex: 1;
       height: 8px;
-      background: #e2e8f0;
+      background: var(--go-surface-high, #242321);
       border-radius: 9999px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      background: #135bec;
+      background: var(--go-gold, #f2ca50);
       border-radius: 9999px;
       transition: width 0.3s;
     }
 
     .rating-percent {
       font-size: 0.875rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       width: 32px;
       text-align: right;
     }
@@ -1596,28 +1650,32 @@ interface ReviewVm {
     .write-review-btn {
       width: 100%;
       height: 48px;
-      border: 2px solid #e2e8f0;
-      background: white;
-      border-radius: 0.75rem;
+      border: 1px solid var(--go-gold, #f2ca50);
+      background: transparent;
+      border-radius: 0.25rem;
       font-weight: 700;
-      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8125rem;
+      color: var(--go-gold, #f2ca50);
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .write-review-btn:hover {
-      background: #f8fafc;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .review-login-hint {
       margin: 0.75rem 0 0;
       font-size: 0.8125rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-align: center;
     }
 
     .review-login-hint a {
-      color: #135bec;
+      color: var(--go-gold, #f2ca50);
       font-weight: 600;
       text-decoration: none;
     }
@@ -1628,16 +1686,17 @@ interface ReviewVm {
       align-items: center;
       gap: 0.5rem;
       padding: 2.5rem 1rem;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 0.75rem;
-      color: #64748b;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px dashed var(--go-outline-variant, #4d4635);
+      border-radius: 0.5rem;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-align: center;
     }
 
     .no-reviews i {
       font-size: 1.75rem;
-      color: #94a3b8;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.7;
     }
 
     .no-reviews p {
@@ -1647,16 +1706,19 @@ interface ReviewVm {
 
     /* Review submission form */
     .review-form {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0.5rem;
       padding: 1.25rem;
     }
 
     .review-form-title {
       margin: 0 0 0.75rem;
       font-weight: 700;
-      color: #0f172a;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.125rem;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .rating-picker {
@@ -1672,23 +1734,29 @@ interface ReviewVm {
       cursor: pointer;
       font-size: 1.5rem;
       line-height: 1;
-      color: #f59e0b;
+      color: var(--go-gold, #f2ca50);
     }
 
     .review-textarea {
       width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.5rem;
+      background: var(--go-surface-low, #1c1b1b);
+      color: var(--go-on-surface, #e5e2e1);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0.25rem;
       padding: 0.75rem;
       font-size: 0.9375rem;
       resize: vertical;
       font-family: inherit;
     }
 
+    .review-textarea::placeholder {
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
+    }
+
     .review-textarea:focus {
       outline: none;
-      border-color: #135bec;
-      box-shadow: 0 0 0 3px rgba(19, 91, 236, 0.1);
+      border-color: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 3px var(--go-gold-soft, rgba(242,202,80,.1));
     }
 
     .review-form-actions {
@@ -1701,10 +1769,13 @@ interface ReviewVm {
       height: 44px;
       padding: 0 1.5rem;
       border: none;
-      border-radius: 0.5rem;
-      background: #135bec;
-      color: white;
+      border-radius: 0.25rem;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.8125rem;
       cursor: pointer;
       transition: opacity 0.2s;
     }
@@ -1742,8 +1813,9 @@ interface ReviewVm {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: rgba(19, 91, 236, 0.2);
-      color: #135bec;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      border: 1px solid var(--go-hairline, rgba(242,202,80,.12));
+      color: var(--go-gold, #f2ca50);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1754,13 +1826,13 @@ interface ReviewVm {
     .reviewer-name {
       font-size: 0.875rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0;
     }
 
     .verified-badge {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--go-gold, #f2ca50);
       font-weight: 600;
       letter-spacing: 0.05em;
       margin: 0;
@@ -1768,11 +1840,11 @@ interface ReviewVm {
 
     .review-date {
       font-size: 0.75rem;
-      color: #cbd5e1;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
     }
 
     .review-text {
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       line-height: 1.6;
       margin: 0;
     }
@@ -1785,19 +1857,19 @@ interface ReviewVm {
       border: none;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #cbd5e1;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
       cursor: pointer;
       transition: color 0.2s;
     }
 
     .helpful-btn:hover {
-      color: #135bec;
+      color: var(--go-gold, #f2ca50);
     }
 
     .view-all-btn {
       background: none;
       border: none;
-      color: #135bec;
+      color: var(--go-gold, #f2ca50);
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1826,8 +1898,8 @@ interface ReviewVm {
     .spinner {
       width: 48px;
       height: 48px;
-      border: 4px solid #e2e8f0;
-      border-top-color: #135bec;
+      border: 4px solid var(--go-surface-high, #242321);
+      border-top-color: var(--go-gold, #f2ca50);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -1835,8 +1907,8 @@ interface ReviewVm {
     .spinner-sm {
       width: 16px;
       height: 16px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: white;
+      border: 2px solid rgba(60,47,0,0.3);
+      border-top-color: var(--go-on-gold, #3c2f00);
       border-radius: 50%;
       animation: spin 0.6s linear infinite;
     }
@@ -1847,18 +1919,21 @@ interface ReviewVm {
 
     .error-state i {
       font-size: 4rem;
-      color: #cbd5e1;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.7;
       margin-bottom: 1rem;
     }
 
     .error-state h3 {
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
       font-weight: 700;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
       margin-bottom: 0.5rem;
     }
 
     .error-state p {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin-bottom: 1.5rem;
     }
 
@@ -1866,18 +1941,21 @@ interface ReviewVm {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: #135bec;
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
       padding: 0.75rem 1.5rem;
-      border-radius: 0.5rem;
-      font-weight: 600;
+      border-radius: 0.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.8125rem;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .back-btn:hover {
-      background: #0d47a1;
+      filter: brightness(1.1);
     }
 
     /* Zoom Modal */
@@ -1902,7 +1980,7 @@ interface ReviewVm {
       right: 2rem;
       width: 48px;
       height: 48px;
-      background: white;
+      background: var(--go-gold, #f2ca50);
       border: none;
       border-radius: 50%;
       display: flex;
@@ -1910,7 +1988,7 @@ interface ReviewVm {
       justify-content: center;
       cursor: pointer;
       font-size: 1.5rem;
-      color: #0f172a;
+      color: var(--go-on-gold, #3c2f00);
       transition: all 0.2s;
       z-index: 2001;
     }
@@ -1949,7 +2027,7 @@ interface ReviewVm {
     .size-guide-modal {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(8, 8, 7, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1958,13 +2036,14 @@ interface ReviewVm {
       animation: fadeIn 0.2s ease;
     }
     .size-guide-card {
-      background: white;
-      border-radius: 14px;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 8px;
       max-width: 720px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
       animation: fadeIn 0.2s ease;
     }
     .size-guide-header {
@@ -1972,39 +2051,41 @@ interface ReviewVm {
       justify-content: space-between;
       align-items: flex-start;
       padding: 1.25rem 1.5rem 0.875rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
       gap: 1rem;
     }
     .size-guide-header h2 {
       margin: 0 0 0.25rem;
-      font-size: 1.25rem;
-      color: #0f172a;
+      font-size: 1.375rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      color: var(--go-on-surface, #e5e2e1);
     }
     .size-guide-sub {
       margin: 0;
       font-size: 0.8125rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
     .close-size-guide {
       width: 36px; height: 36px;
       border: none; background: transparent;
-      color: #94a3b8;
-      border-radius: 8px;
+      color: var(--go-on-surface-variant, #d0c5af);
+      border-radius: 4px;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: all 0.15s ease;
     }
-    .close-size-guide:hover { background: #f1f5f9; color: #0f172a; }
+    .close-size-guide:hover { background: var(--go-surface-high, #242321); color: var(--go-gold, #f2ca50); }
     .close-size-guide i { font-size: 1rem; }
 
     .size-guide-description {
       margin: 1rem 1.5rem 0;
       padding: 0.75rem 1rem;
-      background: #f8fafc;
-      border-left: 3px solid #cbd5e1;
-      border-radius: 0 6px 6px 0;
+      background: var(--go-surface-low, #1c1b1b);
+      border-left: 3px solid var(--go-gold, #f2ca50);
+      border-radius: 0 4px 4px 0;
       font-size: 0.875rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       line-height: 1.55;
       white-space: pre-wrap;
     }
@@ -2012,9 +2093,9 @@ interface ReviewVm {
     .size-guide-empty {
       margin: 1.5rem;
       padding: 1.25rem;
-      background: #f8fafc;
-      border-radius: 10px;
-      color: #94a3b8;
+      background: var(--go-surface-low, #1c1b1b);
+      border-radius: 6px;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
       text-align: center;
       font-size: 0.9375rem;
     }
@@ -2022,8 +2103,8 @@ interface ReviewVm {
     .size-table-wrap {
       margin: 1rem 1.5rem 0;
       overflow-x: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 6px;
     }
     .size-table {
       width: 100%;
@@ -2032,42 +2113,43 @@ interface ReviewVm {
       font-size: 0.9375rem;
     }
     .size-table thead th {
-      background: #f8fafc;
-      color: #0f172a;
+      background: var(--go-surface-high, #242321);
+      color: var(--go-on-surface-variant, #d0c5af);
       font-weight: 600;
       padding: 0.75rem 0.875rem;
       text-align: left;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
       font-size: 0.8125rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
     }
     .size-table tbody td {
       padding: 0.75rem 0.875rem;
-      border-bottom: 1px solid #f1f5f9;
-      color: #475569;
+      border-bottom: 1px solid var(--go-hairline, rgba(242,202,80,.12));
+      color: var(--go-on-surface-variant, #d0c5af);
       font-variant-numeric: tabular-nums;
     }
     .size-table tbody tr:last-child td { border-bottom: none; }
-    .size-table tbody tr:hover td { background: #f8fafc; }
+    .size-table tbody tr:hover td { background: var(--go-surface-low, #1c1b1b); }
     .size-table .size-label {
       font-weight: 700;
-      color: #0f172a;
+      color: var(--go-gold, #f2ca50);
     }
 
     .size-guide-note {
       margin: 0.875rem 1.5rem 1.5rem;
       padding: 0.75rem 1rem;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 8px;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      border: 1px solid var(--go-hairline, rgba(242,202,80,.12));
+      border-radius: 4px;
       font-size: 0.8125rem;
-      color: #92400e;
+      color: var(--go-on-surface-variant, #d0c5af);
       display: flex;
       align-items: flex-start;
       gap: 0.5rem;
       line-height: 1.5;
     }
+    .size-guide-note i { color: var(--go-gold, #f2ca50); }
     .size-guide-note i { flex-shrink: 0; margin-top: 0.0625rem; }
 
     @media (max-width: 480px) {

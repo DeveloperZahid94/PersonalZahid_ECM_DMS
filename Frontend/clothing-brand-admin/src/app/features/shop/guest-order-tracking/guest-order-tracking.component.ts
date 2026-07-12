@@ -353,59 +353,65 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
   `,
   styles: [`
     /* ---- Guest return modal ---- */
-    .gr-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1300; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .gr-modal { background: #fff; border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 1.5rem; }
-    .gr-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-    .gr-head h3 { margin: 0; font-size: 1.25rem; font-weight: 700; color: #111827; }
-    .gr-close { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #6b7280; }
-    .gr-field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
-    .gr-field label { font-size: 0.8125rem; font-weight: 600; color: #374151; }
-    .gr-field input, .gr-field textarea { border: 1px solid #d1d5db; border-radius: 8px; padding: 0.6rem; font-family: inherit; }
+    .gr-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); z-index: 1300; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .gr-modal { background: var(--go-surface-container, #1a1918); color: var(--go-on-surface, #e5e2e1); border: 1px solid var(--go-outline-variant, #4d4635); border-radius: 4px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 1.75rem; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+    .gr-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--go-outline-variant, #4d4635); }
+    .gr-head h3 { margin: 0; font-family: var(--go-font-display, 'Playfair Display', Georgia, serif); font-style: italic; font-size: 1.5rem; font-weight: 600; color: var(--go-on-surface, #e5e2e1); }
+    .gr-close { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--go-on-surface-variant, #d0c5af); transition: color 0.3s ease; }
+    .gr-close:hover { color: var(--go-gold, #f2ca50); }
+    .gr-field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .gr-field label { font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--go-gold, #f2ca50); }
+    .gr-field input, .gr-field textarea { border: none; border-bottom: 1px solid var(--go-outline-variant, #4d4635); border-radius: 0; padding: 0.6rem 0; background: transparent; color: var(--go-on-surface, #e5e2e1); font-family: inherit; transition: border-color 0.3s ease; }
+    .gr-field input:focus, .gr-field textarea:focus { outline: none; border-bottom-color: var(--go-gold, #f2ca50); }
+    .gr-field input::placeholder, .gr-field textarea::placeholder { color: var(--go-on-surface-faint, rgba(208,197,175,.4)); }
+    .gr-field input:disabled, .gr-field textarea:disabled { opacity: 0.5; }
     .gr-otp { letter-spacing: 6px; font-size: 1.25rem; text-align: center; }
-    .gr-hint { color: #6b7280; font-size: 0.875rem; margin-bottom: 0.75rem; }
-    .gr-error { color: #b91c1c; font-size: 0.9rem; margin: 0.5rem 0; }
+    .gr-hint { color: var(--go-on-surface-variant, #d0c5af); font-size: 0.875rem; margin-bottom: 0.75rem; font-style: italic; }
+    .gr-error { color: var(--go-error, #ffb4ab); font-size: 0.9rem; margin: 0.5rem 0; }
     .gr-items { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
-    .gr-item { display: flex; align-items: center; gap: 0.75rem; border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.6rem 0.75rem; }
-    .gr-item.selected { border-color: #3b82f6; background: #f0f7ff; }
+    .gr-item { display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--go-outline-variant, #4d4635); border-radius: 2px; padding: 0.6rem 0.75rem; background: var(--go-surface-low, #1c1b1b); transition: all 0.3s ease; }
+    .gr-item.selected { border-color: var(--go-gold, #f2ca50); background: var(--go-gold-soft, rgba(242,202,80,.1)); }
     .gr-info { display: flex; flex-direction: column; flex: 1; }
-    .gr-name { font-weight: 600; color: #111827; }
-    .gr-sub { font-size: 0.8rem; color: #6b7280; }
-    .gr-qty { padding: 0.25rem 0.5rem; border: 1px solid #d1d5db; border-radius: 6px; }
-    .gr-btn { width: 100%; border: none; border-radius: 8px; padding: 0.7rem; font-weight: 600; cursor: pointer; }
-    .gr-btn.primary { background: #2563eb; color: #fff; }
-    .gr-btn.primary:disabled { opacity: 0.5; cursor: not-allowed; }
-    .gr-link { background: none; border: none; color: #2563eb; cursor: pointer; font-size: 0.8125rem; align-self: flex-start; padding: 0; margin-top: 0.35rem; }
+    .gr-name { font-weight: 600; color: var(--go-on-surface, #e5e2e1); }
+    .gr-sub { font-size: 0.8rem; color: var(--go-on-surface-variant, #d0c5af); }
+    .gr-qty { padding: 0.25rem 0.5rem; border: 1px solid var(--go-outline-variant, #4d4635); border-radius: 2px; background: var(--go-surface-container, #1a1918); color: var(--go-on-surface, #e5e2e1); }
+    .gr-btn { width: 100%; border: none; border-radius: 2px; padding: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75rem; cursor: pointer; transition: all 0.3s ease; }
+    .gr-btn.primary { background: var(--go-gold, #f2ca50); color: var(--go-on-gold, #3c2f00); }
+    .gr-btn.primary:hover:not(:disabled) { filter: brightness(1.1); }
+    .gr-btn.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .gr-link { background: none; border: none; color: var(--go-gold, #f2ca50); cursor: pointer; font-size: 0.8125rem; align-self: flex-start; padding: 0; margin-top: 0.35rem; }
 
     /* ==========================================
        TRACK ORDER PAGE - MODERN DESIGN
        ========================================== */
     :host {
-      --luxury-gold: #c9a96e;
-      --luxury-gold-light: #d4bc8e;
-      --luxury-dark: #0a0a0a;
-      --luxury-charcoal: #1a1a1a;
-      --luxury-cream: #faf8f5;
-      --luxury-warm-white: #fefdfb;
-      --text-primary: #111111;
-      --text-secondary: #5a5a5a;
-      --text-muted: #8a8a8a;
-      --border-subtle: rgba(0, 0, 0, 0.06);
-      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
-      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.1);
-      --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.15);
+      --luxury-gold: var(--go-gold, #f2ca50);
+      --luxury-gold-light: var(--go-gold-dim, #e9c349);
+      --luxury-dark: var(--go-surface-dim, #0c0c0b);
+      --luxury-charcoal: var(--go-surface-container, #1a1918);
+      --luxury-cream: var(--go-surface-container, #1a1918);
+      --luxury-warm-white: var(--go-bg, #0f0f0e);
+      --text-primary: var(--go-on-surface, #e5e2e1);
+      --text-secondary: var(--go-on-surface-variant, #d0c5af);
+      --text-muted: var(--go-on-surface-faint, rgba(208,197,175,.6));
+      --border-subtle: var(--go-hairline, rgba(242,202,80,.12));
+      --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.4);
+      --shadow-medium: 0 16px 50px rgba(0, 0, 0, 0.5);
+      --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.55);
       --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
       --status-pending: #f59e0b;
       --status-confirmed: #3b82f6;
       --status-processing: #8b5cf6;
       --status-shipped: #ec4899;
-      --status-delivered: #10b981;
-      --status-cancelled: #ef4444;
+      --status-delivered: var(--go-success, #7fce8c);
+      --status-cancelled: var(--go-error, #ffb4ab);
     }
 
     .tracking-page {
       min-height: 100vh;
       background: var(--luxury-warm-white);
+      color: var(--text-primary);
     }
 
     .container {
@@ -456,30 +462,32 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       justify-content: center;
       background: linear-gradient(135deg, var(--luxury-gold) 0%, var(--luxury-gold-light) 100%);
       border-radius: 50%;
-      box-shadow: 0 10px 40px rgba(201, 169, 110, 0.4);
+      box-shadow: 0 10px 40px rgba(242, 202, 80, 0.35);
     }
 
     .hero-icon i {
       font-size: 2.5rem;
-      color: white;
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .hero-title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
       font-size: clamp(2rem, 6vw, 3rem);
       font-weight: 400;
-      color: white;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.75rem;
       letter-spacing: -0.02em;
     }
 
     .hero-subtitle {
-      color: rgba(255, 255, 255, 0.7);
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 1.0625rem;
       margin: 0;
       max-width: 400px;
       margin: 0 auto;
       line-height: 1.6;
+      font-style: italic;
     }
 
     /* ==========================================
@@ -496,12 +504,23 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
        SEARCH CARD
        ========================================== */
     .search-card {
-      background: white;
-      border-radius: 20px;
+      position: relative;
+      background: var(--go-surface-container, #1a1918);
+      border-radius: 4px;
       padding: 2.5rem;
       box-shadow: var(--shadow-luxury);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid rgba(242, 202, 80, 0.2);
       animation: slideUp 0.5s var(--transition-smooth);
+    }
+
+    /* Heritage double-frame */
+    .search-card::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(242, 202, 80, 0.08);
+      border-radius: 2px;
+      pointer-events: none;
     }
 
     @keyframes slideUp {
@@ -537,12 +556,14 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
 
     .header-icon i {
       font-size: 1.5rem;
-      color: white;
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .header-text h2 {
-      font-size: 1.375rem;
-      font-weight: 700;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.625rem;
+      font-weight: 600;
       color: var(--text-primary);
       margin: 0 0 0.25rem;
     }
@@ -570,9 +591,11 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.875rem;
+      font-size: 0.6875rem;
       font-weight: 600;
-      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--luxury-gold);
     }
 
     .form-group label i {
@@ -582,24 +605,25 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
 
     .input-wrapper {
       position: relative;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
+      border: none;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 0;
       transition: all 0.3s var(--transition-smooth);
-      background: white;
+      background: transparent;
     }
 
     .input-wrapper.focused {
-      border-color: var(--luxury-gold);
-      box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1);
+      border-bottom-color: var(--luxury-gold);
+      box-shadow: 0 1px 0 0 var(--luxury-gold);
     }
 
     .input-wrapper.error {
-      border-color: var(--status-cancelled);
+      border-bottom-color: var(--status-cancelled);
     }
 
     .input-wrapper input {
       width: 100%;
-      padding: 1rem 1.25rem;
+      padding: 0.875rem 0.25rem;
       border: none;
       background: transparent;
       font-size: 1rem;
@@ -608,7 +632,8 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
     }
 
     .input-wrapper input::placeholder {
-      color: #a0aec0;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.4));
+      font-style: italic;
     }
 
     .error-text {
@@ -631,7 +656,7 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+      background: linear-gradient(90deg, transparent, var(--go-outline-variant, #4d4635), transparent);
     }
 
     .divider span {
@@ -647,9 +672,9 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       align-items: center;
       gap: 0.75rem;
       padding: 1rem 1.25rem;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 12px;
+      background: rgba(255, 180, 171, 0.1);
+      border: 1px solid rgba(255, 180, 171, 0.35);
+      border-radius: 2px;
       color: var(--status-cancelled);
       font-size: 0.9375rem;
     }
@@ -665,33 +690,35 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       justify-content: center;
       gap: 0.75rem;
       padding: 1.125rem 2rem;
-      background: linear-gradient(135deg, var(--luxury-dark) 0%, var(--luxury-charcoal) 100%);
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
-      border-radius: 12px;
-      font-size: 1rem;
+      border-radius: 2px;
+      font-size: 0.8125rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
       cursor: pointer;
       transition: all 0.3s var(--transition-smooth);
       margin-top: 0.5rem;
     }
 
     .submit-btn:hover:not(:disabled) {
-      background: linear-gradient(135deg, var(--luxury-gold) 0%, var(--luxury-gold-light) 100%);
+      filter: brightness(1.1);
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(201, 169, 110, 0.3);
+      box-shadow: 0 10px 30px rgba(242, 202, 80, 0.25);
     }
 
     .submit-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.5;
       cursor: not-allowed;
     }
 
     .spinner {
       width: 20px;
       height: 20px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-top-color: white;
+      border: 2px solid rgba(60, 47, 0, 0.3);
+      border-top-color: var(--go-on-gold, #3c2f00);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -745,38 +772,42 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       align-items: center;
       gap: 0.5rem;
       padding: 0.75rem 1.25rem;
-      background: white;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+      background: transparent;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       color: var(--text-secondary);
-      font-size: 0.9375rem;
+      font-size: 0.75rem;
       font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       cursor: pointer;
       margin-bottom: 1.5rem;
       transition: all 0.3s var(--transition-smooth);
     }
 
     .back-btn:hover {
-      background: var(--luxury-cream);
-      color: var(--text-primary);
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--luxury-gold);
       border-color: var(--luxury-gold);
     }
 
     .result-card {
-      background: white;
-      border-radius: 16px;
+      background: var(--go-surface-container, #1a1918);
+      border-radius: 4px;
       padding: 1.75rem;
       margin-bottom: 1.25rem;
       box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .card-title {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      font-size: 1.0625rem;
-      font-weight: 700;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.375rem;
+      font-weight: 600;
       color: var(--text-primary);
       margin: 0 0 1.5rem;
     }
@@ -788,8 +819,19 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
 
     /* Order Header Card */
     .order-header-card {
-      background: linear-gradient(135deg, var(--luxury-dark) 0%, var(--luxury-charcoal) 100%);
-      color: white;
+      position: relative;
+      background: var(--go-surface-lowest, #080807);
+      border-color: rgba(242, 202, 80, 0.2);
+      color: var(--go-on-surface, #e5e2e1);
+    }
+
+    .order-header-card::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(242, 202, 80, 0.08);
+      border-radius: 2px;
+      pointer-events: none;
     }
 
     .order-header {
@@ -801,17 +843,20 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
     }
 
     .order-label {
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.2em;
+      color: var(--go-gold, #f2ca50);
     }
 
     .order-number {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 0.25rem 0 0.75rem;
-      letter-spacing: 0.02em;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0.35rem 0 0.75rem;
+      letter-spacing: 0.01em;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .order-date {
@@ -819,7 +864,7 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       align-items: center;
       gap: 0.5rem;
       font-size: 0.9375rem;
-      color: rgba(255, 255, 255, 0.7);
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0;
     }
 
@@ -881,35 +926,38 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #e2e8f0;
+      background: var(--go-surface-high, #242321);
+      border: 1px solid var(--go-outline-variant, #4d4635);
       border-radius: 50%;
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
       transition: all 0.3s var(--transition-smooth);
     }
 
     .timeline-step.active .step-dot {
       background: var(--luxury-gold);
-      color: white;
+      border-color: var(--luxury-gold);
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .timeline-step.current .step-dot {
       background: var(--luxury-gold);
-      color: white;
-      box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.2);
+      border-color: var(--luxury-gold);
+      color: var(--go-on-gold, #3c2f00);
+      box-shadow: 0 0 0 4px rgba(242, 202, 80, 0.2);
       animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.2); }
-      50% { box-shadow: 0 0 0 8px rgba(201, 169, 110, 0.1); }
+      0%, 100% { box-shadow: 0 0 0 4px rgba(242, 202, 80, 0.2); }
+      50% { box-shadow: 0 0 0 8px rgba(242, 202, 80, 0.08); }
     }
 
     .step-line {
       width: 2px;
       height: 40px;
-      background: #e2e8f0;
+      background: var(--go-outline-variant, #4d4635);
       margin: 0.5rem 0;
       transition: background 0.3s var(--transition-smooth);
     }
@@ -936,8 +984,9 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--luxury-cream);
-      border-radius: 12px;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       flex-shrink: 0;
     }
 
@@ -947,7 +996,8 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
     }
 
     .timeline-step.active .step-icon {
-      background: rgba(201, 169, 110, 0.1);
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      border-color: rgba(242, 202, 80, 0.3);
     }
 
     .timeline-step.active .step-icon i {
@@ -980,17 +1030,19 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       align-items: center;
       gap: 1rem;
       padding: 1rem;
-      background: var(--luxury-cream);
-      border-radius: 12px;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
     }
 
     .item-image {
       width: 70px;
       height: 70px;
-      border-radius: 10px;
+      border-radius: 2px;
       overflow: hidden;
       flex-shrink: 0;
-      background: white;
+      background: var(--go-surface-lowest, #080807);
+      border: 1px solid rgba(242, 202, 80, 0.1);
     }
 
     .item-image img {
@@ -1005,8 +1057,8 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #e2e8f0;
-      color: #94a3b8;
+      background: var(--go-surface-lowest, #080807);
+      color: var(--go-on-surface-faint, rgba(208,197,175,.5));
       font-size: 1.5rem;
     }
 
@@ -1039,9 +1091,10 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
     }
 
     .item-total {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--go-gold, #f2ca50);
       white-space: nowrap;
     }
 
@@ -1062,17 +1115,22 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
     .summary-row.total {
       padding-top: 1rem;
       margin-top: 0.5rem;
-      border-top: 2px solid var(--luxury-gold);
+      border-top: 1px solid var(--luxury-gold);
       font-size: 1.125rem;
       font-weight: 700;
-      color: var(--text-primary);
+      color: var(--go-gold, #f2ca50);
+    }
+
+    .summary-row.total span:last-child {
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     /* Address Card */
     .address-content {
-      background: var(--luxury-cream);
+      background: var(--go-surface-low, #1c1b1b);
       padding: 1.25rem;
-      border-radius: 12px;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
     }
 
     .address-content p {
@@ -1105,31 +1163,34 @@ import { ReturnEligibility, ReturnEligibleItem } from '../../../core/models/retu
       justify-content: center;
       gap: 0.5rem;
       padding: 1rem 1.5rem;
-      border-radius: 12px;
-      font-size: 0.9375rem;
+      border-radius: 2px;
+      font-size: 0.75rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
       text-decoration: none;
       transition: all 0.3s var(--transition-smooth);
     }
 
     .action-btn.primary {
-      background: linear-gradient(135deg, var(--luxury-dark) 0%, var(--luxury-charcoal) 100%);
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .action-btn.primary:hover {
-      background: linear-gradient(135deg, var(--luxury-gold) 0%, var(--luxury-gold-light) 100%);
+      filter: brightness(1.1);
       transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(242, 202, 80, 0.25);
     }
 
     .action-btn.secondary {
-      background: var(--luxury-cream);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .action-btn.secondary:hover {
-      background: white;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
       border-color: var(--luxury-gold);
       color: var(--luxury-gold);
     }

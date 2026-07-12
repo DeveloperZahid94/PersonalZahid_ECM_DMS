@@ -740,79 +740,86 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       display: flex; align-items: center; justify-content: center; padding: 1rem;
     }
     .rs-modal {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 420px;
-      padding: 2rem 1.5rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      background: var(--go-surface-container, #1a1918); border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px; width: 100%; max-width: 420px;
+      padding: 2rem 1.5rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
     }
-    .rs-modal h3 { margin: 0.75rem 0 0.5rem; font-size: 1.25rem; font-weight: 700; color: #111827; }
-    .rs-modal p { color: #6b7280; margin-bottom: 1.25rem; }
-    .rs-icon { font-size: 3rem; line-height: 1; color: #16a34a; }
-    .rs-icon.support { color: #2563eb; }
+    .rs-modal h3 { margin: 0.75rem 0 0.5rem; font-size: 1.375rem; font-weight: 700; font-style: italic; color: var(--go-on-surface, #e5e2e1); font-family: var(--go-font-display, 'Playfair Display', Georgia, serif); }
+    .rs-modal p { color: var(--go-on-surface-variant, #d0c5af); margin-bottom: 1.25rem; }
+    .rs-icon { font-size: 3rem; line-height: 1; color: var(--go-success, #7fce8c); }
+    .rs-icon.support { color: var(--go-gold, #f2ca50); }
     .support-links { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
     .support-link {
       display: flex; align-items: center; justify-content: center; gap: 0.6rem;
-      padding: 0.7rem 1rem; border: 1px solid #e5e7eb; border-radius: 10px;
-      text-decoration: none; color: #111827; font-weight: 600;
+      padding: 0.7rem 1rem; border: 1px solid var(--go-outline-variant, #4d4635); border-radius: 4px;
+      text-decoration: none; color: var(--go-on-surface, #e5e2e1); font-weight: 600;
     }
-    .support-link:hover { background: #f0f7ff; border-color: #3b82f6; }
-    .support-link i { color: #2563eb; }
+    .support-link:hover { background: var(--go-gold-soft, rgba(242,202,80,0.1)); border-color: var(--go-gold, #f2ca50); }
+    .support-link i { color: var(--go-gold, #f2ca50); }
 
     /* ---- Returns ---- */
     .returns-section { margin-top: 1.5rem; }
     .return-card {
-      border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem 1.25rem;
-      margin-top: 0.75rem; background: #fff;
+      border: 1px solid var(--go-outline-variant, #4d4635); border-radius: 4px; padding: 1rem 1.25rem;
+      margin-top: 0.75rem; background: var(--go-surface-low, #1c1b1b);
     }
     .return-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .return-number { font-weight: 600; color: #111827; }
+    .return-number { font-weight: 600; color: var(--go-on-surface, #e5e2e1); }
     .return-status {
-      font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; text-transform: uppercase;
+      font-size: 0.6875rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em;
+      border: 1px solid var(--go-outline-variant, #4d4635);
     }
-    .rs-requested { background: #fef3c7; color: #92400e; }
-    .rs-approved { background: #dbeafe; color: #1e40af; }
-    .rs-pickupscheduled { background: #cffafe; color: #155e75; }
-    .rs-pickedup { background: #e0f2fe; color: #075985; }
-    .rs-received { background: #ede9fe; color: #5b21b6; }
-    .rs-refunded { background: #dcfce7; color: #166534; }
-    .rs-rejected { background: #fee2e2; color: #991b1b; }
-    .rs-cancelled { background: #f3f4f6; color: #4b5563; }
-    .return-meta { color: #6b7280; font-size: 0.875rem; margin: 0.4rem 0 0; }
-    .return-note { color: #b91c1c; font-size: 0.8125rem; margin: 0.4rem 0 0; }
+    .rs-requested { background: rgba(242,202,80,0.1); color: var(--go-gold, #f2ca50); border-color: rgba(242,202,80,0.3); }
+    .rs-approved { background: rgba(230,190,173,0.1); color: var(--go-secondary, #e6bead); border-color: rgba(230,190,173,0.3); }
+    .rs-pickupscheduled { background: rgba(230,190,173,0.1); color: var(--go-secondary, #e6bead); border-color: rgba(230,190,173,0.3); }
+    .rs-pickedup { background: rgba(230,190,173,0.1); color: var(--go-secondary, #e6bead); border-color: rgba(230,190,173,0.3); }
+    .rs-received { background: rgba(242,202,80,0.1); color: var(--go-gold, #f2ca50); border-color: rgba(242,202,80,0.3); }
+    .rs-refunded { background: rgba(127,206,140,0.12); color: var(--go-success, #7fce8c); border-color: rgba(127,206,140,0.3); }
+    .rs-rejected { background: rgba(255,180,171,0.1); color: var(--go-error, #ffb4ab); border-color: rgba(255,180,171,0.3); }
+    .rs-cancelled { background: var(--go-surface-low, #1c1b1b); color: var(--go-on-surface-variant, #d0c5af); }
+    .return-meta { color: var(--go-on-surface-variant, #d0c5af); font-size: 0.875rem; margin: 0.4rem 0 0; }
+    .return-note { color: var(--go-error, #ffb4ab); font-size: 0.8125rem; margin: 0.4rem 0 0; }
 
     .return-modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1200;
       display: flex; align-items: center; justify-content: center; padding: 1rem;
     }
     .return-modal {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 560px;
-      max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      background: var(--go-surface-container, #1a1918); border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px; width: 100%; max-width: 560px;
+      max-height: 90vh; overflow-y: auto; padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
     }
     .return-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
-    .return-modal-head h3 { margin: 0; font-size: 1.25rem; font-weight: 700; }
-    .rm-close { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #6b7280; }
-    .rm-hint { color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem; }
+    .return-modal-head h3 { margin: 0; font-size: 1.375rem; font-weight: 700; font-style: italic; color: var(--go-on-surface, #e5e2e1); font-family: var(--go-font-display, 'Playfair Display', Georgia, serif); }
+    .rm-close { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--go-on-surface-variant, #d0c5af); }
+    .rm-hint { color: var(--go-on-surface-variant, #d0c5af); font-size: 0.875rem; margin-bottom: 1rem; }
     .rm-items { display: flex; flex-direction: column; gap: 0.5rem; }
     .rm-item {
-      display: flex; align-items: center; gap: 0.75rem; border: 1px solid #e5e7eb;
-      border-radius: 10px; padding: 0.75rem;
+      display: flex; align-items: center; gap: 0.75rem; border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px; padding: 0.75rem; background: var(--go-surface-low, #1c1b1b);
     }
-    .rm-item.selected { border-color: #3b82f6; background: #f0f7ff; }
-    .rm-img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+    .rm-item.selected { border-color: var(--go-gold, #f2ca50); background: var(--go-gold-soft, rgba(242,202,80,0.1)); }
+    .rm-img { width: 48px; height: 48px; object-fit: cover; border-radius: 2px; border: 1px solid var(--go-outline-variant, #4d4635); }
     .rm-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-    .rm-name { font-weight: 600; color: #111827; }
-    .rm-sub { font-size: 0.8125rem; color: #6b7280; }
+    .rm-name { font-weight: 600; color: var(--go-on-surface, #e5e2e1); }
+    .rm-sub { font-size: 0.8125rem; color: var(--go-on-surface-variant, #d0c5af); }
     .rm-qty { display: flex; flex-direction: column; align-items: center; }
-    .rm-qty label { font-size: 0.7rem; color: #6b7280; }
-    .rm-qty select { padding: 0.25rem 0.5rem; border: 1px solid #d1d5db; border-radius: 6px; }
+    .rm-qty label { font-size: 0.7rem; color: var(--go-on-surface-variant, #d0c5af); }
+    .rm-qty select { padding: 0.25rem 0.5rem; border: 1px solid var(--go-outline-variant, #4d4635); border-radius: 2px; background: var(--go-surface, #131313); color: var(--go-on-surface, #e5e2e1); }
     .rm-reason { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
-    .rm-reason label { font-size: 0.8125rem; font-weight: 600; color: #374151; }
-    .rm-reason textarea { border: 1px solid #d1d5db; border-radius: 8px; padding: 0.6rem; resize: vertical; font-family: inherit; }
+    .rm-reason label { font-size: 0.8125rem; font-weight: 600; color: var(--go-on-surface-variant, #d0c5af); }
+    .rm-reason textarea { border: 1px solid var(--go-outline-variant, #4d4635); border-radius: 2px; padding: 0.6rem; resize: vertical; font-family: inherit; background: var(--go-surface, #131313); color: var(--go-on-surface, #e5e2e1); }
+    .rm-reason textarea:focus { outline: none; border-color: var(--go-gold, #f2ca50); }
     .rm-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; gap: 1rem; flex-wrap: wrap; }
-    .rm-refund { color: #374151; font-size: 0.9375rem; }
+    .rm-refund { color: var(--go-on-surface-variant, #d0c5af); font-size: 0.9375rem; }
+    .rm-refund strong { color: var(--go-gold, #f2ca50); font-family: var(--go-font-display, 'Playfair Display', Georgia, serif); }
     .rm-actions { display: flex; gap: 0.5rem; }
 
     .order-detail-page {
       min-height: calc(100vh - 80px);
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+      background: var(--go-bg, #0f0f0e);
+      color: var(--go-on-surface, #e5e2e1);
+      font-family: var(--go-font-body, 'Hanken Grotesk', 'Inter', system-ui, sans-serif);
       padding: 2rem 1rem;
     }
 
@@ -830,15 +837,12 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       position: relative;
       display: inline-flex;
       align-items: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 250, 251, 0.9) 100%);
+      background: var(--go-surface-container, #1a1918);
       backdrop-filter: blur(10px);
       border-radius: 50px;
       padding: 0.625rem 1.25rem;
-      box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.05),
-        0 4px 12px rgba(0, 0, 0, 0.03),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(229, 231, 235, 0.8);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--go-outline-variant, #4d4635);
       overflow: hidden;
     }
 
@@ -848,7 +852,7 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       right: 0;
       width: 60px;
       height: 100%;
-      background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.05) 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(242, 202, 80, 0.06) 100%);
       pointer-events: none;
     }
 
@@ -873,12 +877,12 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      color: #6b7280;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-decoration: none;
       font-size: 0.8125rem;
       font-weight: 500;
       padding: 0.25rem 0.5rem;
-      border-radius: 6px;
+      border-radius: 2px;
       transition: all 0.2s ease;
     }
 
@@ -888,8 +892,8 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .breadcrumb-link:hover {
-      color: #3b82f6;
-      background: rgba(59, 130, 246, 0.08);
+      color: var(--go-gold, #f2ca50);
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
     }
 
     .breadcrumb-link:hover i {
@@ -900,7 +904,7 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       display: flex;
       align-items: center;
       padding: 0 0.25rem;
-      color: #d1d5db;
+      color: var(--go-outline-variant, #4d4635);
       font-size: 0.625rem;
     }
 
@@ -910,9 +914,9 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       font-size: 0.8125rem;
       font-weight: 600;
       padding: 0.25rem 0.625rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
-      border-radius: 6px;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+      border-radius: 2px;
       letter-spacing: 0.01em;
     }
 
@@ -946,17 +950,21 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .loading-state p {
-      color: #64748b;
-      font-size: 1rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      font-size: 0.8125rem;
       margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
     }
 
     /* Error State */
     .error-card {
       max-width: 480px;
       margin: 2rem auto;
-      border-radius: 1rem !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
     }
 
     .error-content {
@@ -968,7 +976,8 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       width: 80px;
       height: 80px;
       margin: 0 auto 1.5rem;
-      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      background: rgba(255, 180, 171, 0.1);
+      border: 1px solid rgba(255, 180, 171, 0.3);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -977,26 +986,29 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
 
     .error-icon i {
       font-size: 2.5rem;
-      color: #dc2626;
+      color: var(--go-error, #ffb4ab);
     }
 
     .error-content h3 {
-      font-size: 1.25rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: #1e293b;
+      font-style: italic;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     .error-content p {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 1.5rem;
     }
 
     /* Order Header Card */
     .order-header-card {
-      background: white;
-      border-radius: 1rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
       padding: 1.5rem;
       margin-bottom: 1.5rem;
     }
@@ -1017,20 +1029,23 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .order-title h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #0f172a;
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0;
-      font-family: 'Roboto Mono', monospace;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     .order-date {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: #64748b;
-      font-size: 0.9375rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      font-size: 0.8125rem;
       margin: 0.5rem 0 0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
     .order-date i {
@@ -1044,13 +1059,43 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .action-btn {
-      border-radius: 0.5rem !important;
+      border-radius: 4px !important;
       font-weight: 600 !important;
     }
 
     .cancel-btn {
-      border-radius: 0.5rem !important;
+      border-radius: 4px !important;
       font-weight: 600 !important;
+    }
+
+    /* On-theme Angular Material buttons within this component */
+    .order-actions ::ng-deep .mat-mdc-outlined-button:not(.mat-warn),
+    .rm-actions ::ng-deep .mat-mdc-outlined-button {
+      --mdc-outlined-button-label-text-color: var(--go-on-surface, #e5e2e1);
+      --mdc-outlined-button-outline-color: var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface, #e5e2e1) !important;
+    }
+    .order-actions ::ng-deep .mat-mdc-outlined-button:not(.mat-warn):hover,
+    .rm-actions ::ng-deep .mat-mdc-outlined-button:hover {
+      --mdc-outlined-button-outline-color: var(--go-gold, #f2ca50);
+      color: var(--go-gold, #f2ca50) !important;
+    }
+    .order-actions ::ng-deep .cancel-btn {
+      --mdc-outlined-button-label-text-color: var(--go-error, #ffb4ab);
+      color: var(--go-error, #ffb4ab) !important;
+    }
+    ::ng-deep .help-btn.mat-mdc-unelevated-button,
+    .rm-actions ::ng-deep .mat-mdc-unelevated-button.mat-primary {
+      --mdc-filled-button-container-color: var(--go-gold, #f2ca50);
+      --mdc-filled-button-label-text-color: var(--go-on-gold, #3c2f00);
+      background-color: var(--go-gold, #f2ca50) !important;
+      color: var(--go-on-gold, #3c2f00) !important;
+    }
+
+    /* Dark dividers inside cards */
+    ::ng-deep .summary-card .mat-divider,
+    ::ng-deep .summary-content .mat-divider {
+      border-top-color: var(--go-outline-variant, #4d4635) !important;
     }
 
     /* Status Badge */
@@ -1060,8 +1105,13 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       gap: 0.375rem;
       padding: 0.5rem 1rem;
       border-radius: 2rem;
-      font-size: 0.875rem;
+      font-size: 0.6875rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .status-badge i {
@@ -1069,59 +1119,68 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .status-badge.pending {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      color: #b45309;
+      background: rgba(242, 202, 80, 0.1);
+      border-color: rgba(242, 202, 80, 0.3);
+      color: var(--go-gold, #f2ca50);
     }
 
     .status-badge.confirmed {
-      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-      color: #1d4ed8;
+      background: rgba(230, 190, 173, 0.1);
+      border-color: rgba(230, 190, 173, 0.3);
+      color: var(--go-secondary, #e6bead);
     }
 
     .status-badge.processing {
-      background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
-      color: #4338ca;
+      background: rgba(230, 190, 173, 0.1);
+      border-color: rgba(230, 190, 173, 0.3);
+      color: var(--go-secondary, #e6bead);
     }
 
     .status-badge.shipped {
-      background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
-      color: #6d28d9;
+      background: rgba(242, 202, 80, 0.12);
+      border-color: rgba(242, 202, 80, 0.35);
+      color: var(--go-gold, #f2ca50);
     }
 
     .status-badge.delivered {
-      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-      color: #15803d;
+      background: rgba(127, 206, 140, 0.12);
+      border-color: rgba(127, 206, 140, 0.3);
+      color: var(--go-success, #7fce8c);
     }
 
     .status-badge.cancelled {
-      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-      color: #dc2626;
+      background: rgba(255, 180, 171, 0.1);
+      border-color: rgba(255, 180, 171, 0.3);
+      color: var(--go-error, #ffb4ab);
     }
 
     .status-badge.refunded {
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-      color: #475569;
+      background: var(--go-surface-low, #1c1b1b);
+      border-color: var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     /* Timeline Section */
     .timeline-section {
       margin-top: 2rem;
       padding-top: 1.5rem;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .section-title {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 1rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
     }
 
     .section-title i {
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
     }
 
     .timeline {
@@ -1130,7 +1189,7 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
 
     .timeline-track {
       height: 4px;
-      background: #e2e8f0;
+      background: var(--go-surface-highest, #353534);
       border-radius: 2px;
       margin-bottom: 1rem;
       overflow: hidden;
@@ -1138,7 +1197,7 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
 
     .timeline-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+      background: linear-gradient(90deg, var(--go-gold-container, #d4af37) 0%, var(--go-gold, #f2ca50) 100%);
       border-radius: 2px;
       transition: width 0.5s ease;
     }
@@ -1160,11 +1219,11 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .timeline-step.completed {
-      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      background: rgba(127, 206, 140, 0.06);
     }
 
     .timeline-step.active {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
     }
 
     .timeline-step.cancelled {
@@ -1175,7 +1234,7 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: #f1f5f9;
+      background: var(--go-surface-highest, #353534);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1185,46 +1244,49 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
 
     .step-icon i {
       font-size: 1.25rem;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
     }
 
     .timeline-step.completed .step-icon {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: rgba(127, 206, 140, 0.15);
+      border: 1px solid rgba(127, 206, 140, 0.4);
     }
 
     .timeline-step.completed .step-icon i {
-      color: white;
+      color: var(--go-success, #7fce8c);
     }
 
     .timeline-step.active .step-icon {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+      background: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 4px rgba(242, 202, 80, 0.2);
     }
 
     .timeline-step.active .step-icon i {
-      color: white;
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .step-title {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .step-desc {
       font-size: 0.6875rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .step-date {
       font-size: 0.6875rem;
-      color: #10b981;
+      color: var(--go-success, #7fce8c);
       font-weight: 600;
     }
 
     .timeline-step.active .step-date {
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Status Message */
@@ -1237,11 +1299,13 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .status-message.cancelled {
-      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      background: rgba(255, 180, 171, 0.08);
+      border: 1px solid rgba(255, 180, 171, 0.25);
     }
 
     .status-message.refunded {
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .status-message i {
@@ -1250,30 +1314,32 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .status-message.cancelled i {
-      color: #dc2626;
+      color: var(--go-error, #ffb4ab);
     }
 
     .status-message.refunded i {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .message-content h4 {
       font-size: 1rem;
       font-weight: 700;
       margin: 0 0 0.25rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
     }
 
     .status-message.cancelled .message-content h4 {
-      color: #dc2626;
+      color: var(--go-error, #ffb4ab);
     }
 
     .status-message.refunded .message-content h4 {
-      color: #475569;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .message-content p {
       font-size: 0.875rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0;
     }
 
@@ -1293,8 +1359,10 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
 
     /* Items Card */
     .items-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       overflow: hidden;
     }
 
@@ -1303,31 +1371,36 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       justify-content: space-between;
       align-items: center;
       padding: 1.25rem 1.5rem;
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-      border-bottom: 1px solid #e2e8f0;
+      background: var(--go-surface-low, #1c1b1b);
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .card-header h2 {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 1rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
     }
 
     .card-header h2 i {
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
     }
 
     .item-count {
-      font-size: 0.8125rem;
+      font-size: 0.6875rem;
       font-weight: 600;
-      color: #64748b;
-      background: white;
+      color: var(--go-gold, #f2ca50);
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
       padding: 0.25rem 0.75rem;
-      border-radius: 1rem;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .items-list {
@@ -1338,21 +1411,27 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       display: flex;
       gap: 1rem;
       padding: 1rem;
-      border-radius: 0.75rem;
+      border-radius: 4px;
       transition: background 0.2s;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
     }
 
     .order-item:hover {
-      background: #f8fafc;
+      background: var(--go-surface-low, #1c1b1b);
     }
 
     .item-image-wrapper {
       width: 80px;
       height: 80px;
-      border-radius: 0.75rem;
+      border-radius: 4px;
       overflow: hidden;
       flex-shrink: 0;
-      background: #f1f5f9;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .item-image {
@@ -1367,7 +1446,7 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
       font-size: 1.5rem;
     }
 
@@ -1377,15 +1456,16 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .item-name {
-      font-size: 0.9375rem;
+      font-size: 1rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.25rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     .item-sku {
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
       margin: 0 0 0.5rem;
     }
 
@@ -1396,12 +1476,12 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .quantity {
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-weight: 500;
     }
 
     .unit-price {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .item-total {
@@ -1410,15 +1490,18 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .total-price {
-      font-size: 1rem;
+      font-size: 1.125rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--go-gold, #f2ca50);
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     /* Address Card */
     .address-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       margin-top: 1rem;
       overflow: hidden;
     }
@@ -1430,13 +1513,13 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     .address-name {
       font-size: 1rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
     }
 
     .address-line {
       font-size: 0.9375rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 0.25rem;
     }
 
@@ -1445,14 +1528,16 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       align-items: center;
       gap: 0.5rem;
       font-size: 0.9375rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
       margin: 0.75rem 0 0;
     }
 
     /* Summary Card */
     .summary-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       overflow: hidden;
     }
 
@@ -1461,8 +1546,9 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       align-items: center;
       gap: 0.75rem;
       padding: 1.25rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-      color: white;
+      background: var(--go-surface-lowest, #080807);
+      color: var(--go-gold, #f2ca50);
+      border-bottom: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
 
     .summary-header i {
@@ -1472,7 +1558,10 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     .summary-header h2 {
       font-size: 1.125rem;
       font-weight: 700;
+      font-style: italic;
       margin: 0;
+      color: var(--go-on-surface, #e5e2e1);
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     .summary-content {
@@ -1487,22 +1576,22 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .summary-row .label {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.9375rem;
     }
 
     .summary-row .value {
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .summary-row .value.free {
-      color: #16a34a;
+      color: var(--go-success, #7fce8c);
       font-weight: 700;
     }
 
     .summary-row.discount .value {
-      color: #16a34a;
+      color: var(--go-success, #7fce8c);
     }
 
     .summary-total {
@@ -1513,21 +1602,26 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .total-label {
-      font-size: 1.125rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
     }
 
     .total-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #3b82f6;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--go-gold, #f2ca50);
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     /* Payment Card */
     .payment-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       margin-top: 1rem;
       overflow: hidden;
     }
@@ -1544,13 +1638,13 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .payment-row .label {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.9375rem;
     }
 
     .payment-row .value {
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .payment-status {
@@ -1559,34 +1653,43 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       gap: 0.375rem;
       padding: 0.375rem 0.75rem;
       border-radius: 2rem;
-      font-size: 0.8125rem;
+      font-size: 0.6875rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .payment-status.paid {
-      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-      color: #15803d;
+      background: rgba(127, 206, 140, 0.12);
+      border-color: rgba(127, 206, 140, 0.3);
+      color: var(--go-success, #7fce8c);
     }
 
     .payment-status.pending {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      color: #b45309;
+      background: rgba(242, 202, 80, 0.1);
+      border-color: rgba(242, 202, 80, 0.3);
+      color: var(--go-gold, #f2ca50);
     }
 
     .payment-status.failed {
-      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-      color: #dc2626;
+      background: rgba(255, 180, 171, 0.1);
+      border-color: rgba(255, 180, 171, 0.3);
+      color: var(--go-error, #ffb4ab);
     }
 
     .payment-status.refunded {
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-      color: #475569;
+      background: var(--go-surface-low, #1c1b1b);
+      border-color: var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     /* Notes Card */
     .notes-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       margin-top: 1rem;
       overflow: hidden;
     }
@@ -1597,18 +1700,18 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
 
     .notes-content p {
       font-size: 0.9375rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       line-height: 1.6;
       margin: 0;
     }
 
     /* Help Card */
     .help-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+      border-radius: 4px !important;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       margin-top: 1rem;
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
-      border: 1px solid #bfdbfe;
+      background: var(--go-surface-container, #1a1918) !important;
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
 
     .help-content {
@@ -1623,29 +1726,31 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: white;
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 1rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .help-icon i {
       font-size: 1.5rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
     }
 
     .help-text h4 {
-      font-size: 1rem;
+      font-size: 1.125rem;
       font-weight: 700;
-      color: #1e293b;
+      font-style: italic;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.25rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     .help-text p {
       font-size: 0.8125rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 1rem;
     }
 
@@ -1658,21 +1763,24 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     .back-section {
       margin-top: 2rem;
       padding-top: 1.5rem;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .back-link {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
       font-weight: 600;
       text-decoration: none;
       transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
     }
 
     .back-link:hover {
-      color: #2563eb;
+      color: var(--go-gold-dim, #e9c349);
       gap: 0.75rem;
     }
 
@@ -1759,14 +1867,15 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .invoice-modal {
-      background: #f8fafc;
-      border-radius: 16px;
+      background: var(--go-surface-dim, #0c0c0b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
       width: 100%;
       max-width: 900px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
       animation: slideUp 0.3s ease;
     }
 
@@ -1786,15 +1895,18 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
       justify-content: space-between;
       align-items: center;
       padding: 1rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-      border-radius: 16px 16px 0 0;
+      background: var(--go-surface-lowest, #080807);
+      border-bottom: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
+      border-radius: 4px 4px 0 0;
     }
 
     .invoice-modal-header h3 {
-      color: white;
+      color: var(--go-on-surface, #e5e2e1);
       font-size: 1.125rem;
       font-weight: 700;
+      font-style: italic;
       margin: 0;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
     }
 
     .invoice-actions {
@@ -1826,13 +1938,13 @@ import { OrderDto, ReturnEligibility, ReturnEligibleItem, ReturnRequest } from '
     }
 
     .invoice-action-btn.download {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .invoice-action-btn.download:hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      filter: brightness(1.1);
     }
 
     .invoice-close-btn {

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NATURE'S TREASURE | Artisan Harvest &amp; Botanical Wellness</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#ffe088",
+                    "error": "#ffb4ab",
+                    "primary": "#f2ca50",
+                    "on-secondary": "#432a1f",
+                    "secondary-fixed-dim": "#e6bead",
+                    "on-primary": "#3c2f00",
+                    "on-error": "#690005",
+                    "on-primary-container": "#554300",
+                    "primary-fixed-dim": "#e9c349",
+                    "inverse-primary": "#735c00",
+                    "on-secondary-fixed-variant": "#5c4033",
+                    "on-background": "#e5e2e1",
+                    "surface-container-highest": "#353534",
+                    "surface-tint": "#e9c349",
+                    "background": "#0f0f0e",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "surface-container-lowest": "#080807",
+                    "tertiary-fixed": "#e4e2e1",
+                    "surface": "#131313",
+                    "surface-bright": "#393939",
+                    "surface-container": "#1a1918",
+                    "outline-variant": "#4d4635",
+                    "on-tertiary-container": "#454545",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "surface-container-low": "#1c1b1b",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#303030",
+                    "inverse-on-surface": "#313030",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#242321",
+                    "inverse-surface": "#e5e2e1",
+                    "primary-container": "#d4af37",
+                    "outline": "#99907c",
+                    "on-primary-fixed": "#241a00",
+                    "on-primary-fixed-variant": "#574500",
+                    "secondary-fixed": "#ffdbcc",
+                    "tertiary": "#d0cdcd",
+                    "surface-dim": "#0c0c0b",
+                    "on-surface-variant": "#d0c5af",
+                    "on-secondary-container": "#d4ad9c",
+                    "secondary-container": "#5c4033",
+                    "secondary": "#e6bead",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "surface-variant": "#2b2a28",
+                    "on-surface": "#e5e2e1",
+                    "tertiary-container": "#b4b2b2",
+                    "on-secondary-fixed": "#2c160b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "2px",
+                    "xl": "4px",
+                    "full": "9999px",
+                    "organic": "45% 55% 70% 30% / 30% 60% 40% 70%"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "section-gap": "120px",
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Hanken Grotesk"],
+                    "caption": ["Hanken Grotesk"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0f0f0e;
+            scroll-behavior: smooth;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-matter.png"); /* Subtle noise/paper texture */
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .organic-frame {
+            border-radius: 45% 55% 70% 30% / 30% 60% 40% 70%;
+        }
+        .heritage-border {
+            border: 1px solid rgba(242, 202, 80, 0.2);
+            position: relative;
+        }
+        .heritage-border::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(242, 202, 80, 0.05);
+            pointer-events: none;
+        }
+        .textured-bg {
+            background-image: url("https://www.transparenttextures.com/patterns/handmade-paper.png");
+            background-blend-mode: overlay;
+        }
+        .botanical-icon {
+            opacity: 0.6;
+            filter: sepia(100%) saturate(300%) hue-rotate(5deg);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f0f0e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3c2f00;
+        }
+        .gold-leaf-accent {
+            background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md overflow-x-hidden custom-scrollbar selection:bg-primary/30 selection:text-primary">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-sm border-b border-outline-variant/20">
+<nav class="flex justify-between items-center px-6 md:px-16 py-5 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary scale-110" data-icon="temp_preferences_eco">temp_preferences_eco</span>
+<span class="font-display-lg text-lg md:text-xl tracking-widest text-primary font-bold uppercase italic">Nature's Treasure</span>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-primary font-medium tracking-widest text-[11px] uppercase border-b border-primary/40 pb-0.5" href="#collection">The Reserve</a>
+<a class="text-on-surface-variant font-medium tracking-widest text-[11px] uppercase hover:text-primary transition-colors duration-500" href="#story">Botanical Origin</a>
+<a class="text-on-surface-variant font-medium tracking-widest text-[11px] uppercase hover:text-primary transition-colors duration-500" href="#benefits">Laboratory</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary/80 hover:text-primary transition-colors" data-icon="search">search</button>
+<button class="material-symbols-outlined text-primary/80 hover:text-primary transition-colors" data-icon="local_mall">local_mall</button>
+<button class="md:hidden material-symbols-outlined text-on-surface" data-icon="menu">menu</button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Section 1: Hero - Nature's Laboratory -->
+<section class="relative h-screen min-h-[700px] flex flex-col items-center justify-center overflow-hidden bg-surface-dim">
+
+<!-- Decorative Botanical Elements -->
+<div class="absolute top-1/4 -left-20 w-64 h-64 opacity-10 rotate-12 botanical-icon select-none pointer-events-none hidden md:block">
+<span class="material-symbols-outlined text-[200px]" data-icon="potted_plant">potted_plant</span>
+</div>
+<div class="absolute bottom-1/4 -right-20 w-64 h-64 opacity-10 -rotate-12 botanical-icon select-none pointer-events-none hidden md:block">
+<span class="material-symbols-outlined text-[200px]" data-icon="herbology">herbology</span>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-0 max-w-5xl">
+<span class="text-primary/60 font-label-md tracking-[0.3em] uppercase text-xs mb-6 block reveal">Artisan Harvest • Est. 1982</span>
+<h1 class="font-display-lg text-4xl md:text-6xl lg:text-7xl text-on-surface mb-8 leading-tight reveal">
+                The <span class="italic font-normal gold-leaf-accent">Botanical</span> Integrity of <br class="hidden md:block"/> Nature’s Finest Reserve
+            </h1>
+<p class="font-body-lg text-on-surface-variant/80 mb-12 max-w-xl mx-auto reveal italic font-light" style="transition-delay: 200ms;">
+                An immersive exploration into the nutrient-dense treasures of the earth. Meticulously curated, laboratory-tested, and ethically harvested.
+            </p>
+<div class="flex flex-col sm:flex-row gap-8 justify-center items-center reveal" style="transition-delay: 400ms;">
+<a class="heritage-border bg-primary/10 text-primary px-12 py-5 font-label-md tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-700 uppercase text-xs" href="#collection">Shop the Harvest</a>
+<a class="text-on-surface-variant hover:text-primary px-6 py-5 font-label-md tracking-widest transition-all duration-500 uppercase text-xs border-b border-transparent hover:border-primary/30" href="#story">Our Philosophy</a>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40">
+<div class="w-[1px] h-16 bg-gradient-to-b from-primary/60 to-transparent"></div>
+<span class="text-primary font-label-md uppercase tracking-[0.4em] text-[9px]">Descend</span>
+</div>
+</section>
+<!-- Section 2: Origin Story - Artisan Harvest Aesthetic -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-lowest relative overflow-hidden" id="story">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+<div class="md:col-span-6 relative reveal">
+<div class="organic-frame w-full aspect-[4/5] overflow-hidden heritage-border bg-surface-container-high">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000 hover:scale-105 filter grayscale-[20%] sepia-[10%]" data-alt="Close up of weathered hands holding fresh pistachios" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQNsznAuokZYzo3qtUrMHuqmGkhRqeca-gOA2u0r0mLx3TFhLXtLy4O52gYDx08y_m_DSw2NA7Esx9YYg2bMlvuLE46RpoyJlbMFY5SfAQUdczwf4aNqZmoNLrFL1lzLD5XBAXnXmUrMX3FX2pXxUhvS03MFvE2_5c3GWn3PjVGYCzDMiCKkiAxLzkzrbbzJG3mlW07_ArA8rH85_2ZrYFIfQV1n82X15UG7hlgGdygNSifKKfn0M8')"></div>
+</div>
+<!-- Decorative element -->
+<div class="absolute -bottom-8 -right-8 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<div class="md:col-span-5 md:col-start-8 space-y-10 reveal" style="transition-delay: 200ms;">
+<div class="space-y-4">
+<span class="text-primary-fixed/60 font-label-md tracking-widest uppercase text-xs">Origin Laboratory</span>
+<h2 class="font-display-lg text-4xl md:text-5xl text-on-surface leading-tight italic">Harvested with <br/>Scientific Integrity</h2>
+</div>
+<div class="space-y-8 text-on-surface-variant font-body-lg leading-relaxed font-light">
+<div class="flex gap-6 items-start">
+<span class="material-symbols-outlined text-primary/60 mt-1" data-icon="eco">eco</span>
+<p><span class="text-primary/90 font-medium italic">The Soil Thesis:</span> Nature’s Treasure was born to bridge traditional agricultural wisdom and modern nutrition. We study the soil's mineral composition before a single tree is planted.</p>
+</div>
+<div class="flex gap-6 items-start">
+<span class="material-symbols-outlined text-primary/60 mt-1" data-icon="precision_manufacturing">precision_manufacturing</span>
+<p><span class="text-primary/90 font-medium italic">Artisan Calibration:</span> Every nut in our collection is hand-picked at the precise moment of nutritional peak. We avoid industrial processing that strips away vital minerals and oils.</p>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/30 flex items-center gap-6">
+<div class="text-center px-6 border-r border-outline-variant/30">
+<span class="block text-primary font-display-lg text-2xl">40+</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60">Years Heritage</span>
+</div>
+<div class="text-center px-6">
+<span class="block text-primary font-display-lg text-2xl">100%</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60">Traceable</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Signature Reserve (Product Grid) -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-dim" id="collection">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div class="reveal">
+<span class="text-primary/60 font-label-md tracking-[0.3em] uppercase text-[10px] mb-3 block">Scientific Selection</span>
+<h2 class="font-display-lg text-4xl md:text-5xl italic">The Curated Reserve</h2>
+</div>
+<button class="text-primary hover:text-primary-fixed border-b border-primary/20 pb-1 text-[11px] uppercase tracking-[0.2em] transition-all reveal">Catalogue of Origins</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+<!-- Product Card 1 -->
+<div class="group reveal heritage-border bg-surface-container-high/40 p-6 flex flex-col transition-all duration-700 hover:bg-surface-container-high">
+<div class="relative aspect-square mb-8 overflow-hidden bg-surface-container-low border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 filter brightness-90 contrast-110" data-alt="Mamra Almonds close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACUs9zTIJzTmKjWpZdQSXK2irWy07A1k2eDlxvGlY-pJFnkKoGCjwnFRvJCm6fgZ9yilYjPi9N9b0Pv0mtX2_-l2uYMdjBJC-YOi-Wxu0UbZ7i13R4CbL23QVoy672ErKnR_ozb-BY7EVpZoHQZF3qAekChWlPJ1ENOsTJBSif2fE4JwJLy-EaKiUThlgM1rQvekBX89p3JSDFZjIu-HQoQTuvAPL-HNHa32c5K0QplTqtVoRoXTw1"/>
+<div class="absolute bottom-0 left-0 bg-primary/90 text-on-primary px-4 py-1 text-[9px] uppercase tracking-widest font-bold">Reserva Elite</div>
+</div>
+<div class="space-y-4 flex-grow">
+<div class="flex justify-between items-baseline">
+<h3 class="font-display-lg text-2xl group-hover:text-primary transition-colors">Mamra Almonds</h3>
+<span class="text-xs text-on-surface-variant italic">Kandahar</span>
+</div>
+<p class="font-body-md text-on-surface-variant/70 text-sm font-light leading-relaxed line-clamp-3 italic">
+                            High-altitude almonds harvested from the Hindu Kush foothills. Exceptionally high oil content for brain fortification.
+                        </p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="font-display-lg text-xl text-primary">$42.00</span>
+<button class="flex items-center gap-2 group/btn">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant group-hover/btn:text-primary transition-colors">Add to Vault</span>
+<span class="material-symbols-outlined text-sm text-primary" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group reveal heritage-border bg-surface-container-high/40 p-6 flex flex-col transition-all duration-700 hover:bg-surface-container-high" style="transition-delay: 200ms;">
+<div class="relative aspect-square mb-8 overflow-hidden bg-surface-container-low border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 filter brightness-90 contrast-110" data-alt="Chilean Walnuts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwpl3e8V8sEUP_w3yEYsC_ooGIJF4H6ERDKeQ_Wnw64WOj7C2V_GENHtyt2pZgCM6COGEakNiwET-02OUz0U967zCKghJaycXAiQkHqL9bmS12rnW8tc7TBnORrWVOhqnHQA1Qt3uU__0jS00hXdODrnRqHdJBWnY_mBFgLLz3uN1pD_Hzh6uT4TVTGfPSRHleLJ3dIb1gSBb3t_yNMDtD3af4gZlZ7YDuQainefUxiNI1l39UFriG"/>
+</div>
+<div class="space-y-4 flex-grow">
+<div class="flex justify-between items-baseline">
+<h3 class="font-display-lg text-2xl group-hover:text-primary transition-colors">Chilean Walnut</h3>
+<span class="text-xs text-on-surface-variant italic">Central Valley</span>
+</div>
+<p class="font-body-md text-on-surface-variant/70 text-sm font-light leading-relaxed line-clamp-3 italic">
+                            Light amber kernels rich in Omega-3 fatty acids. Cold-stored immediately upon harvest to prevent oxidation.
+                        </p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="font-display-lg text-xl text-primary">$38.00</span>
+<button class="flex items-center gap-2 group/btn">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant group-hover/btn:text-primary transition-colors">Add to Vault</span>
+<span class="material-symbols-outlined text-sm text-primary" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group reveal heritage-border bg-surface-container-high/40 p-6 flex flex-col transition-all duration-700 hover:bg-surface-container-high" style="transition-delay: 400ms;">
+<div class="relative aspect-square mb-8 overflow-hidden bg-surface-container-low border border-outline-variant/10">
+<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 filter brightness-90 contrast-110" data-alt="Saffron Pistachios" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3M84JRpraS7VMfxwnumuVbYTLGltJqQ2U349HchjJ-3acwOL9Qo83SKsPuaTpi1cy7Sn0jugGUwr42Qqf9f2nwr5Wts8AvlsXgPLVCnoPDmaWTWYzFTyiDvVIaLp5PtYLoYr7gA1QkgOXPUdFaBwBY8Gw9c5ixzMiicCxjZ8ZhHSjADloJwMpp9wKclXB8tQtgebJ9_86ruRgUSO_5WwYHOTxCpKs5pRRLzdLrSVqfs15zwfWVTXs"/>
+</div>
+<div class="space-y-4 flex-grow">
+<div class="flex justify-between items-baseline">
+<h3 class="font-display-lg text-2xl group-hover:text-primary transition-colors">Persian Saffron</h3>
+<span class="text-xs text-on-surface-variant italic">Kerman</span>
+</div>
+<p class="font-body-md text-on-surface-variant/70 text-sm font-light leading-relaxed line-clamp-3 italic">
+                            Saffron-infused pistachios. A convergence of medicinal spice and mineral-rich kernels for metabolic support.
+                        </p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="font-display-lg text-xl text-primary">$48.00</span>
+<button class="flex items-center gap-2 group/btn">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant group-hover/btn:text-primary transition-colors">Add to Vault</span>
+<span class="material-symbols-outlined text-sm text-primary" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Nutritional Laboratory - Science of Longevity -->
+<section class="py-section-gap px-6 md:px-margin-desktop bg-surface-container-lowest" id="benefits">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24 reveal">
+<span class="text-primary/60 font-label-md tracking-[0.3em] uppercase text-[10px] mb-4 block">The Bio-Availability Audit</span>
+<h2 class="font-display-lg text-4xl md:text-5xl italic mb-6">The Science of Longevity</h2>
+<div class="w-12 h-0.5 bg-primary/30 mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 reveal">
+<div class="group text-center space-y-6">
+<div class="mx-auto w-16 h-16 organic-frame bg-surface-container border border-primary/20 flex items-center justify-center transition-all duration-700 group-hover:bg-primary group-hover:scale-110">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary transition-colors" data-icon="vital_signs">vital_signs</span>
+</div>
+<div class="space-y-2">
+<h4 class="font-display-lg text-xl">Cardiac Health</h4>
+<p class="text-xs text-on-surface-variant/70 font-light leading-relaxed px-4 italic">Rich in monounsaturated lipids that optimize lipid profiles.</p>
+</div>
+</div>
+<div class="group text-center space-y-6">
+<div class="mx-auto w-16 h-16 organic-frame bg-surface-container border border-primary/20 flex items-center justify-center transition-all duration-700 group-hover:bg-primary group-hover:scale-110">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary transition-colors" data-icon="psychology_alt">psychology_alt</span>
+</div>
+<div class="space-y-2">
+<h4 class="font-display-lg text-xl">Cognitive Boost</h4>
+<p class="text-xs text-on-surface-variant/70 font-light leading-relaxed px-4 italic">Neuroprotective DHA concentrations for sustained focus.</p>
+</div>
+</div>
+<div class="group text-center space-y-6">
+<div class="mx-auto w-16 h-16 organic-frame bg-surface-container border border-primary/20 flex items-center justify-center transition-all duration-700 group-hover:bg-primary group-hover:scale-110">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary transition-colors" data-icon="electric_bolt">electric_bolt</span>
+</div>
+<div class="space-y-2">
+<h4 class="font-display-lg text-xl">Metabolic Fuel</h4>
+<p class="text-xs text-on-surface-variant/70 font-light leading-relaxed px-4 italic">Low glycemic index reserves providing sustained mitochondrial support.</p>
+</div>
+</div>
+<div class="group text-center space-y-6">
+<div class="mx-auto w-16 h-16 organic-frame bg-surface-container border border-primary/20 flex items-center justify-center transition-all duration-700 group-hover:bg-primary group-hover:scale-110">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary transition-colors" data-icon="shield_with_heart">shield_with_heart</span>
+</div>
+<div class="space-y-2">
+<h4 class="font-display-lg text-xl">Immune Armor</h4>
+<p class="text-xs text-on-surface-variant/70 font-light leading-relaxed px-4 italic">Zinc and Selenium trace minerals for cellular regeneration.</p>
+</div>
+</div>
+</div>
+<!-- Laboratory Analysis Table -->
+<div class="mt-28 reveal">
+<div class="heritage-border bg-surface-container-high/30 p-10 md:p-16">
+<div class="flex items-center gap-4 mb-12">
+<span class="material-symbols-outlined text-primary" data-icon="biotech">biotech</span>
+<h3 class="font-display-lg text-2xl italic">Laboratory Analysis Summary</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 text-center md:text-left">
+<div class="space-y-2 border-l border-primary/10 pl-6">
+<span class="block text-primary font-display-lg text-4xl">654</span>
+<span class="block text-[9px] uppercase tracking-[0.3em] text-on-surface-variant/60">Calories / 100g</span>
+</div>
+<div class="space-y-2 border-l border-primary/10 pl-6">
+<span class="block text-primary font-display-lg text-4xl">15.2g</span>
+<span class="block text-[9px] uppercase tracking-[0.3em] text-on-surface-variant/60">Plant Protein</span>
+</div>
+<div class="space-y-2 border-l border-primary/10 pl-6">
+<span class="block text-primary font-display-lg text-4xl">6.7g</span>
+<span class="block text-[9px] uppercase tracking-[0.3em] text-on-surface-variant/60">Dietary Fiber</span>
+</div>
+<div class="space-y-2 border-l border-primary/10 pl-6">
+<span class="block text-primary font-display-lg text-4xl">0.0%</span>
+<span class="block text-[9px] uppercase tracking-[0.3em] text-on-surface-variant/60">Synthetic Additives</span>
+</div>
+</div>
+<div class="mt-12 text-[10px] italic text-on-surface-variant/40 tracking-wider">
+                        * Values based on 2024 Autumn Harvest Reserve Batch #NF-882.
+                    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Concierge Inquiry (Contact) -->
+<section class="py-section-gap bg-surface-dim relative overflow-hidden">
+<!-- Abstract shape -->
+<div class="absolute -top-40 -left-40 w-[600px] h-[600px] border border-primary/5 organic-frame pointer-events-none"></div>
+<div class="max-w-4xl mx-auto px-6 relative z-10 reveal">
+<div class="text-center mb-16 space-y-4">
+<span class="text-primary/60 font-label-md tracking-[0.3em] uppercase text-[10px] block">Global Concierge</span>
+<h2 class="font-display-lg text-4xl md:text-5xl italic">Bespoke Curation</h2>
+<p class="text-on-surface-variant/70 font-light max-w-md mx-auto italic">Inquire regarding wholesale laboratory partnerships or custom archival gift reserves.</p>
+</div>
+<form class="space-y-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<div class="group">
+<label class="block text-[10px] uppercase tracking-widest text-primary/60 mb-2 group-focus-within:text-primary transition-colors" for="name">Identifier</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:border-primary focus:ring-0 py-3 px-0 font-body-md placeholder:text-on-surface-variant/20 italic" id="name" placeholder="Full Name" type="text"/>
+</div>
+<div class="group">
+<label class="block text-[10px] uppercase tracking-widest text-primary/60 mb-2 group-focus-within:text-primary transition-colors" for="email">Signal</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:border-primary focus:ring-0 py-3 px-0 font-body-md placeholder:text-on-surface-variant/20 italic" id="email" placeholder="Email Address" type="email"/>
+</div>
+</div>
+<div class="group">
+<label class="block text-[10px] uppercase tracking-widest text-primary/60 mb-2 group-focus-within:text-primary transition-colors" for="message">Inquiry Details</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:border-primary focus:ring-0 py-3 px-0 font-body-md placeholder:text-on-surface-variant/20 resize-none italic" id="message" placeholder="Volume requirements, shipping destinations, or botanical queries..." rows="4"></textarea>
+</div>
+<div class="flex justify-center pt-8">
+<button class="heritage-border bg-primary text-on-primary px-16 py-5 font-label-md tracking-[0.2em] hover:brightness-110 transition-all uppercase text-xs font-bold" type="submit">Transmit Inquiry</button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10 py-24 relative">
+<div class="max-w-7xl mx-auto px-6 md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+<div class="lg:col-span-4 space-y-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="temp_preferences_eco">temp_preferences_eco</span>
+<span class="font-display-lg text-xl tracking-widest text-primary uppercase italic font-bold">Nature's Treasure</span>
+</div>
+<p class="text-on-surface-variant/60 font-body-md font-light leading-relaxed italic max-w-xs">
+                    The definitive archive for luxury botanical reserves and artisanal nutrition. Scientifically analyzed. Ethically sourced.
+                </p>
+<div class="flex gap-8 pt-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="language">language</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="alternate_email">alternate_email</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span></a>
+</div>
+</div>
+<div class="lg:col-span-7 lg:col-start-6 grid grid-cols-2 md:grid-cols-3 gap-12">
+<div class="space-y-6">
+<h5 class="text-primary/80 font-label-md uppercase tracking-[0.2em] text-[10px] font-bold">The Archives</h5>
+<ul class="space-y-3 text-on-surface-variant/70 text-xs font-medium tracking-widest uppercase">
+<li><a class="hover:text-primary transition-colors" href="#">Current Reserve</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Laboratory Data</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Wholesale Protocol</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h5 class="text-primary/80 font-label-md uppercase tracking-[0.2em] text-[10px] font-bold">Foundation</h5>
+<ul class="space-y-3 text-on-surface-variant/70 text-xs font-medium tracking-widest uppercase">
+<li><a class="hover:text-primary transition-colors" href="#">Our Philosophy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability Audit</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Legal / Privacy</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h5 class="text-primary/80 font-label-md uppercase tracking-[0.2em] text-[10px] font-bold">Heritage</h5>
+<div class="space-y-2 text-on-surface-variant/50 text-[10px] font-light leading-relaxed italic">
+<p>Kabul • Kandahar • Santiago • Kerman</p>
+<p>Established 1982</p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-12 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-8">
+<p class="font-body-md text-on-surface-variant/40 text-[9px] tracking-[0.4em] uppercase">© 2024 Nature’s Treasure. Authenticity Guaranteed.</p>
+<div class="flex items-center gap-2 opacity-30 italic">
+<span class="material-symbols-outlined text-xs" data-icon="verified">verified</span>
+<span class="text-[9px] uppercase tracking-[0.3em]">Harvest Laboratory Verified</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Reveal animation on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        reveals.forEach(reveal => {
+            const revealTop = reveal.getBoundingClientRect().top;
+            const revealPoint = 100;
+            if (revealTop < windowHeight - revealPoint) {
+                reveal.classList.add('active');
+            }
+        });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // Trigger initial check
+
+    // Subtle parallax for organic shapes
+    window.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth) - 0.5;
+        const y = (e.clientY / window.innerHeight) - 0.5;
+        
+        document.querySelectorAll('.organic-frame').forEach(frame => {
+            const speed = 15;
+            frame.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+        });
+    });
+</script>
+</body></html>

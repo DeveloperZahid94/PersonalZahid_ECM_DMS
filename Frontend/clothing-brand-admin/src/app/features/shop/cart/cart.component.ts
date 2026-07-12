@@ -55,6 +55,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
         <!-- Page Header -->
         <div class="page-header">
           <div class="header-content">
+            <span class="page-eyebrow">The Vault</span>
             <h1 class="page-title">Shopping Cart</h1>
             <p class="page-subtitle">
               @if (cartService.totalItems() > 0) {
@@ -210,7 +211,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
                   </div>
 
                   @if (cartService.appliedPromo(); as promo) {
-                    <div class="summary-row" style="color:#16a34a;">
+                    <div class="summary-row" style="color:var(--go-success);">
                       <span class="label"><i class="bi bi-tag-fill me-1"></i>Promo ({{ promo.code }})</span>
                       <span class="value">-₹{{ promo.discountAmount.toFixed(2) }}</span>
                     </div>
@@ -311,7 +312,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
   styles: [`
     .cart-page {
       min-height: calc(100vh - 80px);
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+      background: var(--go-bg, #0f0f0e);
+      color: var(--go-on-surface, #e5e2e1);
       padding: 2rem 1rem;
     }
 
@@ -329,15 +331,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       position: relative;
       display: inline-flex;
       align-items: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 250, 251, 0.9) 100%);
-      backdrop-filter: blur(10px);
+      background: var(--go-surface-container, #1a1918);
       border-radius: 50px;
       padding: 0.625rem 1.25rem;
-      box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.05),
-        0 4px 12px rgba(0, 0, 0, 0.03),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(229, 231, 235, 0.8);
+      box-shadow: 0 1px 0 rgba(242, 202, 80, 0.04) inset;
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
       overflow: hidden;
     }
 
@@ -347,7 +345,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       right: 0;
       width: 60px;
       height: 100%;
-      background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.05) 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(242, 202, 80, 0.06) 100%);
       pointer-events: none;
     }
 
@@ -371,12 +369,14 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      color: #6b7280;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-decoration: none;
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       padding: 0.25rem 0.5rem;
-      border-radius: 6px;
+      border-radius: 4px;
       transition: all 0.2s ease;
     }
 
@@ -386,8 +386,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .breadcrumb-link:hover {
-      color: #3b82f6;
-      background: rgba(59, 130, 246, 0.08);
+      color: var(--go-gold, #f2ca50);
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
     }
 
     .breadcrumb-link:hover i {
@@ -398,20 +398,21 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       display: flex;
       align-items: center;
       padding: 0 0.25rem;
-      color: #d1d5db;
+      color: var(--go-outline-variant, #4d4635);
       font-size: 0.625rem;
     }
 
     .breadcrumb-item-modern.active .breadcrumb-current {
       display: flex;
       align-items: center;
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 0.25rem 0.625rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
-      border-radius: 6px;
-      letter-spacing: 0.01em;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     @media (max-width: 640px) {
@@ -421,7 +422,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
       .breadcrumb-link,
       .breadcrumb-item-modern.active .breadcrumb-current {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
       }
 
       .breadcrumb-link span {
@@ -441,16 +442,28 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       margin-bottom: 2rem;
     }
 
+    .page-eyebrow {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
     .page-title {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #0f172a;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
 
     .page-subtitle {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.9375rem;
       margin: 0;
     }
@@ -460,27 +473,33 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       align-items: center;
       gap: 0.5rem;
       padding: 0.625rem 1rem;
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-      border-radius: 0.5rem;
-      font-size: 0.875rem;
-      font-weight: 500;
+      background: transparent;
+      color: var(--go-error, #ffb4ab);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .clear-cart-btn:hover {
-      background: #fee2e2;
-      border-color: #fca5a5;
+      background: rgba(255, 180, 171, 0.08);
+      border-color: var(--go-error, #ffb4ab);
     }
 
     /* Empty Cart */
     .empty-cart-card {
       max-width: 480px;
       margin: 4rem auto;
-      border-radius: 1.5rem !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      --mdc-elevated-card-container-color: var(--go-surface-container, #1a1918);
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
     }
 
     .empty-cart-content {
@@ -492,7 +511,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       width: 100px;
       height: 100px;
       margin: 0 auto 1.5rem;
-      background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+      background: var(--go-surface-high, #242321);
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -501,25 +521,39 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
     .empty-icon i {
       font-size: 3rem;
-      color: #6366f1;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.8;
     }
 
     .empty-cart-content h2 {
-      font-size: 1.5rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.75rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
     }
 
     .empty-cart-content p {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 2rem;
     }
 
     .shop-btn {
       padding: 0.875rem 2rem !important;
-      border-radius: 0.75rem !important;
+      border-radius: 2px !important;
       font-weight: 600 !important;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.75rem !important;
+      background: var(--go-gold, #f2ca50) !important;
+      --mdc-filled-button-container-color: var(--go-gold, #f2ca50);
+      --mdc-filled-button-label-text-color: var(--go-on-gold, #3c2f00);
+      color: var(--go-on-gold, #3c2f00) !important;
+    }
+
+    .shop-btn:hover {
+      filter: brightness(1.1);
     }
 
     /* Cart Layout */
@@ -561,14 +595,21 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .cart-item-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      --mdc-elevated-card-container-color: var(--go-surface-container, #1a1918);
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-color: rgba(77, 70, 53, 0.4);
+      box-shadow: none !important;
       transition: all 0.3s ease !important;
       overflow: hidden;
     }
 
     .cart-item-card:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+      background: var(--go-surface-high, #242321) !important;
+      --mdc-elevated-card-container-color: var(--go-surface-high, #242321);
+      border-color: var(--go-hairline, rgba(242, 202, 80, 0.12));
       transform: translateY(-2px);
     }
 
@@ -581,10 +622,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     .item-image-wrapper {
       width: 100px;
       height: 120px;
-      border-radius: 0.75rem;
+      border-radius: 2px;
       overflow: hidden;
       flex-shrink: 0;
-      background: #f1f5f9;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid rgba(77, 70, 53, 0.4);
     }
 
     @media (min-width: 640px) {
@@ -599,6 +641,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       height: 100%;
       object-fit: cover;
       transition: transform 0.3s;
+      filter: brightness(0.95) contrast(1.05);
     }
 
     .cart-item-card:hover .item-image {
@@ -611,7 +654,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #94a3b8;
+      color: var(--go-outline, #99907c);
       font-size: 2rem;
     }
 
@@ -631,16 +674,17 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .item-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #1e293b;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0;
       line-height: 1.3;
     }
 
     @media (min-width: 640px) {
       .item-name {
-        font-size: 1.125rem;
+        font-size: 1.25rem;
       }
     }
 
@@ -648,9 +692,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: none;
-      background: #f1f5f9;
-      color: #64748b;
+      border: 1px solid transparent;
+      background: var(--go-surface-high, #242321);
+      color: var(--go-on-surface-variant, #d0c5af);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -660,8 +704,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .remove-btn:hover {
-      background: #fee2e2;
-      color: #dc2626;
+      background: rgba(255, 180, 171, 0.1);
+      color: var(--go-error, #ffb4ab);
+      border-color: rgba(255, 180, 171, 0.3);
     }
 
     .item-variants {
@@ -676,10 +721,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       align-items: center;
       gap: 0.25rem;
       padding: 0.25rem 0.625rem;
-      background: #f1f5f9;
-      border-radius: 1rem;
-      font-size: 0.75rem;
-      color: #475569;
+      background: rgba(92, 64, 51, 0.4);
+      border-radius: 2px;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--go-gold, #f2ca50);
     }
 
     .variant-badge i {
@@ -687,8 +733,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .item-sku {
-      font-size: 0.75rem;
-      color: #94a3b8;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
       margin: 0 0 auto;
     }
 
@@ -705,9 +753,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     .quantity-controls {
       display: flex;
       align-items: center;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.5rem;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       overflow: hidden;
     }
 
@@ -716,7 +764,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       height: 36px;
       border: none;
       background: transparent;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -726,12 +774,12 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .qty-btn:hover:not(:disabled) {
-      background: #e2e8f0;
-      color: #1e293b;
+      background: var(--go-surface-high, #242321);
+      color: var(--go-gold, #f2ca50);
     }
 
     .qty-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.35;
       cursor: not-allowed;
     }
 
@@ -739,7 +787,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       min-width: 40px;
       text-align: center;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       font-size: 0.9375rem;
     }
 
@@ -750,14 +798,15 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
     .price-total {
       display: block;
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: #1e293b;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--go-gold, #f2ca50);
     }
 
     .price-unit {
-      font-size: 0.75rem;
-      color: #94a3b8;
+      font-size: 0.72rem;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
     }
 
     /* Continue Shopping */
@@ -769,15 +818,17 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
       font-weight: 600;
-      font-size: 0.9375rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       text-decoration: none;
       transition: all 0.2s;
     }
 
     .continue-link:hover {
-      color: #2563eb;
+      color: var(--go-primary-fixed, #ffe088);
       gap: 0.75rem;
     }
 
@@ -796,8 +847,12 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .summary-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      --mdc-elevated-card-container-color: var(--go-surface-container, #1a1918);
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
+      box-shadow: inset 0 0 0 1px rgba(242, 202, 80, 0.04), 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       overflow: hidden;
     }
 
@@ -806,17 +861,21 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       align-items: center;
       gap: 0.75rem;
       padding: 1.25rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-      color: white;
+      background: var(--go-surface-high, #242321);
+      color: var(--go-on-surface, #e5e2e1);
+      border-bottom: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
 
     .summary-header i {
       font-size: 1.25rem;
+      color: var(--go-gold, #f2ca50);
     }
 
     .summary-header h2 {
-      font-size: 1.125rem;
-      font-weight: 700;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 600;
       margin: 0;
     }
 
@@ -832,7 +891,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .summary-row .label {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.9375rem;
       display: flex;
       align-items: center;
@@ -846,16 +905,18 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
     .summary-row .value {
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .summary-row .value.free {
-      color: #16a34a;
+      color: var(--go-success, #7fce8c);
       font-weight: 700;
     }
 
     mat-divider {
       margin: 0.5rem 0;
+      border-top-color: var(--go-outline-variant, #4d4635) !important;
+      --mat-divider-color: var(--go-outline-variant, #4d4635);
     }
 
     .summary-total {
@@ -866,15 +927,17 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .total-label {
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
       font-size: 1.125rem;
-      font-weight: 700;
-      color: #1e293b;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .total-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #3b82f6;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Promo Section */
@@ -885,7 +948,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     .promo-error {
       margin: 0.5rem 0 0;
       font-size: 0.78rem;
-      color: #dc2626;
+      color: var(--go-error, #ffb4ab);
     }
 
     .promo-applied {
@@ -893,10 +956,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       align-items: center;
       gap: 0.55rem;
       padding: 0.6rem 0.85rem;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      color: #047857;
+      background: var(--go-surface-high, #242321);
+      border: 1px solid rgba(127, 206, 140, 0.3);
+      border-radius: 4px;
+      color: var(--go-success, #7fce8c);
       font-size: 0.85rem;
     }
 
@@ -905,16 +968,18 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     .promo-remove {
       background: transparent;
       border: none;
-      color: #047857;
+      color: var(--go-success, #7fce8c);
       cursor: pointer;
       padding: 0.2rem 0.35rem;
     }
 
     .promo-label {
       display: block;
-      font-size: 0.8125rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      color: #64748b;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin-bottom: 0.5rem;
     }
 
@@ -926,34 +991,47 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     .promo-input {
       flex: 1;
       padding: 0.625rem 0.875rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.5rem;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       font-size: 0.9375rem;
-      background: #f8fafc;
+      background: var(--go-surface-low, #1c1b1b);
+      color: var(--go-on-surface, #e5e2e1);
       transition: all 0.2s;
+    }
+
+    .promo-input::placeholder {
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
     }
 
     .promo-input:focus {
       outline: none;
-      border-color: #3b82f6;
-      background: white;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--go-gold, #f2ca50);
+      background: var(--go-surface, #131313);
+      box-shadow: 0 0 0 2px var(--go-gold-soft, rgba(242, 202, 80, 0.1));
     }
 
     .promo-btn {
       padding: 0.625rem 1rem;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--go-gold, #f2ca50);
+      border-radius: 2px;
       font-weight: 600;
-      color: #475569;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--go-gold, #f2ca50);
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .promo-btn:hover {
-      background: #e2e8f0;
-      color: #1e293b;
+    .promo-btn:hover:not(:disabled) {
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+    }
+
+    .promo-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     /* Checkout Button */
@@ -961,24 +1039,26 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       width: 100%;
       padding: 1rem 1.5rem;
       margin-top: 1rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
-      border-radius: 0.75rem;
-      font-size: 1rem;
+      border-radius: 2px;
+      font-size: 0.8125rem;
       font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
     }
 
     .checkout-btn:hover {
+      filter: brightness(1.1);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 10px 30px rgba(242, 202, 80, 0.2);
     }
 
     .checkout-btn:active {
@@ -992,12 +1072,14 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       justify-content: center;
       gap: 0.5rem;
       padding: 1rem 0;
-      color: #64748b;
-      font-size: 0.8125rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .secure-badge i {
-      color: #16a34a;
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Payment Methods */
@@ -1006,7 +1088,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       justify-content: center;
       gap: 1rem;
       padding-top: 0.5rem;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
       font-size: 1.25rem;
     }
 
@@ -1015,7 +1097,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       display: flex;
       gap: 1rem;
       padding: 1rem;
-      border-radius: 0.75rem;
+      border-radius: 4px;
       animation: slideIn 0.3s ease;
     }
 
@@ -1031,31 +1113,32 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .progress-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      border: 1px solid #bfdbfe;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
 
     .success-banner {
-      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-      border: 1px solid #bbf7d0;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid rgba(127, 206, 140, 0.3);
     }
 
     .banner-icon {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: white;
+      background: var(--go-surface-high, #242321);
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
       font-size: 1.125rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .banner-icon.success {
-      color: #16a34a;
+      color: var(--go-success, #7fce8c);
+      border-color: rgba(127, 206, 140, 0.3);
     }
 
     .banner-content {
@@ -1063,31 +1146,31 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     }
 
     .banner-title {
-      font-size: 0.8125rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #1d4ed8;
+      color: var(--go-gold, #f2ca50);
       text-transform: uppercase;
-      letter-spacing: 0.025em;
+      letter-spacing: 0.14em;
       margin: 0 0 0.25rem;
     }
 
     .banner-title.success {
-      color: #16a34a;
+      color: var(--go-success, #7fce8c);
     }
 
     .banner-text {
       font-size: 0.8125rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0;
     }
 
     .banner-text strong {
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .progress-bar {
       height: 4px;
-      background: #bfdbfe;
+      background: var(--go-surface-high, #242321);
       border-radius: 2px;
       margin-top: 0.75rem;
       overflow: hidden;
@@ -1095,7 +1178,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+      background: linear-gradient(90deg, var(--go-gold-container, #d4af37) 0%, var(--go-gold, #f2ca50) 100%);
       border-radius: 2px;
       transition: width 0.5s ease;
     }
@@ -1112,7 +1195,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
       }
 
       .page-title {
-        font-size: 1.5rem;
+        font-size: 1.75rem;
       }
 
       .item-content {

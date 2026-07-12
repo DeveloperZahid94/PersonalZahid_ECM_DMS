@@ -29,7 +29,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
             <i class="bi bi-star-fill"></i>
             <span>Curated Collection</span>
           </div>
-          <h1 class="hero-title">Featured Products</h1>
+          <h1 class="hero-title"><span class="hero-title-accent">Featured</span> Products</h1>
           <p class="hero-subtitle">
             Discover our handpicked selection of premium items, chosen for their exceptional quality,
             style, and value. These are the products our customers love most.
@@ -453,17 +453,43 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
   `,
   styles: [`
+    :host {
+      --go-bg: #0f0f0e;
+      --go-surface: #131313;
+      --go-surface-dim: #0c0c0b;
+      --go-surface-lowest: #080807;
+      --go-surface-low: #1c1b1b;
+      --go-surface-container: #1a1918;
+      --go-surface-high: #242321;
+      --go-on-surface: #e5e2e1;
+      --go-on-surface-variant: #d0c5af;
+      --go-outline-variant: #4d4635;
+      --go-gold: #f2ca50;
+      --go-gold-container: #d4af37;
+      --go-on-gold: #3c2f00;
+      --go-secondary-container: #5c4033;
+      --go-success: #7fce8c;
+      --go-error: #ffb4ab;
+      --go-font-display: 'Playfair Display', Georgia, serif;
+    }
+
     .featured-container {
       width: 100%;
       min-height: 100vh;
-      background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+      background:
+        radial-gradient(1000px 500px at 80% -5%, rgba(242, 202, 80, 0.05), transparent 60%),
+        var(--go-bg, #0f0f0e);
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     /* Hero Section */
     .hero-section {
       position: relative;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-      padding: 4rem 2rem;
+      background:
+        radial-gradient(700px 350px at 20% 0%, rgba(242, 202, 80, 0.08), transparent 60%),
+        var(--go-surface-dim, #0c0c0b);
+      border-bottom: 1px solid rgba(242, 202, 80, 0.12);
+      padding: 5rem 2rem;
       overflow: hidden;
       margin-bottom: 0;
     }
@@ -480,36 +506,50 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(242, 202, 80, 0.08);
+      border: 1px solid rgba(242, 202, 80, 0.25);
       backdrop-filter: blur(10px);
       padding: 0.5rem 1.25rem;
       border-radius: 50px;
-      color: white;
-      font-size: 0.875rem;
+      color: var(--go-gold, #f2ca50);
+      font-size: 0.6875rem;
       font-weight: 600;
-      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      margin-bottom: 1.75rem;
       animation: fadeInUp 0.6s ease;
     }
 
     .hero-badge i {
-      color: #ffd700;
+      color: var(--go-gold, #f2ca50);
     }
 
     .hero-title {
-      font-size: 3.5rem;
-      font-weight: 800;
-      color: white;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-size: 3.75rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
+      letter-spacing: -0.02em;
       margin-bottom: 1rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       animation: fadeInUp 0.6s ease 0.1s both;
     }
 
+    .hero-title-accent {
+      font-style: italic;
+      background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .hero-subtitle {
-      font-size: 1.125rem;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.0625rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.85;
+      font-style: italic;
       line-height: 1.7;
       max-width: 600px;
-      margin: 0 auto 2rem;
+      margin: 0 auto 2.5rem;
       animation: fadeInUp 0.6s ease 0.2s both;
     }
 
@@ -517,7 +557,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 2rem;
+      gap: 2.5rem;
       animation: fadeInUp 0.6s ease 0.3s both;
     }
 
@@ -527,23 +567,25 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     .stat-number {
       display: block;
+      font-family: var(--go-font-display, Georgia, serif);
       font-size: 2.5rem;
-      font-weight: 800;
-      color: white;
+      font-weight: 600;
+      color: var(--go-gold, #f2ca50);
     }
 
     .stat-label {
       display: block;
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.75rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.7;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.2em;
     }
 
     .stat-divider {
       width: 1px;
       height: 50px;
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(242, 202, 80, 0.2);
     }
 
     .hero-decoration {
@@ -559,7 +601,8 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     .decoration-circle {
       position: absolute;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(242, 202, 80, 0.05);
+      border: 1px solid rgba(242, 202, 80, 0.06);
     }
 
     .circle-1 {
@@ -604,24 +647,21 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     /* Modern Breadcrumb */
     .breadcrumb-nav {
-      background: white;
+      background: var(--go-surface, #131313);
       padding: 1.25rem 2rem;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .breadcrumb-container {
       position: relative;
       display: inline-flex;
       align-items: center;
-      background: linear-gradient(135deg, rgba(249, 250, 251, 0.95) 0%, rgba(243, 244, 246, 0.9) 100%);
+      background: var(--go-surface-container, #1a1918);
       backdrop-filter: blur(10px);
       border-radius: 50px;
       padding: 0.625rem 1.25rem;
-      box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.05),
-        0 4px 12px rgba(0, 0, 0, 0.03),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(229, 231, 235, 0.8);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(242, 202, 80, 0.15);
       overflow: hidden;
     }
 
@@ -631,7 +671,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       right: 0;
       width: 60px;
       height: 100%;
-      background: linear-gradient(90deg, transparent 0%, rgba(102, 126, 234, 0.05) 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(242, 202, 80, 0.06) 100%);
       pointer-events: none;
     }
 
@@ -655,7 +695,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      color: #6b7280;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-decoration: none;
       font-size: 0.8125rem;
       font-weight: 500;
@@ -670,8 +710,8 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .breadcrumb-link:hover {
-      color: #667eea;
-      background: rgba(102, 126, 234, 0.08);
+      color: var(--go-gold, #f2ca50);
+      background: rgba(242, 202, 80, 0.08);
     }
 
     .breadcrumb-link:hover i {
@@ -682,7 +722,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       display: flex;
       align-items: center;
       padding: 0 0.25rem;
-      color: #d1d5db;
+      color: var(--go-outline-variant, #4d4635);
       font-size: 0.625rem;
     }
 
@@ -692,8 +732,8 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       font-size: 0.8125rem;
       font-weight: 600;
       padding: 0.25rem 0.625rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border-radius: 6px;
       letter-spacing: 0.01em;
     }
@@ -735,10 +775,11 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 1.5rem;
-      background: white;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
       padding: 1.5rem;
-      border-radius: 16px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
       margin-bottom: 2rem;
     }
 
@@ -747,21 +788,24 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .section-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #1f2937;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-style: italic;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin-bottom: 0.25rem;
       display: flex;
       align-items: center;
     }
 
     .section-title i {
-      color: #667eea;
+      color: var(--go-gold, #f2ca50);
     }
 
     .results-count {
-      font-size: 0.875rem;
-      color: #6b7280;
+      font-size: 0.8125rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.75;
       margin: 0;
     }
 
@@ -779,17 +823,20 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .filter-label {
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       font-weight: 600;
-      color: #6b7280;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.7;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.15em;
     }
 
     .filter-dropdown .form-select {
       min-width: 160px;
-      border-radius: 8px;
-      border-color: #e5e7eb;
+      border-radius: 2px;
+      background-color: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface, #e5e2e1);
       font-size: 0.875rem;
       padding: 0.5rem 2rem 0.5rem 0.75rem;
       cursor: pointer;
@@ -797,14 +844,17 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .filter-dropdown .form-select:focus {
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      border-color: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 3px rgba(242, 202, 80, 0.12);
+      background-color: var(--go-surface-low, #1c1b1b);
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .view-toggle {
       display: flex;
-      background: #f3f4f6;
-      border-radius: 8px;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
       padding: 4px;
     }
 
@@ -812,20 +862,19 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       padding: 0.5rem 0.75rem;
       border: none;
       background: transparent;
-      color: #6b7280;
-      border-radius: 6px;
+      color: var(--go-on-surface-variant, #d0c5af);
+      border-radius: 2px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .view-btn.active {
-      background: white;
-      color: #667eea;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      background: rgba(242, 202, 80, 0.12);
+      color: var(--go-gold, #f2ca50);
     }
 
     .view-btn:hover:not(.active) {
-      color: #374151;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     /* Mobile Toolbar */
@@ -855,18 +904,31 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     /* Product Card */
     .product-card {
-      background: white;
-      border-radius: 16px;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid rgba(242, 202, 80, 0.2);
+      border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
       transition: all 0.3s ease;
       display: flex;
       flex-direction: column;
+      position: relative;
       animation: fadeInUp 0.5s ease both;
     }
 
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(242, 202, 80, 0.05);
+      pointer-events: none;
+      z-index: 3;
+    }
+
     .product-card:hover {
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      background: var(--go-surface-high, #242321);
+      border-color: rgba(242, 202, 80, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
       transform: translateY(-8px);
     }
 
@@ -875,7 +937,8 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       padding-top: 120%;
       overflow: hidden;
       cursor: pointer;
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      background: var(--go-surface-lowest, #080807);
+      border-bottom: 1px solid rgba(242, 202, 80, 0.1);
     }
 
     .product-image {
@@ -917,7 +980,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       align-items: center;
       justify-content: center;
       font-size: 3rem;
-      color: #9ca3af;
+      color: var(--go-outline-variant, #4d4635);
     }
 
     .featured-badge {
@@ -927,13 +990,15 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: white;
-      padding: 0.5rem 0.875rem;
-      border-radius: 8px;
-      font-size: 0.75rem;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+      padding: 0.4rem 0.85rem;
+      border-radius: 2px;
+      font-size: 0.625rem;
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       z-index: 10;
     }
 
@@ -945,13 +1010,14 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       position: absolute;
       top: 12px;
       right: 12px;
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      color: white;
+      background: rgba(92, 64, 51, 0.85);
+      border: 1px solid rgba(242, 202, 80, 0.3);
+      color: var(--go-gold, #f2ca50);
       padding: 0.375rem 0.75rem;
-      border-radius: 8px;
+      border-radius: 2px;
       font-size: 0.75rem;
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       z-index: 10;
     }
 
@@ -976,21 +1042,22 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     .quick-action-btn {
       width: 40px;
       height: 40px;
-      border: none;
-      background: white;
+      border: 1px solid rgba(242, 202, 80, 0.25);
+      background: rgba(19, 19, 19, 0.85);
+      backdrop-filter: blur(6px);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       transition: all 0.2s ease;
-      color: #374151;
+      color: var(--go-gold, #f2ca50);
     }
 
     .quick-action-btn:hover {
-      background: #667eea;
-      color: white;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       transform: scale(1.1);
     }
 
@@ -1000,7 +1067,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(8, 8, 7, 0.7);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1008,13 +1075,14 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .out-of-stock-overlay span {
-      background: rgba(0, 0, 0, 0.8);
-      color: white;
+      background: rgba(8, 8, 7, 0.9);
+      border: 1px solid rgba(242, 202, 80, 0.3);
+      color: var(--go-on-surface, #e5e2e1);
       padding: 0.75rem 1.5rem;
-      border-radius: 8px;
+      border-radius: 2px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.15em;
     }
 
     .product-info {
@@ -1025,18 +1093,20 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .product-category {
-      font-size: 0.75rem;
-      color: #667eea;
+      font-size: 0.6875rem;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.7;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.2em;
       font-weight: 600;
       margin-bottom: 0.5rem;
     }
 
     .product-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #1f2937;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
       cursor: pointer;
       transition: color 0.2s ease;
@@ -1044,16 +1114,18 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      line-height: 1.4;
+      line-height: 1.3;
     }
 
     .product-name:hover {
-      color: #667eea;
+      color: var(--go-gold, #f2ca50);
     }
 
     .product-description {
-      font-size: 0.875rem;
-      color: #6b7280;
+      font-size: 0.8125rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.75;
+      font-style: italic;
       margin-bottom: 1rem;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1064,38 +1136,42 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     .product-price {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 0.75rem;
       margin-bottom: 0.75rem;
     }
 
     .current-price {
+      font-family: var(--go-font-display, Georgia, serif);
       font-size: 1.5rem;
-      font-weight: 800;
-      color: #1f2937;
+      font-weight: 600;
+      color: var(--go-gold, #f2ca50);
     }
 
     .original-price {
       font-size: 1rem;
-      color: #9ca3af;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.55;
       text-decoration: line-through;
     }
 
     .stock-status {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       gap: 0.375rem;
       margin-bottom: 1rem;
-      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .stock-status.in-stock {
-      color: #10b981;
+      color: var(--go-success, #7fce8c);
     }
 
     .stock-status.low-stock {
-      color: #f59e0b;
+      color: var(--go-gold, #f2ca50);
     }
 
     .product-actions {
@@ -1107,7 +1183,7 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     .add-to-cart-btn {
       padding: 0.75rem 1rem;
-      border-radius: 10px;
+      border-radius: 2px;
       font-weight: 600;
       font-size: 0.9375rem;
       transition: all 0.3s ease;
@@ -1118,13 +1194,34 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       justify-content: center;
     }
 
+    .btn-outline-primary.add-to-cart-btn {
+      background: transparent;
+      border: 1px solid rgba(242, 202, 80, 0.4);
+      color: var(--go-gold, #f2ca50);
+    }
+
+    .btn-outline-primary.add-to-cart-btn:hover:not(:disabled) {
+      background: var(--go-gold, #f2ca50);
+      border-color: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+    }
+
+    .btn-outline-secondary.add-to-cart-btn {
+      background: transparent;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface-variant, #d0c5af);
+    }
+
     .buy-now-btn {
       padding: 0.75rem 1rem;
-      border-radius: 10px;
+      border-radius: 2px;
       font-weight: 600;
-      font-size: 0.9375rem;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       transition: all 0.3s ease;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
       height: 44px;
       display: flex;
@@ -1134,7 +1231,8 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     .buy-now-btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 20px rgba(242, 202, 80, 0.25);
     }
 
     .buy-now-btn:disabled {
@@ -1142,18 +1240,31 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
+      font-weight: 600;
     }
 
     .btn-primary:hover:not(:disabled) {
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 20px rgba(242, 202, 80, 0.25);
     }
 
     .btn-primary:disabled {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       opacity: 0.7;
+    }
+
+    .btn-outline-secondary:disabled {
+      background: transparent;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.6;
     }
 
     /* Skeleton Loading */
@@ -1162,10 +1273,10 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .skeleton {
-      background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+      background: linear-gradient(90deg, #1a1918 25%, #242321 50%, #1a1918 75%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
-      border-radius: 8px;
+      border-radius: 2px;
     }
 
     .skeleton-img {
@@ -1207,15 +1318,17 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     .empty-state {
       text-align: center;
       padding: 6rem 2rem;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
     }
 
     .empty-icon {
       width: 100px;
       height: 100px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: radial-gradient(circle at 50% 40%, rgba(242, 202, 80, 0.15), rgba(242, 202, 80, 0.03) 70%);
+      border: 1px solid rgba(242, 202, 80, 0.35);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1225,18 +1338,21 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     .empty-icon i {
       font-size: 2.5rem;
-      color: white;
+      color: var(--go-gold, #f2ca50);
     }
 
     .empty-state h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #1f2937;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-style: italic;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin-bottom: 0.5rem;
     }
 
     .empty-state p {
-      color: #6b7280;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.8;
       margin-bottom: 1.5rem;
       max-width: 400px;
       margin-left: auto;
@@ -1251,24 +1367,43 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     ::ng-deep .mat-mdc-paginator {
-      background: white !important;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      background: var(--go-surface-container, #1a1918) !important;
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    }
+
+    ::ng-deep .mat-mdc-paginator .mat-mdc-paginator-container {
+      color: var(--go-on-surface-variant, #d0c5af);
+    }
+
+    ::ng-deep .mat-mdc-paginator .mat-mdc-icon-button {
+      color: var(--go-gold, #f2ca50);
+    }
+
+    ::ng-deep .mat-mdc-paginator .mat-mdc-icon-button[disabled] {
+      color: var(--go-outline-variant, #4d4635);
     }
 
     /* Why Featured Section */
     .why-featured-section {
       margin-top: 4rem;
-      padding: 4rem 2rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      border-radius: 24px;
+      padding: 4.5rem 2rem;
+      background:
+        radial-gradient(700px 300px at 50% 0%, rgba(242, 202, 80, 0.07), transparent 60%),
+        var(--go-surface-dim, #0c0c0b);
+      border: 1px solid rgba(242, 202, 80, 0.15);
+      border-radius: 4px;
       text-align: center;
     }
 
     .section-heading {
-      font-size: 2rem;
-      font-weight: 800;
-      color: white;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-style: italic;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin-bottom: 3rem;
     }
 
@@ -1281,23 +1416,26 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .feature-card {
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid rgba(242, 202, 80, 0.15);
       backdrop-filter: blur(10px);
       padding: 2rem;
-      border-radius: 16px;
+      border-radius: 4px;
       transition: all 0.3s ease;
     }
 
     .feature-card:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: var(--go-surface-high, #242321);
+      border-color: rgba(242, 202, 80, 0.35);
       transform: translateY(-4px);
     }
 
     .feature-icon {
       width: 64px;
       height: 64px;
-      background: white;
-      border-radius: 16px;
+      background: rgba(242, 202, 80, 0.1);
+      border: 1px solid rgba(242, 202, 80, 0.25);
+      border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1306,19 +1444,21 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
 
     .feature-icon i {
       font-size: 1.5rem;
-      color: #667eea;
+      color: var(--go-gold, #f2ca50);
     }
 
     .feature-card h4 {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: white;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin-bottom: 0.5rem;
     }
 
     .feature-card p {
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.8125rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.8;
       margin: 0;
       line-height: 1.6;
     }
@@ -1341,8 +1481,10 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       left: 0;
       right: 0;
       max-height: 85vh;
-      background: white;
-      border-radius: 24px 24px 0 0;
+      background: var(--go-surface-container, #1a1918);
+      border-top: 1px solid rgba(242, 202, 80, 0.2);
+      color: var(--go-on-surface, #e5e2e1);
+      border-radius: 8px 8px 0 0;
       animation: slideUp 0.3s ease;
       display: flex;
       flex-direction: column;
@@ -1353,7 +1495,18 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       justify-content: space-between;
       align-items: center;
       padding: 1.5rem;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
+    }
+
+    .mobile-filters-header h5 {
+      font-family: var(--go-font-display, Georgia, serif);
+      font-style: italic;
+      color: var(--go-on-surface, #e5e2e1);
+    }
+
+    .mobile-filters-header .btn-close {
+      filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg);
+      opacity: 0.7;
     }
 
     .mobile-filters-content {
@@ -1367,11 +1520,12 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
     }
 
     .filter-title {
-      font-size: 0.875rem;
+      font-size: 0.6875rem;
       font-weight: 600;
-      color: #374151;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.8;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.15em;
       margin-bottom: 1rem;
     }
 
@@ -1381,16 +1535,44 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
       gap: 0.75rem;
     }
 
+    .mobile-filters-content .form-select {
+      background-color: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface, #e5e2e1);
+      border-radius: 2px;
+    }
+
+    .form-check-label {
+      color: var(--go-on-surface-variant, #d0c5af);
+    }
+
+    .form-check-input {
+      background-color: var(--go-surface-low, #1c1b1b);
+      border-color: var(--go-outline-variant, #4d4635);
+    }
+
     .form-check-input:checked {
-      background-color: #667eea;
-      border-color: #667eea;
+      background-color: var(--go-gold, #f2ca50);
+      border-color: var(--go-gold, #f2ca50);
     }
 
     .mobile-filters-footer {
       padding: 1.5rem;
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid var(--go-outline-variant, #4d4635);
       display: flex;
       gap: 1rem;
+    }
+
+    .mobile-filters-footer .btn-outline-secondary {
+      background: transparent;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface-variant, #d0c5af);
+    }
+
+    .mobile-filter-btn.btn-outline-primary {
+      background: transparent;
+      border: 1px solid rgba(242, 202, 80, 0.4);
+      color: var(--go-gold, #f2ca50);
     }
 
     .mobile-filters-footer .btn {

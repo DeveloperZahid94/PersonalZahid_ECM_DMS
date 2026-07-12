@@ -225,19 +225,21 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
        ABOUT PAGE STYLES
        ========================================== */
     :host {
-      --luxury-gold: #c9a96e;
-      --luxury-gold-light: #d4bc8e;
-      --luxury-dark: #0a0a0a;
-      --luxury-charcoal: #1a1a1a;
-      --luxury-cream: #faf8f5;
-      --luxury-warm-white: #fefdfb;
-      --text-primary: #111111;
-      --text-secondary: #5a5a5a;
-      --text-muted: #8a8a8a;
-      --border-subtle: rgba(0, 0, 0, 0.06);
-      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
-      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.1);
-      --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.15);
+      /* Gilded Orchard — dark + gold tokens (mapped onto the existing var names) */
+      --luxury-gold: var(--go-gold, #f2ca50);
+      --luxury-gold-light: var(--go-gold-dim, #e9c349);
+      --luxury-on-gold: var(--go-on-gold, #3c2f00);
+      --luxury-dark: var(--go-surface-lowest, #080807);
+      --luxury-charcoal: var(--go-surface-low, #1c1b1b);
+      --luxury-cream: var(--go-surface-container, #1a1918);
+      --luxury-warm-white: var(--go-bg, #0f0f0e);
+      --text-primary: var(--go-on-surface, #e5e2e1);
+      --text-secondary: var(--go-on-surface-variant, #d0c5af);
+      --text-muted: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
+      --border-subtle: var(--go-hairline, rgba(242, 202, 80, 0.12));
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.5);
+      --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.55);
       --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -263,7 +265,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      background: linear-gradient(135deg, #0c0c0b 0%, #131313 100%);
       background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=1080&fit=crop');
       background-size: cover;
       background-position: center;
@@ -291,15 +293,15 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
 
     .hero-badge {
       display: inline-block;
-      color: var(--luxury-gold-light);
-      font-size: 0.75rem;
+      color: var(--luxury-gold);
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.4em;
       margin-bottom: 1.5rem;
-      font-weight: 500;
+      font-weight: 600;
       padding: 0.5rem 1.5rem;
-      border: 1px solid rgba(201, 169, 110, 0.3);
-      background: rgba(201, 169, 110, 0.05);
+      border: 1px solid rgba(242, 202, 80, 0.3);
+      background: rgba(242, 202, 80, 0.08);
       backdrop-filter: blur(10px);
     }
 
@@ -346,7 +348,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
        ========================================== */
     .story-section {
       padding: 8rem 0;
-      background: white;
+      background: var(--go-surface-dim, #0c0c0b);
     }
 
     .story-grid {
@@ -393,7 +395,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       right: 0;
       width: 55%;
       aspect-ratio: 4/5;
-      border: 6px solid white;
+      border: 6px solid var(--go-surface-dim, #0c0c0b);
     }
 
     .experience-badge {
@@ -401,10 +403,10 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       top: 3rem;
       right: 0;
       background: var(--luxury-gold);
-      color: white;
+      color: var(--luxury-on-gold);
       padding: 1.5rem 2rem;
       text-align: center;
-      border-radius: 8px;
+      border-radius: 2px;
       box-shadow: var(--shadow-medium);
     }
 
@@ -440,6 +442,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(1.75rem, 4vw, 2.75rem);
       font-weight: 400;
+      font-style: italic;
       color: var(--text-primary);
       line-height: 1.2;
       margin-bottom: 2rem;
@@ -465,11 +468,11 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
 
     .skeleton-line {
       height: 1rem;
-      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background: linear-gradient(90deg, #1a1918 25%, #242321 50%, #1a1918 75%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
       margin-bottom: 0.75rem;
-      border-radius: 4px;
+      border-radius: 2px;
     }
 
     .skeleton-line.short {
@@ -536,9 +539,9 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
     }
 
     .value-card {
-      background: white;
+      background: var(--go-surface-container, #1a1918);
       padding: 2.5rem;
-      border-radius: 16px;
+      border-radius: 4px;
       text-align: center;
       transition: all 0.4s var(--transition-smooth);
       border: 1px solid var(--border-subtle);
@@ -546,6 +549,8 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
 
     .value-card:hover {
       transform: translateY(-8px);
+      border-color: rgba(242, 202, 80, 0.35);
+      background: var(--go-surface-high, #242321);
       box-shadow: var(--shadow-luxury);
     }
 
@@ -556,7 +561,8 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, rgba(201, 169, 110, 0.1) 0%, rgba(201, 169, 110, 0.05) 100%);
+      background: linear-gradient(135deg, rgba(242, 202, 80, 0.14) 0%, rgba(242, 202, 80, 0.05) 100%);
+      border: 1px solid rgba(242, 202, 80, 0.2);
       border-radius: 50%;
       color: var(--luxury-gold);
       font-size: 1.75rem;
@@ -565,7 +571,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
 
     .value-card:hover .value-icon {
       background: var(--luxury-gold);
-      color: white;
+      color: var(--luxury-on-gold);
       transform: scale(1.1);
     }
 
@@ -587,7 +593,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
        ========================================== */
     .vision-section {
       padding: 8rem 0;
-      background: white;
+      background: var(--go-surface, #131313);
     }
 
     .vision-content {
@@ -612,20 +618,20 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 1rem 2rem;
-      background: var(--luxury-dark);
-      color: white;
+      padding: 1rem 2.25rem;
+      background: var(--luxury-gold);
+      color: var(--luxury-on-gold);
       text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.18em;
       margin-top: 1.5rem;
       transition: all 0.4s var(--transition-smooth);
     }
 
     .cta-button:hover {
-      background: var(--luxury-gold);
+      filter: brightness(1.1);
       transform: translateX(5px);
     }
 
@@ -673,15 +679,16 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
     }
 
     .info-card {
-      background: white;
+      background: var(--go-surface-container, #1a1918);
       padding: 2rem;
-      border-radius: 12px;
+      border-radius: 4px;
       text-align: center;
       border: 1px solid var(--border-subtle);
       transition: all 0.3s var(--transition-smooth);
     }
 
     .info-card:hover {
+      border-color: rgba(242, 202, 80, 0.35);
       box-shadow: var(--shadow-medium);
     }
 
@@ -694,7 +701,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       justify-content: center;
       background: var(--luxury-gold);
       border-radius: 50%;
-      color: white;
+      color: var(--luxury-on-gold);
       font-size: 1.25rem;
     }
 
@@ -754,17 +761,18 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
     .btn-primary {
       padding: 1rem 2.5rem;
       background: var(--luxury-gold);
-      color: white;
+      color: var(--luxury-on-gold);
       text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.18em;
       transition: all 0.3s var(--transition-smooth);
     }
 
     .btn-primary:hover {
       background: var(--luxury-gold-light);
+      filter: brightness(1.08);
       transform: translateY(-2px);
     }
 

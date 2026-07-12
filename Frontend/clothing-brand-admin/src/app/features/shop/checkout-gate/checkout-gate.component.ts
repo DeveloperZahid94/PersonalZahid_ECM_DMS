@@ -52,6 +52,7 @@ import { CartService } from '../../../core/services/cart.service';
 
         <!-- Page Header -->
         <div class="page-header">
+          <span class="page-eyebrow">Concierge Checkout</span>
           <h1 class="page-title">How would you like to checkout?</h1>
           <p class="page-subtitle">Choose an option to continue with your purchase</p>
         </div>
@@ -129,7 +130,8 @@ import { CartService } from '../../../core/services/cart.service';
   styles: [`
     .checkout-gate-page {
       min-height: calc(100vh - 80px);
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+      background: var(--go-bg, #0f0f0e);
+      color: var(--go-on-surface, #e5e2e1);
       padding: 2rem 1rem;
     }
 
@@ -146,11 +148,11 @@ import { CartService } from '../../../core/services/cart.service';
     .breadcrumb-container {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.95);
+      background: var(--go-surface-container, #1a1918);
       border-radius: 50px;
       padding: 0.625rem 1.25rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(229, 231, 235, 0.8);
+      box-shadow: 0 1px 0 rgba(242, 202, 80, 0.04) inset;
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
 
     .breadcrumb-modern {
@@ -170,33 +172,37 @@ import { CartService } from '../../../core/services/cart.service';
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      color: #6b7280;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-decoration: none;
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       padding: 0.25rem 0.5rem;
-      border-radius: 6px;
+      border-radius: 4px;
       transition: all 0.2s ease;
     }
 
     .breadcrumb-link:hover {
-      color: #3b82f6;
-      background: rgba(59, 130, 246, 0.08);
+      color: var(--go-gold, #f2ca50);
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
     }
 
     .breadcrumb-separator {
       padding: 0 0.25rem;
-      color: #d1d5db;
+      color: var(--go-outline-variant, #4d4635);
       font-size: 0.625rem;
     }
 
     .breadcrumb-item-modern.active .breadcrumb-current {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 0.25rem 0.625rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
-      border-radius: 6px;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     /* Page Header */
@@ -205,15 +211,27 @@ import { CartService } from '../../../core/services/cart.service';
       margin-bottom: 2.5rem;
     }
 
+    .page-eyebrow {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.7;
+      margin-bottom: 0.75rem;
+    }
+
     .page-title {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #0f172a;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
     }
 
     .page-subtitle {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0;
       font-size: 1.0625rem;
     }
@@ -236,7 +254,7 @@ import { CartService } from '../../../core/services/cart.service';
 
     /* Option Card */
     .option-card {
-      border-radius: 1.25rem !important;
+      border-radius: 4px !important;
       padding: 2rem;
       cursor: pointer;
       transition: all 0.3s ease;
@@ -244,27 +262,35 @@ import { CartService } from '../../../core/services/cart.service';
       flex-direction: column;
       align-items: center;
       text-align: center;
-      border: 2px solid transparent;
+      background: var(--go-surface-container, #1a1918) !important;
+      --mdc-elevated-card-container-color: var(--go-surface-container, #1a1918);
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-color: rgba(77, 70, 53, 0.4);
+      box-shadow: none !important;
     }
 
     .option-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      background: var(--go-surface-high, #242321) !important;
+      --mdc-elevated-card-container-color: var(--go-surface-high, #242321);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
     }
 
     .guest-card:hover {
-      border-color: #10b981;
+      border-color: var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
 
     .login-card:hover {
-      border-color: #3b82f6;
+      border-color: var(--go-gold, #f2ca50);
     }
 
     .option-icon {
       width: 80px;
       height: 80px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: var(--go-surface-high, #242321);
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -272,12 +298,17 @@ import { CartService } from '../../../core/services/cart.service';
     }
 
     .option-icon.login-icon {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      background: var(--go-gold, #f2ca50);
+      border-color: var(--go-gold, #f2ca50);
     }
 
     .option-icon i {
       font-size: 2.5rem;
-      color: white;
+      color: var(--go-gold, #f2ca50);
+    }
+
+    .option-icon.login-icon i {
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .option-content {
@@ -286,14 +317,16 @@ import { CartService } from '../../../core/services/cart.service';
     }
 
     .option-content h2 {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: #1e293b;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.75rem;
     }
 
     .option-content p {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 1rem;
       font-size: 0.9375rem;
       line-height: 1.5;
@@ -310,22 +343,24 @@ import { CartService } from '../../../core/services/cart.service';
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.875rem;
       margin-bottom: 0.5rem;
     }
 
     .benefits-list li i {
-      color: #10b981;
+      color: var(--go-gold, #f2ca50);
       font-size: 1rem;
     }
 
     .option-btn {
       width: 100%;
       padding: 0.875rem 1.5rem;
-      border-radius: 0.75rem;
+      border-radius: 2px;
       font-weight: 600;
-      font-size: 0.9375rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -334,21 +369,29 @@ import { CartService } from '../../../core/services/cart.service';
     }
 
     .guest-btn {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-      color: white !important;
+      background: transparent !important;
+      color: var(--go-gold, #f2ca50) !important;
+      --mdc-filled-button-container-color: transparent;
+      --mdc-filled-button-label-text-color: var(--go-gold, #f2ca50);
+      border: 1px solid var(--go-gold, #f2ca50) !important;
     }
 
     .guest-btn:hover {
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      background: var(--go-gold, #f2ca50) !important;
+      color: var(--go-on-gold, #3c2f00) !important;
+      --mdc-filled-button-label-text-color: var(--go-on-gold, #3c2f00);
     }
 
     .login-btn {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
-      color: white !important;
+      background: var(--go-gold, #f2ca50) !important;
+      color: var(--go-on-gold, #3c2f00) !important;
+      --mdc-filled-button-container-color: var(--go-gold, #f2ca50);
+      --mdc-filled-button-label-text-color: var(--go-on-gold, #3c2f00);
     }
 
     .login-btn:hover {
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 30px rgba(242, 202, 80, 0.2);
     }
 
     /* Divider */
@@ -368,24 +411,25 @@ import { CartService } from '../../../core/services/cart.service';
     }
 
     .divider-line {
-      width: 2px;
+      width: 1px;
       flex: 1;
-      background: #e2e8f0;
+      background: var(--go-outline-variant, #4d4635);
     }
 
     @media (max-width: 768px) {
       .divider-line {
         width: auto;
-        height: 2px;
+        height: 1px;
         flex: 1;
       }
     }
 
     .divider-text {
       padding: 1rem 0;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
       font-weight: 600;
-      font-size: 0.875rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
     }
 
     @media (max-width: 768px) {
@@ -399,10 +443,11 @@ import { CartService } from '../../../core/services/cart.service';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: white;
+      background: var(--go-surface-container, #1a1918);
       padding: 1rem 1.5rem;
-      border-radius: 1rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+      border: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
+      box-shadow: inset 0 0 0 1px rgba(242, 202, 80, 0.04);
       margin-bottom: 1.5rem;
     }
 
@@ -410,12 +455,16 @@ import { CartService } from '../../../core/services/cart.service';
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
     .summary-header i {
       font-size: 1.25rem;
+      color: var(--go-gold, #f2ca50);
     }
 
     .summary-details {
@@ -425,14 +474,15 @@ import { CartService } from '../../../core/services/cart.service';
     }
 
     .item-count {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.9375rem;
     }
 
     .total-amount {
-      font-size: 1.25rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.375rem;
       font-weight: 700;
-      color: #1e293b;
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Back Link */
@@ -440,15 +490,17 @@ import { CartService } from '../../../core/services/cart.service';
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
       font-weight: 600;
-      font-size: 0.9375rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       text-decoration: none;
       transition: all 0.2s;
     }
 
     .back-link:hover {
-      color: #2563eb;
+      color: var(--go-primary-fixed, #ffe088);
       gap: 0.75rem;
     }
   `]

@@ -20,6 +20,9 @@ html {
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+// Gilded Orchard storefront fonts (Playfair Display serif + Hanken Grotesk sans) + Material Symbols
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 // Root Variables - These will be dynamically updated by ThemeService
 :root {
@@ -588,4 +591,172 @@ img {
     border-radius: 1rem !important;
     overflow: hidden !important;
   }
+}
+
+/* ============================================================================
+   GILDED ORCHARD — CUSTOMER STOREFRONT DARK THEME
+   Scoped to .customer-layout so the admin panel keeps its light theme.
+   Every storefront (features/shop/*) component renders inside .customer-layout,
+   so these CSS custom properties cascade into their (emulated-encapsulation)
+   scoped styles. Reference them as var(--go-...) in component styles.
+   ============================================================================ */
+.customer-layout {
+  // Surfaces (darkest -> lightest)
+  --go-bg: #0f0f0e;
+  --go-surface: #131313;
+  --go-surface-dim: #0c0c0b;
+  --go-surface-lowest: #080807;
+  --go-surface-low: #1c1b1b;
+  --go-surface-container: #1a1918;
+  --go-surface-high: #242321;
+  --go-surface-highest: #353534;
+  --go-surface-variant: #2b2a28;
+
+  // Text / foreground
+  --go-on-surface: #e5e2e1;
+  --go-on-surface-variant: #d0c5af;
+  --go-on-surface-faint: rgba(208, 197, 175, 0.6);
+
+  // Lines
+  --go-outline: #99907c;
+  --go-outline-variant: #4d4635;
+  --go-hairline: rgba(242, 202, 80, 0.12);
+
+  // Gold (primary)
+  --go-gold: #f2ca50;
+  --go-gold-dim: #e9c349;
+  --go-gold-container: #d4af37;
+  --go-on-gold: #3c2f00;
+  --go-gold-soft: rgba(242, 202, 80, 0.1);
+
+  // Secondary (walnut)
+  --go-secondary: #e6bead;
+  --go-secondary-container: #5c4033;
+
+  // Status
+  --go-error: #ffb4ab;
+  --go-success: #7fce8c;
+
+  // Type
+  --go-font-display: 'Playfair Display', Georgia, serif;
+  --go-font-body: 'Hanken Grotesk', 'Inter', system-ui, sans-serif;
+
+  // Establish the dark canvas + base type for the whole storefront.
+  background-color: var(--go-bg);
+  color: var(--go-on-surface);
+  color-scheme: dark;
+  font-family: var(--go-font-body);
+  background-image: url("https://www.transparenttextures.com/patterns/dark-matter.png");
+
+  // Editorial serif headings by default across the storefront.
+  h1, h2, h3, h4, h5, .go-display {
+    font-family: var(--go-font-display);
+    color: var(--go-on-surface);
+  }
+
+  // The storefront content area must be dark (was light #f9fafb).
+  .main-content { background: var(--go-bg) !important; }
+
+  // Links inherit gold accent unless a component overrides.
+  a { color: inherit; }
+
+  // Material Symbols icon helper (used by storefront markup).
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+
+  // ── Reusable Gilded Orchard flourishes ──────────────────────────────────
+  // Double hairline "heritage" frame.
+  .go-heritage-border {
+    border: 1px solid rgba(242, 202, 80, 0.2);
+    position: relative;
+  }
+  .go-heritage-border::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(242, 202, 80, 0.05);
+    pointer-events: none;
+  }
+
+  // Organic blob radius (used for framed imagery / icon chips).
+  .go-organic-frame { border-radius: 45% 55% 70% 30% / 30% 60% 40% 70%; }
+
+  // Gold gradient text.
+  .go-gold-leaf {
+    background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  // Uppercase tracked label.
+  .go-eyebrow {
+    font-family: var(--go-font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: rgba(242, 202, 80, 0.6);
+  }
+
+  // Scroll-reveal. SAFE BY DEFAULT: content is always visible. Only once the
+  // layout's IntersectionObserver has initialised (it adds `.go-reveal-ready` on
+  // the layout root) do elements start hidden and fade up as they scroll in. This
+  // guarantees no-JS / SSR / observer-failure never leaves content invisible.
+  .go-reveal { opacity: 1; transform: none; }
+  &.go-reveal-ready {
+    @media (prefers-reduced-motion: no-preference) {
+      .go-reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+      }
+      .go-reveal.active { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  // Thin gold scrollbar inside the storefront.
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--go-surface-dim); }
+  ::-webkit-scrollbar-thumb { background: var(--go-outline-variant); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--go-gold-container); }
+
+  // Bootstrap card/btn resets so any leftover .card/.btn-primary look on-brand.
+  .card {
+    background: var(--go-surface-container);
+    border: 1px solid var(--go-outline-variant);
+    color: var(--go-on-surface);
+    box-shadow: none;
+    &:hover { box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); }
+  }
+  .form-control, .form-select {
+    background: var(--go-surface-low);
+    border: 1px solid var(--go-outline-variant);
+    color: var(--go-on-surface);
+    &::placeholder { color: var(--go-on-surface-faint); }
+    &:focus {
+      background: var(--go-surface-low);
+      border-color: var(--go-gold);
+      color: var(--go-on-surface);
+      box-shadow: 0 0 0 0.2rem rgba(242, 202, 80, 0.15);
+    }
+  }
+}
+
+/* Gold Material Symbols also usable outside the layout scope (e.g. overlays) */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
 }

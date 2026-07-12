@@ -20,13 +20,14 @@ import { MatDividerModule } from '@angular/material/divider';
   template: `
     <div class="confirmation-page">
       <div class="confirmation-container">
-        <mat-card class="confirmation-card">
+        <mat-card class="confirmation-card go-heritage-border">
           <!-- Success Animation -->
           <div class="success-section">
             <div class="success-icon">
               <i class="bi bi-check-lg"></i>
             </div>
-            <h1>Order Confirmed!</h1>
+            <span class="eyebrow">Order Received</span>
+            <h1>Order Confirmed</h1>
             <p class="thank-you">Thank you for your purchase</p>
           </div>
 
@@ -118,10 +119,29 @@ import { MatDividerModule } from '@angular/material/divider';
     </div>
   `,
   styles: [`
+    :host {
+      --go-bg: #0f0f0e;
+      --go-surface: #131313;
+      --go-surface-dim: #0c0c0b;
+      --go-surface-low: #1c1b1b;
+      --go-surface-container: #1a1918;
+      --go-surface-high: #242321;
+      --go-on-surface: #e5e2e1;
+      --go-on-surface-variant: #d0c5af;
+      --go-outline-variant: #4d4635;
+      --go-gold: #f2ca50;
+      --go-gold-container: #d4af37;
+      --go-on-gold: #3c2f00;
+      --go-secondary-container: #5c4033;
+      --go-font-display: 'Playfair Display', Georgia, serif;
+    }
+
     .confirmation-page {
       min-height: calc(100vh - 80px);
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
-      padding: 2rem 1rem;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(242, 202, 80, 0.06), transparent 60%),
+        var(--go-bg, #0f0f0e);
+      padding: 3rem 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -133,9 +153,12 @@ import { MatDividerModule } from '@angular/material/divider';
     }
 
     .confirmation-card {
-      border-radius: 1.5rem !important;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
-      padding: 2.5rem;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635) !important;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55) !important;
+      padding: 2.75rem 2.5rem;
       text-align: center;
     }
 
@@ -145,14 +168,16 @@ import { MatDividerModule } from '@angular/material/divider';
     }
 
     .success-icon {
-      width: 100px;
-      height: 100px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      width: 104px;
+      height: 104px;
+      background: radial-gradient(circle at 50% 40%, rgba(242, 202, 80, 0.18), rgba(242, 202, 80, 0.04) 70%);
+      border: 1px solid rgba(242, 202, 80, 0.45);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 1.5rem;
+      box-shadow: 0 0 0 8px rgba(242, 202, 80, 0.05), inset 0 0 24px rgba(242, 202, 80, 0.12);
       animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
@@ -169,19 +194,33 @@ import { MatDividerModule } from '@angular/material/divider';
 
     .success-icon i {
       font-size: 3rem;
-      color: white;
+      color: var(--go-gold, #f2ca50);
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.7;
+      margin-bottom: 0.75rem;
     }
 
     .success-section h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #1e293b;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-style: italic;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
     }
 
     .thank-you {
-      color: #64748b;
-      font-size: 1.125rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      font-size: 1.0625rem;
+      font-style: italic;
       margin: 0;
     }
 
@@ -198,28 +237,32 @@ import { MatDividerModule } from '@angular/material/divider';
     }
 
     .detail-row .label {
-      color: #64748b;
-      font-size: 0.9375rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
     }
 
     .detail-row .value {
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .order-number {
       font-family: 'Roboto Mono', monospace;
-      background: #f1f5f9;
+      background: rgba(242, 202, 80, 0.08);
+      border: 1px solid rgba(242, 202, 80, 0.25);
       padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
+      border-radius: 2px;
       font-size: 1rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
     }
 
     .order-id {
       font-family: 'Roboto Mono', monospace;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.6;
       max-width: 200px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -235,8 +278,9 @@ import { MatDividerModule } from '@angular/material/divider';
       display: flex;
       gap: 1rem;
       padding: 1rem;
-      background: #f8fafc;
-      border-radius: 0.75rem;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid rgba(242, 202, 80, 0.1);
+      border-radius: 2px;
       margin-bottom: 0.75rem;
     }
 
@@ -247,8 +291,9 @@ import { MatDividerModule } from '@angular/material/divider';
     .info-icon {
       width: 44px;
       height: 44px;
-      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-      border-radius: 0.75rem;
+      background: rgba(242, 202, 80, 0.1);
+      border: 1px solid rgba(242, 202, 80, 0.2);
+      border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -257,19 +302,21 @@ import { MatDividerModule } from '@angular/material/divider';
 
     .info-icon i {
       font-size: 1.25rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
     }
 
     .info-content h4 {
-      font-size: 0.9375rem;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-size: 1.0625rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.25rem;
     }
 
     .info-content p {
       font-size: 0.8125rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.85;
       margin: 0;
     }
 
@@ -283,31 +330,52 @@ import { MatDividerModule } from '@angular/material/divider';
 
     .view-order-btn {
       padding: 1rem 1.5rem !important;
-      border-radius: 0.75rem !important;
+      border-radius: 2px !important;
       font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8125rem !important;
+      background: var(--go-gold, #f2ca50) !important;
+      color: var(--go-on-gold, #3c2f00) !important;
+    }
+
+    .view-order-btn:hover {
+      filter: brightness(1.08);
     }
 
     .continue-btn {
       padding: 1rem 1.5rem !important;
-      border-radius: 0.75rem !important;
+      border-radius: 2px !important;
       font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8125rem !important;
+      background: transparent !important;
+      color: var(--go-gold, #f2ca50) !important;
+      border: 1px solid rgba(242, 202, 80, 0.35) !important;
+    }
+
+    .continue-btn:hover {
+      background: var(--go-gold, #f2ca50) !important;
+      color: var(--go-on-gold, #3c2f00) !important;
     }
 
     /* Support */
     .support-section {
       margin-top: 2rem;
       padding-top: 1.5rem;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .support-section p {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
+      opacity: 0.8;
       font-size: 0.875rem;
       margin: 0;
     }
 
     .support-section a {
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
       font-weight: 600;
       text-decoration: none;
     }
@@ -318,12 +386,14 @@ import { MatDividerModule } from '@angular/material/divider';
 
     mat-divider {
       margin: 0;
+      border-top-color: var(--go-outline-variant, #4d4635) !important;
     }
 
     /* Guest Info */
     .guest-info {
-      background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
-      border-radius: 0.75rem;
+      background: rgba(92, 64, 51, 0.35);
+      border: 1px solid rgba(242, 202, 80, 0.2);
+      border-radius: 2px;
       padding: 1.5rem;
       margin: 1.5rem 0;
       text-align: center;
@@ -332,7 +402,8 @@ import { MatDividerModule } from '@angular/material/divider';
     .guest-icon {
       width: 50px;
       height: 50px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      background: radial-gradient(circle at 50% 40%, rgba(242, 202, 80, 0.2), rgba(242, 202, 80, 0.05) 70%);
+      border: 1px solid rgba(242, 202, 80, 0.45);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -342,25 +413,26 @@ import { MatDividerModule } from '@angular/material/divider';
 
     .guest-icon i {
       font-size: 1.5rem;
-      color: white;
+      color: var(--go-gold, #f2ca50);
     }
 
     .guest-info h4 {
-      font-size: 1rem;
+      font-family: var(--go-font-display, Georgia, serif);
+      font-size: 1.125rem;
       font-weight: 600;
-      color: #92400e;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
     }
 
     .guest-info p {
       font-size: 0.875rem;
-      color: #a16207;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0;
       line-height: 1.5;
     }
 
     .guest-info strong {
-      color: #78350f;
+      color: var(--go-gold, #f2ca50);
       font-weight: 700;
     }
 

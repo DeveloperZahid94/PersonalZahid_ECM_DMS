@@ -1,6 +1,8 @@
-import { Component, OnInit, OnDestroy, inject, signal, computed, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
+import { Component, OnInit, OnDestroy, inject, signal, computed, HostListener, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
@@ -430,16 +432,16 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       left: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(15, 15, 14, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid rgba(77, 70, 53, 0.4);
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .header-main.scrolled {
-      background: rgba(255, 255, 255, 0.98);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+      background: rgba(15, 15, 14, 0.97);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
     }
 
     .header-container {
@@ -489,10 +491,13 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     }
 
     .brand-text {
-      font-size: 1.0625rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: #0f172a;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--go-gold, #f2ca50);
       min-width: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -510,12 +515,14 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     .desktop-nav .nav-link {
       position: relative;
       padding: 0.625rem 1.125rem;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: #475569;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-decoration: none;
-      border-radius: 10px;
-      transition: all 0.2s ease;
+      border-radius: 0;
+      transition: all 0.4s ease;
     }
 
     .desktop-nav .nav-link::after {
@@ -532,8 +539,8 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     }
 
     .desktop-nav .nav-link:hover {
-      color: #0f172a;
-      background: rgba(0, 0, 0, 0.04);
+      color: var(--go-gold, #f2ca50);
+      background: transparent;
     }
 
     .desktop-nav .nav-link.active {
@@ -555,26 +562,27 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      background: #f1f5f9;
-      border: 2px solid transparent;
-      border-radius: 50px;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       padding: 0 1.25rem;
       height: 44px;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .search-bar:hover {
-      background: #e2e8f0;
+      border-color: rgba(242, 202, 80, 0.4);
     }
 
     .search-bar.expanded {
-      background: white;
-      border-color: var(--primary-color, #2563eb);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+      background: var(--go-surface, #131313);
+      border-color: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 3px rgba(242, 202, 80, 0.12);
     }
 
     .search-bar .search-icon {
-      color: #64748b;
+      color: var(--go-gold, #f2ca50);
+      opacity: 0.8;
       font-size: 1rem;
       flex-shrink: 0;
     }
@@ -585,12 +593,12 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       border: none;
       outline: none;
       font-size: 0.9375rem;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
       min-width: 0;
     }
 
     .search-bar input::placeholder {
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
     }
 
     /* Header Actions */
@@ -616,14 +624,14 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       position: relative;
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      color: #475569;
+      border-radius: 2px;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .track-btn:hover,
     .cart-btn:hover {
-      background: rgba(0, 0, 0, 0.04);
-      color: #0f172a;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--go-gold, #f2ca50);
     }
 
     .track-btn i,
@@ -659,16 +667,16 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       align-items: center;
       gap: 0.625rem;
       padding: 0.375rem 0.875rem 0.375rem 0.375rem;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 50px;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .user-menu-trigger:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
+      background: var(--go-surface-high, #242321);
+      border-color: rgba(242, 202, 80, 0.4);
     }
 
     .user-avatar-wrapper {
@@ -699,14 +707,14 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
 
     .user-greeting {
       font-size: 0.6875rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-weight: 400;
     }
 
     .user-name {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .dropdown-chevron {
@@ -724,9 +732,10 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     ::ng-deep .user-dropdown-menu .mat-mdc-menu-panel {
       min-width: 260px !important;
       max-width: 300px !important;
-      border-radius: 16px !important;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.08) !important;
-      border: 1px solid #e2e8f0 !important;
+      border-radius: 2px !important;
+      background: #131313 !important;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+      border: 1px solid #4d4635 !important;
       overflow: hidden !important;
       margin-top: 8px !important;
     }
@@ -740,8 +749,8 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       align-items: center;
       gap: 0.875rem;
       padding: 1rem 1.25rem;
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-      border-bottom: 1px solid #e2e8f0;
+      background: linear-gradient(135deg, #1a1918 0%, #131313 100%);
+      border-bottom: 1px solid #4d4635;
     }
 
     ::ng-deep .user-dropdown-menu .dropdown-avatar {
@@ -774,7 +783,7 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     ::ng-deep .user-dropdown-menu .dropdown-name {
       font-size: 0.9375rem;
       font-weight: 600;
-      color: #0f172a;
+      color: #e5e2e1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -782,7 +791,7 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
 
     ::ng-deep .user-dropdown-menu .dropdown-email {
       font-size: 0.8125rem;
-      color: #64748b;
+      color: #d0c5af;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -790,7 +799,7 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
 
     ::ng-deep .user-dropdown-menu .dropdown-divider {
       height: 1px;
-      background: #e2e8f0;
+      background: #4d4635;
       margin: 0.5rem 0;
     }
 
@@ -804,12 +813,12 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     }
 
     ::ng-deep .user-dropdown-menu .dropdown-item:hover {
-      background: #f8fafc !important;
+      background: #242321 !important;
     }
 
     ::ng-deep .user-dropdown-menu .dropdown-item i {
       font-size: 1.125rem;
-      color: #64748b;
+      color: #d0c5af;
       width: 20px;
       text-align: center;
       flex-shrink: 0;
@@ -818,32 +827,32 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     ::ng-deep .user-dropdown-menu .dropdown-item span {
       font-size: 0.9375rem;
       font-weight: 500;
-      color: #374151;
+      color: #d0c5af;
     }
 
     ::ng-deep .user-dropdown-menu .dropdown-item:hover i {
-      color: var(--primary-color, #2563eb);
+      color: var(--primary-color, #f2ca50);
     }
 
     ::ng-deep .user-dropdown-menu .dropdown-item:hover span {
-      color: #0f172a;
+      color: #e5e2e1;
     }
 
     ::ng-deep .user-dropdown-menu .logout-item:hover {
-      background: #fef2f2 !important;
+      background: rgba(255, 180, 171, 0.08) !important;
     }
 
     ::ng-deep .user-dropdown-menu .logout-item i {
-      color: #dc2626;
+      color: #ffb4ab;
     }
 
     ::ng-deep .user-dropdown-menu .logout-item span {
-      color: #dc2626;
+      color: #ffb4ab;
     }
 
     ::ng-deep .user-dropdown-menu .logout-item:hover i,
     ::ng-deep .user-dropdown-menu .logout-item:hover span {
-      color: #b91c1c;
+      color: #ffdad6;
     }
 
     /* Login Button */
@@ -851,21 +860,22 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       display: none;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.625rem 1.25rem;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: white;
-      background: linear-gradient(135deg, var(--primary-color, #2563eb) 0%, var(--primary-dark, #1d4ed8) 100%);
-      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--go-on-gold, #3c2f00);
+      background: linear-gradient(135deg, var(--primary-color, #f2ca50) 0%, var(--primary-dark, #d4af37) 100%);
+      border-radius: 2px;
       text-decoration: none;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+      transition: all 0.3s ease;
+      box-shadow: none;
     }
 
     .login-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-      color: white;
+      filter: brightness(1.1);
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .login-btn i {
@@ -903,7 +913,7 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       display: block;
       width: 100%;
       height: 2px;
-      background: #0f172a;
+      background: var(--go-gold, #f2ca50);
       border-radius: 2px;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       transform-origin: center;
@@ -932,14 +942,15 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      background: #f1f5f9;
-      border-radius: 12px;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       padding: 0 1rem;
       height: 46px;
     }
 
     .search-bar-mobile i {
-      color: #64748b;
+      color: var(--go-gold, #f2ca50);
       font-size: 1rem;
     }
 
@@ -949,11 +960,11 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       border: none;
       outline: none;
       font-size: 0.9375rem;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .search-bar-mobile input::placeholder {
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208,197,175,.6));
     }
 
     /* ========================================
@@ -979,7 +990,8 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       left: 0;
       width: min(320px, 85vw);
       height: 100vh;
-      background: white;
+      background: var(--go-surface, #131313);
+      border-right: 1px solid var(--go-outline-variant, #4d4635);
       transform: translateX(-100%);
       transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       overflow-y: auto;
@@ -997,7 +1009,7 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       align-items: center;
       justify-content: space-between;
       padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .mobile-brand {
@@ -1026,9 +1038,13 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     }
 
     .mobile-brand span {
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.125rem;
       font-weight: 700;
-      color: #0f172a;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--go-gold, #f2ca50);
     }
 
     .close-menu {
@@ -1037,17 +1053,17 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f1f5f9;
-      border: none;
-      border-radius: 10px;
-      color: #475569;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
+      color: var(--go-on-surface-variant, #d0c5af);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .close-menu:hover {
-      background: #e2e8f0;
-      color: #0f172a;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--go-gold, #f2ca50);
     }
 
     .close-menu i {
@@ -1066,22 +1082,22 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       padding: 0.875rem 1rem;
       font-size: 0.9375rem;
       font-weight: 500;
-      color: #475569;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-decoration: none;
-      border-radius: 12px;
+      border-radius: 2px;
       margin-bottom: 0.25rem;
       transition: all 0.2s ease;
       cursor: pointer;
     }
 
     .mobile-nav-link:hover {
-      background: rgba(0, 0, 0, 0.04);
-      color: #0f172a;
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--go-gold, #f2ca50);
     }
 
     .mobile-nav-link.active {
-      background: rgba(37, 99, 235, 0.08);
-      color: var(--primary-color, #2563eb);
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--go-gold, #f2ca50);
     }
 
     .mobile-nav-link i:first-child {
@@ -1106,7 +1122,7 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
 
     .mobile-divider {
       height: 1px;
-      background: #e2e8f0;
+      background: var(--go-outline-variant, #4d4635);
       margin: 0.5rem 1.5rem;
     }
 
@@ -1120,8 +1136,9 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       align-items: center;
       gap: 0.875rem;
       padding: 1rem;
-      background: #f8fafc;
-      border-radius: 12px;
+      background: var(--go-surface-container, #1a1918);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 2px;
       margin-bottom: 0.75rem;
     }
 
@@ -1146,12 +1163,12 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
     .mobile-user-name {
       font-size: 0.9375rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .mobile-user-email {
       font-size: 0.8125rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .mobile-nav-link.logout {
@@ -1176,19 +1193,20 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       justify-content: center;
       gap: 0.5rem;
       padding: 0.875rem 1.5rem;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: white;
-      background: linear-gradient(135deg, var(--primary-color, #2563eb) 0%, var(--primary-dark, #1d4ed8) 100%);
-      border-radius: 12px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--go-on-gold, #3c2f00);
+      background: linear-gradient(135deg, var(--primary-color, #f2ca50) 0%, var(--primary-dark, #d4af37) 100%);
+      border-radius: 2px;
       text-decoration: none;
       transition: all 0.2s ease;
     }
 
     .mobile-login-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-      color: white;
+      filter: brightness(1.1);
+      color: var(--go-on-gold, #3c2f00);
     }
 
     .mobile-register-btn {
@@ -1196,25 +1214,28 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
       align-items: center;
       justify-content: center;
       padding: 0.875rem 1.5rem;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--primary-color, #2563eb);
-      background: rgba(37, 99, 235, 0.08);
-      border-radius: 12px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--go-gold, #f2ca50);
+      background: transparent;
+      border: 1px solid rgba(242, 202, 80, 0.3);
+      border-radius: 2px;
       text-decoration: none;
       transition: all 0.2s ease;
     }
 
     .mobile-register-btn:hover {
-      background: rgba(37, 99, 235, 0.12);
-      color: var(--primary-color, #2563eb);
+      background: var(--go-gold-soft, rgba(242,202,80,.1));
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Main Content */
     .main-content {
       flex: 1;
       padding: 0.25rem 0 2rem;
-      background: #f9fafb;
+      background: var(--go-bg, #0f0f0e);
     }
 
     /* ========================================
@@ -1312,17 +1333,21 @@ import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/
 
     /* Footer Styles */
     .footer-main {
-      background: #1f2937;
-      color: #d1d5db;
-      padding: 3rem 0 1rem;
+      background: var(--go-surface-lowest, #080807);
+      color: var(--go-on-surface-variant, #d0c5af);
+      padding: 4rem 0 1.5rem;
       margin-top: auto;
+      border-top: 1px solid var(--go-outline-variant, #4d4635);
     }
 
     .footer-heading {
-      color: white;
-      font-weight: 600;
+      color: var(--go-gold, #f2ca50);
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
       margin-bottom: 1.5rem;
-      font-size: 1.125rem;
+      font-size: 0.75rem;
     }
 
     .footer-text {
@@ -1564,7 +1589,12 @@ export class CustomerLayoutComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private cartService = inject(CartService);
   private router = inject(Router);
+  private platformId = inject(PLATFORM_ID);
   themeService = inject(ThemeService);
+
+  // Gilded Orchard scroll-reveal wiring.
+  private revealObserver?: IntersectionObserver;
+  private routerSub?: Subscription;
 
   mobileMenuOpen = signal(false);
   isScrolled = signal(false);
@@ -1605,12 +1635,51 @@ export class CustomerLayoutComponent implements OnInit, OnDestroy {
     // Load public store info (social URLs, WhatsApp number, address) so the
     // footer and floating WhatsApp button stay in sync with admin settings.
     this.themeService.getStoreInfo().subscribe();
+
+    // Set up the storefront scroll-reveal animation. Only runs in the browser;
+    // if IntersectionObserver is unavailable, content simply stays visible.
+    this.initScrollReveal();
   }
 
   ngOnDestroy(): void {
     // Reset body overflow and close mobile menu when component is destroyed
     document.body.style.overflow = '';
     this.mobileMenuOpen.set(false);
+    this.revealObserver?.disconnect();
+    this.routerSub?.unsubscribe();
+  }
+
+  /**
+   * Reveal-on-scroll for elements tagged `.go-reveal`. Adds `.go-reveal-ready` to
+   * the layout root (which opts the CSS into the hidden->fade-up behaviour) and
+   * re-scans the DOM on every navigation so newly rendered pages animate too.
+   */
+  private initScrollReveal(): void {
+    if (!isPlatformBrowser(this.platformId) || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+    const root = document.querySelector('.customer-layout');
+    root?.classList.add('go-reveal-ready');
+
+    this.revealObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          this.revealObserver?.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -80px 0px' });
+
+    const scan = () => {
+      // Defer so the newly navigated view is in the DOM before we observe it.
+      setTimeout(() => {
+        document.querySelectorAll('.go-reveal:not(.active)').forEach(el => this.revealObserver?.observe(el));
+      }, 60);
+    };
+    scan();
+    this.routerSub = this.router.events
+      .pipe(filter(e => e instanceof NavigationEnd))
+      .subscribe(() => scan());
   }
 
   toggleMobileMenu(): void {

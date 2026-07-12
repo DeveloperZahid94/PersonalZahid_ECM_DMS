@@ -23,6 +23,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
           <span class="hero-badge">Customer Care</span>
           <h1>Return &amp; Refund Policy</h1>
           <p>Our promise to make every purchase risk-free.</p>
+          <span class="hero-rule"></span>
         </div>
       </section>
 
@@ -60,7 +61,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
           }
 
           <!-- Contact prompt -->
-          <div class="contact-card">
+          <div class="contact-card go-heritage-border">
             <div class="contact-icon"><i class="bi bi-question-circle"></i></div>
             <div class="contact-text">
               <h3>Questions about your order?</h3>
@@ -76,42 +77,40 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
   `,
   styles: [`
     :host {
-      --policy-gold: #c9a96e;
-      --policy-dark: #0a0a0a;
-      --policy-cream: #faf8f5;
-      --text-primary: #111111;
-      --text-secondary: #5a5a5a;
-      --text-muted: #8a8a8a;
-      --border-subtle: rgba(0, 0, 0, 0.06);
-      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.08);
+      --policy-gold: var(--go-gold, #f2ca50);
+      --policy-dark: var(--go-surface-lowest, #080807);
+      --policy-cream: var(--go-surface-container, #1a1918);
+      --text-primary: var(--go-on-surface, #e5e2e1);
+      --text-secondary: var(--go-on-surface-variant, #d0c5af);
+      --text-muted: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
+      --border-subtle: var(--go-outline-variant, #4d4635);
       --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .policy-page {
       width: 100%;
       min-height: 100vh;
-      background: #fefdfb;
+      background: var(--go-bg, #0f0f0e);
     }
 
-    .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+    .container { max-width: 820px; margin: 0 auto; padding: 0 2rem; }
 
     /* Hero */
     .hero {
       position: relative;
-      min-height: 320px;
+      min-height: 340px;
       display: flex;
       align-items: center;
       justify-content: center;
       background:
-        linear-gradient(135deg, rgba(10, 10, 10, 0.85), rgba(26, 26, 46, 0.85)),
-        url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1920&h=600&fit=crop');
-      background-size: cover;
-      background-position: center;
+        radial-gradient(120% 90% at 50% 0%, rgba(242, 202, 80, 0.06), transparent 60%),
+        linear-gradient(180deg, var(--go-surface-dim, #0c0c0b) 0%, var(--go-bg, #0f0f0e) 100%);
       text-align: center;
-      padding: 4rem 1rem;
+      padding: 5rem 1rem 4rem;
+      border-bottom: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
-    .hero-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); }
-    .hero-content { position: relative; z-index: 2; color: white; max-width: 720px; }
+    .hero-overlay { position: absolute; inset: 0; background: transparent; }
+    .hero-content { position: relative; z-index: 2; color: var(--text-primary); max-width: 720px; }
 
     .hero-badge {
       display: inline-block;
@@ -120,49 +119,77 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       text-transform: uppercase;
       letter-spacing: 0.4em;
       padding: 0.5rem 1.25rem;
-      border: 1px solid rgba(201, 169, 110, 0.4);
-      background: rgba(201, 169, 110, 0.08);
-      margin-bottom: 1.25rem;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
+      margin-bottom: 1.5rem;
     }
 
     .hero h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 300;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 500;
       letter-spacing: -0.01em;
+      color: var(--text-primary);
       margin: 0 0 0.875rem;
     }
     .hero p {
       font-size: 1.0625rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: var(--text-secondary);
       max-width: 540px;
       margin: 0 auto;
+    }
+    .hero-rule {
+      display: block;
+      width: 56px; height: 1px;
+      margin: 1.75rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--policy-gold), transparent);
     }
 
     /* Content */
     .content-section {
       padding: 5rem 0 6rem;
-      background: white;
+      background: var(--go-bg, #0f0f0e);
     }
 
     .policy-content {
       color: var(--text-secondary);
       font-size: 1.0625rem;
-      line-height: 1.85;
+      line-height: 1.9;
     }
     .policy-content p { margin: 0 0 1.25rem; }
     .policy-content p:last-child { margin-bottom: 0; }
     .policy-content p.muted { color: var(--text-muted); font-size: 0.9375rem; margin-top: 2rem; }
     .policy-content ul, .policy-content ol { margin: 0 0 1.25rem 1.5rem; }
     .policy-content li { margin-bottom: 0.5rem; }
-    .policy-content strong { color: var(--text-primary); }
+    .policy-content li::marker { color: var(--policy-gold); }
+    .policy-content strong { color: var(--text-primary); font-weight: 600; }
+    .policy-content em { color: var(--text-muted); }
+    .policy-content ::ng-deep h2,
+    .policy-content h2 {
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 3rem 0 1.1rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
+    }
+    .policy-content a {
+      color: var(--policy-gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(242, 202, 80, 0.3);
+      transition: border-color 0.2s var(--transition-smooth), color 0.2s var(--transition-smooth);
+    }
+    .policy-content a:hover { color: var(--go-gold-dim, #e9c349); border-bottom-color: var(--policy-gold); }
 
     /* Skeleton */
     .content-skeleton { display: flex; flex-direction: column; gap: 0.875rem; }
     .skeleton-line {
       height: 1rem;
       border-radius: 4px;
-      background: linear-gradient(90deg, #f0f0f0 25%, #e6e6e6 50%, #f0f0f0 75%);
+      background: linear-gradient(90deg, var(--go-surface-container, #1a1918) 25%, var(--go-surface-high, #242321) 50%, var(--go-surface-container, #1a1918) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
     }
@@ -179,9 +206,7 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       align-items: center;
       gap: 1.25rem;
       padding: 1.75rem 1.75rem;
-      background: var(--policy-cream);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: var(--go-surface-container, #1a1918);
       flex-wrap: wrap;
     }
     .contact-icon {
@@ -189,14 +214,15 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       background: var(--policy-gold);
-      color: white;
+      color: var(--go-on-gold, #3c2f00);
       font-size: 1.375rem;
       flex-shrink: 0;
     }
     .contact-text { flex: 1; min-width: 220px; }
     .contact-text h3 {
       margin: 0 0 0.25rem;
-      font-size: 1.0625rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.15rem;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -205,26 +231,25 @@ import { StoreInfo } from '../../../core/models/brand-settings.model';
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.25rem;
-      background: var(--policy-dark);
-      color: white;
+      padding: 0.85rem 1.5rem;
+      background: var(--policy-gold);
+      color: var(--go-on-gold, #3c2f00);
       text-decoration: none;
-      font-size: 0.8125rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border-radius: 4px;
+      letter-spacing: 0.15em;
       transition: all 0.3s var(--transition-smooth);
     }
     .contact-cta:hover {
-      background: var(--policy-gold);
+      filter: brightness(1.1);
       transform: translateX(4px);
     }
     .contact-cta i { transition: transform 0.3s ease; }
     .contact-cta:hover i { transform: translateX(3px); }
 
     @media (max-width: 640px) {
-      .container { padding: 0 1rem; }
+      .container { padding: 0 1.25rem; }
       .content-section { padding: 3rem 0 4rem; }
       .contact-card { flex-direction: column; text-align: center; }
     }

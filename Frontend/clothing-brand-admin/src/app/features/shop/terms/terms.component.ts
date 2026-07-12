@@ -144,16 +144,18 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
       </p>
 
       <h2>16. Contact us</h2>
-      <p>
-        For any questions about these Terms and Conditions, email
-        <a [href]="'mailto:' + supportEmail()">{{ supportEmail() }}</a>
-        @if (supportPhone()) {
-          or call <a [href]="'tel:' + supportPhone()">{{ supportPhone() }}</a>.
+      <div class="policy-note go-heritage-border">
+        <p>
+          For any questions about these Terms and Conditions, email
+          <a [href]="'mailto:' + supportEmail()">{{ supportEmail() }}</a>
+          @if (supportPhone()) {
+            or call <a [href]="'tel:' + supportPhone()">{{ supportPhone() }}</a>.
+          }
+        </p>
+        @if (storeAddress()) {
+          <p><strong>Registered office:</strong> {{ storeAddress() }}</p>
         }
-      </p>
-      @if (storeAddress()) {
-        <p><strong>Registered office:</strong> {{ storeAddress() }}</p>
-      }
+      </div>
     </app-policy-shell>
   `
 })

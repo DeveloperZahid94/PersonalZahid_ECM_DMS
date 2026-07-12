@@ -115,14 +115,16 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
       </p>
 
       <h2>10. Questions?</h2>
-      <p>
-        For any shipping-related questions or to follow up on a specific order,
-        email <a [href]="'mailto:' + supportEmail()">{{ supportEmail() }}</a>
-        @if (supportPhone()) {
-          or call <a [href]="'tel:' + supportPhone()">{{ supportPhone() }}</a>.
-        }
-        We typically respond within a few business hours.
-      </p>
+      <div class="policy-note go-heritage-border">
+        <p>
+          For any shipping-related questions or to follow up on a specific order,
+          email <a [href]="'mailto:' + supportEmail()">{{ supportEmail() }}</a>
+          @if (supportPhone()) {
+            or call <a [href]="'tel:' + supportPhone()">{{ supportPhone() }}</a>.
+          }
+          We typically respond within a few business hours.
+        </p>
+      </div>
     </app-policy-shell>
   `
 })

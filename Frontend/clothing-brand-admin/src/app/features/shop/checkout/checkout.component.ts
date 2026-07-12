@@ -72,6 +72,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
         <!-- Page Header -->
         <div class="page-header">
+          <span class="page-eyebrow">Gilded Orchard &bull; Secure Checkout</span>
           <h1 class="page-title">Checkout</h1>
           <p class="page-subtitle">Complete your order</p>
         </div>
@@ -99,7 +100,10 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
               <mat-card class="checkout-card">
                 <div class="card-header">
                   <div class="step-number">1</div>
-                  <h2>Shipping Address</h2>
+                  <div class="header-text">
+                    <span class="card-eyebrow">Delivery Details</span>
+                    <h2>Shipping Address</h2>
+                  </div>
                 </div>
 
                 <form [formGroup]="shippingForm" class="address-form">
@@ -226,7 +230,10 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
               <mat-card class="checkout-card">
                 <div class="card-header">
                   <div class="step-number">2</div>
-                  <h2>Payment Method</h2>
+                  <div class="header-text">
+                    <span class="card-eyebrow">How You'll Pay</span>
+                    <h2>Payment Method</h2>
+                  </div>
                 </div>
 
                 <div class="payment-options">
@@ -266,7 +273,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
                   }
 
                   @if (!showOnlinePayment() && !showCod()) {
-                    <div class="cod-notice" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); color: #991b1b;">
+                    <div class="cod-notice" style="background: var(--go-surface-container); color: var(--go-error); border: 1px solid var(--go-outline-variant);">
                       <i class="bi bi-exclamation-triangle-fill"></i>
                       <span>No payment methods are currently available. Please contact us to place your order.</span>
                     </div>
@@ -285,7 +292,10 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
               <mat-card class="checkout-card">
                 <div class="card-header">
                   <div class="step-number">3</div>
-                  <h2>Order Notes (Optional)</h2>
+                  <div class="header-text">
+                    <span class="card-eyebrow">A Personal Touch</span>
+                    <h2>Order Notes (Optional)</h2>
+                  </div>
                 </div>
 
                 <div class="bs-field full-width">
@@ -299,7 +309,10 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
               <mat-card class="checkout-card items-card">
                 <div class="card-header">
                   <div class="step-number">4</div>
-                  <h2>Review Items</h2>
+                  <div class="header-text">
+                    <span class="card-eyebrow">Your Selection</span>
+                    <h2>Review Items</h2>
+                  </div>
                 </div>
 
                 <div class="items-list">
@@ -335,10 +348,13 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
             <!-- Order Summary -->
             <div class="summary-column">
-              <mat-card class="summary-card">
+              <mat-card class="summary-card go-heritage-border">
                 <div class="summary-header">
                   <i class="bi bi-receipt"></i>
-                  <h2>Order Summary</h2>
+                  <div class="summary-header-text">
+                    <span class="summary-eyebrow">Order Summary</span>
+                    <h2>The Reserve Ledger</h2>
+                  </div>
                 </div>
 
                 <mat-divider></mat-divider>
@@ -389,7 +405,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
                   }
 
                   @if (appliedPromo(); as promo) {
-                    <div class="summary-row" style="color: #16a34a;">
+                    <div class="summary-row" style="color: var(--go-success);">
                       <span class="label">
                         <i class="bi bi-tag-fill me-1"></i>
                         Promo ({{ promo.code }})
@@ -407,9 +423,9 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
                   <!-- Promo code input (only when SuperAdmin has enabled the system) -->
                   @if (showPromoInput()) {
-                    <div class="promo-section" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed #d1d5db;">
+                    <div class="promo-section" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--go-outline-variant);">
                       @if (!appliedPromo()) {
-                        <label class="promo-label" style="display: block; font-size: 0.8125rem; font-weight: 500; color: #475569; margin-bottom: 0.5rem;">
+                        <label class="promo-label" style="display: block; font-size: 0.6875rem; font-weight: 600; color: var(--go-gold); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.12em;">
                           <i class="bi bi-tag"></i> Have a promo code?
                         </label>
                         <div style="display: flex; gap: 0.5rem;">
@@ -417,30 +433,30 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
                                  [(ngModel)]="promoInput"
                                  (keyup.enter)="applyPromoCode()"
                                  placeholder="Enter code"
-                                 style="flex: 1; padding: 0.6rem 0.85rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.875rem; text-transform: uppercase;"
+                                 style="flex: 1; padding: 0.6rem 0.85rem; border: 1px solid var(--go-outline-variant); background: var(--go-surface-low); color: var(--go-on-surface); border-radius: 2px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em;"
                                  [disabled]="applyingPromo()" />
                           <button type="button"
                                   (click)="applyPromoCode()"
                                   [disabled]="applyingPromo() || !promoInput.trim()"
-                                  style="padding: 0 1rem; border-radius: 6px; border: 1px solid #6366f1; background: #6366f1; color: white; font-size: 0.85rem; font-weight: 500; cursor: pointer;">
+                                  style="padding: 0 1.15rem; border-radius: 2px; border: 1px solid var(--go-gold); background: var(--go-gold); color: var(--go-on-gold); font-size: 0.72rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.12em;">
                             @if (applyingPromo()) { <span class="spinner-border spinner-border-sm"></span> }
                             @else { Apply }
                           </button>
                         </div>
                         @if (promoError()) {
-                          <p style="color: #dc2626; font-size: 0.78rem; margin: 0.45rem 0 0;">
+                          <p style="color: var(--go-error); font-size: 0.78rem; margin: 0.45rem 0 0;">
                             <i class="bi bi-exclamation-circle"></i> {{ promoError() }}
                           </p>
                         }
                       } @else {
-                        <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.85rem; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; color: #047857; font-size: 0.85rem;">
+                        <div style="display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.85rem; background: rgba(127, 206, 140, 0.08); border: 1px solid var(--go-outline-variant); border-radius: 2px; color: var(--go-success); font-size: 0.85rem;">
                           <i class="bi bi-check-circle-fill"></i>
                           <div style="flex: 1;">
                             <strong>{{ appliedPromo()!.code }}</strong> applied &mdash;
                             <span>{{ appliedPromo()!.message }}</span>
                           </div>
                           <button type="button" (click)="removePromoCode()"
-                                  style="background: transparent; border: none; color: #047857; cursor: pointer; padding: 0.2rem 0.4rem;"
+                                  style="background: transparent; border: none; color: var(--go-success); cursor: pointer; padding: 0.2rem 0.4rem;"
                                   title="Remove">
                             <i class="bi bi-x-lg"></i>
                           </button>
@@ -523,8 +539,11 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
   styles: [`
     .checkout-page {
       min-height: calc(100vh - 80px);
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
-      padding: 2rem 1rem;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(242, 202, 80, 0.05), transparent 60%),
+        var(--go-bg, #0f0f0e);
+      color: var(--go-on-surface, #e5e2e1);
+      padding: 2.5rem 1rem 3.5rem;
       /* Final safety net: never let a stray wide child (e.g. a Material field
          that fails to shrink) trigger horizontal scroll / mobile zoom-out. */
       overflow-x: hidden;
@@ -545,15 +564,12 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       position: relative;
       display: inline-flex;
       align-items: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 250, 251, 0.9) 100%);
+      background: var(--go-surface-container, #1a1918);
       backdrop-filter: blur(10px);
       border-radius: 50px;
       padding: 0.625rem 1.25rem;
-      box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.05),
-        0 4px 12px rgba(0, 0, 0, 0.03),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(229, 231, 235, 0.8);
+      box-shadow: 0 1px 0 rgba(242, 202, 80, 0.06) inset;
+      border: 1px solid var(--go-outline-variant, #4d4635);
       overflow: hidden;
     }
 
@@ -563,7 +579,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       right: 0;
       width: 60px;
       height: 100%;
-      background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.05) 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(242, 202, 80, 0.06) 100%);
       pointer-events: none;
     }
 
@@ -587,12 +603,14 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      color: #6b7280;
+      color: var(--go-on-surface-variant, #d0c5af);
       text-decoration: none;
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       padding: 0.25rem 0.5rem;
-      border-radius: 6px;
+      border-radius: 4px;
       transition: all 0.2s ease;
     }
 
@@ -602,8 +620,8 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .breadcrumb-link:hover {
-      color: #3b82f6;
-      background: rgba(59, 130, 246, 0.08);
+      color: var(--go-gold, #f2ca50);
+      background: rgba(242, 202, 80, 0.08);
     }
 
     .breadcrumb-link:hover i {
@@ -614,20 +632,21 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       display: flex;
       align-items: center;
       padding: 0 0.25rem;
-      color: #d1d5db;
+      color: var(--go-outline-variant, #4d4635);
       font-size: 0.625rem;
     }
 
     .breadcrumb-item-modern.active .breadcrumb-current {
       display: flex;
       align-items: center;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 0.25rem 0.625rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
-      border-radius: 6px;
-      letter-spacing: 0.01em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+      border-radius: 4px;
+      letter-spacing: 0.12em;
     }
 
     @media (max-width: 640px) {
@@ -651,18 +670,33 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
     /* Page Header */
     .page-header {
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .page-eyebrow {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--go-gold, #f2ca50);
+      margin-bottom: 0.9rem;
     }
 
     .page-title {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #0f172a;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
     }
 
     .page-subtitle {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
+      font-style: italic;
       margin: 0;
     }
 
@@ -670,7 +704,11 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     .empty-cart-card {
       max-width: 480px;
       margin: 4rem auto;
-      border-radius: 1.5rem !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
     }
 
     .empty-cart-content {
@@ -682,7 +720,8 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       width: 100px;
       height: 100px;
       margin: 0 auto 1.5rem;
-      background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+      background: var(--go-surface-high, #242321);
+      border: 1px solid rgba(242, 202, 80, 0.25);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -691,18 +730,20 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
     .empty-icon i {
       font-size: 3rem;
-      color: #6366f1;
+      color: var(--go-gold, #f2ca50);
     }
 
     .empty-cart-content h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #1e293b;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.5rem;
     }
 
     .empty-cart-content p {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 2rem;
     }
 
@@ -734,9 +775,12 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
     /* Checkout Card */
     .checkout-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
-      padding: 1.5rem;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      color: var(--go-on-surface, #e5e2e1) !important;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+      padding: 1.75rem;
       min-width: 0;
     }
 
@@ -745,25 +789,46 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       align-items: center;
       gap: 1rem;
       margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .card-eyebrow {
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--go-gold, #f2ca50);
     }
 
     .step-number {
-      width: 32px;
-      height: 32px;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      color: var(--go-gold, #f2ca50);
+      border: 1px solid rgba(242, 202, 80, 0.35);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 0.875rem;
+      flex-shrink: 0;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-weight: 600;
+      font-size: 1.05rem;
     }
 
     .card-header h2 {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: #1e293b;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0;
     }
 
@@ -813,10 +878,12 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .bs-label {
-      font-size: 0.8125rem;
+      font-size: 0.6875rem;
       font-weight: 600;
-      color: #475569;
-      margin-bottom: 0.375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--go-gold, #f2ca50);
+      margin-bottom: 0.45rem;
     }
 
     /* The input-group is the full-width flex row; keep it on one line. */
@@ -848,32 +915,53 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .bs-field .input-group-text {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-      color: #64748b;
+      background: var(--go-surface-high, #242321);
+      border-color: var(--go-outline-variant, #4d4635);
+      color: var(--go-gold, #f2ca50);
     }
 
     .bs-field .form-control,
     .bs-field .form-select {
-      border-color: #cbd5e1;
-      padding: 0.6rem 0.85rem;
+      background-color: var(--go-surface-low, #1c1b1b);
+      border-color: var(--go-outline-variant, #4d4635);
+      color: var(--go-on-surface, #e5e2e1);
+      padding: 0.65rem 0.85rem;
       font-size: 0.9375rem;
+    }
+
+    .bs-field .form-control::placeholder {
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
     }
 
     .bs-field .form-control:focus,
     .bs-field .form-select:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.15);
+      background-color: var(--go-surface-low, #1c1b1b);
+      color: var(--go-on-surface, #e5e2e1);
+      border-color: var(--go-gold, #f2ca50);
+      box-shadow: 0 0 0 0.2rem rgba(242, 202, 80, 0.15);
+    }
+
+    /* Keep dark background on autofilled fields (Chrome forces a light fill). */
+    .bs-field .form-control:-webkit-autofill,
+    .bs-field .form-control:-webkit-autofill:focus {
+      -webkit-text-fill-color: var(--go-on-surface, #e5e2e1);
+      -webkit-box-shadow: 0 0 0 1000px var(--go-surface-low, #1c1b1b) inset;
+      caret-color: var(--go-on-surface, #e5e2e1);
+    }
+
+    .bs-field .form-select option {
+      background-color: var(--go-surface-low, #1c1b1b);
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .bs-error {
-      color: #dc2626;
+      color: var(--go-error, #ffb4ab);
       font-size: 0.78rem;
       margin-top: 0.3rem;
     }
 
     .bs-hint {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.78rem;
       margin-top: 0.3rem;
     }
@@ -898,16 +986,18 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       align-items: center;
       gap: 1rem;
       padding: 1rem;
-      background: #f8fafc;
-      border-radius: 0.75rem;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
     }
 
     .item-image {
       width: 64px;
       height: 64px;
-      border-radius: 0.5rem;
+      border-radius: 2px;
       overflow: hidden;
       flex-shrink: 0;
+      border: 1px solid rgba(242, 202, 80, 0.15);
     }
 
     .item-image img {
@@ -919,11 +1009,11 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     .image-placeholder {
       width: 100%;
       height: 100%;
-      background: #e2e8f0;
+      background: var(--go-surface-high, #242321);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #94a3b8;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .item-details {
@@ -932,9 +1022,10 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .item-name {
-      font-size: 0.9375rem;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.05rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.25rem;
       white-space: nowrap;
       overflow: hidden;
@@ -943,7 +1034,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
     .item-variants {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 0.25rem;
     }
 
@@ -953,13 +1044,15 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
     .item-qty {
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--go-on-surface-faint, rgba(208, 197, 175, 0.6));
       margin: 0;
     }
 
     .item-price {
-      font-weight: 700;
-      color: #1e293b;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--go-gold, #f2ca50);
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -979,28 +1072,49 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .summary-card {
-      border-radius: 1rem !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+      border-radius: 4px !important;
+      background: var(--go-surface-container, #1a1918) !important;
+      color: var(--go-on-surface, #e5e2e1) !important;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
       overflow: hidden;
     }
 
     .summary-header {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 1.25rem 1.5rem;
-      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-      color: white;
+      gap: 0.85rem;
+      padding: 1.4rem 1.5rem;
+      background: var(--go-surface-lowest, #080807);
+      color: var(--go-on-surface, #e5e2e1);
+      border-bottom: 1px solid var(--go-hairline, rgba(242, 202, 80, 0.12));
     }
 
     .summary-header i {
-      font-size: 1.25rem;
+      font-size: 1.4rem;
+      color: var(--go-gold, #f2ca50);
+    }
+
+    .summary-header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .summary-eyebrow {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--go-gold, #f2ca50);
     }
 
     .summary-header h2 {
-      font-size: 1.125rem;
-      font-weight: 700;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 600;
       margin: 0;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .summary-content {
@@ -1015,22 +1129,25 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .summary-row .label {
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.9375rem;
     }
 
     .summary-row .value {
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .summary-row .value.free {
-      color: #16a34a;
+      color: var(--go-success, #7fce8c);
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     mat-divider {
       margin: 0.5rem 0;
+      border-top-color: var(--go-hairline, rgba(242, 202, 80, 0.12)) !important;
     }
 
     .summary-total {
@@ -1041,41 +1158,49 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .total-label {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: #1e293b;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--go-on-surface, #e5e2e1);
     }
 
     .total-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #3b82f6;
+      font-family: var(--go-font-display, 'Playfair Display', Georgia, serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Shipping Progress */
     .shipping-progress {
       padding: 1rem;
-      background: #eff6ff;
-      border-radius: 0.75rem;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
       margin-bottom: 1rem;
     }
 
     .progress-text {
       font-size: 0.8125rem;
-      color: #1d4ed8;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0 0 0.5rem;
+    }
+
+    .progress-text strong {
+      color: var(--go-gold, #f2ca50);
     }
 
     .progress-bar {
       height: 4px;
-      background: #bfdbfe;
+      background: var(--go-surface-high, #242321);
       border-radius: 2px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+      background: linear-gradient(90deg, var(--go-gold, #f2ca50) 0%, var(--go-gold-container, #d4af37) 100%);
       border-radius: 2px;
       transition: width 0.5s ease;
     }
@@ -1083,29 +1208,33 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     /* Pay Button */
     .pay-btn {
       width: 100%;
-      padding: 1rem 1.5rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
+      margin-top: 0.5rem;
+      padding: 1.1rem 1.5rem;
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
       border: none;
-      border-radius: 0.75rem;
-      font-size: 1rem;
+      border-radius: 2px;
+      font-size: 0.8rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 8px 24px rgba(242, 202, 80, 0.2);
     }
 
     .pay-btn:hover:not(:disabled) {
+      filter: brightness(1.1);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 10px 30px rgba(242, 202, 80, 0.3);
     }
 
     .pay-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.45;
       cursor: not-allowed;
       transform: none;
     }
@@ -1116,7 +1245,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       justify-content: center;
       gap: 1.5rem;
       padding: 1rem 0;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       font-size: 0.75rem;
     }
 
@@ -1127,7 +1256,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .security-item i {
-      color: #10b981;
+      color: var(--go-gold, #f2ca50);
     }
 
     /* Payment Methods */
@@ -1135,7 +1264,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       text-align: center;
       padding-top: 0.5rem;
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .methods-icons {
@@ -1144,7 +1273,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       gap: 0.75rem;
       margin-top: 0.5rem;
       font-size: 1.25rem;
-      color: #94a3b8;
+      color: var(--go-outline, #99907c);
     }
 
     /* Back to Cart */
@@ -1152,21 +1281,23 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      color: #3b82f6;
+      color: var(--go-gold, #f2ca50);
       font-weight: 600;
-      font-size: 0.9375rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       text-decoration: none;
       transition: all 0.2s;
     }
 
     .back-to-cart:hover {
-      color: #2563eb;
+      color: var(--go-gold-dim, #e9c349);
       gap: 0.75rem;
     }
 
     /* Spinner */
     ::ng-deep .pay-btn .mat-mdc-progress-spinner circle {
-      stroke: white !important;
+      stroke: var(--go-on-gold, #3c2f00) !important;
     }
 
     /* Payment Options */
@@ -1181,27 +1312,28 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       align-items: center;
       gap: 1rem;
       padding: 1rem 1.25rem;
-      border: 2px solid #e2e8f0;
-      border-radius: 0.75rem;
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
+      background: var(--go-surface-low, #1c1b1b);
       cursor: pointer;
       transition: all 0.2s ease;
       position: relative;
     }
 
     .payment-option:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
+      border-color: var(--go-outline, #99907c);
+      background: var(--go-surface-high, #242321);
     }
 
     .payment-option.selected {
-      border-color: #3b82f6;
-      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+      border-color: var(--go-gold, #f2ca50);
+      background: var(--go-gold-soft, rgba(242, 202, 80, 0.1));
     }
 
     .option-radio {
       width: 20px;
       height: 20px;
-      border: 2px solid #cbd5e1;
+      border: 2px solid var(--go-outline, #99907c);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1211,7 +1343,7 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .payment-option.selected .option-radio {
-      border-color: #3b82f6;
+      border-color: var(--go-gold, #f2ca50);
     }
 
     .radio-inner {
@@ -1223,14 +1355,15 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .radio-inner.checked {
-      background: #3b82f6;
+      background: var(--go-gold, #f2ca50);
     }
 
     .option-icon {
       width: 44px;
       height: 44px;
-      border-radius: 0.625rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border-radius: 2px;
+      background: var(--go-surface-high, #242321);
+      border: 1px solid rgba(242, 202, 80, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1238,12 +1371,13 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     }
 
     .option-icon.cod {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      background: var(--go-surface-high, #242321);
+      border-color: rgba(242, 202, 80, 0.25);
     }
 
     .option-icon i {
       font-size: 1.25rem;
-      color: white;
+      color: var(--go-gold, #f2ca50);
     }
 
     .option-content {
@@ -1254,28 +1388,28 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
     .option-content h4 {
       font-size: 0.9375rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--go-on-surface, #e5e2e1);
       margin: 0 0 0.25rem;
     }
 
     .option-content p {
       font-size: 0.8125rem;
-      color: #64748b;
+      color: var(--go-on-surface-variant, #d0c5af);
       margin: 0;
     }
 
     .option-badge {
-      font-size: 0.6875rem;
+      font-size: 0.625rem;
       font-weight: 600;
-      padding: 0.25rem 0.625rem;
+      padding: 0.25rem 0.7rem;
       border-radius: 9999px;
       text-transform: uppercase;
-      letter-spacing: 0.025em;
+      letter-spacing: 0.12em;
     }
 
     .option-badge.recommended {
-      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
-      color: #1d4ed8;
+      background: var(--go-secondary-container, #5c4033);
+      color: var(--go-gold, #f2ca50);
     }
 
     .cod-notice {
@@ -1284,25 +1418,28 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
       gap: 0.625rem;
       margin-top: 1rem;
       padding: 0.875rem 1rem;
-      background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
-      border-radius: 0.625rem;
+      background: var(--go-surface-low, #1c1b1b);
+      border: 1px solid var(--go-outline-variant, #4d4635);
+      border-radius: 4px;
       font-size: 0.8125rem;
-      color: #92400e;
+      color: var(--go-on-surface-variant, #d0c5af);
     }
 
     .cod-notice i {
       font-size: 1rem;
       flex-shrink: 0;
+      color: var(--go-gold, #f2ca50);
     }
 
-    /* COD Button Style */
+    /* COD Button Style — same gold treatment as the primary Place Order button */
     .pay-btn.cod-btn {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      background: var(--go-gold, #f2ca50);
+      color: var(--go-on-gold, #3c2f00);
+      box-shadow: 0 8px 24px rgba(242, 202, 80, 0.2);
     }
 
     .pay-btn.cod-btn:hover:not(:disabled) {
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 10px 30px rgba(242, 202, 80, 0.3);
     }
 
     @media (max-width: 640px) {
