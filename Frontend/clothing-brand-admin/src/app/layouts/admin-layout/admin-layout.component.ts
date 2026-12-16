@@ -27,7 +27,7 @@ const NAV_GROUPS: { label: string; routes: string[] }[] = [
   { label: 'Orders', routes: ['/orders', '/delivery-management', '/returns'] },
   { label: 'Catalogue', routes: ['/products', '/categories', '/stock-notifications', '/tax-classes', '/size-charts'] },
   { label: 'Customers', routes: ['/users', '/reviews', '/chat', '/contact-messages', '/notifications', '/delivery/notifications'] },
-  { label: 'Storefront', routes: ['/banners'] }
+  { label: 'Storefront', routes: ['/shop-design', '/banners'] }
 ];
 
 @Component({
@@ -395,6 +395,7 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
     { label: 'Delivery', icon: 'truck', route: '/delivery-management' },
     { label: 'Reviews', icon: 'star', route: '/reviews' },
     { label: 'Returns', icon: 'arrow-return-left', route: '/returns' },
+    { label: 'Shop Design', icon: 'palette', route: '/shop-design' },
     { label: 'Banners', icon: 'images', route: '/banners' },
     { label: 'Reports', icon: 'graph-up', route: '/reports' },
     { label: 'Notifications', icon: 'bell', route: '/notifications' },

@@ -1,0 +1,102 @@
+@property --flood { syntax: '<color>'; inherits: true; initial-value: #a95800; }
+
+:host {
+  --flood: var(--tint); --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: block; position: relative; height: 620svh; margin-top: calc(-1 * var(--sh-header, 80px)); color: #fff; background: var(--sh-bg); transition: --flood 0.7s ease;
+  &.still { height: auto; }
+  @media (max-width: 899.98px) { height: 540svh; }
+}
+.pin { position: sticky; top: 0; height: 100svh; min-height: 460px; overflow: hidden; touch-action: pan-y; user-select: none; background: radial-gradient(ellipse 75% 62% at 50% 46%, color-mix(in oklab, var(--flood) 34%, var(--sh-bg)), var(--sh-bg) 72%); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; &.ready { opacity: 1; } }
+.photo { position: absolute; left: 50%; top: 47%; width: min(64vw, 46svh); aspect-ratio: 0.8; translate: -50% -50%; object-fit: cover; border-radius: 28px; }
+
+// The colour opens out from behind the jar as it comes closer.
+.flood {
+  position: absolute; left: 50%; top: 48%; width: 60vmax; height: 60vmax; margin: -30vmax; border-radius: 50%; will-change: transform;
+  background: radial-gradient(circle closest-side, color-mix(in oklab, var(--flood), white 22%) 0, var(--flood) 22%, color-mix(in oklab, var(--flood), black 50%) 50%);
+  transform: scale(calc(clamp(0, (var(--p, 0) - 0.11) / 0.13, 1) * 4));
+}
+
+// The name, as large as the screen allows, standing behind the jar.
+.giant {
+  position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 0; padding-bottom: 9svh; overflow: hidden;
+  font-family: var(--sh-display); font-weight: 900; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.015em; color: color-mix(in oklab, var(--flood), white 26%);
+  opacity: calc(1 - clamp(0, (var(--p, 0) - 0.09) / 0.07, 1)); will-change: transform, opacity; transform: scale(calc(1 + var(--p, 0) * 2.4));
+  span { font-size: min(calc(228vw / var(--n)), 46svh); white-space: nowrap; animation: rise 0.8s var(--ease) both; }
+  span + span { animation-delay: 0.07s; }
+}
+@keyframes rise { from { transform: translateY(34%); opacity: 0; } }
+
+section { position: absolute; z-index: 2; transition: opacity 0.45s ease, visibility 0.45s; }
+section[inert] { opacity: 0; visibility: hidden; }
+h2 { font-family: var(--sh-display); font-weight: 900; text-transform: uppercase; line-height: 0.84; letter-spacing: -0.012em; span { display: block; } }
+
+.one { inset: auto 0 calc(var(--sh-bottom) + clamp(1.25rem, 4svh, 2.5rem)); display: grid; justify-items: center; gap: 1.1rem; padding-inline: 1rem; text-align: center; }
+.pickrow { display: flex; align-items: center; justify-content: center; gap: clamp(0.75rem, 3vw, 2rem); width: 100%; }
+.now { min-width: min(58vw, 22rem); h2 { font-size: clamp(2rem, 6vw, 3.25rem); } p { margin-top: 0.4rem; font-size: 1.05rem; font-variant-numeric: tabular-nums; } }
+.round { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border: 2px solid rgb(255 255 255 / 0.45); border-radius: 50%; background: rgb(0 0 0 / 0.25); color: #fff; font-size: 1.25rem; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; &:hover { background: #fff; border-color: #fff; color: #14070d; } }
+.go { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+.two, .three, .four { left: max(clamp(1rem, 4vw, 2.5rem), calc((100vw - 1320px) / 2 + 2.5rem)); }
+.two h2, .three h2, .four h2 { font-size: clamp(3.5rem, 17vw, 10.5rem); }
+.two {
+  top: 50%; translate: 0 -46%; max-width: min(46vw, 620px);
+  p { margin-top: 1.25rem; max-width: 38ch; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.45; }
+  .rate { font-size: 1.1rem; strong { font-family: var(--sh-display); font-size: 2.6rem; font-weight: 900; line-height: 1; margin-right: 0.2rem; } }
+}
+.three { inset-block: 0; right: 0; pointer-events: none; h2 { position: absolute; left: 0; top: 50%; translate: 0 -50%; max-width: 40vw; } }
+.labels {
+  position: absolute; inset: 0; left: calc(-1 * max(clamp(1rem, 4vw, 2.5rem), calc((100vw - 1320px) / 2 + 2.5rem)));
+  button {
+    position: absolute; left: 0; top: 0; display: flex; align-items: baseline; gap: 0.75rem; padding: 0.5rem 1.15rem 0.5rem 1.5rem; border: 0; background: none; color: #fff; pointer-events: auto; cursor: pointer; white-space: nowrap; text-align: left;
+    // The line that ties the label to its heap.
+    &::before { content: ''; position: absolute; right: calc(100% - 1.1rem); top: 50%; width: clamp(0.8rem, 5vw, 4.5rem); height: 2px; background: currentColor; transform-origin: right; transition: width 0.3s var(--ease); }
+  }
+  b { font-family: var(--sh-display); font-size: clamp(2.4rem, 6.5vw, 5rem); font-weight: 900; line-height: 0.9; text-transform: uppercase; transition: font-size 0.3s var(--ease); }
+  span { font-size: clamp(1rem, 1.6vw, 1.35rem); font-weight: 650; font-variant-numeric: tabular-nums; }
+  button[aria-pressed='true'] { z-index: 1; border-radius: 16px; background: #fff; color: var(--tint); }
+  button[aria-pressed='true']::before { background: #fff; right: 100%; }
+  button:disabled { opacity: 0.6; cursor: not-allowed; b { text-decoration: line-through; } }
+}
+.four {
+  top: 50%; translate: 0 -46%; max-width: min(42vw, 560px);
+  > p { margin-top: 1.1rem; font-size: 1.2rem; font-weight: 600; }
+  .go { justify-content: flex-start; margin-top: 1.25rem; }
+}
+.sizes {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;
+  button { min-height: 48px; padding: 0.3rem 1.15rem; border: 2px solid rgb(255 255 255 / 0.5); border-radius: 14px; background: none; color: #fff; font-family: var(--sh-display); font-size: 1.5rem; font-weight: 800; cursor: pointer; }
+  button[aria-pressed='true'] { background: #fff; border-color: #fff; color: var(--tint); }
+  button:disabled { opacity: 0.5; text-decoration: line-through; cursor: not-allowed; }
+}
+
+// Where you are in the story.
+.rail {
+  position: absolute; right: clamp(0.35rem, 2vw, 2rem); top: 50%; translate: 0 -50%; z-index: 3; display: grid;
+  button { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; height: 44px; min-width: 32px; padding: 0 0.35rem; border: 0; background: none; color: #fff; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+  button::after { content: ''; width: 9px; height: 9px; border-radius: 9px; background: rgb(255 255 255 / 0.45); transition: height 0.35s var(--ease), background-color 0.3s; }
+  button[aria-current='true']::after { height: 30px; background: #fff; }
+  span { opacity: 0; transition: opacity 0.2s; }
+  button:hover span, button:focus-visible span { opacity: 1; }
+}
+.act-2 .rail { display: none; }
+.cue { display: none; }
+@media (min-width: 900px) {
+  .cue { position: absolute; right: clamp(1rem, 4vw, 2.5rem); bottom: 2rem; z-index: 3; display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: #fff; color: #14070d; font-size: 1.3rem; cursor: pointer; opacity: calc(1 - clamp(0, var(--p, 0) / 0.05, 1)); animation: nod 1.8s ease-in-out 1.5s 3; }
+}
+@keyframes nod { 50% { transform: translateY(8px); } }
+
+// Phones: the words go under the 3D, or above it.
+@media (max-width: 899.98px), (max-aspect-ratio: 1) {
+  .giant { padding-bottom: 22svh; span { font-size: min(calc(225vw / var(--n)), 25svh); } }
+  .two, .four { left: 1rem; right: 1rem; top: auto; translate: none; bottom: calc(var(--sh-bottom) + 1.5rem); max-width: none; }
+  .two h2, .four h2 { font-size: min(21vw, 14svh); }
+  .two p { margin-top: 0.75rem; }
+  .four > p { margin-top: 0.6rem; }
+  .four .go .sh-btn { width: 100%; }
+  .four .go { margin-top: 1rem; }
+  .three h2 { top: calc(var(--sh-header, 64px) + 3.25rem); translate: none; font-size: min(17vw, 11svh); max-width: none; left: 0; }
+  .labels button { gap: 0.5rem; padding: 0.4rem 0.8rem; flex-direction: column; align-items: flex-start; }
+  .labels b { font-size: 2.5rem; }
+  .rail { right: 0; }
+}

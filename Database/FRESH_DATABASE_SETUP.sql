@@ -1,7 +1,7 @@
 -- ====================================================================
 -- FRESH DATABASE SETUP (complete, single file) - PostgreSQL (tested on 18)
 -- ====================================================================
--- Creates everything the app needs: 45 tables, functions, triggers,
+-- Creates everything the app needs: 46 tables, functions, triggers,
 -- indexes and starter settings. Replaces running the other scripts in
 -- this folder and in Backend/ClothingBrand.API/Migrations one by one.
 --
@@ -3368,7 +3368,14 @@ ALTER TABLE ONLY public.stocknotifications
 
 SELECT pg_catalog.set_config('search_path', '"$user", public', false);
 
+-- Shop Design (also in 2026-12-16_AddStorefrontSettings.sql). Empty: the shop uses its built-in text.
+CREATE TABLE public.storefrontsettings (
+    id smallint DEFAULT 1 PRIMARY KEY CHECK (id = 1),
+    content jsonb NOT NULL,
+    updatedat timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
 COMMIT;
 
--- Check: should show 45 tables
+-- Check: should show 46 tables
 SELECT COUNT(*) AS tables_created FROM pg_tables WHERE schemaname = 'public';

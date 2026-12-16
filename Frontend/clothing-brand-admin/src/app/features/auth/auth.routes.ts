@@ -9,22 +9,22 @@ export const AUTH_ROUTES: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./login/login.component').then(m => m.LoginComponent),
-    title: 'Login - Admin Portal'
+    title: 'Sign in'
   },
   {
     path: 'register',
     loadComponent: () => import('./register/register.component').then(m => m.RegisterComponent),
-    title: 'Register - Admin Portal'
+    title: 'Create an account'
   },
   {
     path: 'forgot-password',
     loadComponent: () => import('./forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent),
-    title: 'Forgot Password - Admin Portal'
+    title: 'Reset your password'
   },
   {
     path: 'reset-password',
     loadComponent: () => import('./reset-password/reset-password.component').then(m => m.ResetPasswordComponent),
-    title: 'Reset Password - Admin Portal'
+    title: 'Choose a new password'
   },
   {
     path: 'force-change-password',

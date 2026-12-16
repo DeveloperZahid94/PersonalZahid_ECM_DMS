@@ -1,0 +1,74 @@
+<div class="pin" (pointerdown)="down($event)" (pointerup)="up($event)" (pointercancel)="up($event)">
+  <div class="flood" aria-hidden="true"></div>
+
+  <p class="giant" aria-hidden="true">
+    @for (key of [entry().name]; track key) { @for (line of entry().lines; track $index) { <span [style.--n]="line.length">{{ line }}</span> } }
+  </p>
+
+  <canvas #canvas aria-hidden="true" [class.ready]="ready()"></canvas>
+  @if (noGl()) { @if (entry().product?.images?.[0]; as image) { <img class="photo" [src]="image.imageUrl" alt=""> } }
+
+  <!-- 1. The line-up -->
+  <section class="one" [attr.inert]="act() === 0 ? null : ''" aria-label="Choose a product" aria-live="polite">
+    <div class="pickrow">
+      @if (entries().length > 1) { <button type="button" class="round" (click)="step(-1)" aria-label="Previous product"><i class="bi bi-arrow-left" aria-hidden="true"></i></button> }
+      <div class="now">
+        <h2>{{ entry().name }}</h2>
+        @if (pack(); as x) { <p>@if (soldOut()) { Sold out for now } @else { From {{ packs()[0].price | rupee }}@if (packs()[0].name) { for {{ packs()[0].name }} } }</p> }
+      </div>
+      @if (entries().length > 1) { <button type="button" class="round" (click)="step(1)" aria-label="Next product"><i class="bi bi-arrow-right" aria-hidden="true"></i></button> }
+    </div>
+    <div class="go">
+      @if (entry().product; as p) { <a class="sh-btn sh-btn--light" [routerLink]="['/shop/product', p.slug]">See it</a> }
+      @else { <a class="sh-btn sh-btn--light" routerLink="/shop/products" [queryParams]="{ search: entry().name }">Find it</a> }
+      <a class="sh-btn sh-btn--clear" routerLink="/shop/products">Shop all</a>
+    </div>
+  </section>
+
+  @if (!still()) {
+    <!-- 2. Close up -->
+    <section class="two" [attr.inert]="act() === 1 ? null : ''">
+      <h2>@for (line of entry().lines; track $index) { <span>{{ line }}</span> }</h2>
+      <p>{{ entry().product?.shortDescription || entry().product?.description || text().line || theme.getBrandName() + ' weighs it out fresh, from a handful to a full kilo.' }}</p>
+      @if (pack()?.unitRate; as rate) { <p class="rate"><strong>{{ rate | rupee }}</strong> per {{ pack().unitLabel }}</p> }
+    </section>
+
+    <!-- 3. Burst into weights -->
+    <section class="three" [attr.inert]="act() === 2 ? null : ''">
+      <h2>@for (line of split(text().pickTitle); track $index) { <span>{{ line }}</span> }</h2>
+      <div #labels class="labels" role="group" aria-label="Weight">
+        @for (x of packs(); track x.name; let i = $index) {
+          <button type="button" [attr.data-heap]="heapOf(i)" [attr.aria-pressed]="i === chosen()" [disabled]="x.stock <= 0" (click)="chosen.set(i)">
+            <b>{{ x.name || 'One pack' }}</b><span>{{ x.stock > 0 ? (x.price | rupee) : 'Sold out' }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- 4. Boxed -->
+    <section class="four" [attr.inert]="act() === 4 ? null : ''">
+      <h2>@for (line of split(text().packTitle); track $index) { <span>{{ line }}</span> }</h2>
+      @if (entry().product; as p) {
+        @if (pack(); as x) {
+          <p>{{ p.name }}@if (x.name) {, {{ x.name }}}</p>
+          <div class="sizes" role="group" aria-label="Weight">
+            @for (o of packs(); track o.name; let i = $index) { @if (o.name) { <button type="button" [attr.aria-pressed]="i === chosen()" [disabled]="o.stock <= 0" (click)="chosen.set(i)">{{ o.name }}</button> } }
+          </div>
+          <div class="go">
+            @if (soldOut()) { <a class="sh-btn sh-btn--light sh-btn--lg" [routerLink]="['/shop/product', p.slug]">Tell me when it is back</a> }
+            @else {
+              <button type="button" class="sh-btn sh-btn--light sh-btn--lg" [disabled]="state() === 'adding' || x.stock <= 0" (click)="add()">
+                @switch (state()) { @case ('adding') { <span class="sh-spin"></span> Adding } @case ('added') { <i class="bi bi-check-lg" aria-hidden="true"></i> In your bag } @default { Add to bag, {{ x.price | rupee }} } }
+              </button>
+            }
+          </div>
+        }
+      } @else { <div class="go"><a class="sh-btn sh-btn--light sh-btn--lg" routerLink="/shop/products">Shop all</a></div> }
+    </section>
+
+    <nav class="rail" aria-label="Parts of this story">
+      @for (s of steps; track s.at; let i = $index) { <button type="button" [attr.aria-current]="part() === i" (click)="jump(s.at)"><span>{{ s.name }}</span></button> }
+    </nav>
+    <button type="button" class="cue" (click)="jump(0.3)" tabindex="-1" aria-hidden="true"><i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+  }
+</div>

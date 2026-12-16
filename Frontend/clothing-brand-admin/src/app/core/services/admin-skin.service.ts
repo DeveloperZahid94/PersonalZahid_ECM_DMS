@@ -1,9 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, effect, inject } from '@angular/core';
 import { BrandTheme } from '../models/brand-settings.model';
+import { BLACK, Rgb, WHITE, luminance, mix, parseHex, readable, toHex } from '../utils/color';
 import { ThemeService } from './theme.service';
-
-type Rgb = [number, number, number];
 
 /**
  * The colours every install ships with. While Brand Settings still holds one of
@@ -23,39 +22,6 @@ const HOUSE = {
   sidebarText: '#e2c3cd',
   bodyBg: '#f3f0f4',
 } as const;
-
-const WHITE: Rgb = [255, 255, 255];
-const BLACK: Rgb = [0, 0, 0];
-
-function parseHex(hex: string): Rgb | null {
-  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m) return null;
-  const h = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1];
-  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as Rgb;
-}
-
-const toHex = (c: Rgb) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
-const mix = (a: Rgb, b: Rgb, t: number): Rgb => a.map((v, i) => v + (b[i] - v) * t) as Rgb;
-
-function luminance(c: Rgb): number {
-  const [r, g, b] = c.map((v) => {
-    const s = v / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(a: Rgb, b: Rgb): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-/** Moves `color` toward black or white until it is readable against `against`. */
-function readable(color: Rgb, against: Rgb, toward: Rgb, min = 4.5): Rgb {
-  let out = color;
-  for (let t = 0.04; contrast(out, against) < min && t <= 1; t += 0.04) out = mix(color, toward, t);
-  return out;
-}
 
 /**
  * Turns Brand Settings into the `--adm-*` tokens the admin theme is built from.

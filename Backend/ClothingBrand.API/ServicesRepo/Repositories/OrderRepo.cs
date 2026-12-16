@@ -258,6 +258,20 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             return orders;
         }
 
+        /// <summary>
+        /// Delivery fee for a subtotal, from the admin-editable Brand Settings. Free when the
+        /// subtotal reaches FreeShippingThreshold (0 switches free delivery off). Every way of
+        /// placing an order uses this, so the customer is billed exactly what checkout showed.
+        /// </summary>
+        private static async Task<decimal> GetShippingCostAsync(IDbConnection connection, IDbTransaction transaction, decimal subTotal)
+        {
+            var config = await connection.QueryFirstOrDefaultAsync<(decimal? Charge, decimal? FreeFrom)>(
+                "SELECT ShippingCharge, FreeShippingThreshold FROM BrandSettings WHERE IsActive = true LIMIT 1",
+                transaction: transaction);
+            var freeFrom = config.FreeFrom ?? 500m;
+            return freeFrom > 0 && subTotal >= freeFrom ? 0m : config.Charge ?? 50m;
+        }
+
         public async Task<Guid> CreateOrderAsync(OrderCreateDto orderDto)
         {
             using var connection = _context.CreateConnection();
@@ -305,18 +319,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     });
                 }
 
-                // Shipping is a global, admin-editable setting on the brandsettings
-                // row. Free when the subtotal reaches FreeShippingThreshold (a
-                // threshold of 0 disables free shipping). Mirrors the storefront
-                // checkout preview so the customer is billed exactly what they saw.
-                var shippingConfig = await connection.QueryFirstOrDefaultAsync<dynamic>(
-                    "SELECT ShippingCharge, FreeShippingThreshold FROM BrandSettings WHERE IsActive = true LIMIT 1",
-                    transaction: transaction);
-                decimal shippingCharge = shippingConfig?.shippingcharge ?? 50m;
-                decimal freeShippingThreshold = shippingConfig?.freeshippingthreshold ?? 500m;
-                decimal shippingCost = (freeShippingThreshold > 0 && subTotal >= freeShippingThreshold)
-                    ? 0m
-                    : shippingCharge;
+                decimal shippingCost = await GetShippingCostAsync(connection, transaction, subTotal);
                 decimal totalAmount = subTotal + shippingCost + tax;
 
                 // Insert order with correct column names matching database schema
@@ -448,7 +451,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     });
                 }
 
-                decimal shippingCost = subTotal >= 500 ? 0 : 12.00m; // Free shipping over 500
+                decimal shippingCost = await GetShippingCostAsync(connection, transaction, subTotal);
                 decimal totalAmount = subTotal + shippingCost + tax;
 
                 // Re-validate the promo code (if any) against the server-known
@@ -1024,7 +1027,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     });
                 }
 
-                decimal shippingCost = subTotal >= 500 ? 0 : 12.00m; // Free shipping over 500
+                decimal shippingCost = await GetShippingCostAsync(connection, transaction, subTotal);
                 decimal totalAmount = subTotal + shippingCost + tax;
 
                 // Re-validate the promo code (if any) against the server-known

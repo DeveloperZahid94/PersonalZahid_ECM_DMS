@@ -26,6 +26,11 @@ export class UploadService {
     return this.http.post<UploadResponse>(`${this.baseUrl}/upload/product-image`, formData);
   }
 
+  /** The upload API answers with a path on the API server; this makes it work from any page. */
+  absolute(url: string): string {
+    return url.startsWith('/') ? this.baseUrl.replace(/\/api\/?$/, '') + url : url;
+  }
+
   deleteProductImage(filename: string): Observable<any> {
     return this.http.delete(`${this.baseUrl}/upload/product-image/${filename}`);
   }

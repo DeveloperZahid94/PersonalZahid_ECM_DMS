@@ -36,6 +36,7 @@ export class App implements OnInit {
     ).subscribe(({ urlAfterRedirects: url }) => {
       const admin = !CUSTOMER_AREA.test(url);
       body.classList.toggle('adm', admin);
+      body.classList.toggle('shop', !admin);
       body.classList.toggle('adm-night', url.startsWith('/super-admin') && !LIGHT_SUPER_ADMIN.test(url));
     });
 

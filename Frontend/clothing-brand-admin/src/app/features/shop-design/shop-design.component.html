@@ -1,0 +1,179 @@
+<div class="page">
+  <header>
+    <div><h1>Shop Design</h1><p>What shoppers see. Nothing changes in the shop until you save.</p></div>
+    <a class="btn btn-outline-secondary" href="/shop" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open the shop</a>
+  </header>
+
+  @if (loading()) {
+    <div class="card wait"><span class="spinner-border"></span> Loading</div>
+  } @else if (failed()) {
+    <div class="card wait">
+      <p>This page did not load. If you have just updated the software, restart the API and try again.</p>
+      <button type="button" class="btn btn-primary" (click)="load()">Try again</button>
+    </div>
+  } @else {
+    <div class="cols">
+      <nav aria-label="Parts of the shop">
+        @for (p of parts; track p.id) {
+          <button type="button" [class.on]="part() === p.id" [attr.aria-current]="part() === p.id ? 'true' : null" (click)="part.set(p.id)"><i class="bi" [class]="'bi-' + p.icon" aria-hidden="true"></i> {{ p.name }}</button>
+        }
+      </nav>
+
+      <div class="work">
+        @switch (part()) {
+          @case ('opening') {
+            <section class="card">
+              <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="c.opening.show"><span><strong>Show the 3D opening</strong><small>The jars at the top of the homepage. When off, the page starts with your products.</small></span></label>
+            </section>
+            @if (c.opening.show) {
+              <section class="card">
+                <h2>Products in the line-up</h2>
+                <p class="hint">The first one is shown first. Up to eight fit. The colour also fills that product's card and page.</p>
+                @for (r of rows; track r.product.id; let i = $index, first = $first, last = $last) {
+                  <div class="product" [class.off]="!r.setting.show">
+                    <span class="swatch" [style.background]="color(r)">@if (r.product.images[0]; as im) { <img [src]="im.imageUrl" alt=""> }</span>
+                    <div class="who">
+                      <strong>{{ r.product.name }}</strong>
+                      <small>@if (!r.setting.show) { Not in the line-up } @else if (r.soldOut) { Sold out, so hidden until it is back } @else if (!r.setting.fill && !r.auto) { Choose what the jar holds to include it } @else { In the line-up }</small>
+                    </div>
+                    <label class="sel"><span>In the jar</span>
+                      <select class="form-select" [(ngModel)]="r.setting.fill" (ngModelChange)="touch()">
+                        <option value="">{{ r.auto ? 'Automatic: ' + fillName(r.auto) : 'Nothing yet' }}</option>
+                        @for (f of fills; track f.value) { <option [value]="f.value">{{ f.name }}</option> }
+                      </select>
+                    </label>
+                    <div class="col">
+                      <label><span>Colour</span><input type="color" class="form-control form-control-color" [ngModel]="color(r)" (ngModelChange)="r.setting.color = $event; touch()" [attr.aria-label]="'Colour for ' + r.product.name"></label>
+                      @if (r.setting.color) { <button type="button" class="btn btn-link btn-sm" (click)="r.setting.color = ''; touch()">Automatic</button> }
+                    </div>
+                    <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="r.setting.show" (ngModelChange)="touch()" [attr.aria-label]="'Show ' + r.product.name + ' in the line-up'"></label>
+                    <span class="moves">
+                      <button type="button" [disabled]="first" (click)="move(rows, i, -1); touch()" [attr.aria-label]="'Move ' + r.product.name + ' up'"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+                      <button type="button" [disabled]="last" (click)="move(rows, i, 1); touch()" [attr.aria-label]="'Move ' + r.product.name + ' down'"><i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+                    </span>
+                  </div>
+                } @empty { <p class="hint">No active products yet. <a routerLink="/products">Add one</a> and it appears here.</p> }
+              </section>
+              <section class="card fields">
+                <h2>Words in the opening</h2>
+                <label>When the jar opens<input class="form-control" maxlength="40" [(ngModel)]="c.opening.pickTitle"></label>
+                <label>When it is boxed<input class="form-control" maxlength="40" [(ngModel)]="c.opening.packTitle"></label>
+                <label class="wide">For products without a description<input class="form-control" maxlength="160" [(ngModel)]="c.opening.line" placeholder="Leave empty for the standard line"></label>
+              </section>
+            }
+          }
+
+          @case ('home') {
+            <section class="card fields">
+              <label class="switch wide"><input type="checkbox" role="switch" [(ngModel)]="c.announcement.show"><span><strong>Line above the header</strong><small>On every page except the homepage and checkout.</small></span></label>
+              @if (c.announcement.show) { <label class="wide">Text<input class="form-control" maxlength="120" [(ngModel)]="c.announcement.text" placeholder="Leave empty to show your free delivery limit"></label> }
+            </section>
+            <section class="card fields">
+              <label class="switch wide"><input type="checkbox" role="switch" [(ngModel)]="c.shelf.show"><span><strong>Large product cards</strong><small>The first products of your shop, with every price.</small></span></label>
+              @if (c.shelf.show) { <label class="wide">Heading<input class="form-control" maxlength="40" [(ngModel)]="c.shelf.title"></label> }
+            </section>
+            <section class="card fields">
+              <label class="switch wide"><input type="checkbox" role="switch" [(ngModel)]="c.film.show"><span><strong>Wide picture with your story</strong><small>Fills the whole screen.</small></span></label>
+              @if (c.film.show) {
+                <div class="wide"><app-picture-field [(url)]="c.film.image" hint="Without one, the second photo of one of your products is used." clearText="Use a product photo" /></div>
+                <label class="wide">Heading<input class="form-control" maxlength="60" [(ngModel)]="c.film.title"></label>
+                <label class="wide">Text<textarea class="form-control" rows="2" maxlength="240" [(ngModel)]="c.film.text"></textarea></label>
+                <label>Button<input class="form-control" maxlength="30" [(ngModel)]="c.film.buttonText" placeholder="Leave empty for no button"></label>
+                <label>Button opens
+                  <select class="form-select" [(ngModel)]="c.film.buttonLink"><option value="/shop/about">About page</option><option value="/shop/products">All products</option><option value="/shop/featured">Our picks</option><option value="/shop/contact">Contact page</option></select>
+                </label>
+              }
+            </section>
+            <section class="card">
+              <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="c.categories.show"><span><strong>Category list</strong><small>Appears once three or more categories have products.</small></span></label>
+            </section>
+            <section class="card fields">
+              <label class="switch wide"><input type="checkbox" role="switch" [(ngModel)]="c.more.show"><span><strong>More products</strong><small>The next four products, when there are more than the large cards show.</small></span></label>
+              @if (c.more.show) { <label class="wide">Heading<input class="form-control" maxlength="40" [(ngModel)]="c.more.title"></label> }
+              <label class="wide">Line on the “Our picks” page<input class="form-control" maxlength="160" [(ngModel)]="c.picks.intro"></label>
+            </section>
+            <p class="hint note"><i class="bi bi-images" aria-hidden="true"></i> Offers with their own picture are under <a routerLink="/banners">Banners</a>. Name, logo, contact details and footer are under <a routerLink="/settings">Settings</a>.</p>
+          }
+
+          @case ('facts') {
+            <section class="card">
+              <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="c.facts.show"><span><strong>Show the promises</strong><small>The large lines near the bottom of the homepage.</small></span></label>
+              @if (c.facts.show) { <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="c.facts.auto"><span><strong>Add delivery, returns and cash on delivery</strong><small>Written from your store settings, so they are always right.</small></span></label> }
+            </section>
+            @if (c.facts.show) {
+              <section class="card">
+                <h2>Your own lines</h2>
+                @for (f of c.facts.items; track f; let i = $index) {
+                  <div class="item">
+                    <div class="fields"><label>Promise<input class="form-control" maxlength="40" [(ngModel)]="f.title"></label><label>In a few words<input class="form-control" maxlength="140" [(ngModel)]="f.text"></label></div>
+                    <button type="button" class="btn btn-link btn-sm" (click)="c.facts.items.splice(i, 1)">Remove</button>
+                  </div>
+                }
+                <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="c.facts.items.length >= 8" (click)="c.facts.items.push({ title: '', text: '' })"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add a line</button>
+              </section>
+            }
+          }
+
+          @case ('about') {
+            <section class="card fields">
+              <h2>Story</h2>
+              <label>Heading<input class="form-control" maxlength="60" [(ngModel)]="c.about.storyTitle"></label>
+              <label>Last line of the page<input class="form-control" maxlength="60" [(ngModel)]="c.about.closing"></label>
+              <p class="hint wide">The story itself is the About text under <a routerLink="/settings">Settings</a>.</p>
+            </section>
+            <section class="card">
+              <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="c.about.showPoints"><span><strong>Pictures with a few words</strong></span></label>
+              @if (c.about.showPoints) {
+                @for (p of c.about.points; track p; let i = $index) {
+                  <div class="item">
+                    <div class="fields">
+                      <div class="wide"><app-picture-field [(url)]="p.image" /></div>
+                      <label>Title<input class="form-control" maxlength="50" [(ngModel)]="p.title"></label>
+                      <label>Text<input class="form-control" maxlength="180" [(ngModel)]="p.text"></label>
+                    </div>
+                    <button type="button" class="btn btn-link btn-sm" (click)="c.about.points.splice(i, 1)">Remove</button>
+                  </div>
+                }
+                <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="c.about.points.length >= 6" (click)="c.about.points.push({ title: '', text: '', image: '' })"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add a picture</button>
+              }
+            </section>
+          }
+
+          @case ('contact') {
+            <section class="card fields">
+              <label>Heading<input class="form-control" maxlength="40" [(ngModel)]="c.contact.title"></label>
+              <label>Line under it<input class="form-control" maxlength="160" [(ngModel)]="c.contact.intro"></label>
+              <p class="hint wide">Phone, email, address and WhatsApp come from <a routerLink="/settings">Settings</a>.</p>
+            </section>
+            <section class="card">
+              <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="c.contact.showFaqs"><span><strong>Show questions and answers</strong></span></label>
+              @if (c.contact.showFaqs) {
+                <label class="switch"><input type="checkbox" role="switch" [(ngModel)]="c.contact.autoFaqs"><span><strong>Add the standard ones</strong><small>Delivery cost, returns, cash and tracking, written from your store settings.</small></span></label>
+                @for (f of c.contact.faqs; track f; let i = $index) {
+                  <div class="item">
+                    <div class="fields"><label class="wide">Question<input class="form-control" maxlength="120" [(ngModel)]="f.question"></label><label class="wide">Answer<textarea class="form-control" rows="2" maxlength="600" [(ngModel)]="f.answer"></textarea></label></div>
+                    <button type="button" class="btn btn-link btn-sm" (click)="c.contact.faqs.splice(i, 1)">Remove</button>
+                  </div>
+                }
+                <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="c.contact.faqs.length >= 20" (click)="c.contact.faqs.push({ question: '', answer: '' })"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add a question</button>
+              }
+            </section>
+          }
+        }
+        <button type="button" class="btn btn-link btn-sm reset" (click)="resetPart()">Put this part back to how it was at the start</button>
+      </div>
+    </div>
+
+    <div class="savebar" [class.up]="changed() || message()">
+      <p role="status" [class.bad]="message() && !message()!.ok">
+        @if (message() && (!message()!.ok || !changed())) { {{ message()!.text }} } @else if (changed()) { You have changes that are not saved. }
+      </p>
+      @if (changed()) {
+        <button type="button" class="btn btn-outline-secondary" [disabled]="saving()" (click)="discard()">Discard</button>
+        <button type="button" class="btn btn-primary" [disabled]="saving()" (click)="save()">@if (saving()) { <span class="spinner-border spinner-border-sm"></span> } Save</button>
+      } @else {
+        <a class="btn btn-outline-secondary" href="/shop" target="_blank" rel="noopener">See it in the shop</a>
+      }
+    </div>
+  }
+</div>

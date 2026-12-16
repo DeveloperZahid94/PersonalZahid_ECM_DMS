@@ -33,9 +33,9 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       aria-label="Open chat with support"
       title="Chat with us">
       @if (panelOpen()) {
-        <i class="bi bi-x-lg"></i>
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
       } @else {
-        <i class="bi bi-chat-dots-fill"></i>
+        <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
         @if (unreadCount() > 0) {
           <span class="chat-badge">{{ unreadCount() }}</span>
         }
@@ -48,7 +48,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
         <header class="chat-header">
           <div class="chat-header-info">
             <div class="chat-avatar">
-              <i class="bi bi-headset"></i>
+              <i class="bi bi-headset" aria-hidden="true"></i>
             </div>
             <div>
               <div class="chat-title">Chat with support</div>
@@ -58,11 +58,11 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
           <div class="chat-header-actions">
             @if (conversation()) {
               <button class="chat-icon-btn" (click)="refreshMessages()" [disabled]="refreshing()" aria-label="Refresh chat" title="Refresh">
-                <i class="bi bi-arrow-clockwise" [class.spin]="refreshing()"></i>
+                <i class="bi bi-arrow-clockwise" [class.spin]="refreshing()" aria-hidden="true"></i>
               </button>
             }
             <button class="chat-icon-btn" (click)="togglePanel()" aria-label="Close chat" title="Minimize">
-              <i class="bi bi-dash-lg"></i>
+              <i class="bi bi-dash-lg" aria-hidden="true"></i>
             </button>
           </div>
         </header>
@@ -84,7 +84,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
               <div class="chat-empty"><span class="chat-spinner"></span><span>Loading…</span></div>
             } @else if (messages().length === 0) {
               <div class="chat-empty">
-                <i class="bi bi-chat-square-text"></i>
+                <i class="bi bi-chat-square-text" aria-hidden="true"></i>
                 <span>Say hi! We usually reply within a few minutes.</span>
               </div>
             } @else {
@@ -111,287 +111,48 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
               class="chat-send"
               [disabled]="!draft.trim() || sending() || !conversation()"
               aria-label="Send">
-              <i class="bi bi-send-fill"></i>
+              <i class="bi bi-send-fill" aria-hidden="true"></i>
             </button>
           </form>
         }
       </div>
     }
   `,
-  styles: [`
-    :host { display: contents; }
-
-    /* FAB - positioned ABOVE the WhatsApp FAB which lives at bottom: 24px */
-    .chat-fab {
-      position: fixed;
-      bottom: 92px;
-      right: 24px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: white;
-      font-size: 1.5rem;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
-      z-index: 1500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .chat-fab:hover { transform: scale(1.08); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.6); }
-    .chat-fab:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.4); outline-offset: 3px; }
-    .chat-fab.has-unread { animation: chat-bounce 1.5s ease-in-out infinite; }
-
-    @keyframes chat-bounce {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-4px); }
-    }
-
-    .chat-badge {
-      position: absolute;
-      top: 0;
-      right: 0;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      border-radius: 10px;
-      background: #ef4444;
-      color: white;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 2px white;
-    }
-
-    /* Panel */
-    .chat-panel {
-      position: fixed;
-      bottom: 160px;
-      right: 24px;
-      width: 360px;
-      max-width: calc(100vw - 32px);
-      height: min(520px, calc(100vh - 200px));
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.05);
-      z-index: 1499;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: chat-slide 0.2s ease;
-    }
-
-    @keyframes chat-slide {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.875rem 1rem;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: white;
-      flex-shrink: 0;
-    }
+  styles: `
+    :host { --at: calc(var(--sh-bottom, 0px) + 1rem); }
+    :host(.above) { --at: calc(var(--sh-bottom, 0px) + 5rem); }
+    .chat-fab { position: fixed; right: 1rem; bottom: var(--at); z-index: 900; display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--sh-accent); color: #fff; font-size: 1.4rem; cursor: pointer; box-shadow: var(--sh-float); transition: transform 0.2s var(--sh-ease); }
+    .chat-fab:hover { transform: scale(1.07); }
+    .chat-badge { position: absolute; top: -2px; right: -2px; min-width: 22px; padding-inline: 5px; border-radius: 99px; border: 2px solid var(--sh-bg); background: var(--sh-ink); color: var(--sh-bg); font-size: 0.72rem; font-weight: 700; line-height: 18px; }
+    .chat-panel { position: fixed; inset: 0; z-index: 1180; display: flex; flex-direction: column; background: var(--sh-surface); overflow: hidden; animation: sh-rise 0.3s var(--sh-ease) both; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; padding: calc(0.9rem + env(safe-area-inset-top)) 1rem 0.9rem; background: var(--sh-accent); color: #fff; }
     .chat-header-info { display: flex; align-items: center; gap: 0.75rem; }
-    .chat-avatar {
-      width: 36px; height: 36px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-    }
-    .chat-title { font-weight: 600; font-size: 0.9375rem; }
-    .chat-subtitle { font-size: 0.75rem; opacity: 0.85; }
-    .chat-header-actions { display: flex; align-items: center; gap: 0.4rem; }
-    .chat-icon-btn {
-      width: 30px; height: 30px;
-      background: rgba(255, 255, 255, 0.15);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .chat-icon-btn:hover { background: rgba(255, 255, 255, 0.25); }
-    .chat-icon-btn:disabled { opacity: 0.6; cursor: default; }
-    .chat-icon-btn .spin { animation: chat-spin 0.8s linear infinite; }
-    @keyframes chat-spin { to { transform: rotate(360deg); } }
-
-    /* Pre-chat */
-    .chat-prechat {
-      padding: 1.25rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-    .chat-prechat-hint { margin: 0 0 0.25rem; font-size: 0.8125rem; color: #64748b; }
-
-    /* Messages — WhatsApp-style chat: sent right (green), received left (white) */
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1rem 0.75rem;
-      background: #ece5dd; /* WhatsApp light-mode chat background */
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-    .chat-empty {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      color: #6b7280;
-      font-size: 0.875rem;
-      text-align: center;
-      padding: 1rem;
-    }
-    .chat-empty i { font-size: 2rem; color: #9ca3af; }
-    .chat-spinner {
-      width: 18px; height: 18px;
-      border: 2px solid #d1d5db;
-      border-top-color: #2563eb;
-      border-radius: 50%;
-      animation: chat-spin 0.8s linear infinite;
-    }
-    @keyframes chat-spin { to { transform: rotate(360deg); } }
-
-    .chat-msg {
-      display: flex;
-      flex-direction: column;
-      gap: 0.125rem;
-      max-width: 78%;
-      align-self: flex-start;     /* received messages: left */
-      align-items: flex-start;
-    }
-    .chat-msg.from-me {
-      align-self: flex-end;       /* sent (own) messages: right */
-      align-items: flex-end;
-    }
-
-    .chat-bubble {
-      position: relative;
-      padding: 0.4375rem 0.75rem 0.4375rem 0.75rem;
-      background: #ffffff;         /* received: WhatsApp white */
-      color: #111827;
-      font-size: 0.875rem;
-      line-height: 1.4;
-      white-space: pre-wrap;
-      word-break: break-word;
-      border-radius: 8px;
-      border-top-left-radius: 0;   /* received: tail on top-left */
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-    }
-    /* Received tail */
-    .chat-msg:not(.from-me) .chat-bubble::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -7px;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 0 7px 8px 0;
-      border-color: transparent #ffffff transparent transparent;
-      filter: drop-shadow(-1px 1px 1px rgba(0, 0, 0, 0.06));
-    }
-
-    .chat-msg.from-me .chat-bubble {
-      background: #dcf8c6;          /* sent: WhatsApp green tint */
-      color: #111827;
-      border-top-left-radius: 8px;
-      border-top-right-radius: 0;   /* sent: tail on top-right */
-    }
-    /* Sent tail */
-    .chat-msg.from-me .chat-bubble::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: -7px;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 0 0 8px 7px;
-      border-color: transparent transparent transparent #dcf8c6;
-      filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.06));
-    }
-
-    .chat-meta {
-      font-size: 0.6875rem;
-      color: #6b7280;
-      padding: 0 0.5rem;
-    }
-
-    /* Composer */
-    .chat-composer {
-      display: flex;
-      gap: 0.5rem;
-      padding: 0.75rem;
-      background: white;
-      border-top: 1px solid #e2e8f0;
-    }
-    .chat-input {
-      flex: 1;
-      padding: 0.625rem 0.875rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      font-size: 0.875rem;
-      outline: none;
-      background: white;
-    }
-    .chat-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
-
-    .chat-send {
-      width: 40px;
-      height: 40px;
-      border: none;
-      border-radius: 10px;
-      background: #2563eb;
-      color: white;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
-    .chat-send:hover:not(:disabled) { background: #1d4ed8; }
-
-    .chat-primary-btn {
-      padding: 0.625rem 1rem;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.875rem;
-    }
-    .chat-primary-btn:hover:not(:disabled) { background: #1d4ed8; }
-    .chat-primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    @media (max-width: 480px) {
-      .chat-fab { bottom: 80px; right: 16px; width: 52px; height: 52px; font-size: 1.375rem; }
-      .chat-panel {
-        bottom: 142px;
-        right: 16px;
-        left: 16px;
-        width: auto;
-        height: min(70vh, 520px);
-      }
-    }
-  `]
+    .chat-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.18); font-size: 1.1rem; }
+    .chat-title { font-family: var(--sh-display); font-weight: 850; font-size: 1.1rem; letter-spacing: -0.005em; line-height: 1.2; }
+    .chat-subtitle { font-size: 0.85rem; }
+    .chat-header-actions { display: flex; }
+    .chat-icon-btn { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+    .chat-icon-btn:hover { background: rgb(255 255 255 / 0.16); }
+    .spin { display: inline-block; animation: sh-spin 0.8s linear infinite; }
+    .chat-prechat { display: grid; gap: 0.75rem; padding: 1.25rem 1rem; }
+    .chat-prechat-hint { color: var(--sh-ink-2); }
+    .chat-input { width: 100%; min-height: 48px; padding: 0.6rem 1rem; border: 1.5px solid var(--sh-line-2); border-radius: 99px; font-size: 1rem; background: var(--sh-surface); }
+    .chat-input:focus { outline: 0; border-color: var(--sh-accent); }
+    .chat-primary-btn { min-height: 48px; border: 0; border-radius: 99px; background: var(--sh-accent); color: #fff; font-weight: 650; cursor: pointer; }
+    .chat-messages { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; background: var(--sh-wash); }
+    .chat-empty { margin: auto; display: grid; justify-items: center; gap: 0.5rem; color: var(--sh-muted); text-align: center; }
+    .chat-empty i { font-size: 1.75rem; }
+    .chat-spinner { width: 24px; height: 24px; border: 3px solid var(--sh-line-2); border-top-color: var(--sh-accent); border-radius: 50%; animation: sh-spin 0.8s linear infinite; }
+    .chat-msg { align-self: flex-start; max-width: 82%; }
+    .chat-msg.from-me { align-self: flex-end; text-align: right; }
+    .chat-bubble { padding: 0.6rem 0.95rem; border-radius: 20px 20px 20px 6px; background: var(--sh-surface); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .from-me .chat-bubble { border-radius: 20px 20px 6px 20px; background: var(--sh-accent); color: #fff; }
+    .chat-meta { margin-top: 0.15rem; padding-inline: 0.5rem; color: var(--sh-muted); font-size: 0.78rem; }
+    .chat-composer { display: flex; gap: 0.5rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--sh-line); }
+    .chat-send { flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--sh-accent); color: #fff; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    @media (min-width: 640px) { .chat-panel { inset: auto 1rem calc(var(--at) + 70px) auto; width: 380px; height: min(560px, calc(100dvh - 220px)); border-radius: 26px; box-shadow: var(--sh-float); } }
+  `,
 })
 export class ChatWidgetComponent implements OnInit, OnDestroy, AfterViewChecked {
   private chat = inject(ChatService);

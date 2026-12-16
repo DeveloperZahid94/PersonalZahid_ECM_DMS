@@ -1030,7 +1030,7 @@ export class BannerManagementComponent implements OnInit {
       this.uploadService.uploadProductImage(input.files[0]).subscribe({
         next: (response: UploadResponse) => {
           if (response.success && response.data) {
-            this.formData.imageUrl = response.data.url;
+            this.formData.imageUrl = this.uploadService.absolute(response.data.url);
           }
           this.uploading.set(false);
         },

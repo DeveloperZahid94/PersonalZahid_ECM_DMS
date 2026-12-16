@@ -28,7 +28,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             new MenuDefinitionDto { Key = "contact-messages", Label = "Contact Messages", Icon = "envelope-paper", Route = "/contact-messages", DisplayOrder = 12 },
             new MenuDefinitionDto { Key = "size-charts", Label = "Size Charts", Icon = "rulers", Route = "/size-charts", DisplayOrder = 13 },
             new MenuDefinitionDto { Key = "stock-notifications", Label = "Stock Alerts", Icon = "bell-fill", Route = "/stock-notifications", DisplayOrder = 14 },
-            new MenuDefinitionDto { Key = "settings", Label = "Settings", Icon = "gear", Route = "/settings", DisplayOrder = 15 }
+            new MenuDefinitionDto { Key = "settings", Label = "Settings", Icon = "gear", Route = "/settings", DisplayOrder = 15 },
+            new MenuDefinitionDto { Key = "shop-design", Label = "Shop Design", Icon = "palette", Route = "/shop-design", DisplayOrder = 17 }
         };
 
         public MenuAccessRepo(DapperContext context)

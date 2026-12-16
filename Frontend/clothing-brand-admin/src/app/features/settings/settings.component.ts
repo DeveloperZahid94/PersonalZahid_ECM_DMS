@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SettingsService } from '../../core/services/settings.service';
+import { UploadService } from '../../core/services/upload.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { AdminSettingsSave } from '../../core/models/brand-settings.model';
 
@@ -747,6 +748,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
 })
 export class SettingsComponent implements OnInit {
   private settingsService = inject(SettingsService);
+  private uploads = inject(UploadService);
   private themeService = inject(ThemeService);
 
   loading = signal(true);
@@ -883,7 +885,7 @@ export class SettingsComponent implements OnInit {
         next: (response) => {
           this.uploading.set(false);
           if (response.success && response.data) {
-            this.settings.logoUrl = response.data.url;
+            this.settings.logoUrl = this.uploads.absolute(response.data.url);
             this.showSuccess('Logo uploaded successfully');
           }
         },

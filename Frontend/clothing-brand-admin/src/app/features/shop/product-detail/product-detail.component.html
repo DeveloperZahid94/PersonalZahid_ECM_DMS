@@ -1,0 +1,228 @@
+@if (product(); as p) {
+  <div [class]="tint()" [style.--tint]="storefront.color(p)">
+  <div class="band"><div class="sh-wrap">
+    <nav class="sh-crumbs" aria-label="Breadcrumb">
+      <a routerLink="/shop/products">Shop</a>
+      @if (category(); as c) { <a [routerLink]="['/shop/category', c.slug]">{{ c.name }}</a> }
+      <span aria-current="page">{{ p.name }}</span>
+    </nav>
+
+    <div class="top">
+      <div class="gallery">
+        @if (p.images[photo()]; as image) {
+          <button type="button" class="main" (click)="zoomed.set(true)" aria-label="See the photo larger"><img [src]="image.imageUrl" [alt]="image.altText || p.name" fetchpriority="high"></button>
+        } @else {
+          <div class="main empty"><i class="bi bi-image" aria-hidden="true"></i></div>
+        }
+        @if (p.images.length > 1) {
+          <div class="thumbs">
+            @for (image of p.images; track image.id; let i = $index) {
+              <button type="button" [attr.aria-current]="i === photo()" (click)="photo.set(i)" [attr.aria-label]="'Photo ' + (i + 1)"><img [src]="image.imageUrl" alt=""></button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="info">
+        <h1 class="title">{{ p.name }}</h1>
+        @if (p.shortDescription) { <p class="sh-lead">{{ p.shortDescription }}</p> }
+        @if (reviews().length) {
+          <a class="rated" href="#reviews" (click)="$event.preventDefault(); reviewsAt.scrollIntoView({ behavior: 'smooth' })">
+            <span class="stars" [style.--on.%]="average() * 20" role="img" [attr.aria-label]="(average() | number: '1.1-1') + ' out of 5'"></span>
+            {{ average() | number: '1.1-1' }} <span class="sh-muted">({{ reviews().length }})</span>
+          </a>
+        }
+
+        <div class="price" aria-live="polite">
+          <strong>{{ pack().price | rupee }}</strong>
+          @if (pack().was; as was) { <s>{{ was | rupee }}</s> <span class="off">{{ pack().percentOff }}% off</span> }
+          @if (pack().unitRate; as rate) { <p>{{ rate | rupee }} per {{ pack().unitLabel }}</p> }
+        </div>
+
+        @if (promo(); as code) {
+          <p class="sh-note sh-note--ok"><i class="bi bi-tag" aria-hidden="true"></i><span>Use code <strong>{{ code.code }}</strong> at checkout for {{ promoText(code) }}.</span></p>
+        }
+
+        @if (p.colors.length) {
+          <fieldset>
+            <legend>Colour <span>{{ color() }}</span></legend>
+            <div class="colors">
+              @for (c of p.colors; track c.id) { <button type="button" [attr.aria-pressed]="color() === c.name" [attr.aria-label]="c.name" [style.background-color]="c.colorCode" (click)="color.set(c.name)"></button> }
+            </div>
+          </fieldset>
+        }
+
+        @if (p.sizes.length) {
+          <fieldset>
+            <legend>{{ pack().unitRate ? 'Weight' : 'Size' }}
+              @if (sizeChart()) { <button type="button" class="sh-link" (click)="sizeGuideOpen.set(true)">Size guide</button> }
+            </legend>
+            <div class="packs">
+              @for (x of packs(); track x.name) {
+                <button type="button" [attr.aria-pressed]="x.name === pack().name" [disabled]="x.stock === 0" (click)="packName.set(x.name)"><b>{{ x.name }}</b><span>{{ x.stock ? (x.price | rupee) : 'Sold out' }}</span></button>
+              }
+            </div>
+          </fieldset>
+        }
+
+        @if (soldOut()) {
+          <p class="sh-note sh-note--warn"><i class="bi bi-hourglass" aria-hidden="true"></i><span>Sold out for now. Leave your email and we will tell you when it is back.</span></p>
+        } @else if (low()) {
+          <p class="left"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Only {{ pack().stock }} left{{ pack().name ? ' in ' + pack().name : '' }}</p>
+        }
+
+        <!-- Stays at the bottom of the screen on phones. -->
+        <div class="buy">
+          @if (soldOut()) {
+            <button type="button" class="sh-btn sh-btn--lg" [disabled]="notified()" (click)="openNotify()"><i class="bi bi-bell" aria-hidden="true"></i> {{ notified() ? 'We will email you' : 'Tell me when it is back' }}</button>
+          } @else {
+            <span class="sh-qty">
+              <button type="button" (click)="setQuantity(quantity() - 1)" [disabled]="quantity() <= 1" aria-label="One less"><i class="bi bi-dash" aria-hidden="true"></i></button>
+              <input #q type="number" inputmode="numeric" min="1" [max]="pack().stock" [value]="quantity()" (change)="setQuantity(+q.value); q.value = '' + quantity()" aria-label="Quantity">
+              <button type="button" (click)="setQuantity(quantity() + 1)" [disabled]="quantity() >= pack().stock" aria-label="One more"><i class="bi bi-plus" aria-hidden="true"></i></button>
+            </span>
+            <button type="button" class="sh-btn sh-btn--lg add" [disabled]="!!busy() || !pack().stock" (click)="add('bag')">
+              @if (busy() === 'bag') { <span class="sh-spin"></span> } Add to bag<span class="sum">, {{ pack().price * quantity() | rupee }}</span>
+            </button>
+            <button type="button" class="sh-btn sh-btn--lg sh-btn--line now" [disabled]="!!busy() || !pack().stock" (click)="add('buy')">@if (busy() === 'buy') { <span class="sh-spin"></span> } Buy now</button>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div></div>
+
+  <div class="sh-wrap sh-page">
+        <div class="more">
+          <details class="sh-acc" open>
+            <summary>Details</summary>
+            <div>
+              @if (p.description) { <p>{{ p.description }}</p> }
+              <dl>@for (s of specs(); track s.name) { <div><dt>{{ s.name }}</dt><dd>{{ s.value }}</dd></div> }</dl>
+            </div>
+          </details>
+          <details class="sh-acc" open>
+            <summary>Delivery and returns</summary>
+            <div>
+              @if (theme(); as t) {
+                <p>Delivery in India costs {{ t.shippingCharge | rupee }}@if (t.freeShippingThreshold) {, and is free on orders over {{ t.freeShippingThreshold | rupee }}}.</p>
+                @if (t.enableReturns) { <p>You can ask for a return within {{ t.returnWindowDays }} days of delivery.</p> }
+              }
+              <p><a class="sh-link" routerLink="/shop/shipping-policy">Delivery policy</a> &nbsp; <a class="sh-link" routerLink="/shop/return-policy">Return policy</a></p>
+            </div>
+          </details>
+        </div>
+
+    <section #reviewsAt id="reviews" class="sh-section reviews" aria-labelledby="reviews-title">
+      <div class="score">
+        <h2 id="reviews-title" class="sh-h2">Reviews</h2>
+        @if (reviews().length) {
+          <p class="avg"><strong>{{ average() | number: '1.1-1' }}</strong> <span><span class="stars" [style.--on.%]="average() * 20" aria-hidden="true"></span>from {{ reviews().length }} {{ reviews().length === 1 ? 'review' : 'reviews' }}</span></p>
+          <ul>
+            @for (b of breakdown(); track b.star) { <li><span>{{ b.star }}</span><i><b [style.width.%]="b.share"></b></i><span>{{ b.n }}</span></li> }
+          </ul>
+        } @else {
+          <p class="sh-muted">No reviews yet. If you have tried it, yours would be the first.</p>
+        }
+        <button type="button" class="sh-btn sh-btn--line" (click)="writeReview()">{{ writing() ? 'Cancel' : 'Write a review' }}</button>
+      </div>
+      <div class="said">
+        @if (writing()) {
+          <form class="sh-panel sh-panel--wash sh-form" (ngSubmit)="sendReview()">
+            <div class="sh-field">
+              <span class="sh-label" id="rate">Your rating</span>
+              <span class="give" role="radiogroup" aria-labelledby="rate">
+                @for (n of [1, 2, 3, 4, 5]; track n) { <button type="button" role="radio" [attr.aria-checked]="rating() === n" [attr.aria-label]="n + (n === 1 ? ' star' : ' stars')" (click)="rating.set(n)"><i class="bi" [class]="n <= rating() ? 'bi-star-fill' : 'bi-star'" aria-hidden="true"></i></button> }
+              </span>
+            </div>
+            <div class="sh-field"><label for="review">Your review</label><textarea id="review" name="review" class="sh-input" [(ngModel)]="reviewText" placeholder="How was the taste, size and freshness?"></textarea></div>
+            <button type="submit" class="sh-btn" [disabled]="sendingReview()">@if (sendingReview()) { <span class="sh-spin"></span> } Send review</button>
+          </form>
+        }
+        @for (r of reviews(); track r.id) {
+          <article>
+            <span class="face" aria-hidden="true">{{ initials(r.userName) }}</span>
+            <div>
+              <p class="who"><strong>{{ r.userName || 'Customer' }}</strong>@if (r.isVerifiedPurchase) { <span><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Bought it</span> }<time>{{ r.createdAt | date: 'd MMM y' }}</time></p>
+              <span class="stars" [style.--on.%]="r.rating * 20" role="img" [attr.aria-label]="r.rating + ' out of 5'"></span>
+              <p>{{ r.comment || r.reviewText }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    @if (related().length) {
+      <section class="sh-section" aria-labelledby="related-title">
+        <div class="sh-head"><h2 id="related-title" class="sh-h2">Goes well with it</h2></div>
+        <div class="sh-grid">@for (x of related(); track x.id) { <app-product-card [product]="x" /> }</div>
+      </section>
+    }
+  </div>
+  </div>
+
+  @if (zoomed() && p.images[photo()]; as image) {
+    <div class="zoom" role="dialog" aria-modal="true" aria-label="Photo" cdkTrapFocus cdkTrapFocusAutoCapture (click)="zoomed.set(false)" (keydown.escape)="zoomed.set(false)">
+      <img [src]="p.images[photo()].imageUrl" [alt]="p.images[photo()].altText || p.name">
+      <button type="button" class="sh-icon" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+  }
+
+  @if (notifyOpen()) {
+    <div class="sh-scrim" (click)="notifyOpen.set(false)" (keydown.escape)="notifyOpen.set(false)">
+      <form class="sh-sheet sh-form" role="dialog" aria-modal="true" aria-labelledby="notify-title" cdkTrapFocus cdkTrapFocusAutoCapture #form="ngForm" (ngSubmit)="sendNotify()" (click)="$event.stopPropagation()">
+        <header><h2 id="notify-title" class="sh-h3">Tell me when it is back</h2><button type="button" class="sh-icon" (click)="notifyOpen.set(false)" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button></header>
+        <p>We will send one email when {{ p.name }} is in stock again.</p>
+        <div class="sh-field"><label for="notify">Email</label><input id="notify" name="notify" type="email" class="sh-input" [(ngModel)]="notifyEmail" required email autocomplete="email" cdkFocusInitial></div>
+        <button type="submit" class="sh-btn" [disabled]="notifying() || form.invalid">@if (notifying()) { <span class="sh-spin"></span> } Tell me</button>
+      </form>
+    </div>
+  }
+
+  @if (sizeGuideOpen()) {
+    @if (sizeChart(); as chart) {
+      <div class="sh-scrim" (click)="sizeGuideOpen.set(false)" (keydown.escape)="sizeGuideOpen.set(false)">
+        <div class="sh-sheet sh-sheet--wide" role="dialog" aria-modal="true" aria-labelledby="guide-title" cdkTrapFocus cdkTrapFocusAutoCapture (click)="$event.stopPropagation()">
+          <header><h2 id="guide-title" class="sh-h3">Size guide</h2><button type="button" class="sh-icon" (click)="sizeGuideOpen.set(false)" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button></header>
+          <p class="sh-muted">{{ chart.name }}, in {{ chart.unit === 'cm' ? 'centimetres' : 'inches' }}. Measurements are approximate.</p>
+          @if (chart.description) { <p>{{ chart.description }}</p> }
+          <div class="guide" tabindex="0">
+            <table>
+              <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hip</th><th>Length</th><th>Sleeve</th></tr></thead>
+              <tbody>
+                @for (row of chart.rows; track row.id || row.sizeLabel) {
+                  <tr><th>{{ row.sizeLabel }}</th><td>{{ measure(row.chest) }}</td><td>{{ measure(row.waist) }}</td><td>{{ measure(row.hip) }}</td><td>{{ measure(row.length) }}</td><td>{{ measure(row.sleeve) }}</td></tr>
+                } @empty { <tr><td colspan="6">No measurements yet.</td></tr> }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+  }
+} @else if (catalog.ready()) {
+  <div class="sh-wrap sh-page">
+    <div class="sh-empty">
+      <img src="nuts/iranian-pistachios.webp" alt="">
+      <h1 class="sh-h2">We could not find that product</h1>
+      <p>It may have been renamed or taken off the shelf.</p>
+      <a class="sh-btn" routerLink="/shop/products">Browse the shop</a>
+    </div>
+  </div>
+} @else if (catalog.failed()) {
+  <div class="sh-wrap sh-page">
+    <div class="sh-empty">
+      <i class="bi bi-wifi-off" aria-hidden="true"></i>
+      <h1 class="sh-h3">The product did not load</h1>
+      <p>Check your connection and try again.</p>
+      <button type="button" class="sh-btn" (click)="catalog.load(true)">Try again</button>
+    </div>
+  </div>
+} @else {
+  <div class="sh-wrap sh-page">
+    <div class="top">
+      <div class="sh-skel" style="aspect-ratio: 1"></div>
+      <div class="sh-stack" style="align-content: start"><div class="sh-skel" style="height: 3.5rem"></div><div class="sh-skel" style="height: 1.5rem; width: 60%"></div><div class="sh-skel" style="height: 9rem"></div></div>
+    </div>
+  </div>
+}

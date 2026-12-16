@@ -1,0 +1,113 @@
+<div class="sh-wrap sh-page">
+  <nav class="sh-crumbs" aria-label="Breadcrumb"><a routerLink="/shop/cart">Bag</a><span aria-current="page">Checkout</span></nav>
+  <h1 class="sh-h1">Checkout</h1>
+
+  @if (cartService.isEmpty()) {
+    <div class="sh-empty">
+      <img src="nuts/whole-cashews.webp" alt="">
+      <h2 class="sh-h2">Your bag is empty</h2>
+      <p>Add something to it, then come back here.</p>
+      <a class="sh-btn" routerLink="/shop/products">Browse the shop</a>
+    </div>
+  } @else {
+    <div class="sh-split">
+      <div class="steps">
+        <form [formGroup]="shippingForm" class="sh-form" aria-labelledby="where">
+          <h2 id="where" class="sh-h2">Where should it go?</h2>
+          <div class="sh-field">
+            <label for="co-name">Full name</label>
+            <input id="co-name" class="sh-input" formControlName="fullName" autocomplete="name">
+            @if (bad('fullName')) { <span class="sh-error">Enter the name for the delivery</span> }
+          </div>
+          <div class="sh-form__row">
+            <div class="sh-field">
+              <label for="co-email">Email</label>
+              <input id="co-email" type="email" inputmode="email" class="sh-input" formControlName="email" autocomplete="email">
+              @if (bad('email')) { <span class="sh-error">Enter an email like name&#64;example.com</span> }
+            </div>
+            <div class="sh-field">
+              <label for="co-phone">Phone</label>
+              <input id="co-phone" type="tel" class="sh-input" formControlName="phoneNumber" autocomplete="tel">
+              @if (bad('phoneNumber')) { <span class="sh-error">Enter a 10-digit number</span> }
+            </div>
+          </div>
+          <div class="sh-field">
+            <label for="co-line1">House number and street</label>
+            <input id="co-line1" class="sh-input" formControlName="addressLine1" autocomplete="address-line1">
+            @if (bad('addressLine1')) { <span class="sh-error">Enter the address</span> }
+          </div>
+          <div class="sh-field">
+            <label for="co-line2">Flat, floor or landmark <small>(optional)</small></label>
+            <input id="co-line2" class="sh-input" formControlName="addressLine2" autocomplete="address-line2">
+          </div>
+          <div class="place">
+            <div class="sh-field">
+              <label for="co-pin">PIN code</label>
+              <input id="co-pin" inputmode="numeric" class="sh-input" formControlName="postalCode" autocomplete="postal-code">
+              @if (bad('postalCode')) { <span class="sh-error">Enter the PIN code</span> }
+            </div>
+            <div class="sh-field">
+              <label for="co-city">City</label>
+              <input id="co-city" class="sh-input" formControlName="city" autocomplete="address-level2">
+              @if (bad('city')) { <span class="sh-error">Enter the city</span> }
+            </div>
+            <div class="sh-field">
+              <label for="co-state">State</label>
+              <input id="co-state" class="sh-input" formControlName="state" autocomplete="address-level1" list="co-states">
+              <datalist id="co-states">@for (s of states; track s) { <option [value]="s"></option> }</datalist>
+              @if (bad('state')) { <span class="sh-error">Enter the state</span> }
+            </div>
+          </div>
+          <p class="sh-muted sh-small">We deliver within India.</p>
+        </form>
+
+        <fieldset>
+          <legend class="sh-h2">How will you pay?</legend>
+          @if (showOnlinePayment()) {
+            <label class="way">
+              <input type="radio" name="pay" [checked]="selectedPaymentMethod() === 'Card'" (change)="selectedPaymentMethod.set('Card')">
+              <i class="bi bi-credit-card" aria-hidden="true"></i>
+              <span><strong>UPI, card or net banking</strong><small>You pay on the next step</small></span>
+            </label>
+          }
+          @if (showCod()) {
+            <label class="way">
+              <input type="radio" name="pay" [checked]="selectedPaymentMethod() === 'COD'" (change)="selectedPaymentMethod.set('COD')">
+              <i class="bi bi-cash-coin" aria-hidden="true"></i>
+              <span><strong>Cash on delivery</strong><small>Pay when it reaches you. Exact change helps.</small></span>
+            </label>
+          }
+          @if (!showOnlinePayment() && !showCod()) {
+            <p class="sh-note sh-note--warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>Payment is switched off at the moment. Please <a class="sh-link" routerLink="/shop/contact">contact us</a> to place this order.</span></p>
+          }
+        </fieldset>
+
+        <div class="sh-field">
+          <label for="co-notes">Note for the delivery <small>(optional)</small></label>
+          <textarea id="co-notes" class="sh-input" rows="2" [(ngModel)]="orderNotes" placeholder="Call before you come, leave with the guard"></textarea>
+        </div>
+      </div>
+
+      <aside class="sh-panel sh-panel--wash sh-stack sh-stick" aria-label="Your order">
+        <details class="items" open>
+          <summary><span class="sh-h3">Your order</span> <span class="sh-muted">{{ cartService.totalItems() }} {{ cartService.totalItems() === 1 ? 'item' : 'items' }}</span></summary>
+          @for (item of cartService.cartItems(); track item.id) {
+            <div class="sh-line" [class]="tint(item.productName)">
+              @if (item.productImage) { <img [src]="item.productImage" alt=""> } @else { <span class="sh-noimg"><i class="bi bi-image" aria-hidden="true"></i></span> }
+              <div><p class="name">{{ item.productName }}</p><p class="meta">{{ item.size }}{{ item.size && item.color ? ', ' : '' }}{{ item.color }} × {{ item.quantity }}</p></div>
+              <p class="price">{{ item.subtotal | rupee }}</p>
+            </div>
+          }
+        </details>
+        @if (showPromoInput()) { <app-promo-box /> }
+        <app-totals [subtotal]="subtotal()" [delivery]="shippingCost()" [taxes]="taxLines()" [discount]="cartService.appliedPromo()?.discountAmount ?? 0" [code]="cartService.appliedPromo()?.code" [total]="total()" />
+        <button type="button" class="sh-btn sh-btn--lg sh-btn--block" [disabled]="processing() || (!showCod() && !showOnlinePayment())" (click)="proceedToPayment()">
+          @if (processing()) { <span class="sh-spin"></span> Placing your order }
+          @else if (selectedPaymentMethod() === 'COD') { Place order, {{ total() | rupee }} }
+          @else { <i class="bi bi-lock-fill" aria-hidden="true"></i> Pay {{ total() | rupee }} }
+        </button>
+        <p class="sh-muted sh-small agree">By ordering you accept our <a class="sh-link" routerLink="/shop/terms">terms</a> and <a class="sh-link" routerLink="/shop/return-policy">return policy</a>.</p>
+      </aside>
+    </div>
+  }
+</div>

@@ -15,7 +15,6 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
   imports: [CommonModule, PolicyShellComponent],
   template: `
     <app-policy-shell
-      badge="Legal"
       title="Terms &amp; Conditions"
       subtitle="The rules of the road for using {{ brandName() }}.">
 

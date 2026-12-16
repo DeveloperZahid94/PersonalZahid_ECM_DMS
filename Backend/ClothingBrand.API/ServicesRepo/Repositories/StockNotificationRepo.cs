@@ -49,7 +49,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             var insertSql = @"
                 INSERT INTO stocknotifications (productid, email, userid)
                 VALUES (@ProductId, @Email, @UserId)
-                ON CONFLICT ON CONSTRAINT ux_stocknotif_pending_product_email
+                ON CONFLICT (productid, lower(email)) WHERE notifiedat IS NULL
                 DO NOTHING
                 RETURNING id";
 

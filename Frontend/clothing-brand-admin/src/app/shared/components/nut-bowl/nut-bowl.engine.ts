@@ -1,100 +1,11 @@
 import {
-  ACESFilmicToneMapping, BufferAttribute, BufferGeometry, CatmullRomCurve3, Clock, Color, DirectionalLight, DoubleSide,
-  Euler, Group, HemisphereLight, InstancedMesh, LatheGeometry, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial,
-  PCFSoftShadowMap, PMREMGenerator, PerspectiveCamera, PlaneGeometry, PointLight, Quaternion, SRGBColorSpace, Scene,
-  ShadowMaterial, SphereGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer,
+  ACESFilmicToneMapping, Clock, Color, DirectionalLight, DoubleSide, Euler, Group, HemisphereLight, InstancedMesh,
+  LatheGeometry, Matrix4, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PCFSoftShadowMap, PMREMGenerator,
+  PerspectiveCamera, PlaneGeometry, PointLight, Quaternion, SRGBColorSpace, Scene, ShadowMaterial, Vector2, Vector3,
+  WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-
-/** Repeatable randomness, so the bowl is composed the same way on every visit. */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-}
-
-/** Moves every vertex with `fn` and recomputes the normals. */
-function sculpt(g: BufferGeometry, fn: (v: Vector3) => void): BufferGeometry {
-  const p = g.getAttribute('position') as BufferAttribute;
-  const v = new Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    fn(v);
-    p.setXYZ(i, v.x, v.y, v.z);
-  }
-  g.computeVertexNormals();
-  return g;
-}
-
-const almond = () =>
-  sculpt(new SphereGeometry(0.2, 40, 28), (v) => {
-    const t = v.y / 0.2;
-    const taper = t > 0 ? 1 - 0.55 * t * t : 1 - 0.12 * t * t;
-    const ridge = 1 + 0.035 * Math.sin(Math.atan2(v.z, v.x) * 13);
-    v.set(v.x * taper * ridge * 0.86, v.y * 1.5, v.z * taper * ridge * 0.5);
-  });
-
-const cashew = () => {
-  const path = new CatmullRomCurve3(
-    Array.from({ length: 9 }, (_, i) => {
-      const a = -0.35 + (i / 8) * 3.5;
-      return new Vector3(Math.cos(a) * 0.2, Math.sin(a) * 0.23, 0);
-    }),
-  );
-  const rings = 44;
-  const sides = 18;
-  const g = new TubeGeometry(path, rings, 0.105, sides, false);
-  const p = g.getAttribute('position') as BufferAttribute;
-  const c = new Vector3();
-  const v = new Vector3();
-  for (let i = 0; i <= rings; i++) {
-    const t = i / rings;
-    path.getPointAt(t, c);
-    const fat = Math.sqrt(Math.max(0, 1 - (2 * t - 1) ** 6)) * (0.82 + 0.3 * t);
-    for (let j = 0; j <= sides; j++) {
-      const k = i * (sides + 1) + j;
-      v.fromBufferAttribute(p, k).sub(c).multiplyScalar(fat).add(c);
-      p.setXYZ(k, v.x, v.y, v.z);
-    }
-  }
-  g.computeVertexNormals();
-  return g;
-};
-
-const walnut = () =>
-  sculpt(new SphereGeometry(0.25, 72, 52), (v) => {
-    const n = v.clone().normalize();
-    // Long winding folds either side of a deep seam, like a shelled half.
-    const side = Math.abs(n.x);
-    const wind = Math.sin(n.y * 9 + Math.sin(side * 8 + n.z * 5) * 1.7);
-    const folds = 1 - Math.abs(wind) ** 0.6;
-    const seam = Math.exp(-((n.x * 8) ** 2)) * 0.24;
-    v.multiplyScalar(1.02 - folds * 0.15 - seam);
-    v.set(v.x * 1.06, v.y * 1.16, v.z * 0.74);
-  });
-
-const raisin = () =>
-  sculpt(new SphereGeometry(0.115, 30, 22), (v) => {
-    const a = Math.atan2(v.z, v.x);
-    const w = Math.sin(a * 7 + v.y * 22) * 0.1 + Math.sin(a * 3 - v.y * 34) * 0.08;
-    v.multiplyScalar(1 + w);
-    v.y *= 1.4;
-    v.z *= 0.8;
-  });
-
-/** Half a pistachio shell: a pointed cup. Used twice, opened like a beak. */
-const pistachioShell = () =>
-  sculpt(new SphereGeometry(0.175, 30, 22, 0, Math.PI), (v) => {
-    const t = v.y / 0.175;
-    v.set(v.x * (t > 0 ? 1 - 0.35 * t * t : 1) * 0.86, v.y * 1.32, v.z * 0.82);
-  });
-
-const pistachioKernel = () =>
-  sculpt(new SphereGeometry(0.135, 26, 20), (v) => {
-    const t = v.y / 0.135;
-    v.set(v.x * (t > 0 ? 1 - 0.35 * t * t : 1) * 0.84, v.y * 1.4, v.z * 0.72);
-  });
+import { almond, cashew, pistachioKernel, pistachioShell, raisin, seeded, walnut } from './nut-shapes';
 
 interface Nut {
   parts: { mesh: InstancedMesh; index: number; offset: Matrix4 }[];

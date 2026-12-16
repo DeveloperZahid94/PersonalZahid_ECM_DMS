@@ -1,0 +1,32 @@
+:host { display: block; }
+.intro { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.tools { display: grid; gap: 0.85rem; @media (min-width: 900px) { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1.5rem; } }
+.kinds {
+  display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); padding: 3px clamp(1rem, 4vw, 2.5rem);
+  &::-webkit-scrollbar { display: none; }
+  a {
+    flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 1.15rem; border-radius: 99px;
+    background: var(--tint, var(--sh-wash)); color: var(--tint-ink, var(--sh-ink)); font-weight: 650; transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  a:hover { box-shadow: inset 0 0 0 2px currentColor; }
+  a.on { background: var(--sh-ink); color: var(--sh-bg); box-shadow: none; }
+  @media (min-width: 900px) { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+}
+.right {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.6rem;
+  b { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 99px; background: var(--sh-accent); color: #fff; font-size: 0.8rem; }
+  @media (min-width: 900px) { grid-template-columns: auto auto; }
+}
+.sort .sh-input { min-height: 44px; padding-block: 0.35rem; border-radius: 99px; border-width: 2px; font-weight: 600; @media (min-width: 900px) { width: 13.5rem; } }
+.active {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem;
+  button:not(.sh-link) { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.3rem 0.9rem; border: 0; border-radius: 99px; background: var(--sh-accent-soft); color: var(--sh-accent-text); font-weight: 600; cursor: pointer; }
+  i { font-size: 0.75rem; }
+  .sh-link { min-height: 40px; margin-left: 0.5rem; }
+}
+.found { margin: 1.25rem 0 1rem; font-size: 0.95rem; }
+.wait { margin-top: 2.5rem; .sh-skel { aspect-ratio: 4 / 6.6; } }
+.more { display: grid; justify-items: center; gap: 0.85rem; margin-top: 3rem; }
+fieldset { margin: 1rem 0 0; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--sh-line); }
+legend { float: left; width: 100%; margin-bottom: 0.25rem; font-size: 1rem; font-weight: 700; + * { clear: both; } }
+.done { display: grid; grid-template-columns: 1fr 2fr; gap: 0.75rem; margin-top: 1.5rem; }

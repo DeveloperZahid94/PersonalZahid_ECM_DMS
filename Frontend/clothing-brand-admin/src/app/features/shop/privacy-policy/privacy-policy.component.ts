@@ -20,7 +20,6 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
   imports: [CommonModule, PolicyShellComponent],
   template: `
     <app-policy-shell
-      badge="Your Privacy"
       title="Privacy Policy"
       subtitle="How we collect, use, and protect your personal information.">
 

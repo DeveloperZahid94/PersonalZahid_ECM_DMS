@@ -20,7 +20,9 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         switch (error.status) {
           case 401:
             errorMessage = 'Unauthorized. Please login again.';
-            authService.logout();
+            // A wrong password is also a 401. Only an expired session should sign anyone out,
+            // otherwise the sign-in page reloads and forgets where the visitor was going.
+            if (!req.url.includes('/auth/')) authService.logout();
             break;
           case 403:
             errorMessage = 'You do not have permission to perform this action.';

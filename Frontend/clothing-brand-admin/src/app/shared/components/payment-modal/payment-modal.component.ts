@@ -1,10 +1,7 @@
 import { Component, inject, signal, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { RupeePipe } from '../../shop/rupee.pipe';
 
 export interface PaymentData {
   amount: number;
@@ -20,818 +17,88 @@ export interface PaymentResult {
   message?: string;
 }
 
+/**
+ * Stand-in for a payment gateway, used only while none is configured. No money
+ * moves, and the dialog says so.
+ */
 @Component({
   selector: 'app-payment-modal',
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatDialogModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule
-  ],
+  imports: [ReactiveFormsModule, RupeePipe],
   template: `
-    <div class="payment-modal">
-      <!-- Header -->
-      <div class="payment-header">
-        <div class="brand-section">
-          <div class="brand-logo">
-            <i class="bi bi-shield-lock-fill"></i>
+    <header>
+      <div><p class="sh-muted">Test payment</p><p class="amount">{{ data.amount | rupee }}</p></div>
+      <button type="button" class="sh-icon" (click)="closeModal()" aria-label="Cancel payment"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
+    <p class="sh-note sh-note--warn"><i class="bi bi-cone-striped" aria-hidden="true"></i><span>No payment gateway is connected yet, so no money will be taken.</span></p>
+
+    @switch (currentStep()) {
+      @case ('method') {
+        <div class="ways" role="radiogroup" aria-label="Payment method">
+          @for (m of methods; track m.id) {
+            <button type="button" role="radio" [attr.aria-checked]="selectedMethod() === m.id" (click)="selectMethod(m.id)"><i class="bi" [class]="m.icon" aria-hidden="true"></i><span><strong>{{ m.name }}</strong><small>{{ m.hint }}</small></span></button>
+          }
+        </div>
+        <button type="button" class="sh-btn sh-btn--block" [disabled]="!selectedMethod()" (click)="proceedToDetails()">Continue</button>
+      }
+      @case ('card') {
+        <form [formGroup]="cardForm" class="sh-form" (ngSubmit)="processCardPayment()">
+          <div class="sh-field"><label for="pm-number">Card number</label><input id="pm-number" class="sh-input sh-num" formControlName="cardNumber" inputmode="numeric" maxlength="19" (input)="formatCardNumber($event)"><small>For testing use 4111 1111 1111 1111</small></div>
+          <div class="two">
+            <div class="sh-field"><label for="pm-exp">Expiry</label><input id="pm-exp" class="sh-input" formControlName="expiry" inputmode="numeric" placeholder="MM/YY" maxlength="5" (input)="formatExpiry($event)"></div>
+            <div class="sh-field"><label for="pm-cvv">CVV</label><input id="pm-cvv" type="password" class="sh-input" formControlName="cvv" inputmode="numeric" maxlength="4"></div>
           </div>
-          <div class="brand-info">
-            <span class="brand-name">Arn-Me</span>
-            <span class="secure-badge">
-              <i class="bi bi-lock-fill"></i>
-              Secure Payment
-            </span>
-          </div>
+          <div class="sh-field"><label for="pm-name">Name on card</label><input id="pm-name" class="sh-input" formControlName="cardName"></div>
+          <button type="submit" class="sh-btn sh-btn--block" [disabled]="!cardForm.valid || processing()">@if (processing()) { <span class="sh-spin"></span> } Pay {{ data.amount | rupee }}</button>
+          <button type="button" class="sh-link" (click)="goBack()">Choose another method</button>
+        </form>
+      }
+      @case ('otp') {
+        <div class="sh-form">
+          <h2 class="sh-h3">Enter the 6-digit code</h2>
+          <p class="sh-muted">Any six digits work in a test payment.</p>
+          <div class="otp">@for (i of [0, 1, 2, 3, 4, 5]; track i) { <input type="text" inputmode="numeric" class="sh-input" maxlength="1" [id]="'otp-' + i" [attr.aria-label]="'Digit ' + (i + 1)" (input)="onOtpInput($event, i)" (keydown)="onOtpKeydown($event, i)" (paste)="onOtpPaste($event)"> }</div>
+          <button type="button" class="sh-btn sh-btn--block" [disabled]="otpValue().length !== 6 || processing()" (click)="verifyOtp()">@if (processing()) { <span class="sh-spin"></span> } Confirm</button>
+          @if (otpTimer() > 0) { <p class="sh-muted sh-small">You can ask for a new code in {{ otpTimer() }}s</p> } @else { <button type="button" class="sh-link" (click)="resendOtp()">Send a new code</button> }
         </div>
-        <button class="close-btn" (click)="closeModal()">
-          <i class="bi bi-x-lg"></i>
-        </button>
-      </div>
-
-      <!-- Amount Display -->
-      <div class="amount-section">
-        <span class="amount-label">Amount to Pay</span>
-        <span class="amount-value">₹{{ data.amount.toFixed(2) }}</span>
-      </div>
-
-      <!-- Payment Steps -->
-      <div class="payment-content">
-        @switch (currentStep()) {
-          @case ('method') {
-            <!-- Payment Method Selection -->
-            <div class="step-content method-step">
-              <h3 class="step-title">Select Payment Method</h3>
-
-              <div class="payment-methods">
-                <button
-                  class="method-card"
-                  [class.selected]="selectedMethod() === 'card'"
-                  (click)="selectMethod('card')">
-                  <div class="method-icon card-icon">
-                    <i class="bi bi-credit-card-2-front"></i>
-                  </div>
-                  <span class="method-name">Credit/Debit Card</span>
-                  <div class="card-brands">
-                    <i class="bi bi-credit-card"></i>
-                    <span>Visa, Mastercard, RuPay</span>
-                  </div>
-                </button>
-
-                <button
-                  class="method-card"
-                  [class.selected]="selectedMethod() === 'upi'"
-                  (click)="selectMethod('upi')">
-                  <div class="method-icon upi-icon">
-                    <i class="bi bi-phone"></i>
-                  </div>
-                  <span class="method-name">UPI</span>
-                  <div class="card-brands">
-                    <span>GPay, PhonePe, Paytm</span>
-                  </div>
-                </button>
-
-                <button
-                  class="method-card"
-                  [class.selected]="selectedMethod() === 'netbanking'"
-                  (click)="selectMethod('netbanking')">
-                  <div class="method-icon bank-icon">
-                    <i class="bi bi-bank"></i>
-                  </div>
-                  <span class="method-name">Net Banking</span>
-                  <div class="card-brands">
-                    <span>All major banks</span>
-                  </div>
-                </button>
-              </div>
-
-              <button
-                class="proceed-btn"
-                [disabled]="!selectedMethod()"
-                (click)="proceedToDetails()">
-                <span>Continue</span>
-                <i class="bi bi-arrow-right"></i>
-              </button>
-            </div>
-          }
-
-          @case ('card') {
-            <!-- Card Details -->
-            <div class="step-content card-step">
-              <button class="back-btn" (click)="goBack()">
-                <i class="bi bi-arrow-left"></i>
-                <span>Back</span>
-              </button>
-
-              <h3 class="step-title">Enter Card Details</h3>
-              <p class="test-notice">
-                <i class="bi bi-info-circle"></i>
-                Test Mode: Use card number 4111 1111 1111 1111
-              </p>
-
-              <form [formGroup]="cardForm" class="card-form">
-                <div class="form-group">
-                  <label>Card Number</label>
-                  <div class="input-wrapper card-input">
-                    <i class="bi bi-credit-card"></i>
-                    <input
-                      type="text"
-                      formControlName="cardNumber"
-                      placeholder="1234 5678 9012 3456"
-                      maxlength="19"
-                      (input)="formatCardNumber($event)">
-                    <div class="card-type" *ngIf="getCardType()">
-                      <i class="bi bi-credit-card-2-front"></i>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class="form-group half">
-                    <label>Expiry Date</label>
-                    <div class="input-wrapper">
-                      <i class="bi bi-calendar"></i>
-                      <input
-                        type="text"
-                        formControlName="expiry"
-                        placeholder="MM/YY"
-                        maxlength="5"
-                        (input)="formatExpiry($event)">
-                    </div>
-                  </div>
-                  <div class="form-group half">
-                    <label>CVV</label>
-                    <div class="input-wrapper">
-                      <i class="bi bi-lock"></i>
-                      <input
-                        type="password"
-                        formControlName="cvv"
-                        placeholder="***"
-                        maxlength="4">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label>Name on Card</label>
-                  <div class="input-wrapper">
-                    <i class="bi bi-person"></i>
-                    <input
-                      type="text"
-                      formControlName="cardName"
-                      placeholder="JOHN DOE">
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  class="pay-btn"
-                  [disabled]="!cardForm.valid || processing()"
-                  (click)="processCardPayment()">
-                  @if (processing()) {
-                    <mat-spinner diameter="20"></mat-spinner>
-                    <span>Processing...</span>
-                  } @else {
-                    <i class="bi bi-lock-fill"></i>
-                    <span>Pay ₹{{ data.amount.toFixed(2) }}</span>
-                  }
-                </button>
-              </form>
-            </div>
-          }
-
-          @case ('otp') {
-            <!-- OTP Verification -->
-            <div class="step-content otp-step">
-              <div class="otp-header">
-                <div class="otp-icon">
-                  <i class="bi bi-shield-check"></i>
-                </div>
-                <h3>OTP Verification</h3>
-                <p>Enter the 6-digit OTP sent to your registered mobile number ending with ****{{ data.customerPhone.slice(-4) }}</p>
-              </div>
-
-              <p class="test-notice">
-                <i class="bi bi-info-circle"></i>
-                Test Mode: Enter any 6-digit OTP (e.g., 123456)
-              </p>
-
-              <div class="otp-inputs">
-                @for (i of [0,1,2,3,4,5]; track i) {
-                  <input
-                    type="text"
-                    class="otp-input"
-                    maxlength="1"
-                    [id]="'otp-' + i"
-                    (input)="onOtpInput($event, i)"
-                    (keydown)="onOtpKeydown($event, i)"
-                    (paste)="onOtpPaste($event)">
-                }
-              </div>
-
-              <div class="otp-timer">
-                @if (otpTimer() > 0) {
-                  <span>Resend OTP in {{ otpTimer() }}s</span>
-                } @else {
-                  <button class="resend-btn" (click)="resendOtp()">
-                    <i class="bi bi-arrow-clockwise"></i>
-                    Resend OTP
-                  </button>
-                }
-              </div>
-
-              <button
-                class="verify-btn"
-                [disabled]="otpValue().length !== 6 || processing()"
-                (click)="verifyOtp()">
-                @if (processing()) {
-                  <mat-spinner diameter="20"></mat-spinner>
-                  <span>Verifying...</span>
-                } @else {
-                  <span>Verify & Pay</span>
-                }
-              </button>
-            </div>
-          }
-
-          @case ('success') {
-            <!-- Payment Success -->
-            <div class="step-content success-step">
-              <div class="success-animation">
-                <div class="success-icon">
-                  <i class="bi bi-check-lg"></i>
-                </div>
-              </div>
-              <h3>Payment Successful!</h3>
-              <p class="payment-id">Payment ID: {{ generatedPaymentId() }}</p>
-              <p class="success-message">Your payment of <strong>₹{{ data.amount.toFixed(2) }}</strong> has been processed successfully.</p>
-
-              <button class="done-btn" (click)="completePayment()">
-                <span>Continue</span>
-                <i class="bi bi-arrow-right"></i>
-              </button>
-            </div>
-          }
-
-          @case ('failed') {
-            <!-- Payment Failed -->
-            <div class="step-content failed-step">
-              <div class="failed-icon">
-                <i class="bi bi-x-lg"></i>
-              </div>
-              <h3>Payment Failed</h3>
-              <p class="failed-message">{{ errorMessage() }}</p>
-
-              <button class="retry-btn" (click)="retryPayment()">
-                <i class="bi bi-arrow-clockwise"></i>
-                <span>Try Again</span>
-              </button>
-              <button class="cancel-btn" (click)="closeModal()">
-                Cancel
-              </button>
-            </div>
-          }
-        }
-      </div>
-
-      <!-- Footer -->
-      <div class="payment-footer">
-        <div class="secure-info">
-          <i class="bi bi-shield-lock"></i>
-          <span>256-bit SSL Encrypted</span>
-        </div>
-        <div class="powered-by">
-          Powered by <strong>SecurePay</strong>
-        </div>
-      </div>
-    </div>
+      }
+      @case ('success') {
+        <div class="end"><i class="bi bi-check-circle-fill ok" aria-hidden="true"></i><h2 class="sh-h3">Test payment done</h2><p class="sh-muted sh-small">{{ generatedPaymentId() }}</p><button type="button" class="sh-btn sh-btn--block" (click)="completePayment()">Place the order</button></div>
+      }
+      @case ('failed') {
+        <div class="end"><i class="bi bi-x-circle-fill bad" aria-hidden="true"></i><h2 class="sh-h3">The payment did not go through</h2><p>{{ errorMessage() }}</p><button type="button" class="sh-btn sh-btn--block" (click)="retryPayment()">Try again</button></div>
+      }
+    }
   `,
-  styles: [`
-    .payment-modal {
-      width: 420px;
-      max-width: 95vw;
-      background: white;
-      border-radius: 1rem;
-      overflow: hidden;
-      font-family: 'Inter', sans-serif;
-    }
-
-    /* Header */
-    .payment-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 1.25rem;
-      background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
-      color: white;
-    }
-
-    .brand-section {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-    }
-
-    .brand-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 1.125rem;
-    }
-
-    .secure-badge {
-      font-size: 0.75rem;
-      opacity: 0.9;
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255,255,255,0.15);
-      color: white;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-    }
-
-    .close-btn:hover {
-      background: rgba(255,255,255,0.25);
-    }
-
-    /* Amount Section */
-    .amount-section {
-      padding: 1.25rem;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .amount-label {
-      color: #64748b;
-      font-size: 0.875rem;
-    }
-
-    .amount-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #1e293b;
-    }
-
-    /* Payment Content */
-    .payment-content {
-      padding: 1.5rem;
-      min-height: 300px;
-    }
-
-    .step-title {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0 0 1rem;
-    }
-
-    .test-notice {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem;
-      background: #fef3c7;
-      color: #92400e;
-      border-radius: 0.5rem;
-      font-size: 0.8125rem;
-      margin-bottom: 1rem;
-    }
-
-    /* Payment Methods */
-    .payment-methods {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .method-card {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem;
-      border: 2px solid #e2e8f0;
-      border-radius: 0.75rem;
-      background: white;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: left;
-    }
-
-    .method-card:hover {
-      border-color: #3b82f6;
-      background: #f8fafc;
-    }
-
-    .method-card.selected {
-      border-color: #3b82f6;
-      background: #eff6ff;
-    }
-
-    .method-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-    }
-
-    .card-icon { background: #dbeafe; color: #2563eb; }
-    .upi-icon { background: #dcfce7; color: #16a34a; }
-    .bank-icon { background: #fce7f3; color: #db2777; }
-
-    .method-name {
-      font-weight: 600;
-      color: #1e293b;
-      flex: 1;
-    }
-
-    .card-brands {
-      font-size: 0.75rem;
-      color: #64748b;
-    }
-
-    /* Form Styles */
-    .card-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .form-group label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: #475569;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 1rem;
-    }
-
-    .form-group.half {
-      flex: 1;
-    }
-
-    .input-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.5rem;
-      background: #f8fafc;
-      transition: all 0.2s;
-    }
-
-    .input-wrapper:focus-within {
-      border-color: #3b82f6;
-      background: white;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-    }
-
-    .input-wrapper i {
-      color: #94a3b8;
-      font-size: 1rem;
-    }
-
-    .input-wrapper input {
-      flex: 1;
-      border: none;
-      background: none;
-      font-size: 0.9375rem;
-      color: #1e293b;
-      outline: none;
-    }
-
-    .input-wrapper input::placeholder {
-      color: #94a3b8;
-    }
-
-    .card-type {
-      color: #3b82f6;
-    }
-
-    /* Buttons */
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 0;
-      background: none;
-      border: none;
-      color: #3b82f6;
-      font-weight: 500;
-      cursor: pointer;
-      margin-bottom: 1rem;
-    }
-
-    .proceed-btn, .pay-btn, .verify-btn, .done-btn {
-      width: 100%;
-      padding: 1rem;
-      border: none;
-      border-radius: 0.75rem;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      transition: all 0.2s;
-    }
-
-    .proceed-btn, .pay-btn {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
-    }
-
-    .proceed-btn:hover:not(:disabled), .pay-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
-    }
-
-    .proceed-btn:disabled, .pay-btn:disabled, .verify-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .verify-btn {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: white;
-      margin-top: 1.5rem;
-    }
-
-    .done-btn {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: white;
-      margin-top: 1rem;
-    }
-
-    /* OTP Step */
-    .otp-step {
-      text-align: center;
-    }
-
-    .otp-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .otp-icon {
-      width: 64px;
-      height: 64px;
-      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-      font-size: 2rem;
-      color: #3b82f6;
-    }
-
-    .otp-header h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0 0 0.5rem;
-    }
-
-    .otp-header p {
-      color: #64748b;
-      font-size: 0.875rem;
-      margin: 0;
-    }
-
-    .otp-inputs {
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      margin: 1.5rem 0;
-    }
-
-    .otp-input {
-      width: 48px;
-      height: 56px;
-      border: 2px solid #e2e8f0;
-      border-radius: 0.5rem;
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #1e293b;
-      transition: all 0.2s;
-    }
-
-    .otp-input:focus {
-      outline: none;
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-    }
-
-    .otp-timer {
-      color: #64748b;
-      font-size: 0.875rem;
-    }
-
-    .resend-btn {
-      background: none;
-      border: none;
-      color: #3b82f6;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    /* Success Step */
-    .success-step {
-      text-align: center;
-      padding: 2rem 0;
-    }
-
-    .success-animation {
-      margin-bottom: 1.5rem;
-    }
-
-    .success-icon {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto;
-      font-size: 2.5rem;
-      color: white;
-      animation: scaleIn 0.3s ease;
-    }
-
-    @keyframes scaleIn {
-      from { transform: scale(0); }
-      to { transform: scale(1); }
-    }
-
-    .success-step h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0 0 0.5rem;
-    }
-
-    .payment-id {
-      font-size: 0.8125rem;
-      color: #64748b;
-      font-family: monospace;
-      margin: 0 0 1rem;
-    }
-
-    .success-message {
-      color: #475569;
-      margin: 0;
-    }
-
-    /* Failed Step */
-    .failed-step {
-      text-align: center;
-      padding: 2rem 0;
-    }
-
-    .failed-icon {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-      font-size: 2.5rem;
-      color: white;
-    }
-
-    .failed-step h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin: 0 0 0.5rem;
-    }
-
-    .failed-message {
-      color: #64748b;
-      margin: 0 0 1.5rem;
-    }
-
-    .retry-btn {
-      width: 100%;
-      padding: 1rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-      color: white;
-      border: none;
-      border-radius: 0.75rem;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .cancel-btn {
-      width: 100%;
-      padding: 0.75rem;
-      background: none;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      color: #64748b;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    /* Footer */
-    .payment-footer {
-      padding: 1rem 1.25rem;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      color: #64748b;
-    }
-
-    .secure-info {
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-    }
-
-    .secure-info i {
-      color: #10b981;
-    }
-
-    .powered-by strong {
-      color: #1e293b;
-    }
-
-    /* Spinner */
-    mat-spinner {
-      display: inline-block;
-    }
-
-    ::ng-deep .mat-mdc-progress-spinner circle {
-      stroke: white !important;
-    }
-  `]
+  styles: `
+    :host { display: grid; gap: 1.1rem; padding: 1.35rem; background: var(--sh-surface); color: var(--sh-ink); max-height: 92dvh; overflow-y: auto; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; }
+    header .sh-icon { margin: -0.4rem -0.4rem 0 0; }
+    .amount { font-family: var(--sh-display); font-size: 2.25rem; font-weight: 850; letter-spacing: -0.005em; line-height: 1.1; }
+    .ways { display: grid; gap: 0.6rem; }
+    .ways button { display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1rem; border: 2px solid var(--sh-line-2); border-radius: 18px; background: var(--sh-surface); text-align: left; cursor: pointer; }
+    .ways button[aria-checked='true'] { border-color: var(--sh-accent); background: var(--sh-accent-soft); }
+    .ways i { font-size: 1.4rem; color: var(--sh-accent-text); }
+    .ways strong { display: block; font-weight: 650; line-height: 1.3; }
+    .ways small { color: var(--sh-muted); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+    .otp input { padding: 0; text-align: center; font-size: 1.3rem; font-weight: 700; }
+    .sh-link { justify-self: center; min-height: 40px; }
+    .end { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding-top: 0.5rem; }
+    .end > i { font-size: 3rem; line-height: 1; }
+    .ok { color: var(--sh-ok); } .bad { color: var(--sh-bad); }
+  `,
 })
 export class PaymentModalComponent implements OnDestroy {
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<PaymentModalComponent>);
   public data: PaymentData = inject(MAT_DIALOG_DATA);
+
+  readonly methods = [
+    { id: 'upi', name: 'UPI', hint: 'GPay, PhonePe, Paytm', icon: 'bi-phone' },
+    { id: 'card', name: 'Credit or debit card', hint: 'Visa, Mastercard, RuPay', icon: 'bi-credit-card' },
+    { id: 'netbanking', name: 'Net banking', hint: 'All major banks', icon: 'bi-bank' },
+  ];
 
   currentStep = signal<'method' | 'card' | 'upi' | 'otp' | 'success' | 'failed'>('method');
   selectedMethod = signal<string | null>(null);
@@ -893,14 +160,6 @@ export class PaymentModalComponent implements OnDestroy {
     input.value = value.substring(0, 5);
     this.cardForm.patchValue({ expiry: input.value });
     this.cardForm.get('expiry')?.updateValueAndValidity();
-  }
-
-  getCardType(): string | null {
-    const cardNumber = this.cardForm.get('cardNumber')?.value?.replace(/\s/g, '') || '';
-    if (cardNumber.startsWith('4')) return 'visa';
-    if (cardNumber.startsWith('5')) return 'mastercard';
-    if (cardNumber.startsWith('6')) return 'rupay';
-    return null;
   }
 
   processCardPayment() {

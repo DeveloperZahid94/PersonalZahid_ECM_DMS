@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from '../../../core/services/theme.service';
 import { StoreInfo } from '../../../core/models/brand-settings.model';
+import { RupeePipe } from '../../../shared/shop/rupee.pipe';
 import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
 
 /**
@@ -13,12 +14,12 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
 @Component({
   selector: 'app-shipping-policy',
   standalone: true,
-  imports: [CommonModule, PolicyShellComponent],
+  imports: [CommonModule, PolicyShellComponent, RupeePipe],
   template: `
     <app-policy-shell
-      badge="Delivery"
       title="Shipping &amp; Delivery Policy"
-      subtitle="How and when your order will reach you.">
+      subtitle="How and when your order will reach you."
+      lastUpdated="16 December 2026">
 
       <p>
         This Shipping &amp; Delivery Policy explains how
@@ -60,8 +61,12 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
 
       <h2>4. Shipping charges</h2>
       <ul>
-        <li><strong>Free shipping</strong> on all orders above ₹500.</li>
-        <li>For orders below ₹500, a flat shipping fee of ₹12 applies.</li>
+        @if (theme()?.freeShippingThreshold; as free) {
+          <li><strong>Free shipping</strong> on all orders of {{ free | rupee }} or more.</li>
+          <li>For smaller orders, a flat shipping fee of {{ theme()!.shippingCharge | rupee }} applies.</li>
+        } @else {
+          <li>A flat shipping fee of {{ theme()?.shippingCharge | rupee }} applies to every order.</li>
+        }
         <li>Shipping charges are calculated and shown at checkout before you complete payment.</li>
         <li>Cash on Delivery may attract a small additional handling charge where applicable.</li>
       </ul>
@@ -103,8 +108,7 @@ import { PolicyShellComponent } from '../policy-shell/policy-shell.component';
 
       <h2>8. International shipping</h2>
       <p>
-        At this time we ship only within India. We hope to expand internationally
-        in the future — sign up for our newsletter to be notified.
+        At this time we ship only within India.
       </p>
 
       <h2>9. Cash on Delivery (COD)</h2>
@@ -132,6 +136,7 @@ export class ShippingPolicyComponent implements OnInit {
   private themeService = inject(ThemeService);
   private storeInfo = signal<StoreInfo | null>(null);
 
+  theme = this.themeService.theme;
   brandName = () => this.themeService.getBrandName();
   supportEmail = () => this.storeInfo()?.supportEmail || 'support@example.com';
   supportPhone = () => this.storeInfo()?.supportPhone || '';

@@ -117,6 +117,7 @@ try
     builder.Services.AddScoped<IBrandSettings, BrandSettingsRepo>();
     builder.Services.AddScoped<IErrorLog, ErrorLogRepo>();
     builder.Services.AddScoped<IBanner, BannerRepo>();
+    builder.Services.AddScoped<IStorefront, StorefrontRepo>();
     builder.Services.AddScoped<IMenuAccess, MenuAccessRepo>();
     builder.Services.AddScoped<IDelivery, DeliveryRepo>();
     builder.Services.AddScoped<ITaxClass, TaxClassRepo>();

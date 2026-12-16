@@ -43,6 +43,9 @@ export class CartService {
   appliedPromo = signal<ApplyPromoCodeResponse | null>(null);
   hasActivePromo = signal(false);
 
+  /** The bag panel. Opens by itself after something is added. */
+  readonly bagOpen = signal(false);
+
   // Signal-based state
   private cartState = signal<CartDto | null>(null);
   private guestCartState = signal<GuestCartItem[]>([]);
@@ -131,10 +134,10 @@ export class CartService {
     );
   }
 
-  addToCart(productId: string, quantity: number = 1, size?: string, color?: string): Observable<boolean> {
+  addToCart(productId: string, quantity = 1, size?: string, color?: string, showBag = true): Observable<boolean> {
     // For guests, add to local storage cart
     if (!this.authService.isAuthenticated()) {
-      return this.addToGuestCart(productId, quantity, size, color);
+      return this.addToGuestCart(productId, quantity, size, color, showBag);
     }
 
     // For authenticated users, use server cart
@@ -149,16 +152,12 @@ export class CartService {
       tap(response => {
         if (response.success) {
           this.loadCart().subscribe(); // Reload cart
-          this.snackBar.open('Item added to cart', 'Close', {
-            duration: 3000,
-            horizontalPosition: 'end',
-            verticalPosition: 'top'
-          });
+          if (showBag) this.bagOpen.set(true);
         }
       }),
       map(response => response.success),
       catchError(error => {
-        this.snackBar.open(error.error?.message || 'Failed to add item to cart', 'Close', {
+        this.snackBar.open(error.error?.message || 'Could not add that to your bag. Please try again.', 'Close', {
           duration: 5000,
           horizontalPosition: 'end',
           verticalPosition: 'top'
@@ -169,7 +168,7 @@ export class CartService {
   }
 
   // Add item to guest cart (localStorage)
-  private addToGuestCart(productId: string, quantity: number, size?: string, color?: string): Observable<boolean> {
+  private addToGuestCart(productId: string, quantity: number, size: string | undefined, color: string | undefined, showBag: boolean): Observable<boolean> {
     // Fetch product details first
     return this.http.get<{ success: boolean; data: any }>(`${this.baseUrl}/products/${productId}`).pipe(
       tap(response => {
@@ -216,17 +215,13 @@ export class CartService {
           this.guestCartState.set(guestCart);
           this.saveGuestCartToStorage(guestCart);
 
-          this.snackBar.open('Item added to cart', 'Close', {
-            duration: 3000,
-            horizontalPosition: 'end',
-            verticalPosition: 'top'
-          });
+          if (showBag) this.bagOpen.set(true);
         }
       }),
       map(response => response.success),
       catchError(error => {
         console.error('Error adding to guest cart:', error);
-        this.snackBar.open('Failed to add item to cart', 'Close', {
+        this.snackBar.open('Could not add that to your bag. Please try again.', 'Close', {
           duration: 5000,
           horizontalPosition: 'end',
           verticalPosition: 'top'
@@ -289,7 +284,7 @@ export class CartService {
       tap(response => {
         if (response.success) {
           this.loadCart().subscribe(); // Reload cart
-          this.snackBar.open('Item removed from cart', 'Close', {
+          this.snackBar.open('Removed from your bag', 'Close', {
             duration: 3000,
             horizontalPosition: 'end',
             verticalPosition: 'top'
@@ -312,7 +307,7 @@ export class CartService {
     const guestCart = this.guestCartState().filter(item => item.id !== cartItemId);
     this.guestCartState.set(guestCart);
     this.saveGuestCartToStorage(guestCart);
-    this.snackBar.open('Item removed from cart', 'Close', {
+    this.snackBar.open('Removed from your bag', 'Close', {
       duration: 3000,
       horizontalPosition: 'end',
       verticalPosition: 'top'

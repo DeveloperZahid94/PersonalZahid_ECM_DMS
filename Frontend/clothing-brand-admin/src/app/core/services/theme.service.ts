@@ -97,16 +97,6 @@ export class ThemeService {
     if (iconUrl) {
       this.updateFavicon(iconUrl);
     }
-
-    // Update document title with brand name
-    if (theme.brandName) {
-      const currentTitle = document.title;
-      if (currentTitle.includes(' - ')) {
-        document.title = currentTitle.replace(/^.*? - /, `${theme.brandName} - `);
-      } else {
-        document.title = `${theme.brandName} - ${currentTitle}`;
-      }
-    }
   }
 
   private updateFavicon(url: string): void {

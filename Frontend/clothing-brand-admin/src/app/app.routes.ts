@@ -85,6 +85,11 @@ export const routes: Routes = [
         title: 'Banner Management - Admin Portal'
       },
       {
+        path: 'shop-design',
+        loadComponent: () => import('./features/shop-design/shop-design.component').then(m => m.ShopDesignComponent),
+        title: 'Shop Design - Admin Portal'
+      },
+      {
         path: 'users',
         loadComponent: () => import('./features/users/users.component').then(m => m.UsersComponent),
         title: 'Customers - Admin Portal'

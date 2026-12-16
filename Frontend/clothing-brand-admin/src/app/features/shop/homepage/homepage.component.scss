@@ -1,0 +1,57 @@
+:host { display: block; }
+.hold { height: 100svh; margin-top: calc(-1 * var(--sh-header)); background: radial-gradient(ellipse 60% 55% at 50% 46%, #2a1620, var(--sh-bg) 72%); }
+.huge { font-size: clamp(4rem, 2rem + 10vw, 11.5rem); font-weight: 900; line-height: 0.8; letter-spacing: -0.015em; text-transform: uppercase; }
+.sh-more { font-size: 1.1rem; }
+
+// Sections arrive as you reach them. Only where the browser can tie it to scrolling, and
+// only by moving: nothing ever starts out invisible.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .menu .huge { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    .film .frame { animation: open linear both; animation-timeline: view(); animation-range: entry 10% cover 46%; }
+    .film img { animation: zoom linear both; animation-timeline: view(); }
+    .facts li { animation: up linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes slide { from { transform: translateX(-9vw); } }
+@keyframes open { from { clip-path: inset(14% 16% 14% 16% round 40px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes zoom { from { scale: 1.28; } to { scale: 1; } }
+@keyframes up { from { transform: translateY(60px); } }
+
+.menu { padding-top: clamp(4rem, 10vw, 8rem); overflow: clip; }
+.posters {
+  display: grid; gap: clamp(0.6rem, 1.2vw, 1rem); padding-inline: clamp(0.6rem, 1.2vw, 1rem);
+  @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1080px) { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); &.few { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 640px) and (max-width: 1079.98px) { > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+}
+
+.film {
+  position: relative; display: grid; align-items: end; min-height: min(100svh, 1000px); margin-top: clamp(4rem, 10vw, 8rem); overflow: clip;
+  .frame { position: absolute; inset: 0; overflow: hidden; &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 6 11 / 0.96) 4%, rgb(16 6 11 / 0.62) 42%, rgb(16 6 11 / 0.12) 78%); } }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  .over { position: relative; display: grid; justify-items: start; gap: 1.35rem; width: 100%; max-width: 1320px; margin-inline: auto; padding: 45svh clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 7vw, 6rem); }
+  .huge { max-width: 9em; }
+  p { max-width: 42ch; font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
+}
+
+.kinds {
+  border-top: 1px solid var(--sh-line);
+  a {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: clamp(84px, 13vw, 170px); padding-inline: clamp(0.25rem, 2vw, 1.5rem); border-bottom: 1px solid var(--sh-line); overflow: hidden; isolation: isolate;
+    &::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tint); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s var(--sh-ease); }
+  }
+  span { font-family: var(--sh-display); font-size: clamp(3rem, 10vw, 8rem); font-weight: 900; text-transform: uppercase; line-height: 0.85; letter-spacing: -0.012em; }
+  img { width: clamp(72px, 14vw, 200px); aspect-ratio: 1.5; object-fit: cover; border-radius: 99px; margin-left: auto; }
+  i { font-size: clamp(1.25rem, 3vw, 2.25rem); }
+  @media (hover: hover) { a:hover::before, a:focus-visible::before { transform: none; } }
+}
+
+
+.facts {
+  display: grid; border-top: 1px solid var(--sh-line);
+  li { display: grid; gap: 0.35rem; align-items: baseline; padding-block: clamp(1.1rem, 2.4vw, 1.9rem); border-bottom: 1px solid var(--sh-line); }
+  h3 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 0.85; text-transform: uppercase; }
+  p { color: var(--sh-ink-2); font-size: 1.1rem; }
+  @media (min-width: 760px) { li { grid-template-columns: 1.25fr 1fr; gap: 2rem; } }
+}
