@@ -98,7 +98,7 @@ import { AuditLogEntry } from '../../../core/models';
     </div>
   `,
   styles: [`
-    .audit-container { min-height: 100vh; background: #0f172a; }
+    .audit-container { min-height: 100vh; background: var(--adm-night); }
     .page-header {
       display: flex; align-items: center;
       padding: 1.5rem 2rem;
@@ -109,14 +109,14 @@ import { AuditLogEntry } from '../../../core/models';
     .back-btn {
       width: 40px; height: 40px; border-radius: 8px;
       background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--adm-night-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .back-btn:hover { background: rgba(255, 255, 255, 0.1); color: white; }
     .page-header h1 { color: white; font-size: 1.5rem; font-weight: 700; margin: 0; }
-    .page-header p { color: #64748b; font-size: 0.875rem; margin: 0.25rem 0 0; }
+    .page-header p { color: var(--adm-night-muted); font-size: 0.875rem; margin: 0.25rem 0 0; }
     .page-main { padding: 2rem; }
 
-    .filter-bar { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; color: #94a3b8; font-size: 0.875rem; }
+    .filter-bar { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; color: var(--adm-night-muted); font-size: 0.875rem; }
     .filter-bar select {
       padding: 0.5rem 0.75rem;
       background: rgba(255, 255, 255, 0.05);
@@ -124,13 +124,13 @@ import { AuditLogEntry } from '../../../core/models';
       border-radius: 6px; color: white; font-size: 0.875rem; margin-left: 0.5rem;
     }
 
-    .loading-state, .empty-state { text-align: center; padding: 4rem 2rem; color: #94a3b8; }
+    .loading-state, .empty-state { text-align: center; padding: 4rem 2rem; color: var(--adm-night-muted); }
     .empty-state i { font-size: 3rem; margin-bottom: 1rem; display: block; }
     .empty-state h3 { color: white; margin-bottom: 0.5rem; }
     .spinner {
       width: 48px; height: 48px;
       border: 3px solid rgba(255, 255, 255, 0.1);
-      border-radius: 50%; border-top-color: #667eea;
+      border-radius: 50%; border-top-color: var(--adm-accent);
       animation: spin 1s linear infinite; margin: 0 auto 1rem;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -144,13 +144,13 @@ import { AuditLogEntry } from '../../../core/models';
     th {
       text-align: left; padding: 1rem 1.25rem;
       background: rgba(255, 255, 255, 0.02);
-      color: #94a3b8; font-weight: 500; font-size: 0.875rem;
+      color: var(--adm-night-muted); font-weight: 500; font-size: 0.875rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     td { padding: 1rem 1.25rem; color: #e2e8f0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 
     .target { display: flex; flex-direction: column; }
-    .target small { color: #64748b; font-size: 0.75rem; }
+    .target small { color: var(--adm-night-muted); font-size: 0.75rem; }
 
     .action-badge {
       display: inline-block; padding: 0.25rem 0.7rem;
@@ -160,11 +160,11 @@ import { AuditLogEntry } from '../../../core/models';
     .action-badge.impersonate { background: rgba(102, 126, 234, 0.18); color: #a5b4fc; }
     .action-badge.other { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
 
-    code { font-family: 'Courier New', monospace; color: #94a3b8; font-size: 0.8rem; }
+    code { font-family: 'Courier New', monospace; color: var(--adm-night-muted); font-size: 0.8rem; }
 
     .pagination-bar {
       display: flex; align-items: center; justify-content: center; gap: 1rem;
-      margin-top: 1rem; color: #94a3b8; font-size: 0.875rem;
+      margin-top: 1rem; color: var(--adm-night-muted); font-size: 0.875rem;
     }
     .btn-secondary {
       display: inline-flex; align-items: center; gap: 0.4rem;

@@ -3,12 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { SuperAdminService } from '../../../core/services/super-admin.service';
+import { DepthStageDirective } from '../../../shared/directives/depth-stage.directive';
 import { ThemeService } from '../../../core/services/theme.service';
 
 @Component({
   selector: 'app-super-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, DepthStageDirective],
   template: `
     <div class="dashboard-container">
       <!-- Header -->
@@ -33,7 +34,7 @@ import { ThemeService } from '../../../core/services/theme.service';
       </header>
 
       <!-- Main Content -->
-      <main class="dashboard-main">
+      <main class="dashboard-main" admDepthStage>
         <div class="welcome-section">
           <h1>Welcome, zahidAnjum!</h1>
           <p>Configure your brand settings and customize the application appearance</p>
@@ -42,7 +43,7 @@ import { ThemeService } from '../../../core/services/theme.service';
         <div class="cards-grid">
           <!-- Brand Settings Card -->
           <div class="action-card" routerLink="/super-admin/brand-settings">
-            <div class="card-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-icon" style="--c: var(--adm-accent); --e: var(--adm-accent-edge)">
               <i class="bi bi-palette-fill"></i>
             </div>
             <div class="card-content">
@@ -54,7 +55,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Change Password Card -->
           <div class="action-card" (click)="showChangePassword.set(true)">
-            <div class="card-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="card-icon" style="--c: var(--nut-raisin); --e: #955f00">
               <i class="bi bi-key-fill"></i>
             </div>
             <div class="card-content">
@@ -66,7 +67,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Database Monitor Card -->
           <div class="action-card" routerLink="/super-admin/database">
-            <div class="card-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <div class="card-icon" style="--c: var(--nut-pistachio); --e: #52671f">
               <i class="bi bi-database"></i>
             </div>
             <div class="card-content">
@@ -78,7 +79,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Database Backup & Tools Card -->
           <div class="action-card" routerLink="/super-admin/database-tools">
-            <div class="card-icon" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+            <div class="card-icon" style="--c: var(--nut-almond); --e: #6a3a18">
               <i class="bi bi-database-down"></i>
             </div>
             <div class="card-content">
@@ -90,7 +91,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Error Logs Card -->
           <div class="action-card" routerLink="/super-admin/error-logs">
-            <div class="card-icon" style="background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);">
+            <div class="card-icon" style="--c: var(--nut-sky); --e: #1b5573">
               <i class="bi bi-exclamation-triangle"></i>
             </div>
             <div class="card-content">
@@ -102,7 +103,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Menu Access Card -->
           <div class="action-card" routerLink="/super-admin/menu-access">
-            <div class="card-icon" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+            <div class="card-icon" style="--c: var(--nut-date); --e: #431a24">
               <i class="bi bi-shield-lock"></i>
             </div>
             <div class="card-content">
@@ -114,7 +115,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Product Type Presets Card -->
           <div class="action-card" routerLink="/super-admin/product-type-presets">
-            <div class="card-icon" style="background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);">
+            <div class="card-icon" style="--c: var(--adm-accent); --e: var(--adm-accent-edge)">
               <i class="bi bi-ui-checks-grid"></i>
             </div>
             <div class="card-content">
@@ -126,7 +127,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Admin Alerts Card -->
           <div class="action-card" routerLink="/super-admin/admin-alerts">
-            <div class="card-icon" style="background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);">
+            <div class="card-icon" style="--c: var(--nut-raisin); --e: #955f00">
               <i class="bi bi-megaphone"></i>
             </div>
             <div class="card-content">
@@ -138,7 +139,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Admin Management Card -->
           <div class="action-card" routerLink="/super-admin/admin-management">
-            <div class="card-icon" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
+            <div class="card-icon" style="--c: var(--nut-pistachio); --e: #52671f">
               <i class="bi bi-people-fill"></i>
             </div>
             <div class="card-content">
@@ -150,7 +151,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Audit Log Card -->
           <div class="action-card" routerLink="/super-admin/audit-log">
-            <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">
+            <div class="card-icon" style="--c: var(--nut-almond); --e: #6a3a18">
               <i class="bi bi-journal-text"></i>
             </div>
             <div class="card-content">
@@ -162,7 +163,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Payment Gateways Card -->
           <div class="action-card" routerLink="/super-admin/payment-gateways">
-            <div class="card-icon" style="background: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%);">
+            <div class="card-icon" style="--c: var(--nut-sky); --e: #1b5573">
               <i class="bi bi-credit-card-2-back-fill"></i>
             </div>
             <div class="card-content">
@@ -174,7 +175,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Email Settings Card -->
           <div class="action-card" routerLink="/super-admin/email-settings">
-            <div class="card-icon" style="background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);">
+            <div class="card-icon" style="--c: var(--nut-date); --e: #431a24">
               <i class="bi bi-envelope"></i>
             </div>
             <div class="card-content">
@@ -186,7 +187,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
           <!-- Quick Links -->
           <div class="action-card" routerLink="/admin/dashboard">
-            <div class="card-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="card-icon" style="--c: var(--adm-accent); --e: var(--adm-accent-edge)">
               <i class="bi bi-speedometer2"></i>
             </div>
             <div class="card-content">
@@ -197,7 +198,7 @@ import { ThemeService } from '../../../core/services/theme.service';
           </div>
 
           <div class="action-card" routerLink="/shop">
-            <div class="card-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+            <div class="card-icon" style="--c: var(--nut-raisin); --e: #955f00">
               <i class="bi bi-shop"></i>
             </div>
             <div class="card-content">
@@ -278,7 +279,7 @@ import { ThemeService } from '../../../core/services/theme.service';
   styles: [`
     .dashboard-container {
       min-height: 100vh;
-      background: #0f172a;
+      background: radial-gradient(70% 420px at 50% 0, var(--adm-side), transparent), var(--adm-night);
     }
 
     .dashboard-header {
@@ -300,7 +301,7 @@ import { ThemeService } from '../../../core/services/theme.service';
     }
 
     .logo i {
-      color: #667eea;
+      color: var(--adm-accent-bright);
     }
 
     .header-right {
@@ -313,7 +314,7 @@ import { ThemeService } from '../../../core/services/theme.service';
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: #667eea;
+      color: var(--adm-accent-bright);
     }
 
     .admin-info i {
@@ -326,7 +327,7 @@ import { ThemeService } from '../../../core/services/theme.service';
     }
 
     .brand-name {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
     }
 
@@ -338,7 +339,7 @@ import { ThemeService } from '../../../core/services/theme.service';
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -355,19 +356,19 @@ import { ThemeService } from '../../../core/services/theme.service';
     }
 
     .welcome-section {
-      text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2rem;
     }
 
     .welcome-section h1 {
       color: white;
-      font-size: 2rem;
-      font-weight: 700;
+      font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
       margin: 0 0 0.5rem;
     }
 
     .welcome-section p {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 1rem;
       margin: 0;
     }
@@ -383,30 +384,36 @@ import { ThemeService } from '../../../core/services/theme.service';
       display: flex;
       align-items: center;
       gap: 1rem;
-      padding: 1.5rem;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+      position: relative;
+      padding: 1.35rem;
+      background: linear-gradient(170deg, color-mix(in oklab, var(--adm-night-2) 88%, #fff), var(--adm-night-2));
+      border: 1px solid rgb(255 255 255 / 0.09);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 5px 0 -1px #0f0409, 0 22px 30px -20px rgb(0 0 0 / 0.9);
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .action-card:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-2px);
+      border-color: rgb(255 255 255 / 0.24);
     }
 
     .card-icon {
       width: 56px;
       height: 56px;
-      border-radius: 12px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.5rem;
       color: white;
       flex-shrink: 0;
+      background: linear-gradient(165deg, color-mix(in oklab, var(--c) 75%, #fff), var(--c) 60%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 4px 0 var(--e), 0 14px 16px -8px rgb(0 0 0 / 0.7);
+      transition: transform 0.4s var(--adm-ease);
+    }
+
+    .action-card:hover .card-icon {
+      transform: translateY(-4px) rotate(-5deg);
     }
 
     .card-content {
@@ -421,13 +428,13 @@ import { ThemeService } from '../../../core/services/theme.service';
     }
 
     .card-content p {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin: 0;
     }
 
     .card-arrow {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 1.25rem;
     }
 
@@ -482,7 +489,7 @@ import { ThemeService } from '../../../core/services/theme.service';
     .modal-content {
       width: 100%;
       max-width: 420px;
-      background: #1e293b;
+      background: var(--adm-night-2);
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
@@ -505,7 +512,7 @@ import { ThemeService } from '../../../core/services/theme.service';
     .close-btn {
       background: none;
       border: none;
-      color: #64748b;
+      color: var(--adm-night-muted);
       cursor: pointer;
       font-size: 1.25rem;
     }
@@ -520,7 +527,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
     .form-group label {
       display: block;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin-bottom: 0.5rem;
     }
@@ -537,7 +544,7 @@ import { ThemeService } from '../../../core/services/theme.service';
 
     .form-group input:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     .error-message {
@@ -565,13 +572,13 @@ import { ThemeService } from '../../../core/services/theme.service';
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
     .btn-save {
       padding: 0.625rem 1.25rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       border-radius: 6px;
       color: white;

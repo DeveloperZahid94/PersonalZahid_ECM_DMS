@@ -1,5 +1,6 @@
 // Angular Material Theme
 @use '@angular/material' as mat;
+@use 'styles/admin';
 
 // Custom theme colors
 $primary-palette: mat.$azure-palette;

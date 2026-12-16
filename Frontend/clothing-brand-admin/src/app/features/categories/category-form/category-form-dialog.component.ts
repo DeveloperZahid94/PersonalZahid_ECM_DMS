@@ -245,7 +245,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
                 class="btn btn-save"
                 (click)="save()"
                 [disabled]="saving || !form.valid || !form.get('name')?.value?.trim()"
-                style="background: #3b82f6 !important; color: #ffffff !important; border: none !important;">
+                style="background: linear-gradient(180deg, var(--adm-accent-lit), var(--adm-accent)) !important; color: #ffffff !important; border: none !important;">
           @if (saving) {
             <span class="spinner-border spinner-border-sm me-2"></span>
             <span class="button-text" style="color: #ffffff !important; display: inline !important; visibility: visible !important;">{{ isEdit ? 'Updating...' : 'Saving...' }}</span>
@@ -289,7 +289,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       justify-content: space-between;
       align-items: center;
       padding: 1.5rem 2rem;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--adm-line);
       background: #ffffff;
       flex-shrink: 0;
       min-height: 70px;
@@ -298,7 +298,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     .modal-title {
       font-size: 1.25rem !important;
       font-weight: 600 !important;
-      color: #111827 !important;
+      color: var(--adm-ink) !important;
       margin: 0 !important;
       display: block !important;
       visibility: visible !important;
@@ -308,7 +308,6 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       opacity: 0.4;
       transition: opacity 0.2s ease;
       padding: 0;
-      background: none;
       border: none;
     }
 
@@ -333,7 +332,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     .form-label {
       display: block;
       margin-bottom: 0.5rem;
-      color: #374151;
+      color: var(--adm-ink-2);
       font-size: 0.875rem;
       font-weight: 500;
     }
@@ -342,24 +341,24 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       width: 100%;
       padding: 0.625rem 0.875rem;
       font-size: 0.875rem;
-      border: 1px solid #d1d5db;
+      border: 1px solid var(--adm-line-strong);
       border-radius: 6px;
       transition: all 0.2s ease;
       background: #ffffff;
     }
 
     .form-control:hover {
-      border-color: #9ca3af;
+      border-color: var(--adm-line-strong);
     }
 
     .form-control:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1);
       outline: none;
     }
 
     .form-control::placeholder {
-      color: #9ca3af;
+      color: var(--adm-faint);
     }
 
     textarea.form-control {
@@ -371,7 +370,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       display: block;
       margin-top: 0.375rem;
       font-size: 0.75rem;
-      color: #6b7280;
+      color: var(--adm-muted);
     }
 
     .invalid-feedback {
@@ -385,7 +384,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     .builder-section {
       margin-top: 1.5rem;
       padding-top: 1.25rem;
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid var(--adm-line);
     }
     .builder-head {
       display: flex;
@@ -397,7 +396,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     .builder-title {
       font-size: 0.9375rem;
       font-weight: 600;
-      color: #111827;
+      color: var(--adm-ink);
       margin: 0 0 0.125rem;
     }
     .builder-rows {
@@ -420,7 +419,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       font-size: 0.6875rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #9ca3af;
+      color: var(--adm-faint);
       font-weight: 600;
       padding: 0 0.125rem 0.125rem;
     }
@@ -441,22 +440,22 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       gap: 0.25rem;
       min-height: 38px;
       padding: 0.25rem 0.4rem;
-      border: 1px solid #d1d5db;
+      border: 1px solid var(--adm-line-strong);
       border-radius: 6px;
       background: #fff;
     }
     .chips-field:focus-within {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1);
     }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
       padding: 0.125rem 0.25rem 0.125rem 0.5rem;
-      background: #eef2ff;
+      background: var(--adm-accent-soft);
       color: #3730a3;
-      border: 1px solid #e0e7ff;
+      border: 1px solid var(--adm-accent-soft);
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
@@ -465,14 +464,14 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     .chip button {
       border: none;
       background: transparent;
-      color: #6366f1;
+      color: var(--adm-accent);
       cursor: pointer;
       font-size: 0.7rem;
       line-height: 1;
       padding: 0.1rem 0.2rem;
       border-radius: 50%;
     }
-    .chip button:hover { background: rgba(99, 102, 241, 0.15); color: #3730a3; }
+    .chip button:hover { background: rgba(var(--adm-accent-rgb), 0.15); color: #3730a3; }
     .chip-input {
       flex: 1 1 70px;
       min-width: 70px;
@@ -507,7 +506,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       text-align: left;
       padding: 1.1rem 1rem;
       min-height: 138px;
-      border: 1.5px solid #e5e7eb;
+      border: 1.5px solid var(--adm-line);
       border-radius: 14px;
       background: #fff;
       cursor: pointer;
@@ -522,21 +521,21 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       width: 42px; height: 42px;
       display: flex !important; align-items: center; justify-content: center;
       border-radius: 11px;
-      background: #eef2ff; color: #4f46e5;
+      background: var(--adm-accent-soft); color: var(--adm-accent);
       font-size: 1.2rem;
       transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
     .preset-card:hover .icon-badge { transform: scale(1.06); }
-    .preset-title { font-weight: 700; font-size: 0.9rem; color: #111827; }
-    .preset-desc { font-size: 0.75rem; color: #6b7280; line-height: 1.35; }
+    .preset-title { font-weight: 700; font-size: 0.9rem; color: var(--adm-ink); }
+    .preset-desc { font-size: 0.75rem; color: var(--adm-muted); line-height: 1.35; }
 
     .preset-card.selected {
-      border-color: #3b82f6;
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 70%);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      border-color: var(--adm-accent);
+      background: linear-gradient(180deg, var(--adm-accent-soft) 0%, #ffffff 70%);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.18);
     }
     .preset-card.selected .icon-badge {
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      background: linear-gradient(165deg, var(--adm-accent-lit), var(--adm-accent));
       color: #fff;
     }
     .preset-card .preset-check {
@@ -544,10 +543,10 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       top: 0.6rem; right: 0.6rem;
       width: 20px; height: 20px;
       display: flex !important; align-items: center; justify-content: center;
-      background: #3b82f6; color: #fff;
+      background: var(--adm-accent); color: #fff;
       border-radius: 50%;
       font-size: 0.7rem;
-      box-shadow: 0 2px 5px rgba(59, 130, 246, 0.4);
+      box-shadow: 0 2px 5px rgba(var(--adm-accent-rgb), 0.4);
     }
 
     @media (max-width: 768px) {
@@ -561,10 +560,10 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     }
 
     .image-preview {
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--adm-line);
       border-radius: 8px;
       padding: 1rem;
-      background: #f9fafb;
+      background: var(--adm-surface-2);
       text-align: center;
     }
 
@@ -580,7 +579,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       padding: 1rem;
       background: #f9fafb;
       border-radius: 8px;
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--adm-line);
     }
 
     .form-check-input {
@@ -610,8 +609,8 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
       justify-content: flex-end;
       gap: 0.75rem;
       padding: 1.25rem 2rem;
-      border-top: 1px solid #e5e7eb;
-      background: #f9fafb;
+      border-top: 1px solid var(--adm-line);
+      background: var(--adm-surface-2);
       flex-shrink: 0;
       min-height: 70px;
     }
@@ -653,7 +652,7 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
 
     .btn-cancel,
     .btn-cancel * {
-      color: #374151 !important;
+      color: var(--adm-ink-2) !important;
     }
 
     .btn-save,
@@ -665,18 +664,18 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
 
     .btn-cancel {
       background: #ffffff !important;
-      color: #374151 !important;
-      border: 1px solid #d1d5db !important;
+      color: var(--adm-ink-2) !important;
+      border: 1px solid var(--adm-line-strong) !important;
     }
 
     .btn-cancel:hover:not(:disabled) {
-      background: #f3f4f6 !important;
-      border-color: #9ca3af !important;
-      color: #1f2937 !important;
+      background: var(--adm-surface-3) !important;
+      border-color: var(--adm-line-strong) !important;
+      color: var(--adm-ink) !important;
     }
 
     .btn-save {
-      background: #3b82f6 !important;
+      background: var(--adm-accent) !important;
       color: #ffffff !important;
       border: none !important;
     }
@@ -688,8 +687,8 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     }
 
     .btn-save:hover:not(:disabled) {
-      background: #2563eb !important;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+      background: var(--adm-accent-strong) !important;
+      box-shadow: 0 2px 8px rgba(var(--adm-accent-rgb), 0.3);
       color: #ffffff !important;
     }
 
@@ -714,11 +713,11 @@ import { CategoryDto, CategorySaveDto, CategoryVariantType, ProductTypePreset, p
     }
 
     .dialog-body::-webkit-scrollbar-track {
-      background: #f3f4f6;
+      background: var(--adm-surface-3);
     }
 
     .dialog-body::-webkit-scrollbar-thumb {
-      background: #d1d5db;
+      background: var(--adm-line-strong);
       border-radius: 3px;
     }
 

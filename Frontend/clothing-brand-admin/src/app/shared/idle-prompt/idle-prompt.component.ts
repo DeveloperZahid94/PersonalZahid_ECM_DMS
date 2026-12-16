@@ -84,21 +84,21 @@ import { IdleSessionService } from '../../core/services/idle-session.service';
       margin: 0 0 0.5rem;
       font-size: 1.25rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--adm-ink);
     }
 
     p {
       margin: 0 0 1.25rem;
-      color: #475569;
+      color: var(--adm-ink-2);
       font-size: 0.9375rem;
       line-height: 1.5;
     }
-    p strong { color: #0f172a; font-variant-numeric: tabular-nums; }
+    p strong { color: var(--adm-ink); font-variant-numeric: tabular-nums; }
 
     .idle-progress {
       width: 100%;
       height: 6px;
-      background: #e2e8f0;
+      background: var(--adm-line);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 1.5rem;
@@ -131,18 +131,18 @@ import { IdleSessionService } from '../../core/services/idle-session.service';
     }
     .btn-logout {
       background: white;
-      border-color: #e2e8f0;
-      color: #475569;
+      border-color: var(--adm-line);
+      color: var(--adm-ink-2);
     }
-    .btn-logout:hover { background: #f8fafc; color: #0f172a; }
+    .btn-logout:hover { background: var(--adm-surface-2); color: var(--adm-ink); }
 
     .btn-continue {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, var(--adm-accent-strong) 0%, var(--adm-accent-strong) 100%);
       color: white;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 4px 12px rgba(var(--adm-accent-rgb), 0.35);
     }
-    .btn-continue:hover { box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5); transform: translateY(-1px); }
-    .btn-continue:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.4); outline-offset: 3px; }
+    .btn-continue:hover { box-shadow: 0 6px 16px rgba(var(--adm-accent-rgb), 0.5); transform: translateY(-1px); }
+    .btn-continue:focus-visible { outline: 3px solid rgba(var(--adm-accent-rgb), 0.4); outline-offset: 3px; }
 
     @keyframes idle-fade { from { opacity: 0; } to { opacity: 1; } }
     @keyframes idle-scale { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }

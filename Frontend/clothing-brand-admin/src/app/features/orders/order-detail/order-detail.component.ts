@@ -395,7 +395,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       align-items: center;
       justify-content: center;
       background: #f1f5f9;
-      color: #94a3b8;
+      color: var(--adm-faint);
       flex-shrink: 0;
       position: relative;
       z-index: 1;
@@ -407,7 +407,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     }
 
     .timeline-item.active .timeline-icon {
-      background: #3b82f6;
+      background: var(--adm-accent);
       color: white;
       box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
     }
@@ -418,11 +418,11 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 
     .timeline-title {
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
     }
 
     .timeline-item.active .timeline-title {
-      color: #3b82f6;
+      color: var(--adm-accent);
     }
   `]
 })

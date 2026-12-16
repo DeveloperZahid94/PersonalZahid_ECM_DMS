@@ -213,7 +213,7 @@ import { NotificationDto, NotificationType } from '../../core/models';
     }
 
     .list-group-item:hover {
-      background-color: #f8f9fa !important;
+      background-color: var(--adm-surface-2) !important;
     }
 
     ::ng-deep .mat-mdc-paginator {

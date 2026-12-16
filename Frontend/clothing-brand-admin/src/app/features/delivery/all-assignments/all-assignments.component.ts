@@ -220,7 +220,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
       padding: 1rem;
     }
     .table td {

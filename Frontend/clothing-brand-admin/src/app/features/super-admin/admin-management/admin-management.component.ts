@@ -557,7 +557,7 @@ type ResetMode = 'generate' | 'manual';
     </div>
   `,
   styles: [`
-    .admin-management-container { min-height: 100vh; background: #0f172a; }
+    .admin-management-container { min-height: 100vh; background: var(--adm-night); }
     .page-header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 1.5rem 2rem;
@@ -568,16 +568,16 @@ type ResetMode = 'generate' | 'manual';
     .back-btn {
       width: 40px; height: 40px; border-radius: 8px;
       background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--adm-night-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: all 0.2s;
     }
     .back-btn:hover { background: rgba(255, 255, 255, 0.1); color: white; }
     .page-header h1 { color: white; font-size: 1.5rem; font-weight: 700; margin: 0; }
-    .page-header p { color: #64748b; font-size: 0.875rem; margin: 0.25rem 0 0; }
+    .page-header p { color: var(--adm-night-muted); font-size: 0.875rem; margin: 0.25rem 0 0; }
     .btn-create {
       display: flex; align-items: center; gap: 0.5rem;
       padding: 0.75rem 1.25rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none; border-radius: 8px; color: white; font-weight: 500; cursor: pointer;
       transition: opacity 0.2s;
     }
@@ -593,18 +593,18 @@ type ResetMode = 'generate' | 'manual';
       display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.85rem 1.25rem;
       background: transparent; border: none;
-      color: #94a3b8; font-weight: 500; font-size: 0.9rem; cursor: pointer;
+      color: var(--adm-night-muted); font-weight: 500; font-size: 0.9rem; cursor: pointer;
       border-bottom: 2px solid transparent;
     }
     .tab-btn:hover { color: white; }
-    .tab-btn.active { color: white; border-bottom-color: #667eea; }
+    .tab-btn.active { color: white; border-bottom-color: var(--adm-accent); }
 
     .page-main { padding: 2rem; }
-    .loading-state, .empty-state { text-align: center; padding: 4rem 2rem; color: #94a3b8; }
+    .loading-state, .empty-state { text-align: center; padding: 4rem 2rem; color: var(--adm-night-muted); }
     .spinner {
       width: 48px; height: 48px;
       border: 3px solid rgba(255, 255, 255, 0.1);
-      border-radius: 50%; border-top-color: #667eea;
+      border-radius: 50%; border-top-color: var(--adm-accent);
       animation: spin 1s linear infinite; margin: 0 auto 1rem;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -613,7 +613,7 @@ type ResetMode = 'generate' | 'manual';
     .btn-primary {
       display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.75rem 1.5rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none; border-radius: 8px; color: white; font-weight: 500;
       cursor: pointer; margin-top: 1rem;
     }
@@ -637,10 +637,10 @@ type ResetMode = 'generate' | 'manual';
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px; color: white; font-size: 0.875rem; outline: none;
     }
-    .customer-search:focus { border-color: #667eea; }
+    .customer-search:focus { border-color: var(--adm-accent); }
     .pagination-bar {
       display: flex; align-items: center; justify-content: center; gap: 1rem;
-      margin-top: 1rem; color: #94a3b8; font-size: 0.875rem;
+      margin-top: 1rem; color: var(--adm-night-muted); font-size: 0.875rem;
     }
 
     .admin-table-container {
@@ -652,7 +652,7 @@ type ResetMode = 'generate' | 'manual';
     .admin-table th {
       text-align: left; padding: 1rem 1.25rem;
       background: rgba(255, 255, 255, 0.02);
-      color: #94a3b8; font-weight: 500; font-size: 0.875rem;
+      color: var(--adm-night-muted); font-weight: 500; font-size: 0.875rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     .admin-table td { padding: 1rem 1.25rem; color: #e2e8f0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
@@ -662,7 +662,7 @@ type ResetMode = 'generate' | 'manual';
     .user-info { display: flex; align-items: center; gap: 0.75rem; }
     .avatar {
       width: 36px; height: 36px; border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       display: flex; align-items: center; justify-content: center;
       color: white; font-weight: 600; font-size: 0.875rem;
     }
@@ -677,7 +677,7 @@ type ResetMode = 'generate' | 'manual';
     .btn-icon {
       width: 32px; height: 32px; border-radius: 6px;
       background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8; cursor: pointer;
+      color: var(--adm-night-muted); cursor: pointer;
       display: flex; align-items: center; justify-content: center; transition: all 0.2s;
     }
     .btn-icon:hover { background: rgba(255, 255, 255, 0.1); color: white; }
@@ -692,7 +692,7 @@ type ResetMode = 'generate' | 'manual';
       z-index: 1000; padding: 1rem;
     }
     .modal-content {
-      background: #1e293b; border-radius: 12px;
+      background: var(--adm-night-2); border-radius: 12px;
       width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
@@ -706,14 +706,14 @@ type ResetMode = 'generate' | 'manual';
     .modal-header h2 { color: white; font-size: 1.125rem; font-weight: 600; margin: 0; display: inline-flex; gap: 0.5rem; align-items: center; }
     .btn-close {
       width: 32px; height: 32px; border-radius: 6px;
-      background: transparent; border: none; color: #94a3b8; cursor: pointer;
+      background: transparent; border: none; color: var(--adm-night-muted); cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
     .btn-close:hover { color: white; background: rgba(255, 255, 255, 0.1); }
     .modal-body { padding: 1.5rem; }
     .form-group { margin-bottom: 1.25rem; }
     .form-group label {
-      display: block; color: #94a3b8; font-size: 0.875rem; margin-bottom: 0.5rem;
+      display: block; color: var(--adm-night-muted); font-size: 0.875rem; margin-bottom: 0.5rem;
     }
     .form-group input[type="text"],
     .form-group input[type="email"],
@@ -725,11 +725,11 @@ type ResetMode = 'generate' | 'manual';
       border-radius: 8px; color: white; font-size: 0.875rem;
       outline: none; transition: border-color 0.2s;
     }
-    .form-group input:focus { border-color: #667eea; }
-    .form-group input::placeholder { color: #64748b; }
+    .form-group input:focus { border-color: var(--adm-accent); }
+    .form-group input::placeholder { color: var(--adm-night-muted); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .checkbox-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: #e2e8f0; }
-    .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: #667eea; }
+    .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--adm-accent); }
 
     .reset-mode-group { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
     .reset-mode-option {
@@ -738,10 +738,10 @@ type ResetMode = 'generate' | 'manual';
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px; cursor: pointer; color: #e2e8f0;
     }
-    .reset-mode-option.selected { border-color: #667eea; background: rgba(102, 126, 234, 0.08); }
-    .reset-mode-option input[type="radio"] { margin-top: 0.25rem; accent-color: #667eea; }
+    .reset-mode-option.selected { border-color: var(--adm-accent); background: rgba(var(--adm-accent-rgb), 0.08); }
+    .reset-mode-option input[type="radio"] { margin-top: 0.25rem; accent-color: var(--adm-accent); }
     .reset-mode-option strong { display: block; font-size: 0.9rem; }
-    .reset-mode-option small { display: block; color: #94a3b8; font-size: 0.8rem; margin-top: 0.15rem; }
+    .reset-mode-option small { display: block; color: var(--adm-night-muted); font-size: 0.8rem; margin-top: 0.15rem; }
 
     .modal-actions {
       display: flex; justify-content: flex-end; gap: 0.75rem;
@@ -750,13 +750,13 @@ type ResetMode = 'generate' | 'manual';
     .btn-cancel {
       padding: 0.625rem 1.25rem;
       background: transparent; border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 6px; color: #94a3b8; cursor: pointer; transition: all 0.2s;
+      border-radius: 6px; color: var(--adm-night-muted); cursor: pointer; transition: all 0.2s;
     }
     .btn-cancel:hover { background: rgba(255, 255, 255, 0.05); color: white; }
     .btn-save {
       display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.625rem 1.25rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none; border-radius: 6px; color: white; font-weight: 500; cursor: pointer;
     }
     .btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -773,15 +773,15 @@ type ResetMode = 'generate' | 'manual';
       border-top-color: white; animation: spin 1s linear infinite;
     }
     .reset-info, .delete-warning { color: #e2e8f0; margin-bottom: 1.25rem; }
-    .delete-note { color: #94a3b8; font-size: 0.875rem; margin-bottom: 1rem; }
+    .delete-note { color: var(--adm-night-muted); font-size: 0.875rem; margin-bottom: 1rem; }
     .error-text { color: #ef4444; font-size: 0.875rem; margin-top: 0.5rem; }
     .note {
-      color: #94a3b8; font-size: 0.85rem;
+      color: var(--adm-night-muted); font-size: 0.85rem;
       background: rgba(255, 255, 255, 0.03);
-      border-left: 3px solid #667eea;
+      border-left: 3px solid var(--adm-accent);
       padding: 0.6rem 0.9rem; margin: 0 0 1rem 0; border-radius: 4px;
     }
-    .note i { margin-right: 0.4rem; color: #667eea; }
+    .note i { margin-right: 0.4rem; color: var(--adm-accent-bright); }
 
     .reveal-warning {
       display: flex; gap: 0.6rem; align-items: flex-start;
@@ -794,7 +794,7 @@ type ResetMode = 'generate' | 'manual';
     .reveal-box {
       display: flex; align-items: center; gap: 0.6rem;
       padding: 1rem;
-      background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--adm-night); border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 8px; margin-bottom: 1rem;
     }
     .reveal-box code {

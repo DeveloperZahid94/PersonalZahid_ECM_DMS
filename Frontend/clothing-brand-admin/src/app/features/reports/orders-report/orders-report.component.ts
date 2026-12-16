@@ -169,7 +169,7 @@ import { OrderDto } from '../../../core/models';
       font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
     .badge { color: #fff; font-weight: 500; }
   `]

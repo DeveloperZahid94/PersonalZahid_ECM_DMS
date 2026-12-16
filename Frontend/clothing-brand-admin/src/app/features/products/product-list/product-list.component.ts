@@ -255,7 +255,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
 
     .table th.sortable {
@@ -265,13 +265,13 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     }
 
     .table th.sortable:hover {
-      background-color: #e5e7eb;
-      color: #374151;
+      background-color: var(--adm-line);
+      color: var(--adm-ink-2);
     }
 
     .table th.sortable i {
       font-size: 0.75rem;
-      color: #3b82f6;
+      color: var(--adm-accent);
     }
 
     ::ng-deep .mat-mdc-paginator {
@@ -300,13 +300,13 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     }
 
     .tax-chip-on {
-      background: #eef2ff;
-      color: #4f46e5;
+      background: var(--adm-accent-soft);
+      color: var(--adm-accent);
     }
 
     .tax-chip-off {
-      background: #f1f5f9;
-      color: #64748b;
+      background: var(--adm-surface-3);
+      color: var(--adm-muted);
     }
   `]
 })

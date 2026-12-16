@@ -72,7 +72,7 @@ export interface BreadcrumbItem {
       right: 0;
       width: 60px;
       height: 100%;
-      background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.05) 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(var(--adm-accent-rgb), 0.05) 100%);
       border-radius: 0 50px 50px 0;
       pointer-events: none;
     }
@@ -97,7 +97,7 @@ export interface BreadcrumbItem {
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      color: #6b7280;
+      color: var(--adm-muted);
       text-decoration: none;
       font-size: 0.8125rem;
       font-weight: 500;
@@ -112,8 +112,8 @@ export interface BreadcrumbItem {
     }
 
     .breadcrumb-link:hover {
-      color: #3b82f6;
-      background: rgba(59, 130, 246, 0.08);
+      color: var(--adm-accent);
+      background: rgba(var(--adm-accent-rgb), 0.08);
     }
 
     .breadcrumb-link:hover i {
@@ -134,7 +134,7 @@ export interface BreadcrumbItem {
       font-size: 0.8125rem;
       font-weight: 600;
       padding: 0.25rem 0.625rem;
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       color: white;
       border-radius: 6px;
       letter-spacing: 0.01em;

@@ -62,7 +62,7 @@ export interface ConfirmDialogData {
                 [mat-dialog-close]="true"
                 [style]="data.confirmColor === 'warn'
                   ? 'background: #dc3545 !important; color: #ffffff !important; border: none !important;'
-                  : 'background: #3b82f6 !important; color: #ffffff !important; border: none !important;'">
+                  : 'background: linear-gradient(180deg, var(--adm-accent-lit), var(--adm-accent)) !important; color: #ffffff !important; border: none !important;'">
           <span style="color: #ffffff !important; display: inline !important; visibility: visible !important;">
             {{ data.confirmText || 'Confirm' }}
           </span>
@@ -128,14 +128,14 @@ export interface ConfirmDialogData {
     .dialog-title {
       font-size: 1.25rem;
       font-weight: 600;
-      color: #111827;
+      color: var(--adm-ink);
       margin-bottom: 0.75rem;
       line-height: 1.4;
     }
 
     .dialog-message {
       font-size: 0.9375rem;
-      color: #6b7280;
+      color: var(--adm-muted);
       line-height: 1.6;
       margin: 0;
     }
@@ -168,13 +168,13 @@ export interface ConfirmDialogData {
 
     .btn-cancel {
       background: #ffffff !important;
-      color: #374151 !important;
-      border: 1px solid #d1d5db !important;
+      color: var(--adm-ink-2) !important;
+      border: 1px solid var(--adm-line-strong) !important;
     }
 
     .btn-cancel:hover {
-      background: #f9fafb !important;
-      border-color: #9ca3af !important;
+      background: var(--adm-surface-2) !important;
+      border-color: var(--adm-line-strong) !important;
     }
 
     .btn-danger {
@@ -188,13 +188,13 @@ export interface ConfirmDialogData {
     }
 
     .btn-primary {
-      background: #3b82f6 !important;
+      background: var(--adm-accent) !important;
       color: #ffffff !important;
     }
 
     .btn-primary:hover {
-      background: #2563eb !important;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      background: var(--adm-accent-strong) !important;
+      box-shadow: 0 4px 12px rgba(var(--adm-accent-rgb), 0.3);
     }
 
     @keyframes scaleIn {

@@ -300,7 +300,7 @@ import {
     }
 
     .results-section {
-      border-top: 1px solid #dee2e6;
+      border-top: 1px solid var(--adm-line);
       padding-top: 1rem;
     }
 
@@ -321,8 +321,8 @@ import {
     .destructive-gate {
       padding: 0.75rem 1rem;
       border-radius: 8px;
-      background: #f8f9fa;
-      border: 1px solid #dee2e6;
+      background: var(--adm-surface-2);
+      border: 1px solid var(--adm-line);
       margin-bottom: 1rem;
       transition: background 0.15s, border-color 0.15s;
     }
@@ -338,7 +338,7 @@ import {
       accent-color: #dc3545;
     }
     .destructive-gate small {
-      color: #6c757d;
+      color: var(--adm-muted);
     }
     .destructive-gate.armed small {
       color: #842029;

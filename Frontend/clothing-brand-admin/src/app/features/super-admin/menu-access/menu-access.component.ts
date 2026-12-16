@@ -115,7 +115,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
   styles: [`
     .menu-access-container {
       min-height: 100vh;
-      background: #0f172a;
+      background: var(--adm-night);
     }
 
     .page-header {
@@ -139,7 +139,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -160,7 +160,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
     }
 
     .page-header p {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin: 0.25rem 0 0;
     }
@@ -175,7 +175,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
     .empty-state {
       text-align: center;
       padding: 4rem 2rem;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .loading-state .spinner,
@@ -189,7 +189,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
       height: 48px;
       border: 3px solid rgba(255, 255, 255, 0.1);
       border-radius: 50%;
-      border-top-color: #667eea;
+      border-top-color: var(--adm-accent);
       animation: spin 1s linear infinite;
       margin: 0 auto 1rem;
     }
@@ -234,7 +234,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -251,7 +251,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
     }
 
     .user-details p {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin: 0.25rem 0;
     }
@@ -278,7 +278,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
       display: flex;
       align-items: center;
       gap: 1rem;
-      color: #64748b;
+      color: var(--adm-night-muted);
     }
 
     .access-count {
@@ -321,7 +321,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .menu-item.has-access .menu-info {
@@ -404,7 +404,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
     .btn-select-all {
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .btn-select-all:hover {
@@ -423,7 +423,7 @@ import { UserMenuAccess, MenuAccessItem, MenuAccessUpdateItem } from '../../../c
     }
 
     .btn-save {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       color: white;
       font-weight: 500;

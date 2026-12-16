@@ -399,12 +399,12 @@ interface CustomerStats {
     .page-header h1 {
       font-size: 1.5rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
       margin: 0;
     }
 
     .page-header p {
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       font-size: 0.875rem;
       margin: 0.25rem 0 0;
     }
@@ -424,7 +424,7 @@ interface CustomerStats {
       padding: 1.25rem;
       background: var(--card-bg, white);
       border-radius: 12px;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color, var(--adm-line));
     }
 
     .stat-icon {
@@ -465,12 +465,12 @@ interface CustomerStats {
     .stat-value {
       font-size: 1.5rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
     }
 
     .stat-label {
       font-size: 0.75rem;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
     }
 
     /* Filters */
@@ -492,22 +492,22 @@ interface CustomerStats {
       left: 1rem;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
     }
 
     .search-box input {
       width: 100%;
       padding: 0.75rem 2.5rem 0.75rem 2.75rem;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color, var(--adm-line));
       border-radius: 8px;
       font-size: 0.875rem;
       background: var(--card-bg, white);
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
     }
 
     .search-box input:focus {
       outline: none;
-      border-color: var(--primary-color, #6366f1);
+      border-color: var(--primary-color, var(--adm-accent));
     }
 
     .clear-search {
@@ -517,7 +517,7 @@ interface CustomerStats {
       transform: translateY(-50%);
       background: none;
       border: none;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       cursor: pointer;
       padding: 0.25rem;
     }
@@ -529,23 +529,23 @@ interface CustomerStats {
 
     .filter-btn {
       padding: 0.5rem 1rem;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color, var(--adm-line));
       border-radius: 6px;
       background: var(--card-bg, white);
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       font-size: 0.875rem;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .filter-btn:hover {
-      border-color: var(--primary-color, #6366f1);
-      color: var(--primary-color, #6366f1);
+      border-color: var(--primary-color, var(--adm-accent));
+      color: var(--primary-color, var(--adm-accent));
     }
 
     .filter-btn.active {
-      background: var(--primary-color, #6366f1);
-      border-color: var(--primary-color, #6366f1);
+      background: var(--primary-color, var(--adm-accent));
+      border-color: var(--primary-color, var(--adm-accent));
       color: white;
     }
 
@@ -553,7 +553,7 @@ interface CustomerStats {
     .table-container {
       background: var(--card-bg, white);
       border-radius: 12px;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color, var(--adm-line));
       overflow: hidden;
     }
 
@@ -565,19 +565,19 @@ interface CustomerStats {
     .data-table th {
       text-align: left;
       padding: 1rem 1.25rem;
-      background: var(--table-header-bg, #f8fafc);
-      color: var(--text-secondary, #64748b);
+      background: var(--table-header-bg, var(--adm-surface-2));
+      color: var(--text-secondary, var(--adm-muted));
       font-weight: 500;
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color, var(--adm-line));
     }
 
     .data-table td {
       padding: 1rem 1.25rem;
-      color: var(--text-primary, #1e293b);
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      color: var(--text-primary, var(--adm-ink));
+      border-bottom: 1px solid var(--border-color, var(--adm-line));
     }
 
     .data-table tr:last-child td {
@@ -585,7 +585,7 @@ interface CustomerStats {
     }
 
     .data-table tr:hover td {
-      background: var(--hover-bg, #f8fafc);
+      background: var(--hover-bg, var(--adm-surface-2));
     }
 
     .data-table tr.inactive-row td {
@@ -602,7 +602,7 @@ interface CustomerStats {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -642,9 +642,9 @@ interface CustomerStats {
       width: 32px;
       height: 32px;
       border-radius: 6px;
-      background: var(--hover-bg, #f1f5f9);
+      background: var(--hover-bg, var(--adm-surface-3));
       border: none;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -653,7 +653,7 @@ interface CustomerStats {
     }
 
     .btn-icon:hover {
-      background: var(--primary-color, #6366f1);
+      background: var(--primary-color, var(--adm-accent));
       color: white;
     }
 
@@ -670,15 +670,15 @@ interface CustomerStats {
     .empty-state {
       text-align: center;
       padding: 4rem 2rem;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
     }
 
     .spinner {
       width: 48px;
       height: 48px;
-      border: 3px solid var(--border-color, #e2e8f0);
+      border: 3px solid var(--border-color, var(--adm-line));
       border-radius: 50%;
-      border-top-color: var(--primary-color, #6366f1);
+      border-top-color: var(--primary-color, var(--adm-accent));
       animation: spin 1s linear infinite;
       margin: 0 auto 1rem;
     }
@@ -694,7 +694,7 @@ interface CustomerStats {
     }
 
     .empty-state h3 {
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
       margin-bottom: 0.5rem;
     }
 
@@ -704,12 +704,12 @@ interface CustomerStats {
       justify-content: space-between;
       align-items: center;
       padding: 1rem 1.25rem;
-      border-top: 1px solid var(--border-color, #e2e8f0);
+      border-top: 1px solid var(--border-color, var(--adm-line));
     }
 
     .pagination-info {
       font-size: 0.875rem;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
     }
 
     .pagination-buttons {
@@ -720,22 +720,22 @@ interface CustomerStats {
     .page-btn {
       min-width: 32px;
       height: 32px;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color, var(--adm-line));
       border-radius: 6px;
       background: var(--card-bg, white);
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       cursor: pointer;
       font-size: 0.875rem;
     }
 
     .page-btn:hover:not(:disabled) {
-      border-color: var(--primary-color, #6366f1);
-      color: var(--primary-color, #6366f1);
+      border-color: var(--primary-color, var(--adm-accent));
+      color: var(--primary-color, var(--adm-accent));
     }
 
     .page-btn.active {
-      background: var(--primary-color, #6366f1);
-      border-color: var(--primary-color, #6366f1);
+      background: var(--primary-color, var(--adm-accent));
+      border-color: var(--primary-color, var(--adm-accent));
       color: white;
     }
 
@@ -781,7 +781,7 @@ interface CustomerStats {
       justify-content: space-between;
       align-items: center;
       padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color, var(--adm-line));
     }
 
     .modal-header.danger {
@@ -791,7 +791,7 @@ interface CustomerStats {
     .modal-header h2 {
       font-size: 1.125rem;
       font-weight: 600;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
       margin: 0;
     }
 
@@ -801,12 +801,12 @@ interface CustomerStats {
       border-radius: 6px;
       background: transparent;
       border: none;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       cursor: pointer;
     }
 
     .btn-close:hover {
-      background: var(--hover-bg, #f1f5f9);
+      background: var(--hover-bg, var(--adm-surface-3));
     }
 
     .modal-body {
@@ -819,15 +819,15 @@ interface CustomerStats {
       gap: 0.75rem;
       margin-top: 1.5rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--border-color, #e2e8f0);
+      border-top: 1px solid var(--border-color, var(--adm-line));
     }
 
     .btn-cancel {
       padding: 0.625rem 1.25rem;
       background: transparent;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color, var(--adm-line));
       border-radius: 6px;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       cursor: pointer;
     }
 
@@ -855,14 +855,14 @@ interface CustomerStats {
       gap: 1rem;
       margin-bottom: 1.5rem;
       padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color, var(--adm-line));
     }
 
     .profile-avatar {
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -874,12 +874,12 @@ interface CustomerStats {
     .profile-info h3 {
       font-size: 1.125rem;
       font-weight: 600;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
       margin: 0 0 0.25rem;
     }
 
     .profile-info p {
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       margin: 0 0 0.5rem;
     }
 
@@ -893,20 +893,20 @@ interface CustomerStats {
     .detail-item label {
       display: block;
       font-size: 0.75rem;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       margin-bottom: 0.25rem;
     }
 
     .detail-item span {
       font-weight: 500;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
     }
 
     /* Orders Section */
     .orders-section h4 {
       font-size: 0.875rem;
       font-weight: 600;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
       margin: 0 0 1rem;
     }
 
@@ -914,7 +914,7 @@ interface CustomerStats {
     .no-orders {
       text-align: center;
       padding: 1rem;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
     }
 
     .loading-orders {
@@ -927,9 +927,9 @@ interface CustomerStats {
     .spinner-small {
       width: 16px;
       height: 16px;
-      border: 2px solid var(--border-color, #e2e8f0);
+      border: 2px solid var(--border-color, var(--adm-line));
       border-radius: 50%;
-      border-top-color: var(--primary-color, #6366f1);
+      border-top-color: var(--primary-color, var(--adm-accent));
       animation: spin 1s linear infinite;
     }
 
@@ -944,18 +944,18 @@ interface CustomerStats {
       justify-content: space-between;
       align-items: center;
       padding: 0.75rem;
-      background: var(--hover-bg, #f8fafc);
+      background: var(--hover-bg, var(--adm-surface-2));
       border-radius: 8px;
     }
 
     .order-number {
       font-weight: 500;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
     }
 
     .order-date {
       font-size: 0.75rem;
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       display: block;
     }
 
@@ -998,17 +998,17 @@ interface CustomerStats {
 
     .order-amount {
       font-weight: 600;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
       display: block;
     }
 
     .confirm-message {
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary, var(--adm-ink));
       margin-bottom: 0.5rem;
     }
 
     .confirm-note {
-      color: var(--text-secondary, #64748b);
+      color: var(--text-secondary, var(--adm-muted));
       font-size: 0.875rem;
     }
 
@@ -1198,7 +1198,7 @@ export class UsersComponent implements OnInit {
   }
 
   formatDate(dateStr: string): string {
-    return new Date(dateStr).toLocaleDateString('en-US', {
+    return new Date(dateStr).toLocaleDateString('en-IN', {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
@@ -1206,9 +1206,9 @@ export class UsersComponent implements OnInit {
   }
 
   formatCurrency(amount: number): string {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'USD'
+      currency: 'INR'
     }).format(amount);
   }
 

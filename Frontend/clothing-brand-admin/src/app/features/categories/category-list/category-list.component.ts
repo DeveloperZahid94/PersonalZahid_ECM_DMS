@@ -119,7 +119,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                         <td>
                           <div class="d-flex align-items-center">
                             <div class="category-icon-placeholder rounded me-3 d-flex align-items-center justify-content-center"
-                                 style="width: 48px; height: 48px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border: 2px solid #1d4ed8;">
+                                 style="width: 48px; height: 48px; background: linear-gradient(165deg, var(--adm-accent-lit), var(--adm-accent)); border: 2px solid #1d4ed8;">
                               <i class="bi bi-bag text-white" style="font-size: 1.25rem;"></i>
                             </div>
                             <div>
@@ -196,7 +196,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
 
     .table th.sortable {
@@ -206,23 +206,23 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     }
 
     .table th.sortable:hover {
-      background-color: #e5e7eb;
-      color: #374151;
+      background-color: var(--adm-line);
+      color: var(--adm-ink-2);
     }
 
     .table th.sortable i {
       font-size: 0.75rem;
-      color: #3b82f6;
+      color: var(--adm-accent);
     }
 
     .form-select {
-      border-color: #d1d5db;
+      border-color: var(--adm-line-strong);
       font-size: 0.875rem;
     }
 
     .form-select:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1);
     }
 
     .category-image {
@@ -235,12 +235,12 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 
     .category-icon-placeholder {
       transition: all 0.3s ease;
-      box-shadow: 0 2px 4px rgba(59, 130, 246, 0.1);
+      box-shadow: 0 2px 4px rgba(var(--adm-accent-rgb), 0.1);
     }
 
     .category-icon-placeholder:hover {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
-      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+      background: linear-gradient(165deg, var(--adm-accent), var(--adm-accent-strong)) !important;
+      box-shadow: 0 4px 8px rgba(var(--adm-accent-rgb), 0.3);
       transform: translateY(-2px);
     }
 

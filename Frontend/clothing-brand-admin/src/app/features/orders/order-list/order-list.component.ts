@@ -233,16 +233,16 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
 
     .card.border-2 {
-      border-color: #dee2e6 !important;
+      border-color: var(--adm-line) !important;
       transition: all 0.2s;
     }
 
     .card.border-2:hover {
-      border-color: #1976d2 !important;
+      border-color: var(--adm-accent) !important;
     }
   `]
 })

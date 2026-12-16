@@ -4,6 +4,7 @@ import { Observable, map } from 'rxjs';
 import * as signalR from '@microsoft/signalr';
 import { environment } from '../../../environments/environment';
 import { AuthService } from './auth.service';
+import { DemoModeService } from './demo-mode.service';
 import {
   ChatConversation,
   ChatConversationWithMessages,
@@ -31,6 +32,7 @@ const GUEST_TOKEN_KEY = 'chat_guest_token';
 export class ChatService {
   private http = inject(HttpClient);
   private authService = inject(AuthService);
+  private demo = inject(DemoModeService);
 
   private apiUrl = environment.apiUrl;                                  // .../api
   private hubUrl = this.apiUrl.replace(/\/api\/?$/, '') + '/hubs/chat'; // .../hubs/chat
@@ -139,6 +141,9 @@ export class ChatService {
    * if already connecting/connected.
    */
   async connect(): Promise<void> {
+    // Live chat is always the real store's, so the demo inbox stays on sample messages only.
+    if (this.demo.active() && !location.pathname.startsWith('/shop')) return;
+
     if (this.connection &&
         (this.connection.state === signalR.HubConnectionState.Connected ||
          this.connection.state === signalR.HubConnectionState.Connecting)) {

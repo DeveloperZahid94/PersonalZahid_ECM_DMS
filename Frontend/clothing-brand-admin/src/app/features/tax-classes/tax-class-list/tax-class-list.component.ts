@@ -191,7 +191,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
 
     .table th.sortable {
@@ -201,30 +201,30 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     }
 
     .table th.sortable:hover {
-      background-color: #e5e7eb;
-      color: #374151;
+      background-color: var(--adm-line);
+      color: var(--adm-ink-2);
     }
 
     .table th.sortable i {
       font-size: 0.75rem;
-      color: #3b82f6;
+      color: var(--adm-accent);
     }
 
     .form-select, .form-control {
-      border-color: #d1d5db;
+      border-color: var(--adm-line-strong);
       font-size: 0.875rem;
     }
 
     .form-select:focus, .form-control:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1);
     }
 
     .rate-badge {
       width: 40px;
       height: 40px;
-      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-      border: 2px solid #5b21b6;
+      background: linear-gradient(165deg, var(--nut-cashew), var(--nut-almond));
+      border: 0;
       box-shadow: 0 2px 4px rgba(139, 92, 246, 0.15);
     }
 
@@ -233,8 +233,8 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       padding: 0.375rem 0.875rem;
       font-size: 0.875rem;
       font-weight: 700;
-      color: #4f46e5;
-      background: #eef2ff;
+      color: var(--adm-accent);
+      background: var(--adm-accent-soft);
       border-radius: 999px;
       min-width: 60px;
     }
@@ -279,7 +279,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     }
 
     .add-btn {
-      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       font-weight: 600;
       padding: 0.75rem 1.75rem;
@@ -290,7 +290,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     }
 
     .add-btn:hover {
-      background: linear-gradient(135deg, #0062cc 0%, #004085 100%);
+      background: linear-gradient(135deg, var(--adm-accent-strong), var(--adm-accent-strong));
       box-shadow: 0 4px 16px rgba(0, 123, 255, 0.35) !important;
       transform: translateY(-2px);
     }

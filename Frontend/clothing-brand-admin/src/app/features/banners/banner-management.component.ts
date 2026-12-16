@@ -301,7 +301,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     .header-title h1 {
       font-size: 1.5rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       margin: 0 0 0.25rem;
       display: flex;
       align-items: center;
@@ -309,11 +309,11 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     .header-title h1 i {
-      color: #667eea;
+      color: var(--adm-accent);
     }
 
     .subtitle {
-      color: #64748b;
+      color: var(--adm-muted);
       font-size: 0.875rem;
       margin: 0;
     }
@@ -363,13 +363,13 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
 
     .card-header {
       padding: 1rem 1.25rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--adm-line);
     }
 
     .card-header h2 {
       font-size: 1rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       margin: 0;
       display: flex;
       align-items: center;
@@ -377,7 +377,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     .card-header h2 i {
-      color: #667eea;
+      color: var(--adm-accent);
     }
 
     .card-body {
@@ -389,7 +389,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       justify-content: space-between;
       align-items: center;
       padding: 0.75rem 0;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
     }
 
     .setting-item:last-child {
@@ -400,12 +400,12 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       display: block;
       font-size: 0.875rem;
       font-weight: 500;
-      color: #1e293b;
+      color: var(--adm-ink);
     }
 
     .setting-desc {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--adm-muted);
     }
 
     .toggle-switch {
@@ -428,7 +428,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: #cbd5e1;
+      background-color: var(--adm-line-strong);
       transition: 0.3s;
       border-radius: 24px;
     }
@@ -446,7 +446,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     input:checked + .toggle-slider {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
     }
 
     input:checked + .toggle-slider:before {
@@ -456,7 +456,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     .interval-input {
       width: 100px;
       padding: 0.375rem 0.5rem;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
       border-radius: 6px;
       font-size: 0.875rem;
       text-align: center;
@@ -464,7 +464,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
 
     .interval-input:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     /* Banners Section */
@@ -487,7 +487,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     .section-header h2 {
       font-size: 1rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       margin: 0;
       display: flex;
       align-items: center;
@@ -495,14 +495,14 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     .section-header h2 i {
-      color: #667eea;
+      color: var(--adm-accent);
     }
 
     .info-badge {
       font-size: 0.75rem;
       padding: 0.25rem 0.75rem;
       background: #f1f5f9;
-      color: #64748b;
+      color: var(--adm-muted);
       border-radius: 20px;
     }
 
@@ -514,8 +514,8 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     .spinner {
       width: 40px;
       height: 40px;
-      border: 3px solid #e2e8f0;
-      border-top-color: #667eea;
+      border: 3px solid var(--adm-line);
+      border-top-color: var(--adm-accent);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 0 auto 1rem;
@@ -532,12 +532,12 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     .empty-state h3 {
-      color: #1e293b;
+      color: var(--adm-ink);
       margin: 0 0 0.5rem;
     }
 
     .empty-state p {
-      color: #64748b;
+      color: var(--adm-muted);
       margin: 0 0 1rem;
     }
 
@@ -548,7 +548,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     .banner-card {
-      background: #f8fafc;
+      background: var(--adm-surface-2);
       border-radius: 10px;
       overflow: hidden;
       transition: transform 0.2s, box-shadow 0.2s;
@@ -597,7 +597,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       border: none;
       border-radius: 8px;
       background: white;
-      color: #1e293b;
+      color: var(--adm-ink);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -606,7 +606,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     .overlay-btn:hover {
-      background: #f1f5f9;
+      background: var(--adm-surface-3);
     }
 
     .overlay-btn.danger:hover {
@@ -642,13 +642,13 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     .banner-info h3 {
       font-size: 0.9375rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       margin: 0 0 0.25rem;
     }
 
     .banner-subtitle {
       font-size: 0.8125rem;
-      color: #64748b;
+      color: var(--adm-muted);
       margin: 0 0 0.5rem;
     }
 
@@ -662,7 +662,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       font-size: 0.6875rem;
       padding: 0.25rem 0.5rem;
       background: #e2e8f0;
-      color: #475569;
+      color: var(--adm-ink-2);
       border-radius: 4px;
       display: flex;
       align-items: center;
@@ -699,7 +699,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       justify-content: space-between;
       align-items: center;
       padding: 1rem 1.25rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--adm-line);
     }
 
     .modal-header.danger {
@@ -721,13 +721,13 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       height: 32px;
       border: none;
       background: transparent;
-      color: #64748b;
+      color: var(--adm-muted);
       cursor: pointer;
       border-radius: 6px;
     }
 
     .close-btn:hover {
-      background: #f1f5f9;
+      background: var(--adm-surface-3);
     }
 
     .modal-body {
@@ -742,7 +742,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       display: block;
       font-size: 0.8125rem;
       font-weight: 500;
-      color: #475569;
+      color: var(--adm-ink-2);
       margin-bottom: 0.375rem;
     }
 
@@ -751,7 +751,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     .form-group textarea {
       width: 100%;
       padding: 0.625rem 0.75rem;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
       border-radius: 8px;
       font-size: 0.875rem;
       box-sizing: border-box;
@@ -760,7 +760,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     .form-group input:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     .form-row {
@@ -815,16 +815,16 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       align-items: center;
       gap: 0.5rem;
       padding: 0.625rem 1rem;
-      background: #f1f5f9;
-      border: 1px dashed #cbd5e1;
+      background: var(--adm-surface-3);
+      border: 1px dashed var(--adm-line-strong);
       border-radius: 8px;
-      color: #475569;
+      color: var(--adm-ink-2);
       cursor: pointer;
       font-size: 0.875rem;
     }
 
     .upload-btn:hover {
-      background: #e2e8f0;
+      background: var(--adm-line);
     }
 
     .upload-status {
@@ -842,7 +842,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       justify-content: flex-end;
       gap: 0.75rem;
       padding: 1rem 1.25rem;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--adm-line);
     }
 
     .btn-cancel, .btn-save, .btn-delete {
@@ -856,17 +856,17 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     }
 
     .btn-cancel {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      color: #475569;
+      background: var(--adm-surface-3);
+      border: 1px solid var(--adm-line);
+      color: var(--adm-ink-2);
     }
 
     .btn-cancel:hover {
-      background: #e2e8f0;
+      background: var(--adm-line);
     }
 
     .btn-save {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       color: white;
     }

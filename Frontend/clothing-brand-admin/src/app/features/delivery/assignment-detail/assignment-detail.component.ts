@@ -294,7 +294,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     .timeline-item {
       position: relative;
       padding-bottom: 20px;
-      border-left: 2px solid #e5e7eb;
+      border-left: 2px solid var(--adm-line);
       padding-left: 20px;
       margin-left: -1px;
     }

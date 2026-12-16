@@ -374,7 +374,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
   styles: [`
     .settings-container {
       min-height: 100vh;
-      background: #0f172a;
+      background: var(--adm-night);
     }
 
     .settings-header {
@@ -401,7 +401,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -430,7 +430,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: #667eea;
+      color: var(--adm-accent-bright);
       margin-right: 0.5rem;
     }
 
@@ -457,7 +457,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     .btn-reset {
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .btn-reset:hover:not(:disabled) {
@@ -466,7 +466,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     }
 
     .btn-save {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       color: white;
     }
@@ -543,7 +543,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     }
 
     .form-card h2 i {
-      color: #667eea;
+      color: var(--adm-accent-bright);
     }
 
     .form-grid {
@@ -563,7 +563,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     }
 
     .form-group label {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.8rem;
       font-weight: 500;
     }
@@ -582,7 +582,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     .form-group input:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     .color-group .color-input {
@@ -617,7 +617,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
       background: rgba(255, 255, 255, 0.05);
       border: 1px dashed rgba(255, 255, 255, 0.2);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
@@ -654,7 +654,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     }
 
     .preview-header h2 i {
-      color: #667eea;
+      color: var(--adm-accent-bright);
     }
 
     .preview-card {
@@ -666,7 +666,7 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     }
 
     .preview-card h3 {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
       font-weight: 500;
       text-transform: uppercase;

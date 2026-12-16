@@ -69,7 +69,7 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
+      background: radial-gradient(60% 60% at 50% 30%, var(--adm-side-lit), transparent), var(--adm-night);
       padding: 2rem;
     }
 
@@ -77,10 +77,11 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
       width: 100%;
       max-width: 420px;
       padding: 3rem;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
+      background: linear-gradient(170deg, color-mix(in oklab, var(--adm-night-2) 88%, #fff), var(--adm-night-2));
+      border-radius: 26px;
+      border: 1px solid rgb(255 255 255 / 0.1);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 7px 0 -1px #0f0409, 0 50px 60px -40px #000;
+      animation: adm-rise 0.7s var(--adm-ease) backwards;
     }
 
     .login-header {
@@ -92,8 +93,9 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
       width: 64px;
       height: 64px;
       margin: 0 auto 1rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      border-radius: 50%;
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
+      border-radius: 20px;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 5px 0 var(--adm-accent-edge), 0 18px 20px -10px #000;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -109,7 +111,7 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
     }
 
     .login-header p {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin: 0;
     }
@@ -142,7 +144,7 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
 
     .password-input input:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     .password-input input.is-invalid {
@@ -156,7 +158,7 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
       transform: translateY(-50%);
       background: none;
       border: none;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
@@ -170,13 +172,14 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
     .submit-btn {
       width: 100%;
       padding: 0.875rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       border-radius: 8px;
       color: white;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 4px 0 var(--adm-accent-edge);
+      transition: opacity 0.2s, transform 0.12s, box-shadow 0.12s;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -184,6 +187,11 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
 
     .submit-btn:hover:not(:disabled) {
       opacity: 0.9;
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: none;
     }
 
     .submit-btn:disabled {
@@ -210,7 +218,7 @@ import { SuperAdminService } from '../../../core/services/super-admin.service';
       display: block;
       text-align: center;
       margin-top: 1.5rem;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       text-decoration: none;
       font-size: 0.875rem;
     }

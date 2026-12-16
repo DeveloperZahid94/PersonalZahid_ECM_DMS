@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartData } from 'chart.js';
+import { AdminSkinService } from '../../core/services/admin-skin.service';
 import { ReportService } from '../../core/services/report.service';
 import { ProductService } from '../../core/services/product.service';
 import { OrdersReportComponent } from './orders-report/orders-report.component';
@@ -606,19 +607,19 @@ import {
 
     .nav-tabs .nav-link {
       border: none;
-      color: #6c757d;
+      color: var(--adm-muted);
       padding: 1rem 1.25rem;
       font-weight: 500;
     }
 
     .nav-tabs .nav-link:hover {
       border: none;
-      color: #1976d2;
+      color: var(--adm-accent);
     }
 
     .nav-tabs .nav-link.active {
-      color: #1976d2;
-      border-bottom: 2px solid #1976d2;
+      color: var(--adm-accent);
+      border-bottom: 2px solid var(--adm-accent);
       background: transparent;
     }
 
@@ -627,7 +628,7 @@ import {
       font-size: 0.875rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
 
     .table th.sortable {
@@ -637,13 +638,13 @@ import {
     }
 
     .table th.sortable:hover {
-      background-color: #e5e7eb;
-      color: #374151;
+      background-color: var(--adm-line);
+      color: var(--adm-ink-2);
     }
 
     .table th.sortable i {
       font-size: 0.75rem;
-      color: #3b82f6;
+      color: var(--adm-accent);
     }
 
     ::ng-deep .mat-mdc-paginator {
@@ -682,7 +683,7 @@ import {
       align-items: flex-start;
       justify-content: space-between;
       padding: 1.25rem;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--adm-line);
     }
 
     .size-view-body {
@@ -691,6 +692,7 @@ import {
   `]
 })
 export class ReportsComponent implements OnInit {
+  private skin = inject(AdminSkinService);
   private reportService = inject(ReportService);
   private productService = inject(ProductService);
 
@@ -769,7 +771,7 @@ export class ReportsComponent implements OnInit {
     scales: {
       y: {
         beginAtZero: true,
-        ticks: { callback: (value) => '$' + value.toLocaleString() }
+        ticks: { callback: (value) => '₹' + Number(value).toLocaleString('en-IN') }
       }
     }
   };
@@ -928,14 +930,14 @@ export class ReportsComponent implements OnInit {
       labels: data.map(d => d.monthName?.trim() || `Month ${d.month}`),
       datasets: [{
         data: data.map(d => d.revenue ?? d.totalRevenue ?? 0),
-        backgroundColor: '#1976d2',
+        backgroundColor: this.skin.palette().accent,
         borderRadius: 4
       }]
     });
   }
 
   private buildCategoryChart(data: CategorySalesReport[]): void {
-    const colors = ['#1976d2', '#42a5f5', '#64b5f6', '#90caf9', '#bbdefb'];
+    const colors = [this.skin.palette().accent, '#d98e04', '#7d9b36', '#a5612f', '#d9a45b', '#6d2f3c'];
     this.categoryChartData.set({
       labels: data.map(d => d.categoryName),
       datasets: [{
@@ -947,11 +949,11 @@ export class ReportsComponent implements OnInit {
 
   private buildOrderStatusChart(data: OrderStatusDistribution[]): void {
     const colors: Record<string, string> = {
-      'Pending': '#FFA726',
-      'Confirmed': '#42A5F5',
-      'Shipped': '#AB47BC',
-      'Delivered': '#66BB6A',
-      'Cancelled': '#EF5350'
+      'Pending': '#d98e04',
+      'Confirmed': '#d9a45b',
+      'Shipped': '#7d9b36',
+      'Delivered': '#2f7a3e',
+      'Cancelled': '#c3262c'
     };
 
     this.orderStatusChartData.set({
@@ -971,11 +973,11 @@ export class ReportsComponent implements OnInit {
 
   getStatusColor(status: string): string {
     const colors: Record<string, string> = {
-      'Pending': '#FFA726',
-      'Confirmed': '#42A5F5',
-      'Shipped': '#AB47BC',
-      'Delivered': '#66BB6A',
-      'Cancelled': '#EF5350'
+      'Pending': '#d98e04',
+      'Confirmed': '#d9a45b',
+      'Shipped': '#7d9b36',
+      'Delivered': '#2f7a3e',
+      'Cancelled': '#c3262c'
     };
     return colors[status] || '#9E9E9E';
   }

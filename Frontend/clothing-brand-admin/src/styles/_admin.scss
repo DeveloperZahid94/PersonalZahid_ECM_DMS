@@ -1,0 +1,369 @@
+// ============================================================================
+// ADMIN THEME
+//
+// Applies to every admin and super-admin page through <body class="adm"> (set in
+// app.ts by route), so the storefront is never affected and dialogs, menus and
+// date pickers rendered outside the layout still pick it up.
+//
+// Brand tokens (--adm-accent*, --adm-side*, --adm-bg) are overwritten at runtime
+// by AdminSkinService from Brand Settings. Use tokens, never hex, in admin pages.
+// ============================================================================
+:root {
+  --adm-accent: #b8143c;
+  --adm-accent-strong: #880f2c;
+  --adm-accent-edge: #6b0c23;
+  --adm-accent-lit: #c64363;
+  --adm-accent-bright: #ef6f8c;
+  --adm-accent-soft: #f9eaee;
+  --adm-accent-rgb: 184, 20, 60;
+  --adm-side: #45102a;
+  --adm-side-lit: #67112f;
+  --adm-side-deep: #280918;
+  --adm-side-text: #e2c3cd;
+  --adm-side-strong: #fff;
+  --adm-bg: #f3f0f4;
+
+  --adm-surface: #fff;
+  --adm-surface-2: #faf8fb;
+  --adm-surface-3: #f2eef4;
+  --adm-line: #e7e0ea;
+  --adm-line-strong: #d3c9d8;
+  --adm-edge: #d9cfde;
+  --adm-ink: #24151d;
+  --adm-ink-2: #53424c;
+  --adm-muted: #71606b;
+  --adm-faint: #96868f;
+
+  // Stock colours, used for data and icon blocks.
+  --nut-pistachio: #7d9b36;
+  --nut-cashew: #d9a45b;
+  --nut-almond: #a5612f;
+  --nut-raisin: #d98e04;
+  --nut-date: #6d2f3c;
+  --nut-sky: #2e7fa8;
+
+  // Dark pages (super admin).
+  --adm-night: #1a0911;
+  --adm-night-2: #2a111d;
+  --adm-night-muted: #c2a6b1;
+
+  --adm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --adm-r: 18px;
+  --adm-lift: 0 1px 2px rgb(50 20 36 / 0.05), 0 14px 30px -20px rgb(50 20 36 / 0.35);
+  --adm-float: 0 2px 4px rgb(50 20 36 / 0.06), 0 30px 60px -24px rgb(50 20 36 / 0.45);
+}
+
+body.adm {
+  --bs-primary: var(--adm-accent);
+  --bs-primary-rgb: var(--adm-accent-rgb);
+  --bs-link-color: var(--adm-accent);
+  --bs-link-color-rgb: var(--adm-accent-rgb);
+  --bs-link-hover-color-rgb: var(--adm-accent-rgb);
+  --bs-dark-rgb: 36, 21, 29;
+  --bs-light-rgb: 250, 248, 251;
+  --bs-secondary-rgb: 113, 96, 107;
+  --bs-secondary-color: var(--adm-muted);
+  --bs-success-rgb: 47, 122, 62;
+  --bs-warning-rgb: 214, 142, 12;
+  --bs-danger-rgb: 200, 38, 44;
+  --bs-info-rgb: 40, 112, 150;
+  --bs-border-color: var(--adm-line);
+  --bs-body-color: var(--adm-ink);
+  --bs-border-radius: 11px;
+  // Older pages read the raw brand colour; give them the readable version.
+  --primary-color: var(--adm-accent);
+  --primary-dark: var(--adm-accent-strong);
+  --mat-sys-primary: var(--adm-accent);
+  --mdc-linear-progress-active-indicator-color: var(--adm-accent);
+
+  background: var(--adm-bg);
+  color: var(--adm-ink);
+  font-family: var(--font-family, 'Manrope', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+
+  &.adm-night { background: var(--adm-night); }
+
+  ::selection { background: rgba(var(--adm-accent-rgb), 0.2); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--adm-line-strong); border-radius: 9px; border: 2px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--adm-faint); }
+  &.adm-night ::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / 0.2); }
+
+  :focus-visible { outline: 2px solid var(--adm-accent); outline-offset: 2px; }
+  &.adm-night :focus-visible { outline-color: var(--adm-accent-bright); }
+
+  h1, h2, h3, h4, h5, h6, button, input, select, textarea { font-family: inherit; }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons: physical keys. They sit on a coloured edge and travel when pressed.
+// ---------------------------------------------------------------------------
+@mixin key($face, $edge, $text) {
+  --edge: #{$edge};
+  background: $face;
+  color: $text;
+  border: 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 3px 0 var(--edge), 0 10px 16px -10px var(--edge);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+  &:hover:not(:disabled) { color: $text; filter: brightness(1.07); }
+  &:active:not(:disabled) {
+    color: $text; background: $face;
+    transform: translateY(3px);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 var(--edge);
+  }
+  &:disabled, &.disabled { color: $text; background: $face; opacity: 0.55; }
+}
+
+body.adm {
+  .btn { border-radius: 11px; font-weight: 700; white-space: nowrap; --bs-btn-padding-x: 1rem; }
+  .btn > i.bi { font-size: inherit; margin-bottom: 0; }
+  .btn-sm { border-radius: 9px; --bs-btn-padding-x: 0.7rem; }
+  .btn-lg { border-radius: 13px; }
+
+  .btn-primary { @include key(linear-gradient(180deg, var(--adm-accent-lit), var(--adm-accent)), var(--adm-accent-edge), #fff); }
+  .btn-success { @include key(linear-gradient(180deg, #4c9a56, #2f7a3e), #1e552a, #fff); }
+  .btn-danger { @include key(linear-gradient(180deg, #da4a4f, #c3262c), #85161b, #fff); }
+  .btn-warning { @include key(linear-gradient(180deg, #f4bb4c, #e09b1d), #a56d09, #33210a); }
+  .btn-info { @include key(linear-gradient(180deg, #3f90b8, #28708f), #184b61, #fff); }
+  .btn-secondary { @include key(linear-gradient(180deg, #7b6974, #5d4c56), #3c2f37, #fff); }
+
+  &:not(.adm-night) {
+    .btn-light, .btn-outline-primary, .btn-outline-secondary, .btn-outline-danger, .btn-outline-success,
+    .btn-outline-info, .btn-outline-warning {
+      --edge: var(--adm-edge);
+      background: #fff;
+      border: 1px solid var(--adm-line-strong);
+      box-shadow: 0 2px 0 var(--edge);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+      &:active { transform: translateY(2px); box-shadow: 0 0 0 var(--edge); }
+    }
+    .btn-light, .btn-outline-secondary { color: var(--adm-ink-2); &:hover { background: var(--adm-surface-3); color: var(--adm-ink); } }
+    .btn-outline-primary { color: var(--adm-accent); &:hover, &.active { background: var(--adm-accent-soft); color: var(--adm-accent-strong); border-color: var(--adm-accent); } }
+    .btn-outline-danger { color: #b3232a; &:hover { background: #fdecec; color: #8f191f; border-color: #d7656a; } }
+    .btn-outline-success { color: #2b6f38; &:hover { background: #eaf5ec; color: #1f5429; border-color: #6aaa75; } }
+    .btn-outline-info { color: #23647f; &:hover { background: #e8f3f8; color: #184b61; border-color: #6aa8c3; } }
+    .btn-outline-warning { color: #8a5a04; &:hover { background: #fdf4e0; color: #6e4703; border-color: #dcae55; } }
+    .btn-check:checked + .btn { background: var(--adm-accent); border-color: var(--adm-accent); color: #fff; }
+  }
+  .btn-link { box-shadow: none; }
+}
+
+// ---------------------------------------------------------------------------
+// Surfaces
+// ---------------------------------------------------------------------------
+body.adm:not(.adm-night) {
+  .card, .mat-mdc-card, .settings-card {
+    background: var(--adm-surface);
+    border: 1px solid var(--adm-line) !important;
+    border-radius: var(--adm-r) !important;
+    box-shadow: var(--adm-lift) !important;
+  }
+  .card { overflow: clip; overflow-clip-margin: 240px; }
+  .card-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--adm-line) !important;
+    border-radius: 0;
+    padding: 1rem 1.25rem;
+    h5, h6, h2 { font-weight: 800; letter-spacing: -0.01em; }
+  }
+  .card-footer { background: transparent !important; border-top: 1px solid var(--adm-line) !important; }
+
+  // Stat blocks on any page: thick tiles that lean toward the pointer.
+  .stats-card, .stat-card, .adm-tile {
+    position: relative;
+    border-radius: var(--adm-r) !important;
+    border: 1px solid var(--adm-line) !important;
+    background: linear-gradient(170deg, #fff 55%, var(--adm-surface-2)) !important;
+    box-shadow: inset 0 1px 0 #fff, 0 5px 0 -1px var(--adm-edge), var(--adm-lift) !important;
+  }
+  .stat-icon, .stats-icon {
+    border-radius: 13px !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 3px 0 rgb(50 20 36 / 0.08);
+  }
+  .stat-value, .stats-card h3, .stat-card h3 { font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+}
+
+.adm-lean {
+  transform: perspective(900px) rotateX(var(--lean-x, 0)) rotateY(var(--lean-y, 0)) translateY(-3px) !important;
+  transition: transform 0.12s linear !important;
+  z-index: 2;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(280px circle at var(--glint-x) var(--glint-y), rgb(255 255 255 / 0.7), transparent 65%);
+    mix-blend-mode: soft-light;
+  }
+}
+body.adm .stats-card, body.adm .stat-card, body.adm .adm-tile, body.adm .action-card {
+  transition: transform 0.5s var(--adm-ease), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+body.adm :is(app-database-monitor, app-database-tools) { display: block; padding: 28px clamp(12px, 3vw, 40px); }
+
+// ---------------------------------------------------------------------------
+// Tables
+// ---------------------------------------------------------------------------
+body.adm:not(.adm-night) {
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: transparent;
+    --bs-table-color: var(--adm-ink);
+    border-color: var(--adm-line);
+    font-variant-numeric: tabular-nums;
+
+    > thead > tr > th {
+      background: var(--adm-surface-2) !important;
+      color: var(--adm-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--adm-line) !important;
+      &:first-child { border-top-left-radius: 11px; border-bottom-left-radius: 11px; }
+      &:last-child { border-top-right-radius: 11px; border-bottom-right-radius: 11px; }
+    }
+    > tbody > tr {
+      transition: background 0.2s ease;
+      > td:first-child { box-shadow: inset 0 0 0 var(--adm-accent); transition: box-shadow 0.25s var(--adm-ease); }
+    }
+    > tbody > tr:hover { background: var(--adm-surface-2); }
+    > tbody > tr:hover > td:first-child { box-shadow: inset 3px 0 0 var(--adm-accent); }
+    > tbody > tr:last-child > td { border-bottom: 0; }
+  }
+  .mat-mdc-paginator { color: var(--adm-muted); font-family: inherit; }
+}
+
+// ---------------------------------------------------------------------------
+// Forms: fields are pressed into the surface
+// ---------------------------------------------------------------------------
+body.adm:not(.adm-night) {
+  .form-control, .form-select {
+    background-color: var(--adm-surface-2);
+    border: 1px solid var(--adm-line-strong);
+    border-radius: 11px;
+    color: var(--adm-ink);
+    box-shadow: inset 0 2px 3px rgb(50 20 36 / 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    &::placeholder { color: var(--adm-faint); }
+    &:focus {
+      background-color: #fff;
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 4px rgba(var(--adm-accent-rgb), 0.13);
+    }
+    &.is-invalid { border-color: #c3262c; }
+  }
+  .input-group-text {
+    background: var(--adm-surface-2) !important;
+    border-color: var(--adm-line-strong);
+    border-radius: 11px;
+    color: var(--adm-muted);
+  }
+  .input-group:focus-within .input-group-text { border-color: var(--adm-accent); color: var(--adm-accent); }
+  .input-group > .form-control:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .input-group > .input-group-text:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .form-label { color: var(--adm-ink-2); font-weight: 700; font-size: 0.86rem; }
+  .form-check-input {
+    border-color: var(--adm-line-strong);
+    &:checked { background-color: var(--adm-accent); border-color: var(--adm-accent); }
+    &:focus { box-shadow: 0 0 0 4px rgba(var(--adm-accent-rgb), 0.13); border-color: var(--adm-accent); }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Badges, tabs, menus, overlays
+// ---------------------------------------------------------------------------
+body.adm {
+  .badge { border-radius: 8px; font-weight: 700; padding: 0.4em 0.65em; }
+  .badge.rounded-pill { border-radius: 999px; }
+  .spinner-border { --bs-spinner-border-width: 0.18em; color: var(--adm-accent); }
+  .alert { border-radius: 13px; }
+
+  .dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--adm-accent);
+    padding: 7px;
+    border: 1px solid var(--adm-line);
+    border-radius: 15px;
+    box-shadow: var(--adm-float);
+    &.show { animation: adm-pop 0.22s var(--adm-ease) backwards; }
+    .dropdown-item {
+      border-radius: 10px; padding: 9px 13px; font-weight: 600; color: var(--adm-ink-2);
+      &:hover { background: var(--adm-surface-3); color: var(--adm-ink); }
+      &.text-danger:hover { background: #fdecec; }
+    }
+  }
+
+  .cdk-overlay-backdrop.cdk-overlay-dark-backdrop, .cdk-overlay-backdrop.cdk-overlay-backdrop-showing:not(.cdk-overlay-transparent-backdrop) {
+    background: rgb(36 10 22 / 0.5);
+    backdrop-filter: blur(5px);
+  }
+  .mat-mdc-dialog-container, .mat-mdc-dialog-surface, .custom-dialog-container .mat-mdc-dialog-container {
+    border-radius: 22px !important;
+  }
+  .mat-mdc-dialog-container { box-shadow: var(--adm-float) !important; animation: adm-dialog 0.4s var(--adm-ease) backwards; }
+  .custom-dialog-container .btn-save { @include key(linear-gradient(180deg, var(--adm-accent-lit), var(--adm-accent)) !important, var(--adm-accent-edge), #fff); }
+}
+body.adm:not(.adm-night) {
+  .nav-tabs {
+    --bs-nav-tabs-border-color: var(--adm-line);
+    .nav-link { color: var(--adm-muted); font-weight: 700; &:hover { color: var(--adm-accent); } }
+    .nav-link.active { color: var(--adm-accent); }
+  }
+  .modal-content { border-radius: 22px; box-shadow: var(--adm-float); }
+  .modal-header, .modal-footer { background: transparent; border-color: var(--adm-line); }
+  .list-group-item { background: transparent; border-color: var(--adm-line); color: var(--adm-ink); }
+  .fade-in { animation: none; }
+}
+
+// ---------------------------------------------------------------------------
+// Phones: header and card actions drop to their own line instead of clipping
+// ---------------------------------------------------------------------------
+body.adm .stat-card { min-width: 0; }
+body.adm .stat-card .stat-icon { flex: none; }
+@media (max-width: 575.98px) {
+  body.adm .page-container :is(.d-flex.justify-content-between, .page-header, .header-actions, .d-flex.gap-2) { flex-wrap: wrap; row-gap: 10px; }
+}
+
+// ---------------------------------------------------------------------------
+// Motion
+// ---------------------------------------------------------------------------
+@keyframes adm-pop { from { opacity: 0; scale: 0.96; } }
+@keyframes adm-dialog { from { opacity: 0; transform: perspective(1200px) rotateX(-9deg) translateY(26px) scale(0.97); } }
+@keyframes adm-rise { from { opacity: 0; transform: perspective(1200px) rotateX(-7deg) translateY(22px); } }
+@keyframes adm-leave { to { opacity: 0; transform: scale(0.988); } }
+@keyframes adm-enter { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  // `backwards` only: once finished, no transform stays on the element, so
+  // position: fixed dialogs inside these pages keep working.
+  body.adm .page-container > * > * > :is(.row, .card, .page-header, .stats-grid, .stats-row, .d-flex, .adm-rise),
+  body.adm .adm-rise { animation: adm-rise 0.6s var(--adm-ease) backwards; }
+  body.adm .page-container > * > * > :nth-child(2) { animation-delay: 0.06s; }
+  body.adm .page-container > * > * > :nth-child(3) { animation-delay: 0.12s; }
+  body.adm .page-container > * > * > :nth-child(n + 4) { animation-delay: 0.18s; }
+
+  body.adm .page-container .row > [class*='col']:has(> .stats-card, > .stat-card) {
+    animation: adm-rise 0.6s var(--adm-ease) backwards;
+    @for $i from 2 through 6 { &:nth-child(#{$i}) { animation-delay: #{$i * 0.05}s; } }
+  }
+  body.adm .page-container .table > tbody > tr {
+    animation: adm-enter 0.45s ease backwards;
+    @for $i from 1 through 12 { &:nth-child(#{$i}) { animation-delay: #{0.08 + $i * 0.03}s; } }
+  }
+
+  // Page changes: the shell stays put, only the page itself moves.
+  html:has(body.adm)::view-transition-old(root) { animation: adm-leave 0.16s ease both; }
+  html:has(body.adm)::view-transition-new(root) { animation: adm-enter 0.28s ease both; }
+  html:has(body.adm)::view-transition-group(adm-side),
+  html:has(body.adm)::view-transition-group(adm-top) { animation-duration: 0.2s; z-index: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.adm)::view-transition-group(*),
+  html:has(body.adm)::view-transition-old(*),
+  html:has(body.adm)::view-transition-new(*) { animation: none !important; }
+  .adm-lean { transform: none !important; }
+}

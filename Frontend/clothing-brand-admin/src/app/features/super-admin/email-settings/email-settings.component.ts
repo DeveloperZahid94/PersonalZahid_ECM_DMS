@@ -452,7 +452,7 @@ type TabType = 'settings' | 'templates' | 'logs';
   styles: [`
     .email-settings-container {
       min-height: 100vh;
-      background: #0f172a;
+      background: var(--adm-night);
     }
 
     .page-header {
@@ -476,7 +476,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -497,7 +497,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .page-header p {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin: 0.25rem 0 0;
     }
@@ -542,7 +542,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       padding: 1rem 1.5rem;
       background: transparent;
       border: none;
-      color: #64748b;
+      color: var(--adm-night-muted);
       cursor: pointer;
       font-size: 0.875rem;
       border-bottom: 2px solid transparent;
@@ -550,12 +550,12 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .tab:hover {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .tab.active {
       color: white;
-      border-bottom-color: #667eea;
+      border-bottom-color: var(--adm-accent);
     }
 
     .page-main {
@@ -567,7 +567,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     .loading-state, .empty-state {
       text-align: center;
       padding: 4rem 2rem;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .loading-state.small, .empty-state.small {
@@ -579,7 +579,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       height: 48px;
       border: 3px solid rgba(255, 255, 255, 0.1);
       border-radius: 50%;
-      border-top-color: #667eea;
+      border-top-color: var(--adm-accent);
       animation: spin 1s linear infinite;
       margin: 0 auto 1rem;
     }
@@ -611,7 +611,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .card-description {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin: 0.5rem 0 0;
     }
@@ -694,8 +694,8 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .provider-option.selected {
-      border-color: #667eea;
-      background: rgba(102, 126, 234, 0.1);
+      border-color: var(--adm-accent);
+      background: rgba(var(--adm-accent-rgb), 0.1);
     }
 
     .provider-option input {
@@ -715,7 +715,7 @@ type TabType = 'settings' | 'templates' | 'logs';
 
     .provider-status {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--adm-night-muted);
     }
 
     .provider-status.configured {
@@ -737,7 +737,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .form-group label {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
     }
 
@@ -756,7 +756,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     .form-group textarea {
@@ -766,7 +766,7 @@ type TabType = 'settings' | 'templates' | 'logs';
 
     .hint {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--adm-night-muted);
     }
 
     .badge {
@@ -784,7 +784,7 @@ type TabType = 'settings' | 'templates' | 'logs';
 
     .badge.inactive {
       background: rgba(100, 116, 139, 0.2);
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     /* Test Email */
@@ -837,7 +837,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       align-items: center;
       gap: 0.5rem;
       padding: 0.75rem 1.5rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       border-radius: 6px;
       color: white;
@@ -900,7 +900,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .template-key {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
       font-family: monospace;
     }
@@ -909,7 +909,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       display: flex;
       align-items: center;
       gap: 1rem;
-      color: #64748b;
+      color: var(--adm-night-muted);
     }
 
     .template-content {
@@ -923,7 +923,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .template-variables label {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       display: block;
       margin-bottom: 0.5rem;
@@ -936,7 +936,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .variables-list code {
-      background: rgba(102, 126, 234, 0.2);
+      background: rgba(var(--adm-accent-rgb), 0.2);
       color: #a5b4fc;
       padding: 0.25rem 0.5rem;
       border-radius: 4px;
@@ -958,7 +958,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -1013,7 +1013,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .stat-label {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
     }
 
@@ -1037,7 +1037,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
@@ -1063,14 +1063,14 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .logs-table th {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
       text-transform: uppercase;
       font-weight: 600;
     }
 
     .logs-table td {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
     }
 
@@ -1125,7 +1125,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       justify-content: space-between;
       align-items: center;
       margin-top: 1rem;
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
     }
 
@@ -1139,7 +1139,7 @@ type TabType = 'settings' | 'templates' | 'logs';
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 4px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
@@ -1201,7 +1201,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .modal {
-      background: #1e293b;
+      background: var(--adm-night-2);
       border-radius: 12px;
       width: 90%;
       max-width: 800px;
@@ -1227,7 +1227,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     .close-btn {
       background: transparent;
       border: none;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       padding: 0.5rem;
     }
@@ -1242,7 +1242,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .modal-body p {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       margin-bottom: 1rem;
     }
 

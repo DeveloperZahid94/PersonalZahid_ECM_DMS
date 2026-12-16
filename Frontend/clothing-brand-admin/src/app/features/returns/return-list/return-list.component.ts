@@ -300,10 +300,10 @@ import { ReturnRequest, ReturnStatus, ReturnStatusUpdate } from '../../../core/m
     }
   `,
   styles: [`
-    .nav-tabs .nav-link { border: none; color: #6c757d; font-weight: 500; }
-    .nav-tabs .nav-link.active { color: #1976d2; border-bottom: 2px solid #1976d2; }
+    .nav-tabs .nav-link { border: none; color: var(--adm-muted); font-weight: 500; }
+    .nav-tabs .nav-link.active { color: var(--adm-accent); border-bottom: 2px solid var(--adm-accent); }
     .return-stages { font-size: 0.75rem; }
-    .stage-chip { padding: 0.15rem 0.55rem; border-radius: 999px; background: #f1f5f9; color: #94a3b8; font-weight: 600; white-space: nowrap; }
+    .stage-chip { padding: 0.15rem 0.55rem; border-radius: 999px; background: #f1f5f9; color: var(--adm-faint); font-weight: 600; white-space: nowrap; }
     .stage-chip.done { background: #dcfce7; color: #166534; }
     .stage-chip.current { background: #2563eb; color: #fff; }
     .stage-chip.rejected.current { background: #dc2626; }

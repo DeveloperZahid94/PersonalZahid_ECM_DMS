@@ -421,7 +421,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     .header-title h1 {
       font-size: 1.5rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       margin: 0 0 0.25rem;
       display: flex;
       align-items: center;
@@ -429,11 +429,11 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     }
 
     .header-title h1 i {
-      color: #667eea;
+      color: var(--adm-accent);
     }
 
     .subtitle {
-      color: #64748b;
+      color: var(--adm-muted);
       font-size: 0.875rem;
       margin: 0;
     }
@@ -467,8 +467,8 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     .spinner {
       width: 40px;
       height: 40px;
-      border: 3px solid #e2e8f0;
-      border-top-color: #667eea;
+      border: 3px solid var(--adm-line);
+      border-top-color: var(--adm-accent);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 0 auto 1rem;
@@ -479,7 +479,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     }
 
     .loading-state p {
-      color: #64748b;
+      color: var(--adm-muted);
     }
 
     /* Tab strip — sticky just under the header so it stays visible on long pages */
@@ -509,7 +509,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
       border-radius: 9px;
       font-size: 0.875rem;
       font-weight: 500;
-      color: #64748b;
+      color: var(--adm-muted);
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
@@ -521,18 +521,18 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     }
 
     .tab-btn:hover:not(.active) {
-      background: #f1f5f9;
-      color: #0f172a;
+      background: var(--adm-surface-3);
+      color: var(--adm-ink);
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       color: white;
-      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+      box-shadow: 0 4px 12px rgba(var(--adm-accent-rgb), 0.35);
     }
 
     .tab-btn:focus-visible {
-      outline: 2px solid rgba(102, 126, 234, 0.5);
+      outline: 2px solid rgba(var(--adm-accent-rgb), 0.5);
       outline-offset: 2px;
     }
 
@@ -571,13 +571,13 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
 
     .card-header {
       padding: 1rem 1.25rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--adm-line);
     }
 
     .card-header h2 {
       font-size: 1rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       margin: 0;
       display: flex;
       align-items: center;
@@ -585,7 +585,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     }
 
     .card-header h2 i {
-      color: #667eea;
+      color: var(--adm-accent);
     }
 
     .card-body {
@@ -604,7 +604,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
       display: block;
       font-size: 0.8125rem;
       font-weight: 500;
-      color: #475569;
+      color: var(--adm-ink-2);
       margin-bottom: 0.375rem;
     }
 
@@ -617,7 +617,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     .form-group textarea {
       width: 100%;
       padding: 0.625rem 0.75rem;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
       border-radius: 8px;
       font-size: 0.875rem;
       box-sizing: border-box;
@@ -627,7 +627,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     .form-group input:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     .form-group textarea {
@@ -650,7 +650,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     .help-text {
       display: block;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-faint);
       margin-top: 0.375rem;
     }
 
@@ -671,8 +671,8 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
       max-height: 100px;
       object-fit: contain;
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
+      border: 1px solid var(--adm-line);
+      background: var(--adm-surface-2);
     }
 
     .remove-image {
@@ -701,17 +701,17 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
       align-items: center;
       gap: 0.5rem;
       padding: 0.625rem 1rem;
-      background: #f1f5f9;
-      border: 1px dashed #cbd5e1;
+      background: var(--adm-surface-3);
+      border: 1px dashed var(--adm-line-strong);
       border-radius: 8px;
-      color: #475569;
+      color: var(--adm-ink-2);
       cursor: pointer;
       font-size: 0.875rem;
       width: fit-content;
     }
 
     .upload-btn:hover {
-      background: #e2e8f0;
+      background: var(--adm-line);
     }
 
     .upload-status {

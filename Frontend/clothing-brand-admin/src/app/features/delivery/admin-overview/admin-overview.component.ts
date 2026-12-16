@@ -549,7 +549,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     }
     .stat-content p {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--adm-muted);
       margin: 0;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -564,8 +564,8 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     .stat-orange h3 { color: #f97316; }
     .stat-success .stat-icon { background: #dcfce7; color: #22c55e; }
     .stat-success h3 { color: #22c55e; }
-    .stat-secondary .stat-icon { background: #f1f5f9; color: #64748b; }
-    .stat-secondary h3 { color: #64748b; }
+    .stat-secondary .stat-icon { background: #f1f5f9; color: var(--adm-muted); }
+    .stat-secondary h3 { color: var(--adm-muted); }
 
     /* Custom Card */
     .custom-card {
@@ -577,7 +577,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     }
     .custom-card .card-header {
       background: white;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
       padding: 1.25rem 1.5rem;
     }
     .card-header-title {
@@ -598,7 +598,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       font-size: 1rem;
       font-weight: 600;
       margin: 0 0 0.25rem 0;
-      color: #1e293b;
+      color: var(--adm-ink);
     }
     .card-header-title .badge {
       font-size: 0.7rem;
@@ -609,8 +609,8 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     /* Card Filter */
     .card-filter {
       padding: 1rem 1.5rem;
-      background: #f8fafc;
-      border-bottom: 1px solid #f1f5f9;
+      background: var(--adm-surface-2);
+      border-bottom: 1px solid var(--adm-line);
     }
     .search-input {
       position: relative;
@@ -620,39 +620,39 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     .search-input i {
       position: absolute;
       left: 12px;
-      color: #94a3b8;
+      color: var(--adm-faint);
       font-size: 0.875rem;
     }
     .search-input input {
       width: 100%;
       padding: 0.5rem 2.5rem 0.5rem 2.25rem;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
       border-radius: 8px;
       font-size: 0.875rem;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .search-input input:focus {
       outline: none;
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1);
     }
     .search-input .clear-btn {
       position: absolute;
       right: 8px;
       background: none;
       border: none;
-      color: #94a3b8;
+      color: var(--adm-faint);
       cursor: pointer;
       padding: 4px;
       border-radius: 4px;
     }
     .search-input .clear-btn:hover {
-      color: #64748b;
-      background: #e2e8f0;
+      color: var(--adm-muted);
+      background: var(--adm-line);
     }
     .form-select-sm {
       border-radius: 8px;
-      border-color: #e2e8f0;
+      border-color: var(--adm-line);
       font-size: 0.875rem;
     }
 
@@ -661,51 +661,51 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       margin: 0;
     }
     .custom-table thead th {
-      background: #f8fafc;
+      background: var(--adm-surface-2);
       font-size: 0.7rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
       padding: 0.875rem 1rem;
       border: none;
     }
     .custom-table tbody td {
       padding: 1rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
       vertical-align: middle;
     }
     .custom-table tbody tr:hover {
-      background: #f8fafc;
+      background: var(--adm-surface-2);
     }
     .order-number {
       display: block;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       font-size: 0.875rem;
     }
     .order-date {
       display: block;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-faint);
       margin-top: 2px;
     }
     .customer-name {
       display: block;
       font-weight: 500;
-      color: #1e293b;
+      color: var(--adm-ink);
       font-size: 0.875rem;
     }
     .customer-address {
       display: block;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-faint);
       margin-top: 2px;
     }
     .amount {
       display: block;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
       font-size: 0.875rem;
     }
 
@@ -714,7 +714,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     .badge-success { background: #dcfce7 !important; color: #16a34a !important; }
     .badge-warning { background: #fef3c7 !important; color: #d97706 !important; }
     .badge-primary { background: #dbeafe !important; color: #2563eb !important; }
-    .badge-secondary { background: #f1f5f9 !important; color: #64748b !important; }
+    .badge-secondary { background: #f1f5f9 !important; color: var(--adm-muted) !important; }
     .badge-info { background: #cffafe !important; color: #0891b2 !important; }
     .badge-danger { background: #fee2e2 !important; color: #dc2626 !important; }
 
@@ -741,14 +741,14 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       display: block;
     }
     .empty-state p {
-      color: #64748b;
+      color: var(--adm-muted);
       margin-bottom: 1rem;
     }
     .empty-state.success i { color: #22c55e; }
 
     /* Material Paginator */
     .paginator-container {
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid var(--adm-line);
     }
     ::ng-deep .mat-mdc-paginator {
       background: transparent !important;
@@ -760,7 +760,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     ::ng-deep .mat-mdc-paginator-page-size-label,
     ::ng-deep .mat-mdc-paginator-range-label {
       font-size: 0.8rem !important;
-      color: #64748b !important;
+      color: var(--adm-muted) !important;
     }
 
     /* Agent List */
@@ -774,17 +774,17 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       align-items: center;
       gap: 1rem;
       padding: 1rem 1.5rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
       transition: background 0.2s;
     }
     .agent-item:hover {
-      background: #f8fafc;
+      background: var(--adm-surface-2);
     }
     .agent-avatar {
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       color: white;
       display: flex;
       align-items: center;
@@ -798,13 +798,13 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     .agent-name {
       display: block;
       font-weight: 500;
-      color: #1e293b;
+      color: var(--adm-ink);
       font-size: 0.875rem;
     }
     .agent-contact {
       display: block;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-faint);
     }
     .agent-stats {
       display: flex;
@@ -827,23 +827,23 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       align-items: center;
       justify-content: space-between;
       padding: 1rem 1.5rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
     }
     .assignment-order {
       display: block;
       font-weight: 600;
-      color: #3b82f6;
+      color: var(--adm-accent);
       text-decoration: none;
       font-size: 0.875rem;
     }
     .assignment-order:hover {
-      color: #2563eb;
+      color: var(--adm-accent-strong);
       text-decoration: underline;
     }
     .assignment-agent {
       display: block;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-faint);
     }
 
     /* Status Badges */
@@ -884,26 +884,26 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       align-items: center;
       justify-content: space-between;
       padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
     }
     .custom-modal .modal-header h5 {
       margin: 0;
       font-size: 1.1rem;
       font-weight: 600;
-      color: #1e293b;
+      color: var(--adm-ink);
     }
     .modal-close {
       background: none;
       border: none;
       font-size: 1.25rem;
-      color: #94a3b8;
+      color: var(--adm-faint);
       cursor: pointer;
       padding: 0.25rem;
       border-radius: 8px;
     }
     .modal-close:hover {
-      background: #f1f5f9;
-      color: #64748b;
+      background: var(--adm-surface-3);
+      color: var(--adm-muted);
     }
     .custom-modal .modal-body {
       padding: 1.5rem;
@@ -913,12 +913,12 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       justify-content: flex-end;
       gap: 0.75rem;
       padding: 1rem 1.5rem;
-      background: #f8fafc;
-      border-top: 1px solid #f1f5f9;
+      background: var(--adm-surface-2);
+      border-top: 1px solid var(--adm-line);
       border-radius: 0 0 16px 16px;
     }
     .order-summary {
-      background: #f8fafc;
+      background: var(--adm-surface-2);
       border-radius: 12px;
       padding: 1rem;
       margin-bottom: 1.5rem;
@@ -929,12 +929,12 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       padding: 0.375rem 0;
     }
     .summary-row .label {
-      color: #64748b;
+      color: var(--adm-muted);
       font-size: 0.875rem;
     }
     .summary-row .value {
       font-weight: 500;
-      color: #1e293b;
+      color: var(--adm-ink);
       font-size: 0.875rem;
     }
     .summary-row .value.amount {
@@ -948,7 +948,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       display: block;
       font-size: 0.8rem;
       font-weight: 500;
-      color: #475569;
+      color: var(--adm-ink-2);
       margin-bottom: 0.5rem;
     }
     .form-row {
@@ -958,11 +958,11 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     }
     .form-control, .form-select {
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
     }
     .form-control:focus, .form-select:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1);
     }
   `]
 })

@@ -1009,12 +1009,12 @@ import { environment } from '../../../../environments/environment';
     }
 
     ::ng-deep .mat-step-header:hover {
-      background: #f1f5f9;
+      background: var(--adm-surface-3);
     }
 
     ::ng-deep .mat-step-header .mat-step-icon {
-      background-color: #e2e8f0;
-      color: #64748b;
+      background-color: var(--adm-line);
+      color: var(--adm-muted);
       width: 24px;
       height: 24px;
       font-size: 0.78rem;
@@ -1022,7 +1022,7 @@ import { environment } from '../../../../environments/environment';
     }
 
     ::ng-deep .mat-step-header .mat-step-icon-selected {
-      background-color: #0d6efd;
+      background-color: var(--adm-accent);
       color: white;
     }
 
@@ -1039,7 +1039,7 @@ import { environment } from '../../../../environments/environment';
 
     ::ng-deep .mat-step-label-selected {
       font-weight: 600;
-      color: #0d6efd;
+      color: var(--adm-accent);
     }
 
     /* Connector line between steps — thinner and tighter. */
@@ -1052,7 +1052,7 @@ import { environment } from '../../../../environments/environment';
     /* Outer stepper header strip — single light strip instead of stacked cards. */
     ::ng-deep .mat-horizontal-stepper-header-container {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
       border-radius: 8px;
       padding: 0.25rem 0.5rem;
       margin-bottom: 0.75rem;
@@ -1075,14 +1075,14 @@ import { environment } from '../../../../environments/environment';
 
     .image-item {
       background: white;
-      border: 2px solid #e9ecef;
+      border: 2px solid var(--adm-line);
       border-radius: 8px;
       transition: all 0.3s ease;
     }
 
     .image-item:hover {
-      border-color: #0d6efd;
-      box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 2px 8px rgba(var(--adm-accent-rgb), 0.1);
     }
 
     .image-item-content {
@@ -1094,13 +1094,13 @@ import { environment } from '../../../../environments/environment';
 
     .drag-handle {
       cursor: move;
-      color: #6c757d;
+      color: var(--adm-muted);
       font-size: 1.25rem;
       padding: 0.5rem;
     }
 
     .drag-handle:hover {
-      color: #0d6efd;
+      color: var(--adm-accent);
     }
 
     .image-preview {
@@ -1108,7 +1108,7 @@ import { environment } from '../../../../environments/environment';
       height: 80px;
       border-radius: 8px;
       overflow: hidden;
-      background: #f8f9fa;
+      background: var(--adm-surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1123,7 +1123,7 @@ import { environment } from '../../../../environments/environment';
 
     .image-preview .placeholder {
       font-size: 2rem;
-      color: #adb5bd;
+      color: var(--adm-faint);
     }
 
     .image-details {
@@ -1131,8 +1131,8 @@ import { environment } from '../../../../environments/environment';
     }
 
     .drag-placeholder {
-      background: #e7f3ff;
-      border: 2px dashed #0d6efd;
+      background: var(--adm-accent-soft);
+      border: 2px dashed var(--adm-accent);
       border-radius: 8px;
       min-height: 100px;
     }
@@ -1148,9 +1148,9 @@ import { environment } from '../../../../environments/environment';
     }
 
     .empty-state {
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      background: linear-gradient(135deg, var(--adm-surface-2) 0%, var(--adm-surface-3) 100%);
       border-radius: 12px;
-      border: 2px dashed #dee2e6;
+      border: 2px dashed var(--adm-line);
     }
 
     .form-control-lg {
@@ -1159,8 +1159,8 @@ import { environment } from '../../../../environments/environment';
     }
 
     .form-check-input:checked {
-      background-color: #0d6efd;
-      border-color: #0d6efd;
+      background-color: var(--adm-accent);
+      border-color: var(--adm-accent);
     }
 
     /* Self-contained tax toggle (independent of Bootstrap's form-switch) */
@@ -1171,8 +1171,8 @@ import { environment } from '../../../../environments/environment';
       cursor: pointer;
       padding: 1rem;
       margin: 0;
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-      border: 1px solid #dee2e6;
+      background: linear-gradient(135deg, var(--adm-surface-2) 0%, var(--adm-surface-3) 100%);
+      border: 1px solid var(--adm-line);
       border-radius: 0.5rem;
     }
     .tax-switch > input {
@@ -1188,7 +1188,7 @@ import { environment } from '../../../../environments/environment';
       width: 2.75rem;
       height: 1.5rem;
       margin-top: 2px;
-      background: #cbd5e1;
+      background: var(--adm-line-strong);
       border-radius: 999px;
       transition: background-color 0.2s ease;
     }
@@ -1205,13 +1205,13 @@ import { environment } from '../../../../environments/environment';
       transition: transform 0.2s ease;
     }
     .tax-switch > input:checked + .tax-slider {
-      background: var(--primary-color, #0d6efd);
+      background: var(--primary-color, var(--adm-accent));
     }
     .tax-switch > input:checked + .tax-slider::after {
       transform: translateX(1.25rem);
     }
     .tax-switch > input:focus-visible + .tax-slider {
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.3);
     }
     .tax-switch-text { user-select: none; }
 
@@ -1225,36 +1225,36 @@ import { environment } from '../../../../environments/environment';
     }
 
     .drop-zone {
-      border: 3px dashed #dee2e6;
+      border: 3px dashed var(--adm-line);
       border-radius: 12px;
       padding: 3rem 2rem;
       text-align: center;
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      background: linear-gradient(135deg, var(--adm-surface-2) 0%, var(--adm-surface-3) 100%);
       transition: all 0.3s ease;
       cursor: pointer;
     }
 
     .drop-zone:hover {
-      border-color: #0d6efd;
-      background: linear-gradient(135deg, #e7f3ff 0%, #d0e7ff 100%);
+      border-color: var(--adm-accent);
+      background: linear-gradient(135deg, var(--adm-accent-soft) 0%, #d0e7ff 100%);
     }
 
     .drop-zone.drag-over {
-      border-color: #0d6efd;
-      background: linear-gradient(135deg, #e7f3ff 0%, #d0e7ff 100%);
+      border-color: var(--adm-accent);
+      background: linear-gradient(135deg, var(--adm-accent-soft) 0%, #d0e7ff 100%);
       transform: scale(1.02);
     }
 
     ::ng-deep .mat-mdc-progress-bar {
-      --mdc-linear-progress-active-indicator-color: #0d6efd;
+      --mdc-linear-progress-active-indicator-color: var(--adm-accent);
       --mdc-linear-progress-track-color: #e9ecef;
     }
 
     /* Variants Section Styles */
     .empty-variant-state {
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      background: linear-gradient(135deg, var(--adm-surface-2) 0%, var(--adm-surface-3) 100%);
       border-radius: 8px;
-      border: 2px dashed #dee2e6;
+      border: 2px dashed var(--adm-line);
     }
 
     .variant-list {
@@ -1265,14 +1265,14 @@ import { environment } from '../../../../environments/environment';
 
     .variant-item {
       background: white;
-      border: 2px solid #e9ecef;
+      border: 2px solid var(--adm-line);
       border-radius: 8px;
       transition: all 0.3s ease;
     }
 
     .variant-item:hover {
-      border-color: #0d6efd;
-      box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 2px 8px rgba(var(--adm-accent-rgb), 0.1);
     }
 
     .variant-item-content {
@@ -1302,7 +1302,7 @@ import { environment } from '../../../../environments/environment';
       width: 40px;
       height: 40px;
       border-radius: 8px;
-      border: 2px solid #dee2e6;
+      border: 2px solid var(--adm-line);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       display: flex;
       align-items: center;
@@ -1341,15 +1341,15 @@ import { environment } from '../../../../environments/environment';
     .size-chip {
       display: flex;
       align-items: center;
-      background: #f8f9fa;
-      border: 2px solid #e9ecef;
+      background: var(--adm-surface-2);
+      border: 2px solid var(--adm-line);
       border-radius: 8px;
       overflow: hidden;
       transition: all 0.3s ease;
     }
 
     .size-chip:hover {
-      border-color: #0d6efd;
+      border-color: var(--adm-accent);
     }
 
     .size-input {
@@ -1363,13 +1363,13 @@ import { environment } from '../../../../environments/environment';
     }
 
     .size-input:focus {
-      background: #e7f3ff;
+      background: var(--adm-accent-soft);
     }
 
     .size-remove-btn {
       border: none;
       background: transparent;
-      color: #6c757d;
+      color: var(--adm-muted);
       padding: 0.5rem;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1402,8 +1402,8 @@ import { environment } from '../../../../environments/environment';
     }
 
     .size-row .pack-price .form-control[readonly] {
-      background-color: #f8f9fa;
-      color: #495057;
+      background-color: var(--adm-surface-2);
+      color: var(--adm-ink-2);
     }
 
     .size-row-head {
@@ -1420,8 +1420,8 @@ import { environment } from '../../../../environments/environment';
       flex-wrap: wrap;
       gap: 1.25rem;
       padding: 0.625rem 0.875rem;
-      background: #f8f9fa;
-      border: 1px solid #e9ecef;
+      background: var(--adm-surface-2);
+      border: 1px solid var(--adm-line);
       border-radius: 8px;
       font-size: 0.875rem;
     }

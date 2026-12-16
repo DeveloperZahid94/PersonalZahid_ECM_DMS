@@ -567,7 +567,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
     .modal-backdrop {
       background-color: rgba(0, 0, 0, 0.5);
@@ -580,11 +580,11 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       position: sticky;
       top: 0;
       z-index: 1;
-      background: #f8fafc !important;
+      background: var(--adm-surface-2) !important;
     }
     ::ng-deep .mat-mdc-paginator {
       background: transparent;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--adm-line);
     }
     ::ng-deep .mat-mdc-paginator-container {
       padding: 0.5rem 1rem;
@@ -599,12 +599,12 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       align-items: center;
       gap: 0.75rem;
       padding: 0.75rem;
-      background: #f8fafc;
+      background: var(--adm-surface-2);
       border-radius: 0.75rem;
       transition: all 0.2s ease;
     }
     .earning-stat:hover {
-      background: #f1f5f9;
+      background: var(--adm-surface-3);
       transform: translateY(-2px);
     }
     .earning-icon {
@@ -621,7 +621,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     }
     .earning-info h4 {
       font-size: 1rem;
-      color: #1e293b;
+      color: var(--adm-ink);
     }
     .bg-success-subtle {
       background-color: rgba(16, 185, 129, 0.15);

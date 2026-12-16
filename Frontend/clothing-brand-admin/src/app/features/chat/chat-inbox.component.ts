@@ -201,20 +201,20 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 1rem;
     }
-    .inbox-header h1 { font-size: 1.5rem; font-weight: 600; color: #1e293b; margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
-    .inbox-header h1 i { color: #667eea; }
-    .subtitle { color: #64748b; font-size: 0.875rem; margin: 0; }
+    .inbox-header h1 { font-size: 1.5rem; font-weight: 600; color: var(--adm-ink); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
+    .inbox-header h1 i { color: var(--adm-accent); }
+    .subtitle { color: var(--adm-muted); font-size: 0.875rem; margin: 0; }
     .unread-pill {
       display: inline-block; padding: 0.0625rem 0.5rem; border-radius: 999px;
       background: #fef2f2; color: #b91c1c; font-weight: 600; font-size: 0.75rem;
     }
     .btn-refresh {
       width: 38px; height: 38px;
-      background: white; border: 1px solid #e2e8f0; border-radius: 8px;
-      cursor: pointer; color: #475569;
+      background: white; border: 1px solid var(--adm-line); border-radius: 8px;
+      cursor: pointer; color: var(--adm-ink-2);
       display: flex; align-items: center; justify-content: center;
     }
-    .btn-refresh:hover:not(:disabled) { background: #f8fafc; color: #0f172a; }
+    .btn-refresh:hover:not(:disabled) { background: var(--adm-surface-2); color: var(--adm-ink); }
     .btn-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
     .spinning { animation: spin 0.8s linear infinite; display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -238,9 +238,9 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     .conv-search {
       display: flex; align-items: center; gap: 0.5rem;
       padding: 0.625rem 0.875rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--adm-line);
     }
-    .conv-search i { color: #94a3b8; }
+    .conv-search i { color: var(--adm-faint); }
     .conv-search input {
       flex: 1; border: none; outline: none; font-size: 0.875rem; background: transparent;
     }
@@ -248,15 +248,15 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     .conv-empty, .thread-empty, .thread-msg-empty {
       flex: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #94a3b8; padding: 1rem; gap: 0.5rem; text-align: center;
+      color: var(--adm-faint); padding: 1rem; gap: 0.5rem; text-align: center;
     }
     .conv-empty i, .thread-empty i, .thread-msg-empty i { font-size: 2.25rem; color: #cbd5e1; }
-    .thread-empty h3 { margin: 0; color: #475569; font-size: 1.0625rem; }
+    .thread-empty h3 { margin: 0; color: var(--adm-ink-2); font-size: 1.0625rem; }
     .thread-empty p { margin: 0; font-size: 0.875rem; }
 
     .spinner {
       width: 18px; height: 18px;
-      border: 2px solid #cbd5e1; border-top-color: #2563eb;
+      border: 2px solid var(--adm-line-strong); border-top-color: var(--adm-accent-strong);
       border-radius: 50%; animation: spin 0.8s linear infinite;
     }
 
@@ -264,11 +264,11 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     .conv-item {
       position: relative;
       display: flex; gap: 0.75rem; padding: 0.75rem 0.875rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    .conv-item:hover { background: #f8fafc; }
+    .conv-item:hover { background: var(--adm-surface-2); }
 
     .conv-delete {
       position: absolute;
@@ -278,7 +278,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       border-radius: 6px;
       border: 1px solid transparent;
       background: transparent;
-      color: #94a3b8;
+      color: var(--adm-faint);
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       opacity: 0;
@@ -292,13 +292,13 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     }
     .conv-delete:focus-visible { outline: 2px solid #fca5a5; outline-offset: 1px; opacity: 1; }
     .conv-delete i { font-size: 0.875rem; }
-    .conv-item.active { background: #eff6ff; }
+    .conv-item.active { background: var(--adm-accent-soft); }
     .conv-item.has-unread .conv-name { font-weight: 700; }
-    .conv-item.has-unread .conv-preview { color: #0f172a; font-weight: 500; }
+    .conv-item.has-unread .conv-preview { color: var(--adm-ink); font-weight: 500; }
 
     .conv-avatar {
       width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       color: white; display: flex; align-items: center; justify-content: center;
       font-weight: 600; font-size: 0.875rem; flex-shrink: 0;
     }
@@ -307,10 +307,10 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       display: flex; justify-content: space-between; align-items: baseline;
       gap: 0.5rem;
     }
-    .conv-name { font-size: 0.875rem; color: #0f172a; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .conv-time { font-size: 0.6875rem; color: #94a3b8; flex-shrink: 0; }
+    .conv-name { font-size: 0.875rem; color: var(--adm-ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conv-time { font-size: 0.6875rem; color: var(--adm-faint); flex-shrink: 0; }
     .conv-preview-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.125rem; }
-    .conv-preview { font-size: 0.8125rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .conv-preview { font-size: 0.8125rem; color: var(--adm-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
     .conv-badge {
       min-width: 18px; padding: 0 6px; height: 18px;
       background: #ef4444; color: white;
@@ -320,7 +320,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     .conv-tag, .thread-tag {
       display: inline-block; margin-top: 0.25rem;
       padding: 0.0625rem 0.4375rem;
-      background: #f1f5f9; color: #475569;
+      background: var(--adm-surface-3); color: var(--adm-ink-2);
       border-radius: 999px;
       font-size: 0.6875rem;
       font-weight: 500;
@@ -338,7 +338,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     .thread-header {
       display: flex; align-items: center; gap: 0.875rem;
       padding: 0.875rem 1rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--adm-line);
       flex-shrink: 0;
     }
     .thread-header-info { flex: 1; min-width: 0; }
@@ -361,24 +361,24 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       width: 36px; height: 34px;
       margin-right: 0.5rem;
       background: white;
-      border: 1px solid #e2e8f0;
-      color: #475569;
+      border: 1px solid var(--adm-line);
+      color: var(--adm-ink-2);
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .thread-refresh:hover { background: #f1f5f9; }
+    .thread-refresh:hover { background: var(--adm-surface-3); }
     .thread-refresh:disabled { opacity: 0.6; cursor: default; }
     .thread-refresh .spin { animation: thread-spin 0.8s linear infinite; }
     @keyframes thread-spin { to { transform: rotate(360deg); } }
     .thread-avatar {
       width: 42px; height: 42px; border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       color: white; display: flex; align-items: center; justify-content: center;
       font-weight: 600;
     }
-    .thread-name { font-weight: 600; color: #0f172a; }
-    .thread-sub { font-size: 0.8125rem; color: #64748b; }
+    .thread-name { font-weight: 600; color: var(--adm-ink); }
+    .thread-sub { font-size: 0.8125rem; color: var(--adm-muted); }
 
     /* WhatsApp-style chat: admin's own replies right (green), customer left (white) */
     .thread-messages {
@@ -403,7 +403,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       position: relative;
       padding: 0.5rem 0.8125rem;
       background: #ffffff;           /* received (customer): white */
-      color: #111827;
+      color: var(--adm-ink);
       font-size: 0.9375rem;
       line-height: 1.4;
       white-space: pre-wrap;
@@ -424,7 +424,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     }
     .thread-msg.from-me .thread-bubble {
       background: #dcf8c6;            /* sent (admin): WhatsApp green tint */
-      color: #111827;
+      color: var(--adm-ink);
       border-top-left-radius: 8px;
       border-top-right-radius: 0;     /* tail on top-right */
     }
@@ -439,24 +439,24 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.06));
     }
 
-    .thread-meta { font-size: 0.6875rem; color: #6b7280; padding: 0 0.5rem; }
+    .thread-meta { font-size: 0.6875rem; color: var(--adm-muted); padding: 0 0.5rem; }
 
     .thread-composer {
       display: flex; gap: 0.5rem; padding: 0.75rem;
-      background: white; border-top: 1px solid #e2e8f0;
+      background: white; border-top: 1px solid var(--adm-line);
     }
     .thread-composer input {
       flex: 1; padding: 0.625rem 0.875rem;
-      border: 1px solid #e2e8f0; border-radius: 10px;
+      border: 1px solid var(--adm-line); border-radius: 10px;
       font-size: 0.9375rem; outline: none;
     }
-    .thread-composer input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    .thread-composer input:focus { border-color: var(--adm-accent-strong); box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1); }
     .thread-composer button {
       padding: 0 1rem;
-      background: #2563eb; color: white; border: none; border-radius: 10px;
+      background: var(--adm-accent-strong); color: white; border: none; border-radius: 10px;
       font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.375rem;
     }
-    .thread-composer button:hover:not(:disabled) { background: #1d4ed8; }
+    .thread-composer button:hover:not(:disabled) { background: var(--adm-accent-strong); }
     .thread-composer button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* Confirm delete modal */
@@ -487,9 +487,9 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       margin: 0 auto 0.75rem;
       display: flex; align-items: center; justify-content: center;
     }
-    .modal-card h3 { margin: 0 0 0.5rem; font-size: 1.125rem; color: #0f172a; }
-    .modal-card p { margin: 0 0 1.25rem; font-size: 0.875rem; color: #475569; line-height: 1.5; }
-    .modal-card p strong { color: #0f172a; }
+    .modal-card h3 { margin: 0 0 0.5rem; font-size: 1.125rem; color: var(--adm-ink); }
+    .modal-card p { margin: 0 0 1.25rem; font-size: 0.875rem; color: var(--adm-ink-2); line-height: 1.5; }
+    .modal-card p strong { color: var(--adm-ink); }
     .modal-actions { display: flex; gap: 0.625rem; justify-content: flex-end; }
     .btn-cancel, .btn-confirm-delete {
       padding: 0.5625rem 1rem;
@@ -501,8 +501,8 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
       border: 1px solid transparent;
       transition: all 0.15s ease;
     }
-    .btn-cancel { background: white; border-color: #e2e8f0; color: #475569; }
-    .btn-cancel:hover:not(:disabled) { background: #f8fafc; }
+    .btn-cancel { background: white; border-color: var(--adm-line); color: var(--adm-ink-2); }
+    .btn-cancel:hover:not(:disabled) { background: var(--adm-surface-2); }
     .btn-confirm-delete { background: #dc2626; color: white; }
     .btn-confirm-delete:hover:not(:disabled) { background: #b91c1c; }
     .btn-cancel:disabled, .btn-confirm-delete:disabled { opacity: 0.6; cursor: not-allowed; }

@@ -134,7 +134,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       justify-content: space-between;
       align-items: center;
       padding: 1.25rem 1.75rem;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--adm-line);
       background: #ffffff;
       flex-shrink: 0;
     }
@@ -142,7 +142,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
     .modal-title {
       font-size: 1.15rem;
       font-weight: 600;
-      color: #111827;
+      color: var(--adm-ink);
       margin: 0;
     }
 
@@ -166,7 +166,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
     .form-label {
       display: block;
       margin-bottom: 0.5rem;
-      color: #374151;
+      color: var(--adm-ink-2);
       font-size: 0.875rem;
       font-weight: 500;
     }
@@ -175,24 +175,24 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       width: 100%;
       padding: 0.625rem 0.875rem;
       font-size: 0.875rem;
-      border: 1px solid #d1d5db;
+      border: 1px solid var(--adm-line-strong);
       border-radius: 6px;
       transition: all 0.2s ease;
       background: #ffffff;
     }
 
     .form-control:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: var(--adm-accent);
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.1);
       outline: none;
     }
 
     .input-group .form-control { border-right: none; }
     .input-group-text {
-      background: #f3f4f6;
-      border: 1px solid #d1d5db;
+      background: var(--adm-surface-3);
+      border: 1px solid var(--adm-line-strong);
       border-left: none;
-      color: #374151;
+      color: var(--adm-ink-2);
       font-weight: 500;
     }
 
@@ -200,7 +200,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       display: block;
       margin-top: 0.375rem;
       font-size: 0.75rem;
-      color: #6b7280;
+      color: var(--adm-muted);
     }
 
     .invalid-feedback {
@@ -213,7 +213,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       padding: 0.875rem 1rem;
       background: #f9fafb;
       border-radius: 8px;
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--adm-line);
     }
 
     .form-check-input {
@@ -242,8 +242,8 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       justify-content: flex-end;
       gap: 0.75rem;
       padding: 1rem 1.75rem;
-      border-top: 1px solid #e5e7eb;
-      background: #f9fafb;
+      border-top: 1px solid var(--adm-line);
+      background: var(--adm-surface-2);
       flex-shrink: 0;
     }
 
@@ -263,23 +263,23 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
 
     .btn-cancel {
       background: #ffffff;
-      color: #374151;
-      border: 1px solid #d1d5db;
+      color: var(--adm-ink-2);
+      border: 1px solid var(--adm-line-strong);
     }
 
     .btn-cancel:hover:not(:disabled) {
-      background: #f3f4f6;
-      border-color: #9ca3af;
+      background: var(--adm-surface-3);
+      border-color: var(--adm-line-strong);
     }
 
     .btn-save {
-      background: #3b82f6;
+      background: var(--adm-accent);
       color: #ffffff;
     }
 
     .btn-save:hover:not(:disabled) {
-      background: #2563eb;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+      background: var(--adm-accent-strong);
+      box-shadow: 0 2px 8px rgba(var(--adm-accent-rgb), 0.3);
     }
 
     .btn:disabled {

@@ -253,7 +253,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       font-weight: 600;
       font-size: 0.8rem;
       text-transform: uppercase;
-      color: #64748b;
+      color: var(--adm-muted);
     }
     .modal-backdrop {
       background-color: rgba(0, 0, 0, 0.5);

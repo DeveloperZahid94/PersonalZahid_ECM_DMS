@@ -371,7 +371,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
   styles: [`
     .logs-container {
       min-height: 100vh;
-      background: #0f172a;
+      background: var(--adm-night);
     }
 
     /* Header */
@@ -396,7 +396,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 8px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -417,7 +417,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     }
 
     .header-left p {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.875rem;
       margin: 0;
     }
@@ -430,7 +430,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -450,7 +450,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: #667eea;
+      color: var(--adm-accent-bright);
     }
 
     .admin-info i {
@@ -501,13 +501,13 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       font-size: 1.25rem;
     }
 
-    .summary-icon.primary { background: rgba(102, 126, 234, 0.1); color: #667eea; }
+    .summary-icon.primary { background: rgba(var(--adm-accent-rgb), 0.1); color: var(--adm-accent-bright); }
     .summary-icon.warning { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
     .summary-icon.danger { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
     .summary-icon.critical { background: rgba(30, 41, 59, 1); color: #f8fafc; }
 
     .summary-info { display: flex; flex-direction: column; }
-    .summary-info .label { color: #64748b; font-size: 0.75rem; }
+    .summary-info .label { color: var(--adm-night-muted); font-size: 0.75rem; }
     .summary-info .value { color: white; font-size: 1.25rem; font-weight: 600; }
 
     /* Filters Section */
@@ -544,7 +544,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     }
 
     .filter-group label {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
       font-weight: 500;
     }
@@ -562,11 +562,11 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     .filter-group input:focus,
     .filter-group select:focus {
       outline: none;
-      border-color: #667eea;
+      border-color: var(--adm-accent);
     }
 
     .filter-group select option {
-      background: #1e293b;
+      background: var(--adm-night-2);
       color: white;
     }
 
@@ -581,7 +581,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       align-items: center;
       gap: 0.375rem;
       padding: 0.5rem 1rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       border: none;
       border-radius: 6px;
       color: white;
@@ -594,7 +594,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
@@ -619,13 +619,13 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     }
 
     .active-filters .label {
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
     }
 
     .filter-tag {
       padding: 0.25rem 0.5rem;
-      background: rgba(102, 126, 234, 0.2);
+      background: rgba(var(--adm-accent-rgb), 0.2);
       border-radius: 4px;
       color: #a5b4fc;
       font-size: 0.75rem;
@@ -656,14 +656,14 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       font-weight: 600;
     }
 
-    .table-title i { color: #667eea; }
+    .table-title i { color: var(--adm-accent-bright); }
 
     .count-badge {
       padding: 0.125rem 0.5rem;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 4px;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .btn-clear-logs {
@@ -694,7 +694,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       justify-content: center;
       gap: 1rem;
       padding: 3rem;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     .empty-state i {
@@ -714,8 +714,8 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     th {
       padding: 0.75rem 1rem;
       text-align: left;
-      background: #1e293b;
-      color: #94a3b8;
+      background: var(--adm-night-2);
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -744,7 +744,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     }
 
     .message-cell { max-width: 300px; }
-    .time-cell { color: #64748b; font-size: 0.8rem; }
+    .time-cell { color: var(--adm-night-muted); font-size: 0.8rem; }
 
     code {
       padding: 0.125rem 0.375rem;
@@ -762,7 +762,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       font-weight: 500;
     }
 
-    .severity-critical { background: #1e293b; color: #f8fafc; }
+    .severity-critical { background: var(--adm-night-2); color: #f8fafc; }
     .severity-error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     .severity-warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
     .severity-info { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
@@ -775,7 +775,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     }
 
     .status-badge.resolved { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-    .status-badge.open { background: rgba(100, 116, 139, 0.2); color: #94a3b8; }
+    .status-badge.open { background: rgba(100, 116, 139, 0.2); color: var(--adm-night-muted); }
 
     .action-buttons {
       display: flex;
@@ -791,20 +791,20 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 4px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .action-btn:hover { background: rgba(255, 255, 255, 0.1); color: white; }
-    .action-btn.view:hover { border-color: #667eea; color: #667eea; }
+    .action-btn.view:hover { border-color: var(--adm-accent); color: var(--adm-accent-bright); }
     .action-btn.resolve:hover { border-color: #10b981; color: #10b981; }
     .action-btn.delete:hover { border-color: #ef4444; color: #ef4444; }
 
     /* Mat Paginator Dark Theme */
     :host ::ng-deep .mat-mdc-paginator {
       background: transparent;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
@@ -814,11 +814,11 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
 
     :host ::ng-deep .mat-mdc-paginator .mat-mdc-select-value,
     :host ::ng-deep .mat-mdc-paginator .mat-mdc-paginator-range-label {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     :host ::ng-deep .mat-mdc-paginator .mat-mdc-icon-button {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     :host ::ng-deep .mat-mdc-paginator .mat-mdc-icon-button:hover:not([disabled]) {
@@ -838,7 +838,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     }
 
     :host ::ng-deep .mat-mdc-paginator .mat-mdc-select-arrow {
-      color: #94a3b8;
+      color: var(--adm-night-muted);
     }
 
     /* Modal */
@@ -858,7 +858,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       max-width: 500px;
       max-height: 90vh;
       overflow: auto;
-      background: #1e293b;
+      background: var(--adm-night-2);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
     }
@@ -884,7 +884,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     .close-btn {
       background: none;
       border: none;
-      color: #64748b;
+      color: var(--adm-night-muted);
       cursor: pointer;
       font-size: 1.25rem;
     }
@@ -904,7 +904,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
 
     .detail-item label {
       display: block;
-      color: #64748b;
+      color: var(--adm-night-muted);
       font-size: 0.75rem;
       margin-bottom: 0.25rem;
     }
@@ -930,7 +930,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
 
     .code-block {
       padding: 1rem;
-      background: #0f172a;
+      background: var(--adm-night);
       border-radius: 6px;
       color: #e2e8f0;
       font-size: 0.75rem;
@@ -978,7 +978,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
@@ -1003,7 +1003,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       font-size: 0.875rem;
     }
 
-    .days-input span { color: #94a3b8; }
+    .days-input span { color: var(--adm-night-muted); }
 
     .warning-text { color: #f59e0b; font-size: 0.8rem; margin: 0; }
 
@@ -1012,7 +1012,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px;
-      color: #94a3b8;
+      color: var(--adm-night-muted);
       cursor: pointer;
     }
 
@@ -1036,7 +1036,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       height: 20px;
       border: 2px solid rgba(255, 255, 255, 0.1);
       border-radius: 50%;
-      border-top-color: #667eea;
+      border-top-color: var(--adm-accent);
       animation: spin 1s linear infinite;
     }
 

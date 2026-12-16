@@ -19,4 +19,10 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.0" />
   </ItemGroup>
 
+  <!-- Demo mode: the same script that sets up a new store, plus sample data. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\Database\FRESH_DATABASE_SETUP.sql" Link="Demo\schema.sql" LogicalName="Demo.schema.sql" Condition="Exists('..\..\Database\FRESH_DATABASE_SETUP.sql')" />
+    <EmbeddedResource Include="Demo\demo-seed.sql" LogicalName="Demo.demo-seed.sql" />
+  </ItemGroup>
+
 </Project>

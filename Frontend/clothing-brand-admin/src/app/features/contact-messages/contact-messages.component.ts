@@ -257,11 +257,11 @@ import { ContactMessage } from '../../core/models/contact-message.model';
       margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;
     }
     .inbox-header h1 {
-      font-size: 1.5rem; font-weight: 600; color: #1e293b;
+      font-size: 1.5rem; font-weight: 600; color: var(--adm-ink);
       margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.5rem;
     }
-    .inbox-header h1 i { color: var(--primary-color, #667eea); }
-    .subtitle { color: #64748b; font-size: 0.875rem; margin: 0; }
+    .inbox-header h1 i { color: var(--primary-color, var(--adm-accent)); }
+    .subtitle { color: var(--adm-muted); font-size: 0.875rem; margin: 0; }
     .unread-pill {
       display: inline-block; padding: 0.0625rem 0.5rem; border-radius: 999px;
       background: #fef2f2; color: #b91c1c; font-weight: 600; font-size: 0.75rem;
@@ -270,9 +270,9 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     .header-actions { display: flex; gap: 0.625rem; align-items: center; }
     .filter-toggle {
       display: inline-flex; align-items: center; gap: 0.4375rem;
-      font-size: 0.875rem; color: #475569; cursor: pointer; user-select: none;
+      font-size: 0.875rem; color: var(--adm-ink-2); cursor: pointer; user-select: none;
     }
-    .filter-toggle input { accent-color: var(--primary-color, #667eea); }
+    .filter-toggle input { accent-color: var(--primary-color, var(--adm-accent)); }
     .spinning { animation: spin 0.8s linear infinite; display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -299,18 +299,18 @@ import { ContactMessage } from '../../core/models/contact-message.model';
 
     .msg-search {
       display: flex; align-items: center; gap: 0.5rem;
-      padding: 0.625rem 0.875rem; border-bottom: 1px solid #e2e8f0;
+      padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--adm-line);
       flex-shrink: 0;
     }
-    .msg-search i { color: #94a3b8; }
+    .msg-search i { color: var(--adm-faint); }
     .msg-search input { flex: 1; border: none; outline: none; background: transparent; font-size: 0.875rem; }
     .search-clear {
       width: 22px; height: 22px;
       border: none; background: transparent;
-      color: #94a3b8; cursor: pointer; border-radius: 6px;
+      color: var(--adm-faint); cursor: pointer; border-radius: 6px;
       display: flex; align-items: center; justify-content: center;
     }
-    .search-clear:hover { background: #f1f5f9; color: #475569; }
+    .search-clear:hover { background: var(--adm-surface-3); color: var(--adm-ink-2); }
     .search-clear i { font-size: 0.75rem; }
 
     /* Scrolling list container — must sit between the sticky search bar above
@@ -330,10 +330,10 @@ import { ContactMessage } from '../../core/models/contact-message.model';
       justify-content: space-between;
       gap: 0.5rem;
       padding: 0.5rem 0.75rem;
-      border-top: 1px solid #e2e8f0;
-      background: #f8fafc;
+      border-top: 1px solid var(--adm-line);
+      background: var(--adm-surface-2);
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--adm-muted);
       flex-shrink: 0;
     }
     .pager-range { white-space: nowrap; }
@@ -344,7 +344,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     }
     .pager-position {
       font-variant-numeric: tabular-nums;
-      color: #475569;
+      color: var(--adm-ink-2);
       font-weight: 500;
       min-width: 7.5rem;
       text-align: center;
@@ -360,13 +360,13 @@ import { ContactMessage } from '../../core/models/contact-message.model';
 
     .empty, .detail-empty {
       flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #94a3b8; padding: 2rem; gap: 0.5rem; text-align: center;
+      color: var(--adm-faint); padding: 2rem; gap: 0.5rem; text-align: center;
     }
     .empty i, .detail-empty i { font-size: 2.5rem; color: #cbd5e1; }
-    .detail-empty h3 { margin: 0; color: #475569; font-size: 1.0625rem; }
+    .detail-empty h3 { margin: 0; color: var(--adm-ink-2); font-size: 1.0625rem; }
     .detail-empty p { margin: 0; font-size: 0.875rem; }
     .spinner {
-      width: 18px; height: 18px; border: 2px solid #cbd5e1; border-top-color: var(--primary-color, #667eea);
+      width: 18px; height: 18px; border: 2px solid var(--adm-line-strong); border-top-color: var(--primary-color, var(--adm-accent));
       border-radius: 50%; animation: spin 0.8s linear infinite;
     }
 
@@ -374,76 +374,76 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     .msg-item {
       position: relative;
       display: flex; gap: 0.75rem; padding: 0.875rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
       cursor: pointer; transition: background 0.15s ease;
     }
-    .msg-item:hover { background: #f8fafc; }
-    .msg-item.active { background: #eff6ff; }
+    .msg-item:hover { background: var(--adm-surface-2); }
+    .msg-item.active { background: var(--adm-accent-soft); }
     .msg-item.unread .msg-name,
-    .msg-item.unread .msg-subject { color: #0f172a; font-weight: 600; }
+    .msg-item.unread .msg-subject { color: var(--adm-ink); font-weight: 600; }
 
     .msg-avatar {
       width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       color: white; display: flex; align-items: center; justify-content: center;
       font-weight: 600; font-size: 0.875rem; flex-shrink: 0;
     }
     .msg-meta { flex: 1; min-width: 0; }
     .msg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-    .msg-name { font-size: 0.875rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .msg-time { font-size: 0.6875rem; color: #94a3b8; flex-shrink: 0; }
+    .msg-name { font-size: 0.875rem; color: var(--adm-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .msg-time { font-size: 0.6875rem; color: var(--adm-faint); flex-shrink: 0; }
     .msg-subject {
-      font-size: 0.8125rem; color: #475569; margin-top: 0.125rem;
+      font-size: 0.8125rem; color: var(--adm-ink-2); margin-top: 0.125rem;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .msg-preview {
-      font-size: 0.75rem; color: #94a3b8; margin-top: 0.125rem;
+      font-size: 0.75rem; color: var(--adm-faint); margin-top: 0.125rem;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
       overflow: hidden;
     }
     .dot {
       position: absolute; top: 0.875rem; right: 0.875rem;
-      width: 8px; height: 8px; border-radius: 50%; background: var(--primary-color, #2563eb);
+      width: 8px; height: 8px; border-radius: 50%; background: var(--primary-color, var(--adm-accent-strong));
     }
 
     /* Detail */
     .detail-header {
       display: flex; gap: 0.875rem; align-items: center;
-      padding: 1rem 1.25rem; border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--adm-line);
       flex-shrink: 0;
     }
     .detail-avatar {
       width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--adm-accent) 0%, var(--adm-accent-strong) 100%);
       color: white; display: flex; align-items: center; justify-content: center;
       font-weight: 600;
     }
     .detail-info { flex: 1; min-width: 0; }
-    .detail-name { font-weight: 600; color: #0f172a; font-size: 1rem; }
-    .detail-contact { font-size: 0.8125rem; color: #64748b; margin-top: 0.125rem; }
-    .detail-contact a { color: #475569; text-decoration: none; }
-    .detail-contact a:hover { color: var(--primary-color, #2563eb); text-decoration: underline; }
+    .detail-name { font-weight: 600; color: var(--adm-ink); font-size: 1rem; }
+    .detail-contact { font-size: 0.8125rem; color: var(--adm-muted); margin-top: 0.125rem; }
+    .detail-contact a { color: var(--adm-ink-2); text-decoration: none; }
+    .detail-contact a:hover { color: var(--primary-color, var(--adm-accent-strong)); text-decoration: underline; }
 
     .detail-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .btn-sm { display: inline-flex; align-items: center; gap: 0.375rem; }
 
     .detail-meta-row {
       display: flex; gap: 0.5rem; flex-wrap: wrap;
-      padding: 0.75rem 1.25rem; border-bottom: 1px solid #f1f5f9;
-      background: #f8fafc;
+      padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--adm-line);
+      background: var(--adm-surface-2);
     }
     .meta-chip {
       display: inline-flex; align-items: center; gap: 0.4375rem;
       padding: 0.3125rem 0.6875rem;
-      background: white; border: 1px solid #e2e8f0;
+      background: white; border: 1px solid var(--adm-line);
       border-radius: 999px;
-      font-size: 0.75rem; color: #475569;
+      font-size: 0.75rem; color: var(--adm-ink-2);
     }
-    .meta-chip i { color: #94a3b8; }
+    .meta-chip i { color: var(--adm-faint); }
 
     .detail-body {
       flex: 1; overflow-y: auto; padding: 1.25rem;
-      color: #0f172a; font-size: 0.9375rem; line-height: 1.7;
+      color: var(--adm-ink); font-size: 0.9375rem; line-height: 1.7;
       white-space: pre-wrap; word-break: break-word;
     }
 
@@ -465,7 +465,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     }
     .reply-history-body {
       padding: 0.875rem 1rem;
-      color: #0f172a;
+      color: var(--adm-ink);
       font-size: 0.9375rem;
       line-height: 1.65;
       white-space: pre-wrap;
@@ -483,21 +483,21 @@ import { ContactMessage } from '../../core/models/contact-message.model';
       display: flex; align-items: flex-start; justify-content: space-between;
       gap: 1rem;
       padding: 1.25rem 1.5rem 0.875rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--adm-line);
     }
     .reply-modal-header h3 {
       margin: 0 0 0.125rem;
       font-size: 1.0625rem;
-      color: #0f172a;
+      color: var(--adm-ink);
     }
-    .reply-modal-sub { margin: 0; font-size: 0.8125rem; color: #64748b; }
+    .reply-modal-sub { margin: 0; font-size: 0.8125rem; color: var(--adm-muted); }
     .modal-close {
       width: 32px; height: 32px;
       border: none; background: transparent;
-      color: #94a3b8; cursor: pointer; border-radius: 8px;
+      color: var(--adm-faint); cursor: pointer; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
     }
-    .modal-close:hover:not(:disabled) { background: #f1f5f9; color: #0f172a; }
+    .modal-close:hover:not(:disabled) { background: var(--adm-surface-3); color: var(--adm-ink); }
     .modal-close:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .reply-modal-meta {
@@ -514,16 +514,16 @@ import { ContactMessage } from '../../core/models/contact-message.model';
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #94a3b8;
+      color: var(--adm-faint);
       margin-bottom: 0.375rem;
     }
     .reply-modal-original blockquote {
       margin: 0;
       padding: 0.75rem 1rem;
-      background: #f8fafc;
-      border-left: 3px solid #cbd5e1;
+      background: var(--adm-surface-2);
+      border-left: 3px solid var(--adm-line-strong);
       border-radius: 0 8px 8px 0;
-      color: #475569;
+      color: var(--adm-ink-2);
       font-size: 0.875rem;
       line-height: 1.55;
       white-space: pre-wrap;
@@ -538,32 +538,32 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     .reply-modal-compose label {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #475569;
+      color: var(--adm-ink-2);
     }
     .reply-textarea {
       width: 100%;
       box-sizing: border-box;
       padding: 0.75rem 0.875rem;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
       border-radius: 10px;
       font-size: 0.9375rem;
       font-family: inherit;
       line-height: 1.5;
-      color: #0f172a;
+      color: var(--adm-ink);
       resize: vertical;
       min-height: 120px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .reply-textarea:focus {
       outline: none;
-      border-color: var(--primary-color, #2563eb);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      border-color: var(--primary-color, var(--adm-accent-strong));
+      box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.12);
     }
-    .reply-textarea:disabled { background: #f8fafc; cursor: not-allowed; }
+    .reply-textarea:disabled { background: var(--adm-surface-2); cursor: not-allowed; }
     .reply-counter {
       align-self: flex-end;
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--adm-faint);
     }
 
     .reply-error {
@@ -580,7 +580,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     .reply-modal-actions {
       display: flex; justify-content: flex-end; gap: 0.625rem;
       padding: 1rem 1.5rem 1.25rem;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--adm-line);
       margin-top: 1rem;
     }
     .reply-modal-actions .btn { display: inline-flex; align-items: center; gap: 0.375rem; }
@@ -607,9 +607,9 @@ import { ContactMessage } from '../../core/models/contact-message.model';
       margin: 0 auto 0.75rem;
       display: flex; align-items: center; justify-content: center;
     }
-    .modal-card h3 { margin: 0 0 0.5rem; font-size: 1.125rem; color: #0f172a; }
-    .modal-card p { margin: 0 0 1.25rem; font-size: 0.875rem; color: #475569; line-height: 1.5; }
-    .modal-card p strong { color: #0f172a; }
+    .modal-card h3 { margin: 0 0 0.5rem; font-size: 1.125rem; color: var(--adm-ink); }
+    .modal-card p { margin: 0 0 1.25rem; font-size: 0.875rem; color: var(--adm-ink-2); line-height: 1.5; }
+    .modal-card p strong { color: var(--adm-ink); }
     .modal-actions { display: flex; gap: 0.625rem; justify-content: flex-end; }
     .spinner-sm {
       width: 14px; height: 14px;

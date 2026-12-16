@@ -1,4 +1,5 @@
 using ClothingBrand.API.Data;
+using ClothingBrand.API.Demo;
 using ClothingBrand.API.Hubs;
 using ClothingBrand.API.Middleware;
 using ClothingBrand.API.Services;
@@ -47,6 +48,7 @@ try
 
     // Add Dapper Context
     builder.Services.AddSingleton<DapperContext>();
+    builder.Services.AddScoped<DemoDatabase>();
 
     // Configure JWT Authentication
     var jwtSettings = builder.Configuration.GetSection("JwtSettings");
@@ -195,6 +197,8 @@ try
     app.UseStaticFiles();
 
     app.UseCors("AllowAngular");
+
+    app.UseDemoMode();
 
     app.UseAuthentication();
     app.UseAuthorization();

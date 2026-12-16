@@ -590,7 +590,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #64748b;
+      color: var(--adm-muted);
     }
     .modal-backdrop {
       background-color: rgba(0, 0, 0, 0.5);
@@ -609,7 +609,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       position: sticky;
       top: 0;
       z-index: 1;
-      background: #f8fafc !important;
+      background: var(--adm-surface-2) !important;
     }
     .cursor-pointer {
       cursor: pointer;
@@ -623,7 +623,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       left: 0;
       right: 0;
       background: white;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--adm-line);
       border-radius: 8px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       max-height: 300px;
@@ -633,13 +633,13 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     }
     .agent-dropdown .dropdown-item {
       padding: 0.5rem 0.75rem;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--adm-line);
     }
     .agent-dropdown .dropdown-item:last-child {
       border-bottom: none;
     }
     .agent-dropdown .dropdown-item:hover {
-      background-color: #f8fafc;
+      background-color: var(--adm-surface-2);
     }
     .agent-dropdown .dropdown-item.active {
       background-color: #e0f2fe;
@@ -651,7 +651,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       margin-top: 0.5rem;
     }
     code {
-      background: #f1f5f9;
+      background: var(--adm-surface-3);
       padding: 0.25rem 0.5rem;
       border-radius: 4px;
       font-size: 0.875rem;
@@ -661,7 +661,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       color: white;
     }
     .btn-check:checked + .btn-outline-primary {
-      background-color: #0d6efd;
+      background-color: var(--adm-accent);
       color: white;
     }
     .btn-check:checked + .btn-outline-info {

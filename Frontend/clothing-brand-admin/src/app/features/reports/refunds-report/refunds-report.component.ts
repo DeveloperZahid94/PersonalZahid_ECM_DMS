@@ -119,7 +119,7 @@ import { ReturnRequest } from '../../../core/models';
     }
   `,
   styles: [`
-    .table th { font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; }
+    .table th { font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--adm-muted); }
   `]
 })
 export class RefundsReportComponent implements OnInit {
