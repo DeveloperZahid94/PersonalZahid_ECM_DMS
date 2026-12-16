@@ -1194,6 +1194,67 @@ namespace ClothingBrand.API.Controllers
         }
 
         /// <summary>
+        /// Delete Customer user (soft delete). Blocked while the customer has
+        /// pending/active orders, mirroring the admin-side safeguard.
+        /// </summary>
+        [HttpDelete("customers/{id}")]
+        [SuperAdminAuthorization]
+        public async Task<IActionResult> DeleteCustomer(Guid id)
+        {
+            try
+            {
+                var token = HttpContext.Items["SuperAdminToken"]?.ToString();
+                if (string.IsNullOrEmpty(token) ||
+                    !await _brandSettingsService.ValidateSuperAdminTokenAsync(token))
+                {
+                    return Unauthorized(new { success = false, message = "Invalid session" });
+                }
+
+                var connectionString = _configuration.GetConnectionString("DefaultConnection");
+                using var connection = new NpgsqlConnection(connectionString);
+                await connection.OpenAsync();
+
+                var exists = await connection.ExecuteScalarAsync<int>(
+                    "SELECT COUNT(*) FROM Users WHERE Id = @Id AND LOWER(Role) = 'customer'",
+                    new { Id = id });
+                if (exists == 0)
+                {
+                    return NotFound(new { success = false, message = "Customer not found" });
+                }
+
+                var pendingOrders = await connection.ExecuteScalarAsync<int>(@"
+                    SELECT COUNT(*) FROM Orders
+                    WHERE CustomerId = @CustomerId AND Status IN ('Pending', 'Processing', 'Shipped')",
+                    new { CustomerId = id });
+                if (pendingOrders > 0)
+                {
+                    return BadRequest(new
+                    {
+                        success = false,
+                        message = $"Cannot delete customer — {pendingOrders} pending/active order(s). Complete or cancel them first."
+                    });
+                }
+
+                var rows = await connection.ExecuteAsync(
+                    "UPDATE Users SET IsActive = false, UpdatedAt = @UpdatedAt WHERE Id = @Id AND LOWER(Role) = 'customer'",
+                    new { Id = id, UpdatedAt = DateTime.UtcNow });
+
+                if (rows == 0)
+                {
+                    return NotFound(new { success = false, message = "Customer not found" });
+                }
+
+                _logger.LogInformation("Customer user deleted: {Id}", id);
+                return Ok(new { success = true, message = "Customer deleted successfully" });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting customer user");
+                return await LogErrorAndReturn(ex, "Error deleting customer");
+            }
+        }
+
+        /// <summary>
         /// Reset Admin user password
         /// </summary>
         [HttpPost("admins/{id}/reset-password")]

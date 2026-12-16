@@ -328,6 +328,58 @@ namespace ClothingBrand.API.Controllers
         }
 
         /// <summary>
+        /// Permanently delete a customer. Blocked if they have any orders (to preserve
+        /// order history); otherwise cascade-deletes their addresses, cart, reviews,
+        /// notifications, etc. via FK rules.
+        /// </summary>
+        [HttpDelete("{id}/permanent")]
+        [RoleAuthorization("Admin", "SuperAdmin")]
+        public async Task<IActionResult> PermanentlyDeleteCustomer(Guid id)
+        {
+            try
+            {
+                using var connection = _context.CreateConnection();
+
+                var exists = await connection.ExecuteScalarAsync<int>(
+                    "SELECT COUNT(*) FROM Users WHERE Id = @Id AND LOWER(Role) = 'customer'",
+                    new { Id = id });
+                if (exists == 0)
+                {
+                    return NotFound(new { success = false, message = "Customer not found" });
+                }
+
+                var orderCount = await connection.ExecuteScalarAsync<int>(
+                    "SELECT COUNT(*) FROM Orders WHERE CustomerId = @Id",
+                    new { Id = id });
+                if (orderCount > 0)
+                {
+                    return BadRequest(new
+                    {
+                        success = false,
+                        message = $"Cannot permanently delete — this customer has {orderCount} order(s) on record. Deactivate them instead to preserve order history."
+                    });
+                }
+
+                var rows = await connection.ExecuteAsync(
+                    "DELETE FROM Users WHERE Id = @Id AND LOWER(Role) = 'customer'",
+                    new { Id = id });
+
+                if (rows == 0)
+                {
+                    return NotFound(new { success = false, message = "Customer not found" });
+                }
+
+                _logger.LogInformation("Customer permanently deleted: {Id}", id);
+                return Ok(new { success = true, message = "Customer permanently deleted" });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error permanently deleting customer");
+                return await LogErrorAndReturn(ex, "Error deleting customer");
+            }
+        }
+
+        /// <summary>
         /// Get customer statistics
         /// </summary>
         [HttpGet("stats")]

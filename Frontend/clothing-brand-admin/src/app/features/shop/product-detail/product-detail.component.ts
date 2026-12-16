@@ -96,10 +96,16 @@ interface ReviewVm {
                 </div>
                 <h1 class="product-title">{{ product()?.name }}</h1>
                 <div class="pricing">
-                  <span class="current-price">₹{{ product()!.price | number:'1.2-2' }}</span>
-                  @if (product()?.compareAtPrice && product()!.compareAtPrice! > product()!.price) {
+                  <span class="current-price">₹{{ currentPrice() | number:'1.2-2' }}</span>
+                  @if (hasSizes() && selectedSize()) {
+                    <span class="price-unit">/ {{ selectedSize() }}</span>
+                  }
+                  @if (impliedUnitRate(); as rate) {
+                    <span class="price-unit">(₹{{ rate | number:'1.2-2' }} / {{ product()!.categoryUnitLabel }})</span>
+                  }
+                  @if (product()?.compareAtPrice && product()!.compareAtPrice! > currentPrice()) {
                     <span class="original-price">₹{{ product()!.compareAtPrice | number:'1.2-2' }}</span>
-                    <span class="save-badge">Save {{ calculateDiscount(product()!.price, product()!.compareAtPrice!) }}%</span>
+                    <span class="save-badge">Save {{ calculateDiscount(currentPrice(), product()!.compareAtPrice!) }}%</span>
                   }
                 </div>
               </div>
@@ -135,11 +141,11 @@ interface ReviewVm {
                 </div>
               }
 
-              <!-- Size Selection -->
+              <!-- Weight / Pack Selection -->
               @if (hasSizes()) {
                 <div class="selection-section">
                   <div class="section-header">
-                    <span class="section-label">SELECT SIZE</span>
+                    <span class="section-label">SELECT WEIGHT / PACK</span>
                     @if (sizeChart()) {
                       <button class="size-guide-link" type="button" (click)="openSizeGuide()">
                         <i class="bi bi-rulers"></i> Size Guide
@@ -154,7 +160,10 @@ interface ReviewVm {
                               [disabled]="(size.stock ?? 0) === 0"
                               [title]="(size.stock ?? 0) === 0 ? 'Out of stock' : (size.stock + ' in stock')"
                               (click)="selectSize(size.name)">
-                        {{ size.name }}
+                        <span class="pack-name">{{ size.name }}</span>
+                        @if ((size.price ?? 0) > 0) {
+                          <span class="pack-price">₹{{ size.price | number:'1.0-2' }}</span>
+                        }
                         @if ((size.stock ?? 0) === 0) {
                           <span class="strikethrough"></span>
                         }
@@ -274,7 +283,7 @@ interface ReviewVm {
                 <!-- Product Details -->
                 <div class="expandable-section" [class.expanded]="expandedSection() === 'details'">
                   <button class="section-toggle" (click)="toggleSection('details')">
-                    <span class="toggle-title">Product Details & Fabric</span>
+                    <span class="toggle-title">Product Details</span>
                     <i class="bi" [class]="expandedSection() === 'details' ? 'bi-dash' : 'bi-plus'"></i>
                   </button>
                   @if (expandedSection() === 'details') {
@@ -285,6 +294,9 @@ interface ReviewVm {
                       <ul class="feature-list">
                         <li>SKU: {{ product()!.sku }}</li>
                         <li>Category: {{ product()?.categoryName }}</li>
+                        @for (spec of attributeSpecs(); track spec.name) {
+                          <li>{{ spec.name }}: {{ spec.value }}</li>
+                        }
                         @if (product()?.isFeatured) {
                           <li>✨ Featured Product</li>
                         }
@@ -961,12 +973,18 @@ interface ReviewVm {
     /* Size Options */
     .size-options {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
       gap: 0.5rem;
     }
 
     .size-button {
-      height: 44px;
+      min-height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      padding: 0.4rem 0.5rem;
       border-radius: 0.25rem;
       border: 1px solid var(--go-outline-variant, #4d4635);
       background: var(--go-surface-container, #1a1918);
@@ -977,6 +995,21 @@ interface ReviewVm {
       transition: all 0.2s;
       position: relative;
       overflow: hidden;
+    }
+
+    .size-button .pack-name { line-height: 1; }
+    .size-button .pack-price {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--go-gold, #f2ca50);
+      line-height: 1;
+    }
+    .size-button.active .pack-price { color: var(--go-gold, #f2ca50); }
+
+    .price-unit {
+      font-size: 0.95rem;
+      color: var(--go-on-surface-variant, #d0c5af);
+      font-weight: 500;
     }
 
     .size-button:hover:not(.disabled) {
@@ -2310,6 +2343,67 @@ export class ProductDetailComponent implements OnInit {
     if (this.quantity() < max) {
       this.quantity.update(v => v + 1);
     }
+  }
+
+  /** Unit price for the current selection: the chosen pack's price when the
+   *  product is sold in priced weight packs, otherwise the product base price. */
+  currentPrice(): number {
+    const p = this.product();
+    if (!p) return 0;
+    if (p.sizes && p.sizes.length > 0) {
+      const sel = this.selectedSize();
+      const s = sel ? p.sizes.find(x => x.name === sel) : undefined;
+      if (s && (s.price ?? 0) > 0) return s.price;
+      // No pack chosen yet — show the cheapest pack as a "from" price.
+      const priced = p.sizes.filter(x => (x.price ?? 0) > 0);
+      if (priced.length > 0) return Math.min(...priced.map(x => x.price));
+    }
+    return p.price;
+  }
+
+  /** Product attributes to show on the storefront (defs with showOnStorefront + a value). */
+  attributeSpecs(): { name: string; value: string }[] {
+    const p = this.product();
+    if (!p) return [];
+    let defs: any[] = [];
+    let values: Record<string, any> = {};
+    try { defs = p.categoryAttributes ? JSON.parse(p.categoryAttributes) : []; } catch { defs = []; }
+    try { values = (p as any).attributeValues ? JSON.parse((p as any).attributeValues) : {}; } catch { values = {}; }
+    return defs
+      .filter(d => d.showOnStorefront !== false)
+      .map(d => {
+        const raw = values[d.name];
+        let value: string;
+        if (d.dataType === 'bool') value = raw ? 'Yes' : 'No';
+        else value = (raw === undefined || raw === null || raw === '') ? '' : String(raw);
+        return { name: d.name, value };
+      })
+      .filter(s => s.value !== '');
+  }
+
+  /** For per-measure categories, the implied per-unit rate of the current selection. */
+  impliedUnitRate(): number | null {
+    const p = this.product();
+    if (!p || p.categoryPricingMode !== 'per_measure') return null;
+    const qty = this.measureQty(this.selectedSize());
+    if (qty <= 0) return null;
+    return Math.round((this.currentPrice() / qty) * 100) / 100;
+  }
+
+  /** Parse a pack label into the category's rate unit (weight/volume aware). */
+  private measureQty(name: string): number {
+    if (!name) return 0;
+    const m = name.trim().toLowerCase().match(/([\d.]+)\s*(kg|kgs|g|gm|gms|gram|grams|l|ltr|litre|litres|liter|liters|ml)?/);
+    if (!m) return 0;
+    const val = parseFloat(m[1]);
+    if (isNaN(val)) return 0;
+    const u = m[2] || '';
+    const unit = (this.product()?.categoryUnitLabel || 'kg').toLowerCase();
+    if (unit === 'kg') return (u === 'g' || u === 'gm' || u === 'gms' || u === 'gram' || u === 'grams') ? val / 1000 : val;
+    if (unit === 'g') return u.startsWith('k') ? val * 1000 : val;
+    if (unit === 'litre' || unit === 'l') return (u === 'ml') ? val / 1000 : val;
+    if (unit === 'ml') return (u === 'l' || u.startsWith('lit') || u.startsWith('liter')) ? val * 1000 : val;
+    return val;
   }
 
   /** Stock available for the current selection: the chosen size's stock when the

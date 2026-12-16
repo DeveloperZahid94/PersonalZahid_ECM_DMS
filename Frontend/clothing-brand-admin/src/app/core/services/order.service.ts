@@ -51,6 +51,16 @@ export class OrderService {
     return this.api.put<OrderResponse>(`${this.endpoint}/${id}/cancel`, {});
   }
 
+  /** Permanently delete a single order. */
+  delete(id: string): Observable<{ success: boolean; message?: string }> {
+    return this.api.delete<{ success: boolean; message?: string }>(`${this.endpoint}/${id}`);
+  }
+
+  /** Permanently delete multiple orders at once. */
+  bulkDelete(ids: string[]): Observable<{ success: boolean; message?: string; data?: { deleted: number } }> {
+    return this.api.post<{ success: boolean; message?: string; data?: { deleted: number } }>(`${this.endpoint}/bulk-delete`, ids);
+  }
+
   /** Mark an order's payment as received (Paid) - allowed once Delivered (e.g. COD). */
   markPaymentReceived(id: string): Observable<{ success: boolean; message?: string }> {
     return this.api.put<{ success: boolean; message?: string }>(`${this.endpoint}/${id}/mark-paid`, {});

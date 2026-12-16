@@ -44,14 +44,12 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             var snapshotItems = new List<PromoCodeCartItemDto>();
             foreach (var item in items)
             {
-                var price = await connection.ExecuteScalarAsync<decimal?>(
-                    "SELECT price FROM Products WHERE Id = @Id",
-                    new { Id = item.ProductId }, transaction);
+                var price = await GetServerUnitPriceAsync(connection, transaction, item.ProductId, item.Size);
                 snapshotItems.Add(new PromoCodeCartItemDto
                 {
                     ProductId = item.ProductId,
                     Quantity = item.Quantity,
-                    UnitPrice = price ?? 0m
+                    UnitPrice = price
                 });
             }
 
@@ -67,6 +65,33 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 return (null, 0m);
             }
             return (apply.Code, apply.DiscountAmount);
+        }
+
+        /// <summary>
+        /// Server-authoritative unit price for a line. When a weight/pack (Size)
+        /// was chosen and that pack carries its own price (ProductSizes.Price > 0),
+        /// that pack price wins; otherwise the product's base price is used.
+        /// Never trusts a price sent by the client.
+        /// </summary>
+        private static async Task<decimal> GetServerUnitPriceAsync(
+            IDbConnection connection,
+            IDbTransaction? transaction,
+            Guid productId,
+            string? size)
+        {
+            if (!string.IsNullOrWhiteSpace(size))
+            {
+                var packPrice = await connection.ExecuteScalarAsync<decimal?>(
+                    "SELECT Price FROM ProductSizes WHERE ProductId = @ProductId AND Name = @Size LIMIT 1",
+                    new { ProductId = productId, Size = size }, transaction);
+                if (packPrice.HasValue && packPrice.Value > 0)
+                    return packPrice.Value;
+            }
+
+            var basePrice = await connection.ExecuteScalarAsync<decimal?>(
+                "SELECT price FROM Products WHERE Id = @Id",
+                new { Id = productId }, transaction);
+            return basePrice ?? 0m;
         }
 
         public async Task<IEnumerable<OrderDto>> GetAllOrdersAsync()
@@ -280,7 +305,18 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     });
                 }
 
-                decimal shippingCost = 10.00m; // Fixed shipping for now
+                // Shipping is a global, admin-editable setting on the brandsettings
+                // row. Free when the subtotal reaches FreeShippingThreshold (a
+                // threshold of 0 disables free shipping). Mirrors the storefront
+                // checkout preview so the customer is billed exactly what they saw.
+                var shippingConfig = await connection.QueryFirstOrDefaultAsync<dynamic>(
+                    "SELECT ShippingCharge, FreeShippingThreshold FROM BrandSettings WHERE IsActive = true LIMIT 1",
+                    transaction: transaction);
+                decimal shippingCharge = shippingConfig?.shippingcharge ?? 50m;
+                decimal freeShippingThreshold = shippingConfig?.freeshippingthreshold ?? 500m;
+                decimal shippingCost = (freeShippingThreshold > 0 && subTotal >= freeShippingThreshold)
+                    ? 0m
+                    : shippingCharge;
                 decimal totalAmount = subTotal + shippingCost + tax;
 
                 // Insert order with correct column names matching database schema
@@ -390,9 +426,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 var lineSnapshots = new List<OrderLineTaxSnapshot>();
                 foreach (var item in checkout.Items)
                 {
+                    // Re-derive the unit price server-side (by pack/Size) — never trust the client.
+                    var unitPrice = await GetServerUnitPriceAsync(connection, transaction, item.ProductId, item.Size);
                     var taxInfo = await GetProductTaxInfoAsync(connection, transaction, item.ProductId);
                     var line = TaxCalculator.Calculate(
-                        unitPrice: item.UnitPrice,
+                        unitPrice: unitPrice,
                         quantity: item.Quantity,
                         ratePercent: taxInfo.RatePercent,
                         isTaxable: taxInfo.IsTaxable,
@@ -405,6 +443,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     {
                         ProductId = item.ProductId,
                         HsnCode = taxInfo.HsnCode,
+                        UnitPrice = unitPrice,
                         Result = line
                     });
                 }
@@ -513,8 +552,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                         ProductName = item.ProductName ?? (string)product.name,
                         SKU = (string)product.sku,
                         item.Quantity,
-                        UnitPrice = item.UnitPrice,
-                        TotalPrice = item.UnitPrice * item.Quantity,
+                        UnitPrice = snap.UnitPrice,
+                        TotalPrice = snap.UnitPrice * item.Quantity,
                         snap.Result.TaxableAmount,
                         snap.Result.TaxRate,
                         snap.Result.CgstAmount,
@@ -766,6 +805,46 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             }
         }
 
+        /// <summary>
+        /// Permanently delete one or more orders and their dependent rows.
+        /// Most children (order items, delivery assignments/history, guest OTPs,
+        /// return requests + items) cascade on the FK; delivery earnings (and their
+        /// claim earnings) are NO ACTION, so they're cleared explicitly first.
+        /// Returns the number of orders removed.
+        /// </summary>
+        public async Task<int> DeleteOrdersAsync(IEnumerable<Guid> ids)
+        {
+            var idArray = ids?.Distinct().ToArray() ?? Array.Empty<Guid>();
+            if (idArray.Length == 0) return 0;
+
+            using var connection = _context.CreateConnection();
+            connection.Open();
+            using var transaction = connection.BeginTransaction();
+            try
+            {
+                // Clear delivery earnings (NO ACTION) and their claim earnings first.
+                await connection.ExecuteAsync(
+                    "DELETE FROM claimearnings WHERE earningid IN (SELECT id FROM deliveryearnings WHERE orderid = ANY(@Ids))",
+                    new { Ids = idArray }, transaction);
+                await connection.ExecuteAsync(
+                    "DELETE FROM deliveryearnings WHERE orderid = ANY(@Ids)",
+                    new { Ids = idArray }, transaction);
+
+                // Delete the orders — remaining children cascade automatically.
+                var deleted = await connection.ExecuteAsync(
+                    "DELETE FROM Orders WHERE Id = ANY(@Ids)",
+                    new { Ids = idArray }, transaction);
+
+                transaction.Commit();
+                return deleted;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        }
+
         public async Task<DashboardStatsDto> GetDashboardStatsAsync()
         {
             using var connection = _context.CreateConnection();
@@ -923,9 +1002,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 var lineSnapshots = new List<OrderLineTaxSnapshot>();
                 foreach (var item in guestCheckout.Items)
                 {
+                    // Re-derive the unit price server-side (by pack/Size) — never trust the client.
+                    var unitPrice = await GetServerUnitPriceAsync(connection, transaction, item.ProductId, item.Size);
                     var taxInfo = await GetProductTaxInfoAsync(connection, transaction, item.ProductId);
                     var line = TaxCalculator.Calculate(
-                        unitPrice: item.UnitPrice,
+                        unitPrice: unitPrice,
                         quantity: item.Quantity,
                         ratePercent: taxInfo.RatePercent,
                         isTaxable: taxInfo.IsTaxable,
@@ -938,6 +1019,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     {
                         ProductId = item.ProductId,
                         HsnCode = taxInfo.HsnCode,
+                        UnitPrice = unitPrice,
                         Result = line
                     });
                 }
@@ -1050,8 +1132,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                         ProductName = item.ProductName ?? (string)product.name,
                         SKU = (string)product.sku,
                         item.Quantity,
-                        UnitPrice = item.UnitPrice,
-                        TotalPrice = item.UnitPrice * item.Quantity,
+                        UnitPrice = snap.UnitPrice,
+                        TotalPrice = snap.UnitPrice * item.Quantity,
                         snap.Result.TaxableAmount,
                         snap.Result.TaxRate,
                         snap.Result.CgstAmount,

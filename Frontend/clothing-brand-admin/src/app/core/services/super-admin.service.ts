@@ -353,6 +353,15 @@ export class SuperAdminService {
     );
   }
 
+  deleteCustomer(id: string): Observable<{ success: boolean; message: string }> {
+    return this.http.delete<{ success: boolean; message: string }>(
+      `${this.baseUrl}/superadmin/customers/${id}`,
+      { headers: this.getAuthHeaders() }
+    ).pipe(
+      catchError(error => this.handleAuthError(error))
+    );
+  }
+
   resetAdminPassword(id: string, newPassword: string): Observable<{ success: boolean; message: string }> {
     return this.http.post<{ success: boolean; message: string }>(
       `${this.baseUrl}/superadmin/admins/${id}/reset-password`,

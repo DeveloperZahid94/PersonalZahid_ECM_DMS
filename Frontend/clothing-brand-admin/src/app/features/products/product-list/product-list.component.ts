@@ -241,6 +241,11 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     </div>
   `,
   styles: [`
+    /* Keep the listing area a consistent height even with a single row. */
+    .table-responsive {
+      min-height: 420px;
+    }
+
     .table > :not(caption) > * > * {
       padding: 1rem 0.75rem;
     }

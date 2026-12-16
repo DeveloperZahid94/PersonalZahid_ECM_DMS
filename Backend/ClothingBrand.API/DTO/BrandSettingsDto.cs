@@ -168,6 +168,12 @@ namespace ClothingBrand.API.DTO
         // before the order is placed. GSTIN intentionally not exposed here.
         public string? MerchantState { get; set; }
 
+        // Shipping config - exposed so the checkout can show the flat charge and
+        // the "spend X more for free shipping" progress. FreeShippingThreshold
+        // of 0 means free shipping is disabled.
+        public decimal ShippingCharge { get; set; } = 50m;
+        public decimal FreeShippingThreshold { get; set; } = 500m;
+
         // Idle-session timeout (in minutes). 0 = disabled.
         // Exposed here because BOTH the customer storefront and admin app need it
         // and they both load this endpoint at startup.
@@ -279,6 +285,10 @@ namespace ClothingBrand.API.DTO
         public string? PinterestUrl { get; set; }
         public int ChatRetentionHours { get; set; } = 24;
         public int IdleTimeoutMinutes { get; set; } = 5;
+
+        // Shipping
+        public decimal ShippingCharge { get; set; } = 50m;
+        public decimal FreeShippingThreshold { get; set; } = 500m;
     }
 
     public class AdminSettingsSaveDto
@@ -306,6 +316,10 @@ namespace ClothingBrand.API.DTO
         public string? PinterestUrl { get; set; }
         public int ChatRetentionHours { get; set; } = 24;
         public int IdleTimeoutMinutes { get; set; } = 5;
+
+        // Shipping
+        public decimal ShippingCharge { get; set; } = 50m;
+        public decimal FreeShippingThreshold { get; set; } = 500m;
     }
 
     // SuperAdmin Login DTOs

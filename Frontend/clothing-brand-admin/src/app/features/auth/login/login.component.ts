@@ -24,24 +24,25 @@ import { UserRole } from '../../../core/models';
           <!-- Branding Top -->
           <a [routerLink]="['/shop']" class="brand-top">
             <div class="brand-icon">
-              <i class="bi bi-bag-heart-fill"></i>
+              <i class="bi bi-gem"></i>
             </div>
-            <h2 class="brand-title">ARN-ME</h2>
+            <h2 class="brand-title">Crimson N Nuts</h2>
           </a>
 
           <!-- Content Center -->
           <div class="brand-content">
+            <p class="go-eyebrow">Admin Console</p>
             <h1 class="hero-title">
-              Manage your store with <span class="text-accent">elegance</span>.
+              Curate your <span class="text-accent">heritage</span> harvest.
             </h1>
             <p class="hero-subtitle">
-              The complete admin dashboard for modern clothing brands and fashion retail.
+              The command center for your Kashmiri dry fruits, saffron & wellness collection.
             </p>
           </div>
 
           <!-- Footer -->
           <div class="brand-footer">
-            © 2026 Arn-Me. All rights reserved.
+            © 2026 Crimson N Nuts. All rights reserved.
           </div>
         </div>
 
@@ -50,9 +51,9 @@ import { UserRole } from '../../../core/models';
           <!-- Mobile Branding -->
           <a [routerLink]="['/shop']" class="mobile-brand">
             <div class="brand-icon-sm">
-              <i class="bi bi-bag-heart-fill"></i>
+              <i class="bi bi-gem"></i>
             </div>
-            <h2 class="brand-title-sm">Arn-Me</h2>
+            <h2 class="brand-title-sm">Crimson N Nuts</h2>
           </a>
 
           <div class="login-content">
@@ -291,12 +292,21 @@ import { UserRole } from '../../../core/models';
   styles: [`
     :host {
       display: block;
-      font-family: 'Manrope', sans-serif;
+      font-family: 'Hanken Grotesk', 'Inter', system-ui, sans-serif;
+    }
+
+    .go-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: rgba(242, 202, 80, 0.6);
+      margin: 0 0 1rem 0;
     }
 
     .login-wrapper {
       min-height: 100vh;
-      background-color: #152012;
+      background-color: #0f0f0e;
     }
 
     .split-container {
@@ -312,7 +322,7 @@ import { UserRole } from '../../../core/models';
       justify-content: space-between;
       width: 50%;
       padding: 3rem;
-      background-color: #18181b;
+      background-color: #1a1918;
       overflow: hidden;
     }
 
@@ -326,17 +336,17 @@ import { UserRole } from '../../../core/models';
       position: absolute;
       inset: 0;
       z-index: 0;
-      background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200');
+      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3M84JRpraS7VMfxwnumuVbYTLGltJqQ2U349HchjJ-3acwOL9Qo83SKsPuaTpi1cy7Sn0jugGUwr42Qqf9f2nwr5Wts8AvlsXgPLVCnoPDmaWTWYzFTyiDvVIaLp5PtYLoYr7gA1QkgOXPUdFaBwBY8Gw9c5ixzMiicCxjZ8ZhHSjADloJwMpp9wKclXB8tQtgebJ9_86ruRgUSO_5WwYHOTxCpKs5pRRLzdLrSVqfs15zwfWVTXs');
       background-size: cover;
       background-position: center;
-      filter: grayscale(100%) brightness(0.5) contrast(1.25);
+      filter: brightness(0.55) contrast(1.05) saturate(1.05);
     }
 
     .panel-gradient {
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(to top right, rgba(21, 32, 18, 0.95), rgba(21, 32, 18, 0.4), rgba(83, 210, 45, 0.1));
+      background: linear-gradient(to top right, rgba(15, 15, 14, 0.96), rgba(15, 15, 14, 0.55), rgba(242, 202, 80, 0.12));
     }
 
     .brand-top {
@@ -360,17 +370,18 @@ import { UserRole } from '../../../core/models';
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #53d22d;
-      color: #152012;
+      background-color: #f2ca50;
+      color: #3c2f00;
       border-radius: 50%;
       font-size: 1.1rem;
     }
 
     .brand-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: white;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #e5e2e1;
       margin: 0;
     }
 
@@ -382,18 +393,21 @@ import { UserRole } from '../../../core/models';
 
     .hero-title {
       max-width: 28rem;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 3rem;
-      font-weight: 900;
-      line-height: 1.1;
-      color: white;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #e5e2e1;
       margin: 0;
     }
 
     .text-accent {
-      color: #53d22d;
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 8px;
+      font-style: italic;
+      background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
     }
 
     .hero-subtitle {
@@ -401,7 +415,7 @@ import { UserRole } from '../../../core/models';
       max-width: 24rem;
       font-size: 1.125rem;
       font-weight: 500;
-      color: #cbd5e1;
+      color: #d0c5af;
     }
 
     .brand-footer {
@@ -409,7 +423,7 @@ import { UserRole } from '../../../core/models';
       z-index: 2;
       font-size: 0.875rem;
       font-weight: 500;
-      color: #94a3b8;
+      color: #99907c;
     }
 
     /* Right Panel */
@@ -418,7 +432,7 @@ import { UserRole } from '../../../core/models';
       flex-direction: column;
       justify-content: center;
       width: 100%;
-      background-color: #152012;
+      background-color: #0f0f0e;
       padding: 2rem;
     }
 
@@ -455,16 +469,17 @@ import { UserRole } from '../../../core/models';
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #53d22d;
-      color: #152012;
+      background-color: #f2ca50;
+      color: #3c2f00;
       border-radius: 50%;
       font-size: 0.875rem;
     }
 
     .brand-title-sm {
-      font-size: 1.125rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
       font-weight: 700;
-      color: white;
+      color: #e5e2e1;
       margin: 0;
     }
 
@@ -479,17 +494,18 @@ import { UserRole } from '../../../core/models';
     }
 
     .welcome-title {
-      font-size: 1.875rem;
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      color: white;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #e5e2e1;
       margin: 0 0 0.75rem 0;
     }
 
     .welcome-subtitle {
       font-size: 1rem;
       font-weight: 500;
-      color: #94a3b8;
+      color: #99907c;
       margin: 0;
     }
 
@@ -510,7 +526,7 @@ import { UserRole } from '../../../core/models';
       margin-left: 0.25rem;
       font-size: 0.875rem;
       font-weight: 700;
-      color: #cbd5e1;
+      color: #d0c5af;
     }
 
     .input-wrapper {
@@ -522,7 +538,7 @@ import { UserRole } from '../../../core/models';
     .input-icon {
       position: absolute;
       left: 1rem;
-      color: #94a3b8;
+      color: #99907c;
       font-size: 1rem;
     }
 
@@ -531,21 +547,21 @@ import { UserRole } from '../../../core/models';
       padding: 0.875rem 1rem 0.875rem 3rem;
       font-size: 0.875rem;
       font-weight: 500;
-      color: white;
-      background-color: #18181b;
-      border: 1px solid #27272a;
+      color: #e5e2e1;
+      background-color: #1a1918;
+      border: 1px solid #4d4635;
       border-radius: 9999px;
       transition: all 0.2s;
     }
 
     .form-input::placeholder {
-      color: #71717a;
+      color: #8a8172;
     }
 
     .form-input:focus {
       outline: none;
-      border-color: #53d22d;
-      box-shadow: 0 0 0 4px rgba(83, 210, 45, 0.1);
+      border-color: #f2ca50;
+      box-shadow: 0 0 0 4px rgba(242, 202, 80, 0.1);
     }
 
     .form-input.is-invalid {
@@ -558,19 +574,19 @@ import { UserRole } from '../../../core/models';
       padding: 0;
       background: none;
       border: none;
-      color: #94a3b8;
+      color: #99907c;
       cursor: pointer;
       font-size: 1.125rem;
     }
 
     .toggle-password:hover {
-      color: #cbd5e1;
+      color: #d0c5af;
     }
 
     .forgot-link {
       font-size: 0.75rem;
       font-weight: 700;
-      color: #53d22d;
+      color: #f2ca50;
       text-decoration: none;
     }
 
@@ -596,17 +612,17 @@ import { UserRole } from '../../../core/models';
     .check-input {
       width: 1rem;
       height: 1rem;
-      border: 1px solid #52525b;
+      border: 1px solid #4d4635;
       border-radius: 4px;
-      background-color: #18181b;
+      background-color: #1a1918;
       cursor: pointer;
-      accent-color: #53d22d;
+      accent-color: #f2ca50;
     }
 
     .check-label {
       font-size: 0.875rem;
       font-weight: 500;
-      color: #94a3b8;
+      color: #99907c;
       cursor: pointer;
     }
 
@@ -615,11 +631,11 @@ import { UserRole } from '../../../core/models';
       width: 100%;
       padding: 1rem;
       font-size: 0.875rem;
-      font-weight: 900;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #152012;
-      background-color: #53d22d;
+      color: #3c2f00;
+      background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
       border: none;
       border-radius: 9999px;
       cursor: pointer;
@@ -645,12 +661,12 @@ import { UserRole } from '../../../core/models';
       text-align: center;
       font-size: 0.875rem;
       font-weight: 500;
-      color: #94a3b8;
+      color: #99907c;
     }
 
     .signup-link {
       font-weight: 700;
-      color: #53d22d;
+      color: #f2ca50;
       text-decoration: none;
     }
 
@@ -667,8 +683,8 @@ import { UserRole } from '../../../core/models';
       margin-top: 1.5rem;
       padding: 0.75rem 1rem;
       font-size: 0.75rem;
-      color: #94a3b8;
-      background-color: rgba(39, 39, 42, 0.5);
+      color: #99907c;
+      background-color: rgba(26, 25, 24, 0.7);
       border-radius: 9999px;
     }
 
@@ -681,8 +697,8 @@ import { UserRole } from '../../../core/models';
       padding: 0.5rem 1rem;
       font-size: 0.6875rem;
       font-weight: 700;
-      color: #71717a;
-      background-color: rgba(39, 39, 42, 0.5);
+      color: #8a8172;
+      background-color: rgba(26, 25, 24, 0.7);
       border-radius: 9999px;
     }
 
@@ -706,7 +722,7 @@ import { UserRole } from '../../../core/models';
       gap: 0.5rem;
       margin-bottom: 1.5rem;
       padding: 0.25rem;
-      background-color: #18181b;
+      background-color: #1a1918;
       border-radius: 9999px;
     }
 
@@ -719,7 +735,7 @@ import { UserRole } from '../../../core/models';
       padding: 0.75rem 1rem;
       font-size: 0.875rem;
       font-weight: 600;
-      color: #94a3b8;
+      color: #99907c;
       background: transparent;
       border: none;
       border-radius: 9999px;
@@ -728,12 +744,12 @@ import { UserRole } from '../../../core/models';
     }
 
     .mode-btn:hover {
-      color: #cbd5e1;
+      color: #d0c5af;
     }
 
     .mode-btn.active {
-      color: #152012;
-      background-color: #53d22d;
+      color: #3c2f00;
+      background-color: #f2ca50;
     }
 
     /* OTP Info Box */
@@ -743,26 +759,26 @@ import { UserRole } from '../../../core/models';
       gap: 0.75rem;
       padding: 1rem;
       margin-bottom: 1.5rem;
-      background-color: rgba(83, 210, 45, 0.1);
-      border: 1px solid rgba(83, 210, 45, 0.3);
+      background-color: rgba(242, 202, 80, 0.1);
+      border: 1px solid rgba(242, 202, 80, 0.3);
       border-radius: 0.75rem;
     }
 
     .otp-info i {
       font-size: 1.25rem;
-      color: #53d22d;
+      color: #f2ca50;
       margin-top: 0.125rem;
     }
 
     .otp-info p {
       margin: 0;
       font-size: 0.875rem;
-      color: #cbd5e1;
+      color: #d0c5af;
       line-height: 1.5;
     }
 
     .otp-info strong {
-      color: #53d22d;
+      color: #f2ca50;
     }
 
     /* OTP Input */
@@ -788,7 +804,7 @@ import { UserRole } from '../../../core/models';
       padding: 0;
       font-size: 0.875rem;
       font-weight: 600;
-      color: #53d22d;
+      color: #f2ca50;
       background: none;
       border: none;
       cursor: pointer;
@@ -807,8 +823,8 @@ import { UserRole } from '../../../core/models';
 
     /* Success Alert */
     .alert-success {
-      background-color: rgba(83, 210, 45, 0.1);
-      border: 1px solid rgba(83, 210, 45, 0.3);
+      background-color: rgba(242, 202, 80, 0.1);
+      border: 1px solid rgba(242, 202, 80, 0.3);
       border-radius: 0.75rem;
       color: #86efac;
     }

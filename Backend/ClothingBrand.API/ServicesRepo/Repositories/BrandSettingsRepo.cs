@@ -37,7 +37,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     AllowCod, AllowOnlinePayment, EnablePromoCodes, EnableLiveChat,
                     EnableReturns, ReturnWindowDays,
                     MaintenanceMode, MaintenanceMessage,
-                    MerchantState, IdleTimeoutMinutes
+                    MerchantState, IdleTimeoutMinutes,
+                    ShippingCharge, FreeShippingThreshold
                 FROM BrandSettings
                 WHERE IsActive = true
                 LIMIT 1";
@@ -86,7 +87,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 MaintenanceMode = result.maintenancemode ?? false,
                 MaintenanceMessage = result.maintenancemessage,
                 MerchantState = result.merchantstate,
-                IdleTimeoutMinutes = result.idletimeoutminutes ?? 5
+                IdleTimeoutMinutes = result.idletimeoutminutes ?? 5,
+                ShippingCharge = result.shippingcharge ?? 50m,
+                FreeShippingThreshold = result.freeshippingthreshold ?? 500m
             };
         }
 
@@ -147,7 +150,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     FooterText, CopyrightText,
                     MerchantState, Gstin, BusinessRegistrationNumber, WhatsappNumber,
                     FacebookUrl, InstagramUrl, YoutubeUrl, TwitterUrl, LinkedinUrl, PinterestUrl,
-                    ChatRetentionHours, IdleTimeoutMinutes
+                    ChatRetentionHours, IdleTimeoutMinutes,
+                    ShippingCharge, FreeShippingThreshold
                 FROM BrandSettings
                 WHERE IsActive = true
                 LIMIT 1";
@@ -181,7 +185,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 LinkedinUrl = result.linkedinurl,
                 PinterestUrl = result.pinteresturl,
                 ChatRetentionHours = result.chatretentionhours ?? 24,
-                IdleTimeoutMinutes = result.idletimeoutminutes ?? 5
+                IdleTimeoutMinutes = result.idletimeoutminutes ?? 5,
+                ShippingCharge = result.shippingcharge ?? 50m,
+                FreeShippingThreshold = result.freeshippingthreshold ?? 500m
             };
         }
 
@@ -214,6 +220,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     PinterestUrl = @PinterestUrl,
                     ChatRetentionHours = @ChatRetentionHours,
                     IdleTimeoutMinutes = @IdleTimeoutMinutes,
+                    ShippingCharge = @ShippingCharge,
+                    FreeShippingThreshold = @FreeShippingThreshold,
                     UpdatedAt = CURRENT_TIMESTAMP
                 WHERE IsActive = true";
 

@@ -112,6 +112,30 @@ import { ThemeService } from '../../../core/services/theme.service';
             <i class="bi bi-chevron-right card-arrow"></i>
           </div>
 
+          <!-- Product Type Presets Card -->
+          <div class="action-card" routerLink="/super-admin/product-type-presets">
+            <div class="card-icon" style="background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);">
+              <i class="bi bi-ui-checks-grid"></i>
+            </div>
+            <div class="card-content">
+              <h3>Product Type Presets</h3>
+              <p>Configure the "What are you selling?" category options</p>
+            </div>
+            <i class="bi bi-chevron-right card-arrow"></i>
+          </div>
+
+          <!-- Admin Alerts Card -->
+          <div class="action-card" routerLink="/super-admin/admin-alerts">
+            <div class="card-icon" style="background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);">
+              <i class="bi bi-megaphone"></i>
+            </div>
+            <div class="card-content">
+              <h3>Admin Alerts</h3>
+              <p>Send banner messages to admins (e.g. payment reminders)</p>
+            </div>
+            <i class="bi bi-chevron-right card-arrow"></i>
+          </div>
+
           <!-- Admin Management Card -->
           <div class="action-card" routerLink="/super-admin/admin-management">
             <div class="card-icon" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">

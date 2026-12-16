@@ -30,6 +30,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.CompareAtPrice,
                     p.CategoryId,
                     c.Name as CategoryName,
+                    c.pricing_mode AS CategoryPricingMode,
+                    c.unit_label AS CategoryUnitLabel,
+                    c.attributes::text AS CategoryAttributes,
                     p.IsActive,
                     p.IsFeatured,
                     p.Stock,
@@ -42,7 +45,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.SizeChartId,
                     sc.Name as SizeChartName,
                     tc.Name as TaxClassName,
-                    tc.RatePercent as TaxRatePercent
+                    tc.RatePercent as TaxRatePercent,
+                    p.attribute_values::text AS AttributeValues
                 FROM Products p
                 LEFT JOIN Categories c ON p.CategoryId = c.Id
                 LEFT JOIN TaxClasses tc ON p.TaxClassId = tc.Id
@@ -101,6 +105,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.CompareAtPrice,
                     p.CategoryId,
                     c.Name as CategoryName,
+                    c.pricing_mode AS CategoryPricingMode,
+                    c.unit_label AS CategoryUnitLabel,
+                    c.attributes::text AS CategoryAttributes,
                     p.IsActive,
                     p.IsFeatured,
                     p.Stock,
@@ -113,7 +120,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.SizeChartId,
                     sc.Name as SizeChartName,
                     tc.Name as TaxClassName,
-                    tc.RatePercent as TaxRatePercent
+                    tc.RatePercent as TaxRatePercent,
+                    p.attribute_values::text AS AttributeValues
                 FROM Products p
                 LEFT JOIN Categories c ON p.CategoryId = c.Id
                 LEFT JOIN TaxClasses tc ON p.TaxClassId = tc.Id
@@ -159,6 +167,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.CompareAtPrice,
                     p.CategoryId,
                     c.Name as CategoryName,
+                    c.pricing_mode AS CategoryPricingMode,
+                    c.unit_label AS CategoryUnitLabel,
+                    c.attributes::text AS CategoryAttributes,
                     p.IsActive,
                     p.IsFeatured,
                     p.Stock,
@@ -171,7 +182,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.SizeChartId,
                     sc.Name as SizeChartName,
                     tc.Name as TaxClassName,
-                    tc.RatePercent as TaxRatePercent
+                    tc.RatePercent as TaxRatePercent,
+                    p.attribute_values::text AS AttributeValues
                 FROM Products p
                 LEFT JOIN Categories c ON p.CategoryId = c.Id
                 LEFT JOIN TaxClasses tc ON p.TaxClassId = tc.Id
@@ -217,6 +229,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.CompareAtPrice,
                     p.CategoryId,
                     c.Name as CategoryName,
+                    c.pricing_mode AS CategoryPricingMode,
+                    c.unit_label AS CategoryUnitLabel,
+                    c.attributes::text AS CategoryAttributes,
                     p.IsActive,
                     p.IsFeatured,
                     p.Stock,
@@ -229,7 +244,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.SizeChartId,
                     sc.Name as SizeChartName,
                     tc.Name as TaxClassName,
-                    tc.RatePercent as TaxRatePercent
+                    tc.RatePercent as TaxRatePercent,
+                    p.attribute_values::text AS AttributeValues
                 FROM Products p
                 LEFT JOIN Categories c ON p.CategoryId = c.Id
                 LEFT JOIN TaxClasses tc ON p.TaxClassId = tc.Id
@@ -256,6 +272,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.CompareAtPrice,
                     p.CategoryId,
                     c.Name as CategoryName,
+                    c.pricing_mode AS CategoryPricingMode,
+                    c.unit_label AS CategoryUnitLabel,
+                    c.attributes::text AS CategoryAttributes,
                     p.IsActive,
                     p.IsFeatured,
                     p.Stock,
@@ -268,7 +287,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.SizeChartId,
                     sc.Name as SizeChartName,
                     tc.Name as TaxClassName,
-                    tc.RatePercent as TaxRatePercent
+                    tc.RatePercent as TaxRatePercent,
+                    p.attribute_values::text AS AttributeValues
                 FROM Products p
                 LEFT JOIN Categories c ON p.CategoryId = c.Id
                 LEFT JOIN TaxClasses tc ON p.TaxClassId = tc.Id
@@ -328,6 +348,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.CompareAtPrice,
                     p.CategoryId,
                     c.Name as CategoryName,
+                    c.pricing_mode AS CategoryPricingMode,
+                    c.unit_label AS CategoryUnitLabel,
+                    c.attributes::text AS CategoryAttributes,
                     p.IsActive,
                     p.IsFeatured,
                     p.Stock,
@@ -340,7 +363,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     p.SizeChartId,
                     sc.Name as SizeChartName,
                     tc.Name as TaxClassName,
-                    tc.RatePercent as TaxRatePercent
+                    tc.RatePercent as TaxRatePercent,
+                    p.attribute_values::text AS AttributeValues
                 FROM Products p
                 LEFT JOIN Categories c ON p.CategoryId = c.Id
                 LEFT JOIN TaxClasses tc ON p.TaxClassId = tc.Id
@@ -358,10 +382,10 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             var sql = @"
                 INSERT INTO Products
                 (Id, Name, Slug, Description, ShortDescription, SKU, Price, CompareAtPrice, CategoryId,
-                 IsActive, IsFeatured, Stock, LowStockThreshold, TaxClassId, HsnCode, IsTaxable, SizeChartId, CreatedAt, UpdatedAt)
+                 IsActive, IsFeatured, Stock, LowStockThreshold, TaxClassId, HsnCode, IsTaxable, SizeChartId, attribute_values, CreatedAt, UpdatedAt)
                 VALUES
                 (@Id, @Name, @Slug, @Description, @ShortDescription, @SKU, @Price, @CompareAtPrice, @CategoryId,
-                 @IsActive, @IsFeatured, @Stock, @LowStockThreshold, @TaxClassId, @HsnCode, @IsTaxable, @SizeChartId, @CreatedAt, @UpdatedAt)
+                 @IsActive, @IsFeatured, @Stock, @LowStockThreshold, @TaxClassId, @HsnCode, @IsTaxable, @SizeChartId, @AttributeValues::jsonb, @CreatedAt, @UpdatedAt)
                 RETURNING Id";
 
             var id = Guid.NewGuid();
@@ -384,6 +408,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 product.HsnCode,
                 product.IsTaxable,
                 product.SizeChartId,
+                AttributeValues = string.IsNullOrWhiteSpace(product.AttributeValues) ? "{}" : product.AttributeValues,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             });
@@ -440,9 +465,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             {
                 var sizeSql = @"
                     INSERT INTO ProductSizes
-                    (Id, ProductId, Name, DisplayOrder, Stock, CreatedAt)
+                    (Id, ProductId, Name, DisplayOrder, Stock, Price, CreatedAt)
                     VALUES
-                    (@Id, @ProductId, @Name, @DisplayOrder, @Stock, @CreatedAt)";
+                    (@Id, @ProductId, @Name, @DisplayOrder, @Stock, @Price, @CreatedAt)";
 
                 foreach (var size in product.Sizes)
                 {
@@ -453,6 +478,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                         size.Name,
                         size.DisplayOrder,
                         size.Stock,
+                        size.Price,
                         CreatedAt = DateTime.UtcNow
                     });
                 }
@@ -483,6 +509,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     HsnCode = @HsnCode,
                     IsTaxable = @IsTaxable,
                     SizeChartId = @SizeChartId,
+                    attribute_values = @AttributeValues::jsonb,
                     UpdatedAt = @UpdatedAt
                 WHERE Id = @Id";
 
@@ -505,6 +532,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 product.HsnCode,
                 product.IsTaxable,
                 product.SizeChartId,
+                AttributeValues = string.IsNullOrWhiteSpace(product.AttributeValues) ? "{}" : product.AttributeValues,
                 UpdatedAt = DateTime.UtcNow
             });
 
@@ -583,9 +611,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 {
                     var sizeSql = @"
                         INSERT INTO ProductSizes
-                        (Id, ProductId, Name, DisplayOrder, Stock, CreatedAt)
+                        (Id, ProductId, Name, DisplayOrder, Stock, Price, CreatedAt)
                         VALUES
-                        (@Id, @ProductId, @Name, @DisplayOrder, @Stock, @CreatedAt)";
+                        (@Id, @ProductId, @Name, @DisplayOrder, @Stock, @Price, @CreatedAt)";
 
                     foreach (var size in product.Sizes)
                     {
@@ -596,6 +624,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                             size.Name,
                             size.DisplayOrder,
                             size.Stock,
+                            size.Price,
                             CreatedAt = DateTime.UtcNow
                         });
                     }

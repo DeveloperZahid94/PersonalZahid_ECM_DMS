@@ -2,8 +2,11 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { OrderService } from '../../../core/services/order.service';
 import { OrderDto, OrderStatus } from '../../../core/models';
+import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-order-list',
@@ -11,7 +14,9 @@ import { OrderDto, OrderStatus } from '../../../core/models';
   imports: [
     CommonModule,
     FormsModule,
-    RouterLink
+    RouterLink,
+    MatDialogModule,
+    MatSnackBarModule
   ],
   template: `
     <div class="container-fluid">
@@ -71,6 +76,22 @@ import { OrderDto, OrderStatus } from '../../../core/models';
             </div>
           </div>
 
+          <!-- Bulk actions bar -->
+          @if (selectedIds().size > 0) {
+            <div class="d-flex align-items-center justify-content-between bg-danger-subtle border border-danger-subtle rounded px-3 py-2 mb-3">
+              <span class="fw-medium text-danger-emphasis">
+                <i class="bi bi-check2-square me-1"></i>{{ selectedIds().size }} selected
+              </span>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" (click)="clearSelection()" [disabled]="deleting()">Clear</button>
+                <button class="btn btn-sm btn-danger" (click)="bulkDelete()" [disabled]="deleting()">
+                  @if (deleting()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+                  <i class="bi bi-trash me-1"></i>Delete selected
+                </button>
+              </div>
+            </div>
+          }
+
           @if (loading()) {
             <div class="d-flex justify-content-center align-items-center py-5">
               <div class="spinner-border text-primary" role="status">
@@ -83,6 +104,12 @@ import { OrderDto, OrderStatus } from '../../../core/models';
               <table class="table table-hover align-middle mb-0">
                 <thead class="bg-light">
                   <tr>
+                    <th scope="col" class="border-0" style="width: 40px;">
+                      <input type="checkbox" class="form-check-input"
+                             [checked]="allVisibleSelected()"
+                             (change)="toggleSelectAll()"
+                             title="Select all on this page">
+                    </th>
                     <th scope="col" class="border-0">Order #</th>
                     <th scope="col" class="border-0">Customer</th>
                     <th scope="col" class="border-0">Date</th>
@@ -96,14 +123,19 @@ import { OrderDto, OrderStatus } from '../../../core/models';
                 <tbody>
                   @if (paginatedOrders().length === 0) {
                     <tr>
-                      <td colspan="8" class="text-center py-5">
+                      <td colspan="9" class="text-center py-5">
                         <i class="bi bi-cart-x fs-1 text-muted d-block mb-2"></i>
                         <p class="text-muted mb-0">No orders found</p>
                       </td>
                     </tr>
                   } @else {
                     @for (order of paginatedOrders(); track order.id) {
-                      <tr>
+                      <tr [class.table-active]="isSelected(order.id)">
+                        <td>
+                          <input type="checkbox" class="form-check-input"
+                                 [checked]="isSelected(order.id)"
+                                 (change)="toggleSelect(order.id)">
+                        </td>
                         <td>
                           <a [routerLink]="['/orders', order.id]" class="text-primary fw-medium text-decoration-none">
                             {{ order.orderNumber }}
@@ -143,10 +175,16 @@ import { OrderDto, OrderStatus } from '../../../core/models';
                         </td>
                         <td class="text-end">
                           <a [routerLink]="['/orders', order.id]"
-                             class="btn btn-sm btn-outline-primary"
+                             class="btn btn-sm btn-outline-primary me-2"
                              title="View Details">
                             <i class="bi bi-eye"></i>
                           </a>
+                          <button class="btn btn-sm btn-outline-danger"
+                                  (click)="deleteOrder(order)"
+                                  [disabled]="deleting()"
+                                  title="Delete Order">
+                            <i class="bi bi-trash"></i>
+                          </button>
                         </td>
                       </tr>
                     }
@@ -210,12 +248,93 @@ import { OrderDto, OrderStatus } from '../../../core/models';
 })
 export class OrderListComponent implements OnInit {
   private orderService = inject(OrderService);
+  private dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
 
   loading = signal(true);
   orders = signal<OrderDto[]>([]);
   filteredOrders = signal<OrderDto[]>([]);
   searchTerm = '';
   selectedStatus = '';
+
+  // Bulk-selection of orders for deletion.
+  selectedIds = signal<Set<string>>(new Set<string>());
+  deleting = signal(false);
+
+  isSelected(id: string): boolean { return this.selectedIds().has(id); }
+
+  toggleSelect(id: string): void {
+    const next = new Set(this.selectedIds());
+    next.has(id) ? next.delete(id) : next.add(id);
+    this.selectedIds.set(next);
+  }
+
+  /** Are all rows on the current page selected? */
+  allVisibleSelected(): boolean {
+    const rows = this.paginatedOrders();
+    return rows.length > 0 && rows.every(o => this.selectedIds().has(o.id));
+  }
+
+  toggleSelectAll(): void {
+    const rows = this.paginatedOrders();
+    const next = new Set(this.selectedIds());
+    if (this.allVisibleSelected()) {
+      rows.forEach(o => next.delete(o.id));
+    } else {
+      rows.forEach(o => next.add(o.id));
+    }
+    this.selectedIds.set(next);
+  }
+
+  clearSelection(): void { this.selectedIds.set(new Set<string>()); }
+
+  /** Delete a single order (with confirmation). */
+  deleteOrder(order: OrderDto): void {
+    this.confirmAndDelete(
+      [order.id],
+      'Delete order',
+      `Permanently delete order ${order.orderNumber}? This cannot be undone.`
+    );
+  }
+
+  /** Delete all currently-selected orders (with confirmation). */
+  bulkDelete(): void {
+    const ids = Array.from(this.selectedIds());
+    if (ids.length === 0) return;
+    this.confirmAndDelete(
+      ids,
+      `Delete ${ids.length} order${ids.length === 1 ? '' : 's'}`,
+      `Permanently delete ${ids.length} selected order${ids.length === 1 ? '' : 's'}? This cannot be undone.`
+    );
+  }
+
+  private confirmAndDelete(ids: string[], title: string, message: string): void {
+    const ref = this.dialog.open(ConfirmDialogComponent, {
+      width: '450px', maxWidth: '90vw', panelClass: 'custom-dialog-container',
+      data: { title, message, confirmText: 'Delete', cancelText: 'Cancel', confirmColor: 'warn' }
+    });
+    ref.afterClosed().subscribe(confirmed => {
+      if (!confirmed) return;
+      this.deleting.set(true);
+      const req = ids.length === 1
+        ? this.orderService.delete(ids[0])
+        : this.orderService.bulkDelete(ids);
+      req.subscribe({
+        next: (res: any) => {
+          this.deleting.set(false);
+          this.snackBar.open(res?.message || 'Order(s) deleted', 'Close',
+            { duration: 3000, horizontalPosition: 'end', verticalPosition: 'top' });
+          this.clearSelection();
+          this.loadOrders();
+        },
+        error: (err) => {
+          this.deleting.set(false);
+          this.snackBar.open(err.error?.message || 'Failed to delete order(s)', 'Close',
+            { duration: 5000, horizontalPosition: 'end', verticalPosition: 'top' });
+        }
+      });
+    });
+  }
 
   orderStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
 

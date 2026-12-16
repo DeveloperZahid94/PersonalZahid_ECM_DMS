@@ -56,6 +56,20 @@ export const SUPER_ADMIN_ROUTES: Routes = [
     title: 'Menu Access Management'
   },
   {
+    path: 'product-type-presets',
+    loadComponent: () => import('./product-type-presets/product-type-presets.component')
+      .then(m => m.ProductTypePresetsComponent),
+    canActivate: [superAdminGuard],
+    title: 'Product Type Presets'
+  },
+  {
+    path: 'admin-alerts',
+    loadComponent: () => import('./admin-alerts/admin-alerts.component')
+      .then(m => m.AdminAlertsComponent),
+    canActivate: [superAdminGuard],
+    title: 'Admin Alerts'
+  },
+  {
     path: 'admin-management',
     loadComponent: () => import('./admin-management/admin-management.component')
       .then(m => m.AdminManagementComponent),

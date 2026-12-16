@@ -4,6 +4,7 @@ import { RouterModule, Router } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { PromoCodeService } from '../../../core/services/promo-code.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -196,8 +197,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
                       Shipping
                       <i class="bi bi-info-circle info-icon" title="Standard shipping rates apply"></i>
                     </span>
-                    <span class="value" [class.free]="subtotal() >= freeShippingThreshold">
-                      @if (subtotal() >= freeShippingThreshold) {
+                    <span class="value" [class.free]="shippingCost() === 0">
+                      @if (shippingCost() === 0) {
                         FREE
                       } @else {
                         ₹{{ shippingCost().toFixed(2) }}
@@ -277,7 +278,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
               </mat-card>
 
               <!-- Free Shipping Banner -->
-              @if (subtotal() < freeShippingThreshold) {
+              @if (freeShippingThreshold() > 0 && subtotal() < freeShippingThreshold()) {
                 <div class="shipping-banner progress-banner">
                   <div class="banner-icon">
                     <i class="bi bi-truck"></i>
@@ -285,14 +286,14 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
                   <div class="banner-content">
                     <p class="banner-title">Free Shipping</p>
                     <p class="banner-text">
-                      Add <strong>₹{{ (freeShippingThreshold - subtotal()).toFixed(2) }}</strong> more for free shipping!
+                      Add <strong>₹{{ (freeShippingThreshold() - subtotal()).toFixed(2) }}</strong> more for free shipping!
                     </p>
                     <div class="progress-bar">
-                      <div class="progress-fill" [style.width.%]="(subtotal() / freeShippingThreshold) * 100"></div>
+                      <div class="progress-fill" [style.width.%]="(subtotal() / freeShippingThreshold()) * 100"></div>
                     </div>
                   </div>
                 </div>
-              } @else {
+              } @else if (shippingCost() === 0) {
                 <div class="shipping-banner success-banner">
                   <div class="banner-icon success">
                     <i class="bi bi-check-circle-fill"></i>
@@ -1222,17 +1223,23 @@ export class CartComponent implements OnInit {
   router = inject(Router);
   private authService = inject(AuthService);
   private promoCodeService = inject(PromoCodeService);
+  private themeService = inject(ThemeService);
 
   promoCode = '';
-  freeShippingThreshold = 500;
-  shippingRate = 12;
+  // Shipping driven by global brand settings (admin-editable). Threshold of 0
+  // disables free shipping. Fall back to sane defaults if the theme is absent.
+  shippingRate = computed(() => this.themeService.theme()?.shippingCharge ?? 50);
+  freeShippingThreshold = computed(() => this.themeService.theme()?.freeShippingThreshold ?? 500);
 
   applyingPromo = signal(false);
   promoError = signal<string | null>(null);
   discount = computed(() => this.cartService.appliedPromo()?.discountAmount ?? 0);
 
   subtotal = computed(() => this.cartService.totalAmount());
-  shippingCost = computed(() => this.subtotal() >= this.freeShippingThreshold ? 0 : this.shippingRate);
+  shippingCost = computed(() => {
+    const threshold = this.freeShippingThreshold();
+    return (threshold > 0 && this.subtotal() >= threshold) ? 0 : this.shippingRate();
+  });
 
   // Estimated GST — per-line sum of (price × qty × ratePercent / 100). Cart page
   // doesn't know the shipping state yet, so this is the total tax preview.

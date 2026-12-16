@@ -186,6 +186,9 @@ interface CustomerStats {
                           <i class="bi bi-person-check"></i>
                         </button>
                       }
+                      <button class="btn-icon danger" title="Delete permanently" (click)="confirmDelete(customer)">
+                        <i class="bi bi-trash"></i>
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -335,6 +338,38 @@ interface CustomerStats {
                     <span class="spinner-small"></span> Deactivating...
                   } @else {
                     <i class="bi bi-person-x"></i> Deactivate
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Delete (permanent) Confirmation Modal -->
+      @if (showDeleteModal()) {
+        <div class="modal-overlay" (click)="closeDeleteModal()">
+          <div class="modal-content small" (click)="$event.stopPropagation()">
+            <div class="modal-header danger">
+              <h2>Delete Customer</h2>
+              <button class="btn-close" (click)="closeDeleteModal()">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p class="confirm-message">
+                Permanently delete <strong>{{ customerToDelete()?.firstName }} {{ customerToDelete()?.lastName }}</strong>?
+              </p>
+              <p class="confirm-note">
+                This cannot be undone. It's blocked if the customer has any orders — deactivate them instead to keep order history.
+              </p>
+              <div class="modal-actions">
+                <button class="btn-cancel" (click)="closeDeleteModal()">Cancel</button>
+                <button class="btn-danger" (click)="deleteCustomerPermanent()" [disabled]="processing()">
+                  @if (processing()) {
+                    <span class="spinner-small"></span> Deleting...
+                  } @else {
+                    <i class="bi bi-trash"></i> Delete permanently
                   }
                 </button>
               </div>
@@ -1064,6 +1099,8 @@ export class UsersComponent implements OnInit {
 
   showDeactivateModal = signal(false);
   customerToDeactivate = signal<Customer | null>(null);
+  showDeleteModal = signal(false);
+  customerToDelete = signal<Customer | null>(null);
 
   toastMessage = signal<string | null>(null);
   toastType = signal<'success' | 'error'>('success');
@@ -1265,6 +1302,44 @@ export class UsersComponent implements OnInit {
         const errorMessage = error.error?.message || 'Failed to deactivate customer';
         this.showToast(errorMessage, 'error');
         this.closeDeactivateModal();
+      }
+    });
+  }
+
+  // ----- Permanent delete -----
+  confirmDelete(customer: Customer): void {
+    this.customerToDelete.set(customer);
+    this.showDeleteModal.set(true);
+  }
+
+  closeDeleteModal(): void {
+    this.showDeleteModal.set(false);
+    this.customerToDelete.set(null);
+  }
+
+  deleteCustomerPermanent(): void {
+    const customer = this.customerToDelete();
+    if (!customer) return;
+
+    this.processing.set(true);
+    this.http.delete<{ success: boolean; message: string }>(
+      `${this.baseUrl}/customers/${customer.id}/permanent`
+    ).subscribe({
+      next: (response) => {
+        this.processing.set(false);
+        if (response.success) {
+          this.showToast('Customer permanently deleted', 'success');
+          this.closeDeleteModal();
+          this.loadCustomers();
+          this.loadStats();
+        } else {
+          this.showToast(response.message || 'Failed to delete customer', 'error');
+        }
+      },
+      error: (error) => {
+        this.processing.set(false);
+        this.showToast(error.error?.message || 'Failed to delete customer', 'error');
+        this.closeDeleteModal();
       }
     });
   }

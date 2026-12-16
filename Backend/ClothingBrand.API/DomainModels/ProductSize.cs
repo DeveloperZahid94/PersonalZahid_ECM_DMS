@@ -4,8 +4,10 @@ namespace ClothingBrand.API.DomainModels
     {
         public Guid Id { get; set; }
         public Guid ProductId { get; set; }
-        public string Name { get; set; } = string.Empty; // e.g., "S", "M", "L", "XL"
+        public string Name { get; set; } = string.Empty; // dry-fruit pack, e.g. "250g", "500g", "1kg"
         public int DisplayOrder { get; set; }
+        // Per-pack price (derived on the admin side from price-per-kg x pack weight).
+        public decimal Price { get; set; }
         public DateTime CreatedAt { get; set; }
     }
 }

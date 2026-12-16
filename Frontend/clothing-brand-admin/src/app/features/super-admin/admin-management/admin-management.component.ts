@@ -222,6 +222,9 @@ type ResetMode = 'generate' | 'manual';
                                   [disabled]="!c.isActive">
                             <i class="bi bi-box-arrow-in-right"></i>
                           </button>
+                          <button class="btn-icon danger" title="Delete" (click)="confirmDeleteCustomer(c)">
+                            <i class="bi bi-trash"></i>
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -513,19 +516,25 @@ type ResetMode = 'generate' | 'manual';
         <div class="modal-overlay" (click)="closeDeleteModal()">
           <div class="modal-content small" (click)="$event.stopPropagation()">
             <div class="modal-header danger">
-              <h2>Delete Admin</h2>
+              <h2>Delete {{ deleteRole() }}</h2>
               <button class="btn-close" (click)="closeDeleteModal()">
                 <i class="bi bi-x-lg"></i>
               </button>
             </div>
             <div class="modal-body">
               <p class="delete-warning">
-                Are you sure you want to delete <strong>{{ selectedAdmin()?.email }}</strong>?
+                Are you sure you want to delete <strong>{{ deleteUser()?.email }}</strong>?
               </p>
-              <p class="delete-note">This action will deactivate the user and remove their menu access.</p>
+              <p class="delete-note">
+                @if (deleteRole() === 'Admin') {
+                  This action will deactivate the user and remove their menu access.
+                } @else {
+                  This will deactivate the customer. Blocked if they have pending/active orders.
+                }
+              </p>
               <div class="modal-actions">
                 <button type="button" class="btn-cancel" (click)="closeDeleteModal()">Cancel</button>
-                <button class="btn-delete" (click)="deleteAdmin()" [disabled]="saving()">
+                <button class="btn-delete" (click)="performDelete()" [disabled]="saving()">
                   @if (saving()) {
                     <span class="spinner-small"></span> Deleting...
                   } @else {
@@ -858,6 +867,9 @@ export class AdminManagementComponent implements OnInit {
   editingAdmin = signal<AdminUser | null>(null);
   selectedAdmin = signal<AdminUser | null>(null);
   selectedUser = signal<ManagedUser | null>(null);
+  // Delete-confirmation target (works for both admins and customers).
+  deleteUser = signal<ManagedUser | null>(null);
+  deleteRole = signal<'Admin' | 'Customer'>('Admin');
   selectedUserRole = signal<'Admin' | 'Customer'>('Admin');
 
   // Reset password
@@ -1151,36 +1163,48 @@ export class AdminManagementComponent implements OnInit {
     });
   }
 
-  // ----- Delete admin -----
+  // ----- Delete user (admin or customer) -----
   confirmDelete(admin: AdminUser): void {
-    this.selectedAdmin.set(admin);
+    this.deleteUser.set(this.adminAsManagedUser(admin));
+    this.deleteRole.set('Admin');
+    this.showDeleteModal.set(true);
+  }
+
+  confirmDeleteCustomer(c: ManagedUser): void {
+    this.deleteUser.set(c);
+    this.deleteRole.set('Customer');
     this.showDeleteModal.set(true);
   }
 
   closeDeleteModal(): void {
     this.showDeleteModal.set(false);
-    this.selectedAdmin.set(null);
+    this.deleteUser.set(null);
   }
 
-  deleteAdmin(): void {
-    const admin = this.selectedAdmin();
-    if (!admin) return;
+  performDelete(): void {
+    const user = this.deleteUser();
+    if (!user) return;
+    const role = this.deleteRole();
 
     this.saving.set(true);
-    this.superAdminService.deleteAdmin(admin.id).subscribe({
+    const req = role === 'Admin'
+      ? this.superAdminService.deleteAdmin(user.id)
+      : this.superAdminService.deleteCustomer(user.id);
+
+    req.subscribe({
       next: (response) => {
         this.saving.set(false);
         if (response.success) {
-          this.showToast('Admin user deleted successfully', 'success');
+          this.showToast(`${role} deleted successfully`, 'success');
           this.closeDeleteModal();
-          this.loadAdmins();
+          role === 'Admin' ? this.loadAdmins(this.adminPage()) : this.loadCustomers(this.customerPage());
         } else {
-          this.showToast(response.message || 'Failed to delete admin', 'error');
+          this.showToast(response.message || `Failed to delete ${role.toLowerCase()}`, 'error');
         }
       },
       error: (error) => {
         this.saving.set(false);
-        this.showToast(error.error?.message || 'Failed to delete admin', 'error');
+        this.showToast(error.error?.message || `Failed to delete ${role.toLowerCase()}`, 'error');
       }
     });
   }

@@ -101,6 +101,8 @@ try
 
     // Register repositories and services
     builder.Services.AddScoped<ICategory, CategoryRepo>();
+    builder.Services.AddScoped<IProductTypePreset, ProductTypePresetRepo>();
+    builder.Services.AddScoped<IAdminAlert, AdminAlertRepo>();
     builder.Services.AddScoped<IProduct, ProductRepo>();
     builder.Services.AddScoped<IUser, UserRepo>();
     builder.Services.AddScoped<IOrder, OrderRepo>();

@@ -251,6 +251,24 @@ import { QuickSignupModalComponent } from '../../../shared/components/quick-sign
               </div>
             </div>
 
+            <!-- Attribute facets (only for a selected category with filterable attributes) -->
+            @for (facet of activeFacets(); track facet.name) {
+              <div class="filter-group">
+                <h3 class="filter-title">{{ facet.name }}</h3>
+                <div class="filter-options">
+                  @for (val of facet.values; track val) {
+                    <label class="filter-checkbox">
+                      <input type="checkbox"
+                             [checked]="isFacetSelected(facet.name, val)"
+                             (change)="toggleFacet(facet.name, val)">
+                      <span class="checkbox-mark"></span>
+                      <span class="option-text">{{ val }}</span>
+                    </label>
+                  }
+                </div>
+              </div>
+            }
+
             <!-- Availability -->
             <div class="filter-group">
               <h3 class="filter-title">Availability</h3>
@@ -1538,10 +1556,62 @@ export class ProductCatalogComponent implements OnInit {
       filtered = filtered.filter(p => p.isFeatured);
     }
 
+    // Attribute facet filters (only meaningful within a selected category)
+    const facetNames = Object.keys(this.attributeFilters).filter(n => (this.attributeFilters[n]?.size ?? 0) > 0);
+    if (facetNames.length > 0) {
+      filtered = filtered.filter(p =>
+        facetNames.every(n => this.attributeFilters[n].has(this.productAttrValue(p, n)))
+      );
+    }
+
     filtered = this.sortProducts(filtered);
 
     this.filteredProducts.set(filtered);
     this.currentPage = 1;
+  }
+
+  // ---- Faceted filtering by category attributes ----
+  /** Selected facet values, keyed by attribute name. */
+  attributeFilters: { [name: string]: Set<string> } = {};
+
+  /** A product's value for an attribute, formatted as a string ('' if unset). */
+  private productAttrValue(p: ProductDto, name: string): string {
+    try {
+      const vals = (p as any).attributeValues ? JSON.parse((p as any).attributeValues) : {};
+      const raw = vals[name];
+      if (raw === undefined || raw === null || raw === '') return '';
+      if (typeof raw === 'boolean') return raw ? 'Yes' : 'No';
+      return String(raw);
+    } catch { return ''; }
+  }
+
+  /** Filterable attributes for the selected category + the distinct values present. */
+  activeFacets(): { name: string; values: string[] }[] {
+    const catId = this.selectedCategoryId();
+    if (!catId) return [];
+    const cat = this.categories().find(c => c.id === catId);
+    if (!cat?.attributes) return [];
+    let defs: any[] = [];
+    try { defs = JSON.parse(cat.attributes); } catch { return []; }
+    const filterable = defs.filter(d => d.filterable);
+    if (filterable.length === 0) return [];
+    const prods = this.products().filter(p => p.categoryId === catId);
+    return filterable.map(d => {
+      const values = new Set<string>();
+      prods.forEach(p => { const v = this.productAttrValue(p, d.name); if (v !== '') values.add(v); });
+      return { name: d.name, values: Array.from(values).sort() };
+    }).filter(f => f.values.length > 0);
+  }
+
+  isFacetSelected(name: string, value: string): boolean {
+    return this.attributeFilters[name]?.has(value) ?? false;
+  }
+
+  toggleFacet(name: string, value: string): void {
+    if (!this.attributeFilters[name]) this.attributeFilters[name] = new Set<string>();
+    const set = this.attributeFilters[name];
+    if (set.has(value)) set.delete(value); else set.add(value);
+    this.applyFilters();
   }
 
   sortProducts(products: ProductDto[]): ProductDto[] {
@@ -1565,11 +1635,13 @@ export class ProductCatalogComponent implements OnInit {
 
   filterByCategory(categoryId: string | null): void {
     this.selectedCategoryId.set(categoryId);
+    this.attributeFilters = {}; // facets are category-specific
     this.applyFilters();
   }
 
   clearFilters(): void {
     this.selectedCategoryId.set(null);
+    this.attributeFilters = {};
     this.showInStockOnly = false;
     this.showFeaturedOnly = false;
     this.sortBy = 'featured';

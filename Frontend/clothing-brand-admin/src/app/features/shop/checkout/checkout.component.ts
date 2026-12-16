@@ -367,8 +367,8 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
 
                   <div class="summary-row">
                     <span class="label">Shipping</span>
-                    <span class="value" [class.free]="subtotal() >= freeShippingThreshold">
-                      @if (subtotal() >= freeShippingThreshold) {
+                    <span class="value" [class.free]="shippingCost() === 0">
+                      @if (shippingCost() === 0) {
                         FREE
                       } @else {
                         ₹{{ shippingCost().toFixed(2) }}
@@ -466,13 +466,13 @@ import { ApplyPromoCodeResponse } from '../../../core/models/promo-code.model';
                   }
 
                   <!-- Free Shipping Progress -->
-                  @if (subtotal() < freeShippingThreshold) {
+                  @if (freeShippingThreshold() > 0 && subtotal() < freeShippingThreshold()) {
                     <div class="shipping-progress">
                       <p class="progress-text">
-                        Add <strong>₹{{ (freeShippingThreshold - subtotal()).toFixed(2) }}</strong> more for free shipping
+                        Add <strong>₹{{ (freeShippingThreshold() - subtotal()).toFixed(2) }}</strong> more for free shipping
                       </p>
                       <div class="progress-bar">
-                        <div class="progress-fill" [style.width.%]="(subtotal() / freeShippingThreshold) * 100"></div>
+                        <div class="progress-fill" [style.width.%]="(subtotal() / freeShippingThreshold()) * 100"></div>
                       </div>
                     </div>
                   }
@@ -1627,14 +1627,20 @@ export class CheckoutComponent implements OnInit {
   isGuestMode = signal(false);
   isAuthenticated = computed(() => this.authService.isAuthenticated());
 
-  freeShippingThreshold = 500;
-  shippingRate = 12;
+  // Shipping is driven by the global brand settings (admin-editable). The flat
+  // rate and the free-shipping threshold come from /brand/theme; a threshold of
+  // 0 disables free shipping. Fall back to sane defaults if the theme is absent.
+  shippingRate = computed(() => this.themeService.theme()?.shippingCharge ?? 50);
+  freeShippingThreshold = computed(() => this.themeService.theme()?.freeShippingThreshold ?? 500);
 
   // Reactive shipping state — synced from shippingForm.value.state in ngOnInit
   shippingState = signal<string>('');
 
   subtotal = computed(() => this.cartService.totalAmount());
-  shippingCost = computed(() => this.subtotal() >= this.freeShippingThreshold ? 0 : this.shippingRate);
+  shippingCost = computed(() => {
+    const threshold = this.freeShippingThreshold();
+    return (threshold > 0 && this.subtotal() >= threshold) ? 0 : this.shippingRate();
+  });
 
   // GST: intra-state when shipping state matches merchant home state, else inter-state
   isIntraState = computed(() => {

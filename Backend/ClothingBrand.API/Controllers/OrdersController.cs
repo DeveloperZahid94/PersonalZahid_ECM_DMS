@@ -384,6 +384,42 @@ namespace ClothingBrand.API.Controllers
             }
         }
 
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteOrder(Guid id)
+        {
+            try
+            {
+                var deleted = await _orderService.DeleteOrdersAsync(new[] { id });
+                if (deleted == 0)
+                    return NotFound(new { success = false, message = "Order not found" });
+
+                return Ok(new { success = true, message = "Order deleted successfully" });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error deleting order");
+                return await LogErrorAndReturn(ex, "Error deleting order");
+            }
+        }
+
+        [HttpPost("bulk-delete")]
+        public async Task<IActionResult> BulkDeleteOrders([FromBody] List<Guid> ids)
+        {
+            try
+            {
+                if (ids == null || ids.Count == 0)
+                    return BadRequest(new { success = false, message = "No order ids provided" });
+
+                var deleted = await _orderService.DeleteOrdersAsync(ids);
+                return Ok(new { success = true, message = $"{deleted} order(s) deleted", data = new { deleted } });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error bulk-deleting orders");
+                return await LogErrorAndReturn(ex, "Error bulk-deleting orders");
+            }
+        }
+
         [HttpGet("dashboard/stats")]
         public async Task<IActionResult> GetDashboardStats()
         {

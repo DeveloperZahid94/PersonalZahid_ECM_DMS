@@ -26,6 +26,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     Description,
                     ImageUrl,
                     ParentCategoryId,
+                    VariantType,
+                    pricing_mode AS PricingMode,
+                    unit_label AS UnitLabel,
+                    option_types::text AS OptionTypes,
+                    attributes::text AS Attributes,
                     DisplayOrder,
                     IsActive,
                     CreatedAt,
@@ -49,6 +54,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     Description,
                     ImageUrl,
                     ParentCategoryId,
+                    VariantType,
+                    pricing_mode AS PricingMode,
+                    unit_label AS UnitLabel,
+                    option_types::text AS OptionTypes,
+                    attributes::text AS Attributes,
                     DisplayOrder,
                     IsActive,
                     CreatedAt,
@@ -71,6 +81,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     Description,
                     ImageUrl,
                     ParentCategoryId,
+                    VariantType,
+                    pricing_mode AS PricingMode,
+                    unit_label AS UnitLabel,
+                    option_types::text AS OptionTypes,
+                    attributes::text AS Attributes,
                     DisplayOrder,
                     IsActive,
                     CreatedAt,
@@ -86,8 +101,10 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             using var connection = _context.CreateConnection();
 
             var sql = @"
-                INSERT INTO Categories (Id, Name, Slug, Description, ImageUrl, ParentCategoryId, DisplayOrder, IsActive, CreatedAt, UpdatedAt)
-                VALUES (@Id, @Name, @Slug, @Description, @ImageUrl, @ParentCategoryId, @DisplayOrder, @IsActive, @CreatedAt, @UpdatedAt)
+                INSERT INTO Categories (Id, Name, Slug, Description, ImageUrl, ParentCategoryId, VariantType,
+                    pricing_mode, unit_label, option_types, attributes, DisplayOrder, IsActive, CreatedAt, UpdatedAt)
+                VALUES (@Id, @Name, @Slug, @Description, @ImageUrl, @ParentCategoryId, @VariantType,
+                    @PricingMode, @UnitLabel, @OptionTypes::jsonb, @Attributes::jsonb, @DisplayOrder, @IsActive, @CreatedAt, @UpdatedAt)
                 RETURNING Id";
 
             var id = Guid.NewGuid();
@@ -99,6 +116,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 category.Description,
                 category.ImageUrl,
                 category.ParentCategoryId,
+                VariantType = string.IsNullOrWhiteSpace(category.VariantType) ? "simple" : category.VariantType,
+                PricingMode = string.IsNullOrWhiteSpace(category.PricingMode) ? "fixed" : category.PricingMode,
+                category.UnitLabel,
+                OptionTypes = string.IsNullOrWhiteSpace(category.OptionTypes) ? "[]" : category.OptionTypes,
+                Attributes = string.IsNullOrWhiteSpace(category.Attributes) ? "[]" : category.Attributes,
                 category.DisplayOrder,
                 category.IsActive,
                 CreatedAt = DateTime.UtcNow,
@@ -119,6 +141,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     Description = @Description,
                     ImageUrl = @ImageUrl,
                     ParentCategoryId = @ParentCategoryId,
+                    VariantType = @VariantType,
+                    pricing_mode = @PricingMode,
+                    unit_label = @UnitLabel,
+                    option_types = @OptionTypes::jsonb,
+                    attributes = @Attributes::jsonb,
                     DisplayOrder = @DisplayOrder,
                     IsActive = @IsActive,
                     UpdatedAt = @UpdatedAt
@@ -132,6 +159,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 category.Description,
                 category.ImageUrl,
                 category.ParentCategoryId,
+                VariantType = string.IsNullOrWhiteSpace(category.VariantType) ? "simple" : category.VariantType,
+                PricingMode = string.IsNullOrWhiteSpace(category.PricingMode) ? "fixed" : category.PricingMode,
+                category.UnitLabel,
+                OptionTypes = string.IsNullOrWhiteSpace(category.OptionTypes) ? "[]" : category.OptionTypes,
+                Attributes = string.IsNullOrWhiteSpace(category.Attributes) ? "[]" : category.Attributes,
                 category.DisplayOrder,
                 category.IsActive,
                 UpdatedAt = DateTime.UtcNow

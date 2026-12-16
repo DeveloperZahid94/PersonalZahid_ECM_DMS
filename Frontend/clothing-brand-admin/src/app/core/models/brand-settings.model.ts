@@ -55,6 +55,12 @@ export interface BrandTheme {
   // Used by cart/checkout to decide CGST+SGST (intra-state) vs IGST (inter-state)
   merchantState?: string;
 
+  // Global shipping config surfaced to the storefront checkout. shippingCharge
+  // is the flat fee; freeShippingThreshold is the subtotal at/above which
+  // shipping is free (0 = free shipping disabled).
+  shippingCharge?: number;
+  freeShippingThreshold?: number;
+
   // Minutes of inactivity before authenticated users see a "still there?" prompt.
   // 0 disables. Exposed publicly so the customer storefront and admin app both
   // pick it up at startup.
@@ -112,6 +118,8 @@ export interface AdminSettings {
   pinterestUrl?: string;
   chatRetentionHours?: number;
   idleTimeoutMinutes?: number;
+  shippingCharge?: number;
+  freeShippingThreshold?: number;
 }
 
 export interface AdminSettingsSave {
@@ -138,6 +146,8 @@ export interface AdminSettingsSave {
   pinterestUrl?: string;
   chatRetentionHours?: number;
   idleTimeoutMinutes?: number;
+  shippingCharge?: number;
+  freeShippingThreshold?: number;
 }
 
 // Public Store Info (for About/Contact pages - no auth required)
@@ -348,11 +358,14 @@ export const DEFAULT_BRAND_THEME: BrandTheme = {
   dangerColor: '#ffb4ab',
   warningColor: '#f2ca50',
   infoColor: '#d0c5af',
-  sidebarBgColor: '#131313',
-  sidebarTextColor: '#d0c5af',
-  sidebarHoverColor: '#242321',
-  headerBgColor: '#0f0f0e',
-  bodyBgColor: '#0f0f0e',
+  // Admin chrome stays LIGHT — the dark "Gilded Orchard" theme is scoped to the
+  // customer storefront (.customer-layout via --go-* tokens). These global layout
+  // vars are consumed ONLY by the admin layout, so keep them light here.
+  sidebarBgColor: '#1e293b',
+  sidebarTextColor: '#94a3b8',
+  sidebarHoverColor: '#334155',
+  headerBgColor: '#ffffff',
+  bodyBgColor: '#f5f5f5',
   fontFamily: 'Hanken Grotesk, Inter, sans-serif',
   showSocialLogin: true,
   showPoweredBy: true,
@@ -360,5 +373,7 @@ export const DEFAULT_BRAND_THEME: BrandTheme = {
   enableLiveChat: false,
   enableReturns: false,
   returnWindowDays: 7,
-  maintenanceMode: false
+  maintenanceMode: false,
+  shippingCharge: 50,
+  freeShippingThreshold: 500
 };

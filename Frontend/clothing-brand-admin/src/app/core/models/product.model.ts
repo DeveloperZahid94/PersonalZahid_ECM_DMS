@@ -38,6 +38,9 @@ export interface ProductDto {
   categoryId: string;
   categoryName?: string;
   categorySlug?: string;  // Optional category slug for routing
+  categoryPricingMode?: string;      // 'fixed' | 'per_measure'
+  categoryUnitLabel?: string;        // kg/litre/… when per_measure
+  categoryAttributes?: string;       // raw JSON of attribute defs
   taxClassId?: string;
   taxClassName?: string;
   taxRatePercent?: number;
@@ -45,6 +48,8 @@ export interface ProductDto {
   isTaxable?: boolean;
   sizeChartId?: string | null;
   sizeChartName?: string | null;
+  /** Product's attribute values as a raw JSON string, keyed by attribute name. */
+  attributeValues?: string;
   isFeatured: boolean;
   isActive: boolean;
   images: ProductImageDto[];
@@ -69,6 +74,8 @@ export interface ProductSaveDto {
   hsnCode?: string;
   isTaxable?: boolean;
   sizeChartId?: string | null;
+  /** Attribute values keyed by attribute name, as a raw JSON string. */
+  attributeValues?: string;
   isFeatured?: boolean;
   isActive?: boolean;
   images?: ProductImageSaveDto[];
@@ -121,12 +128,16 @@ export interface ProductSizeDto {
   name: string;
   displayOrder: number;
   stock: number;
+  /** Per-pack price (e.g. 250g = 225). Derived from price-per-kg on the admin side. */
+  price: number;
 }
 
 export interface ProductSizeSaveDto {
   name: string;
   displayOrder?: number;
   stock: number;
+  /** Per-pack price sent to the backend (perKg × pack weight). */
+  price: number;
 }
 
 export interface ProductListResponse {

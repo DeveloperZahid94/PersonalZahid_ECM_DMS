@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormControl, FormArray, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatStepperModule } from '@angular/material/stepper';
@@ -12,7 +12,7 @@ import { TaxClassService } from '../../../core/services/tax-class.service';
 import { SizeChartService } from '../../../core/services/size-chart.service';
 import { SizeChartSummary } from '../../../core/models/size-chart.model';
 import { UploadService } from '../../../core/services/upload.service';
-import { ProductDto, ProductSaveDto, ProductImageSaveDto, ProductColorSaveDto, ProductSizeSaveDto, CategoryDto, TaxClassDto, PromoCode, PromoCodeSave } from '../../../core/models';
+import { ProductDto, ProductSaveDto, ProductImageSaveDto, ProductColorSaveDto, ProductSizeSaveDto, CategoryDto, CategoryVariantType, CategoryOptionType, CategoryAttributeDef, parseOptionTypes, parseAttributeDefs, TaxClassDto, PromoCode, PromoCodeSave } from '../../../core/models';
 import { PromoCodeService } from '../../../core/services/promo-code.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { environment } from '../../../../environments/environment';
@@ -68,7 +68,7 @@ import { environment } from '../../../../environments/environment';
                         <input type="text"
                                class="form-control form-control-lg"
                                formControlName="name"
-                               placeholder="e.g., Classic White T-Shirt"
+                               placeholder="e.g., Premium Kashmiri Almonds (Mamra)"
                                [class.is-invalid]="basicInfoForm.get('name')?.invalid && basicInfoForm.get('name')?.touched">
                         @if (basicInfoForm.get('name')?.hasError('required') && basicInfoForm.get('name')?.touched) {
                           <div class="invalid-feedback">Product name is required</div>
@@ -80,7 +80,7 @@ import { environment } from '../../../../environments/environment';
                         <input type="text"
                                class="form-control"
                                formControlName="sku"
-                               placeholder="e.g., TSH-001"
+                               placeholder="e.g., ALM-500"
                                [class.is-invalid]="basicInfoForm.get('sku')?.invalid && basicInfoForm.get('sku')?.touched">
                         @if (basicInfoForm.get('sku')?.hasError('required') && basicInfoForm.get('sku')?.touched) {
                           <div class="invalid-feedback">SKU is required</div>
@@ -130,35 +130,327 @@ import { environment } from '../../../../environments/environment';
             </div>
           </mat-step>
 
-          <!-- Step 2: Pricing & Inventory -->
+          <!-- Step 3: Pricing & Variants (fields adapt to the category's product type) -->
           <mat-step [editable]="true">
-            <ng-template matStepLabel>Pricing & Inventory</ng-template>
+            <ng-template matStepLabel>Pricing & Variants</ng-template>
             <div class="step-content">
-              <div class="card border-0 shadow-sm">
+              <!-- Product-type indicator (driven by the selected category) -->
+              <div class="alert alert-light border d-flex align-items-center gap-2 mb-4">
+                <i class="bi bi-info-circle text-primary"></i>
+                <span>
+                  These fields match this category's product type:
+                  <strong>{{ variantTypeLabel() }}</strong>.
+                  @if (!basicInfoForm.get('categoryId')?.value) {
+                    <em>Pick a category on the Basic step first.</em>
+                  } @else {
+                    Change it in Categories if it's wrong.
+                  }
+                </span>
+              </div>
+
+              <!-- Variant dimension → the ProductSizes table (generic, from category config) -->
+              @if (hasSizeDimension()) {
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="fw-semibold mb-0">
+                      <i class="bi bi-box-seam me-2 text-primary"></i>
+                      {{ sizeDimensionName() }} options
+                    </h5>
+                    <div class="d-flex gap-2">
+                      @if (sizeDimensionPresets().length > 0) {
+                        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="addCommonSizes()">
+                          <i class="bi bi-lightning me-1"></i>Add presets
+                        </button>
+                      }
+                      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addSize()">
+                        <i class="bi bi-plus-lg me-1"></i>Add {{ sizeDimensionName() }}
+                      </button>
+                    </div>
+                  </div>
+                  <p class="text-muted small mb-4">
+                    The {{ sizeDimensionName() }} values this product comes in. Leave empty for a single option.
+                  </p>
+
+                  <form [formGroup]="variantsForm">
+                    @if (isPerMeasure()) {
+                      <div class="price-per-kg-box mb-4">
+                        <label class="form-label fw-medium mb-1">
+                          <i class="bi bi-cash-coin me-1 text-primary"></i>Price per {{ unitLabel() }} (₹)
+                        </label>
+                        <div class="input-group" style="max-width: 280px;">
+                          <span class="input-group-text">₹</span>
+                          <input type="number" class="form-control" formControlName="pricePerKg"
+                                 min="0" step="0.01" placeholder="e.g. 900" (input)="recalcPackPrices()">
+                          <span class="input-group-text">/ {{ unitLabel() }}</span>
+                        </div>
+                        <div class="form-text">
+                          Each row's price is auto-calculated from this rate and its measure.
+                        </div>
+                      </div>
+                    }
+
+                    @if (sizesArray.controls.length === 0) {
+                      <div class="empty-variant-state text-center py-4">
+                        <i class="bi bi-box-seam fs-1 text-muted d-block mb-2"></i>
+                        <p class="text-muted mb-2">No {{ sizeDimensionName() }} values yet</p>
+                        <div class="d-flex gap-2 justify-content-center">
+                          @if (sizeDimensionPresets().length > 0) {
+                            <button type="button" class="btn btn-primary btn-sm" (click)="addCommonSizes()">
+                              <i class="bi bi-lightning me-1"></i>Add presets
+                            </button>
+                          }
+                          <button type="button" class="btn btn-outline-primary btn-sm" (click)="addSize()">
+                            <i class="bi bi-plus-lg me-1"></i>Add {{ sizeDimensionName() }}
+                          </button>
+                        </div>
+                      </div>
+                    } @else {
+                      <div formArrayName="sizes" class="size-rows" [class.apparel]="!sizeRowsPriced()">
+                        <div class="size-row-head text-muted small fw-medium" [class.apparel]="!sizeRowsPriced()">
+                          <span>{{ sizeDimensionName() }}</span>
+                          @if (sizeRowsPriced()) { <span>Price</span> }
+                          <span>Qty in stock</span>
+                          <span></span>
+                        </div>
+                        @for (size of sizesArray.controls; track $index; let i = $index) {
+                          <div [formGroupName]="i" class="size-row" [class.apparel]="!sizeRowsPriced()">
+                            <input type="text" class="form-control" formControlName="name"
+                                   [placeholder]="sizeDimensionName()" (input)="recalcPackPrices()"
+                                   [class.is-invalid]="size.get('name')?.invalid && size.get('name')?.touched">
+                            @if (sizeRowsPriced()) {
+                              <div class="input-group pack-price">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control" formControlName="price" min="0" step="0.01" placeholder="0.00"
+                                       [readonly]="isPerMeasure() && (variantsForm.get('pricePerKg')?.value || 0) > 0"
+                                       [title]="isPerMeasure() ? 'Auto-calculated from the rate above' : 'Price for this option'">
+                              </div>
+                            }
+                            <input type="number" class="form-control" formControlName="stock" min="0" placeholder="0"
+                                   (input)="onSizeStockChange(i)"
+                                   [class.is-invalid]="size.get('stock')?.invalid && size.get('stock')?.touched">
+                            <button type="button" class="btn btn-outline-danger btn-sm size-remove-btn" (click)="removeSize(i)">
+                              <i class="bi bi-x-lg"></i>
+                            </button>
+                          </div>
+                        }
+
+                        <div class="size-alloc mt-3">
+                          @if (sizeRowsPriced()) {
+                            <span>Base price (cheapest): <strong>₹{{ cheapestPackPrice() | number:'1.2-2' }}</strong></span>
+                          }
+                          <span>Total stock: <strong>{{ getSizesTotalStock() }}</strong></span>
+                        </div>
+                        <div class="form-text mt-1">
+                          <i class="bi bi-info-circle"></i>
+                          @if (sizeRowsPriced()) {
+                            Price and total stock come from the rows above.
+                          } @else {
+                            Every {{ sizeDimensionName() }} uses the base Price below; total stock = sum of rows.
+                          }
+                        </div>
+                      </div>
+                    }
+                  </form>
+                </div>
+              </div>
+              }
+
+              <!-- Color swatch dimension → ProductColors -->
+              @if (showColors()) {
+                <!-- Colors -->
+                <div class="card border-0 shadow-sm mb-4">
+                  <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                      <h5 class="fw-semibold mb-0">
+                        <i class="bi bi-palette me-2 text-primary"></i>
+                        Available Colors
+                      </h5>
+                      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addColor()">
+                        <i class="bi bi-plus-lg me-1"></i>Add Color
+                      </button>
+                    </div>
+                    <form [formGroup]="variantsForm">
+                      @if (colorsArray.controls.length === 0) {
+                        <div class="empty-variant-state text-center py-4">
+                          <i class="bi bi-palette fs-1 text-muted d-block mb-2"></i>
+                          <p class="text-muted mb-2">No colors added yet</p>
+                          <button type="button" class="btn btn-primary btn-sm" (click)="addColor()">
+                            <i class="bi bi-plus-lg me-1"></i>Add First Color
+                          </button>
+                        </div>
+                      } @else {
+                        <div formArrayName="colors" class="variant-list">
+                          @for (color of colorsArray.controls; track $index; let i = $index) {
+                            <div [formGroupName]="i" class="variant-item">
+                              <div class="variant-item-content">
+                                <div class="color-preview-wrapper" (click)="openColorPicker(i)">
+                                  <input type="color"
+                                         class="color-input"
+                                         formControlName="colorCode"
+                                         [id]="'colorPicker-' + i"
+                                         (input)="onColorChange($event, i)">
+                                  <div class="color-preview"
+                                       [style.background-color]="color.get('colorCode')?.value || '#000000'">
+                                    <i class="bi bi-palette color-picker-icon"></i>
+                                  </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                  <input type="text"
+                                         class="form-control"
+                                         formControlName="name"
+                                         placeholder="Color name (e.g., Navy Blue)"
+                                         [class.is-invalid]="color.get('name')?.invalid && color.get('name')?.touched">
+                                </div>
+                                <div class="color-code-display">
+                                  <small class="text-muted">{{ color.get('colorCode')?.value || '#000000' }}</small>
+                                </div>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger"
+                                        (click)="removeColor(i)">
+                                  <i class="bi bi-trash"></i>
+                                </button>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </form>
+                  </div>
+                </div>
+
+              }
+
+              <!-- Size Chart (apparel-style categories) -->
+              @if (showSizeChart()) {
+                <div class="card border-0 shadow-sm mb-4">
+                  <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <h5 class="fw-semibold mb-0">
+                        <i class="bi bi-rulers me-2 text-primary"></i>
+                        Size Chart
+                      </h5>
+                      <a routerLink="/size-charts" target="_blank" class="text-decoration-none small">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Manage charts
+                      </a>
+                    </div>
+                    <form [formGroup]="variantsForm">
+                      <select class="form-select form-select-lg" formControlName="sizeChartId">
+                        <option [ngValue]="null">— No size chart —</option>
+                        @for (chart of sizeCharts(); track chart.id) {
+                          <option [ngValue]="chart.id">
+                            {{ chart.name }} ({{ chart.rowCount }} size{{ chart.rowCount === 1 ? '' : 's' }} · {{ chart.unit }})
+                          </option>
+                        }
+                      </select>
+                      <div class="form-text">
+                        Customers see a <strong>Size Guide</strong> button on the product page. Leave blank to hide it.
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              }
+
+              <!-- Custom attributes (defined on the category) -->
+              @if (attributeDefs().length > 0) {
+                <div class="card border-0 shadow-sm mb-4">
+                  <div class="card-body p-4">
+                    <h5 class="fw-semibold mb-4">
+                      <i class="bi bi-list-check me-2 text-primary"></i>
+                      Details
+                    </h5>
+                    <form [formGroup]="attributeValuesForm">
+                      <div class="row g-3">
+                        @for (def of attributeDefs(); track def.name) {
+                          <div class="col-md-6">
+                            <label class="form-label fw-medium">{{ def.name }}</label>
+                            @switch (def.dataType) {
+                              @case ('bool') {
+                                <div class="form-check form-switch">
+                                  <input class="form-check-input" type="checkbox" [formControlName]="def.name" [id]="'attr-' + def.name">
+                                  <label class="form-check-label" [for]="'attr-' + def.name">Yes</label>
+                                </div>
+                              }
+                              @case ('number') {
+                                <input type="number" class="form-control" [formControlName]="def.name" placeholder="0">
+                              }
+                              @case ('select') {
+                                <select class="form-select" [formControlName]="def.name">
+                                  <option value="">— Select —</option>
+                                  @for (opt of def.options; track opt) { <option [value]="opt">{{ opt }}</option> }
+                                </select>
+                              }
+                              @default {
+                                <input type="text" class="form-control" [formControlName]="def.name" [placeholder]="def.name">
+                              }
+                            }
+                          </div>
+                        }
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              }
+
+              <!-- Base Price / Stock: shown per the product type -->
+              @if (showBasePrice() || showBaseStock()) {
+                <div class="card border-0 shadow-sm mt-4">
+                  <div class="card-body p-4">
+                    <h5 class="fw-semibold mb-4">
+                      <i class="bi bi-currency-rupee me-2 text-primary"></i>
+                      Price &amp; Stock
+                    </h5>
+                    <form [formGroup]="pricingForm">
+                      <div class="row g-3">
+                        @if (showBasePrice()) {
+                          <div class="col-md-6">
+                            <label class="form-label fw-medium">Price <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-lg">
+                              <span class="input-group-text">₹</span>
+                              <input type="number"
+                                     class="form-control"
+                                     formControlName="price"
+                                     min="0"
+                                     step="0.01"
+                                     placeholder="0.00"
+                                     [class.is-invalid]="pricingForm.get('price')?.invalid && pricingForm.get('price')?.touched">
+                            </div>
+                            <div class="form-text">
+                              @if (hasSizeDimension()) {
+                                Price per item — every {{ sizeDimensionName() }} uses this.
+                              } @else {
+                                Price for this product sold as a single unit.
+                              }
+                            </div>
+                          </div>
+                        }
+                        @if (showBaseStock()) {
+                          <div class="col-md-6">
+                            <label class="form-label fw-medium">Stock Quantity <span class="text-danger">*</span></label>
+                            <input type="number"
+                                   class="form-control form-control-lg"
+                                   formControlName="stockQuantity"
+                                   min="0"
+                                   placeholder="0"
+                                   [class.is-invalid]="pricingForm.get('stockQuantity')?.invalid && pricingForm.get('stockQuantity')?.touched">
+                            <div class="form-text">Total inventory available.</div>
+                          </div>
+                        }
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              }
+
+              <!-- Discount reference + low-stock alert (applies to all product types) -->
+              <div class="card border-0 shadow-sm mt-4">
                 <div class="card-body p-4">
                   <h5 class="fw-semibold mb-4">
-                    <i class="bi bi-currency-rupee me-2 text-primary"></i>
-                    Pricing & Stock
+                    <i class="bi bi-tags me-2 text-primary"></i>
+                    Discount & Stock Alert
                   </h5>
                   <form [formGroup]="pricingForm">
                     <div class="row g-3">
-                      <div class="col-md-6">
-                        <label class="form-label fw-medium">Price <span class="text-danger">*</span></label>
-                        <div class="input-group input-group-lg">
-                          <span class="input-group-text">₹</span>
-                          <input type="number"
-                                 class="form-control"
-                                 formControlName="price"
-                                 min="0"
-                                 step="0.01"
-                                 placeholder="0.00"
-                                 [class.is-invalid]="pricingForm.get('price')?.invalid && pricingForm.get('price')?.touched">
-                        </div>
-                        @if (pricingForm.get('price')?.hasError('required') && pricingForm.get('price')?.touched) {
-                          <div class="text-danger small mt-1">Price is required</div>
-                        }
-                      </div>
-
                       <div class="col-md-6">
                         <label class="form-label fw-medium">Compare at Price</label>
                         <div class="input-group input-group-lg">
@@ -170,24 +462,8 @@ import { environment } from '../../../../environments/environment';
                                  step="0.01"
                                  placeholder="0.00">
                         </div>
-                        <div class="form-text">Original price for showing discounts</div>
+                        <div class="form-text">Original price shown struck-through to highlight a discount.</div>
                       </div>
-
-                      <div class="col-md-6">
-                        <label class="form-label fw-medium">Stock Quantity <span class="text-danger">*</span></label>
-                        <input type="number"
-                               class="form-control form-control-lg"
-                               formControlName="stockQuantity"
-                               min="0"
-                               placeholder="0"
-                               [class.is-invalid]="pricingForm.get('stockQuantity')?.invalid && pricingForm.get('stockQuantity')?.touched">
-                        @if (pricingForm.get('stockQuantity')?.hasError('required') && pricingForm.get('stockQuantity')?.touched) {
-                          <div class="invalid-feedback">Stock quantity is required</div>
-                        } @else {
-                          <div class="form-text">Total inventory. If the product has sizes, distribute this across them in the Sizes tab.</div>
-                        }
-                      </div>
-
                       <div class="col-md-6">
                         <label class="form-label fw-medium">Low Stock Alert</label>
                         <input type="number"
@@ -195,7 +471,7 @@ import { environment } from '../../../../environments/environment';
                                formControlName="lowStockThreshold"
                                min="0"
                                placeholder="10">
-                        <div class="form-text">Alert when stock falls below this number</div>
+                        <div class="form-text">Alert when stock falls below this number.</div>
                       </div>
                     </div>
                   </form>
@@ -212,47 +488,59 @@ import { environment } from '../../../../environments/environment';
                   <form [formGroup]="pricingForm">
                     <div class="row g-3">
                       <div class="col-12">
-                        <div class="form-check form-switch tax-toggle p-3 rounded">
-                          <input class="form-check-input"
-                                 type="checkbox"
-                                 id="isTaxableSwitch"
-                                 formControlName="isTaxable">
-                          <label class="form-check-label fw-medium ms-2" for="isTaxableSwitch">
+                        <label class="tax-switch">
+                          <input type="checkbox" formControlName="isTaxable">
+                          <span class="tax-slider"></span>
+                          <span class="tax-switch-text fw-medium">
                             Charge tax on this product
                             <small class="d-block text-muted fw-normal mt-1">
                               When off, no GST is added at checkout regardless of the assigned tax class.
                             </small>
-                          </label>
-                        </div>
+                          </span>
+                        </label>
                       </div>
 
-                      <div class="col-md-6">
-                        <label class="form-label fw-medium">Tax Class</label>
-                        <select class="form-select form-select-lg"
-                                formControlName="taxClassId"
-                                [attr.disabled]="!pricingForm.get('isTaxable')?.value ? '' : null">
-                          <option [ngValue]="null">— No tax class —</option>
-                          @for (tc of taxClasses(); track tc.id) {
-                            <option [ngValue]="tc.id">{{ tc.name }} ({{ tc.ratePercent }}%)</option>
-                          }
-                        </select>
-                        <div class="form-text">
-                          @if (pricingForm.get('isTaxable')?.value) {
-                            CGST/SGST split (intra-state) or IGST (inter-state) is computed at checkout from this rate.
-                          } @else {
-                            Disabled because "Charge tax" is off.
-                          }
-                        </div>
-                      </div>
+                      <!-- Tax Class + HSN: dimmed when tax is turned off -->
+                      <div class="col-12 tax-fields" [class.tax-off]="!pricingForm.get('isTaxable')?.value">
+                        <div class="row g-3">
+                          <div class="col-md-6">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                              <label class="form-label fw-medium mb-0">Tax Class</label>
+                              <a routerLink="/tax-classes" target="_blank" class="small text-decoration-none">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Manage
+                              </a>
+                            </div>
+                            <select class="form-select form-select-lg" formControlName="taxClassId">
+                              <option [ngValue]="null">— No tax class —</option>
+                              @for (tc of taxClasses(); track tc.id) {
+                                <option [ngValue]="tc.id">{{ tc.name }} ({{ tc.ratePercent }}%)</option>
+                              }
+                            </select>
+                            @if (taxClasses().length === 0) {
+                              <div class="form-text">
+                                No tax classes yet — <a routerLink="/tax-classes" target="_blank">create one</a> to charge GST.
+                              </div>
+                            } @else if (pricingForm.get('isTaxable')?.value && !pricingForm.get('taxClassId')?.value) {
+                              <div class="form-text text-warning-emphasis">
+                                <i class="bi bi-exclamation-triangle me-1"></i>No tax class selected — no GST will be charged.
+                              </div>
+                            } @else {
+                              <div class="form-text">
+                                CGST/SGST (intra-state) or IGST (inter-state) is computed at checkout from this rate.
+                              </div>
+                            }
+                          </div>
 
-                      <div class="col-md-6">
-                        <label class="form-label fw-medium">HSN Code</label>
-                        <input type="text"
-                               class="form-control form-control-lg"
-                               formControlName="hsnCode"
-                               maxlength="20"
-                               placeholder="e.g., 6109">
-                        <div class="form-text">Optional. Required on GST invoices over the turnover threshold.</div>
+                          <div class="col-md-6">
+                            <label class="form-label fw-medium">HSN Code</label>
+                            <input type="text"
+                                   class="form-control form-control-lg"
+                                   formControlName="hsnCode"
+                                   maxlength="20"
+                                   placeholder="e.g., 0801 (nuts)">
+                            <div class="form-text">Optional. Required on GST invoices over the turnover threshold.</div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </form>
@@ -403,196 +691,6 @@ import { environment } from '../../../../environments/environment';
                         class="btn btn-primary px-4"
                         matStepperNext
                         [disabled]="imagesArray.controls.length === 0">
-                  Next <i class="bi bi-arrow-right ms-2"></i>
-                </button>
-              </div>
-            </div>
-          </mat-step>
-
-          <!-- Step 4: Variants (Colors & Sizes) -->
-          <mat-step [editable]="true">
-            <ng-template matStepLabel>Colors & Sizes</ng-template>
-            <div class="step-content">
-              <!-- Colors Section -->
-              <div class="card border-0 shadow-sm mb-4">
-                <div class="card-body p-4">
-                  <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="fw-semibold mb-0">
-                      <i class="bi bi-palette me-2 text-primary"></i>
-                      Available Colors
-                    </h5>
-                    <button type="button" class="btn btn-outline-primary btn-sm" (click)="addColor()">
-                      <i class="bi bi-plus-lg me-1"></i>Add Color
-                    </button>
-                  </div>
-
-                  <form [formGroup]="variantsForm">
-                    @if (colorsArray.controls.length === 0) {
-                      <div class="empty-variant-state text-center py-4">
-                        <i class="bi bi-palette fs-1 text-muted d-block mb-2"></i>
-                        <p class="text-muted mb-2">No colors added yet</p>
-                        <button type="button" class="btn btn-primary btn-sm" (click)="addColor()">
-                          <i class="bi bi-plus-lg me-1"></i>Add First Color
-                        </button>
-                      </div>
-                    } @else {
-                      <div formArrayName="colors" class="variant-list">
-                        @for (color of colorsArray.controls; track $index; let i = $index) {
-                          <div [formGroupName]="i" class="variant-item">
-                            <div class="variant-item-content">
-                              <div class="color-preview-wrapper" (click)="openColorPicker(i)">
-                                <input type="color"
-                                       class="color-input"
-                                       formControlName="colorCode"
-                                       [id]="'colorPicker-' + i"
-                                       (input)="onColorChange($event, i)">
-                                <div class="color-preview"
-                                     [style.background-color]="color.get('colorCode')?.value || '#000000'">
-                                  <i class="bi bi-palette color-picker-icon"></i>
-                                </div>
-                              </div>
-                              <div class="flex-grow-1">
-                                <input type="text"
-                                       class="form-control"
-                                       formControlName="name"
-                                       placeholder="Color name (e.g., Navy Blue)"
-                                       [class.is-invalid]="color.get('name')?.invalid && color.get('name')?.touched">
-                              </div>
-                              <div class="color-code-display">
-                                <small class="text-muted">{{ color.get('colorCode')?.value || '#000000' }}</small>
-                              </div>
-                              <button type="button"
-                                      class="btn btn-sm btn-outline-danger"
-                                      (click)="removeColor(i)">
-                                <i class="bi bi-trash"></i>
-                              </button>
-                            </div>
-                          </div>
-                        }
-                      </div>
-                    }
-                  </form>
-                </div>
-              </div>
-
-              <!-- Sizes Section -->
-              <div class="card border-0 shadow-sm">
-                <div class="card-body p-4">
-                  <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="fw-semibold mb-0">
-                      <i class="bi bi-rulers me-2 text-primary"></i>
-                      Available Sizes
-                    </h5>
-                    <div class="d-flex gap-2">
-                      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="addCommonSizes()">
-                        <i class="bi bi-lightning me-1"></i>Quick Add (S-XXL)
-                      </button>
-                      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addSize()">
-                        <i class="bi bi-plus-lg me-1"></i>Add Size
-                      </button>
-                    </div>
-                  </div>
-
-                  <form [formGroup]="variantsForm">
-                    @if (sizesArray.controls.length === 0) {
-                      <div class="empty-variant-state text-center py-4">
-                        <i class="bi bi-rulers fs-1 text-muted d-block mb-2"></i>
-                        <p class="text-muted mb-2">No sizes added yet</p>
-                        <div class="d-flex gap-2 justify-content-center">
-                          <button type="button" class="btn btn-primary btn-sm" (click)="addCommonSizes()">
-                            <i class="bi bi-lightning me-1"></i>Quick Add (S-XXL)
-                          </button>
-                          <button type="button" class="btn btn-outline-primary btn-sm" (click)="addSize()">
-                            <i class="bi bi-plus-lg me-1"></i>Add Custom
-                          </button>
-                        </div>
-                      </div>
-                    } @else {
-                      <div formArrayName="sizes" class="size-rows">
-                        <div class="size-row-head text-muted small fw-medium">
-                          <span>Size</span>
-                          <span>Qty in stock</span>
-                          <span></span>
-                        </div>
-                        @for (size of sizesArray.controls; track $index; let i = $index) {
-                          <div [formGroupName]="i" class="size-row">
-                            <input type="text"
-                                   class="form-control"
-                                   formControlName="name"
-                                   placeholder="e.g. S, M, L"
-                                   [class.is-invalid]="size.get('name')?.invalid && size.get('name')?.touched">
-                            <input type="number"
-                                   class="form-control"
-                                   formControlName="stock"
-                                   min="0"
-                                   placeholder="0"
-                                   (input)="onSizeStockChange(i)"
-                                   [class.is-invalid]="size.get('stock')?.invalid && size.get('stock')?.touched">
-                            <button type="button"
-                                    class="btn btn-outline-danger btn-sm size-remove-btn"
-                                    (click)="removeSize(i)">
-                              <i class="bi bi-x-lg"></i>
-                            </button>
-                          </div>
-                        }
-
-                        <!-- Allocation summary against the Pricing-tab cap -->
-                        <div class="size-alloc mt-3" [class.over]="isOverAllocated()">
-                          <span>Total stock: <strong>{{ totalStockCap }}</strong></span>
-                          <span>Allocated: <strong>{{ getSizesTotalStock() }}</strong></span>
-                          <span [class.text-danger]="isOverAllocated()">Remaining: <strong>{{ getRemainingStock() }}</strong></span>
-                        </div>
-                        @if (totalStockCap === 0) {
-                          <div class="form-text mt-1">
-                            <i class="bi bi-info-circle"></i> Set the total <strong>Stock Quantity</strong> on the Pricing &amp; Inventory tab first, then distribute it across sizes here.
-                          </div>
-                        } @else if (isOverAllocated()) {
-                          <div class="text-danger small mt-1">
-                            <i class="bi bi-exclamation-triangle"></i> Allocated quantity exceeds total stock — reduce sizes or raise Stock Quantity.
-                          </div>
-                        }
-                      </div>
-                    }
-                  </form>
-                </div>
-              </div>
-
-              <!-- Size Chart Selector -->
-              <div class="card border-0 shadow-sm mt-4">
-                <div class="card-body p-4">
-                  <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-semibold mb-0">
-                      <i class="bi bi-rulers me-2 text-primary"></i>
-                      Size Chart
-                    </h5>
-                    <a routerLink="/size-charts" target="_blank" class="text-decoration-none small">
-                      <i class="bi bi-box-arrow-up-right me-1"></i>
-                      Manage charts
-                    </a>
-                  </div>
-                  <form [formGroup]="variantsForm">
-                    <label class="form-label fw-medium">Size chart for this product</label>
-                    <select class="form-select form-select-lg" formControlName="sizeChartId">
-                      <option [ngValue]="null">— No size chart —</option>
-                      @for (chart of sizeCharts(); track chart.id) {
-                        <option [ngValue]="chart.id">
-                          {{ chart.name }} ({{ chart.rowCount }} size{{ chart.rowCount === 1 ? '' : 's' }} · {{ chart.unit }})
-                        </option>
-                      }
-                    </select>
-                    <div class="form-text">
-                      Customers will see a <strong>Size Guide</strong> button on the product page that opens the chart.
-                      Leave blank to hide the button.
-                    </div>
-                  </form>
-                </div>
-              </div>
-
-              <div class="d-flex justify-content-between gap-2 mt-4">
-                <button type="button" class="btn btn-outline-secondary px-4" matStepperPrevious>
-                  <i class="bi bi-arrow-left me-2"></i> Back
-                </button>
-                <button type="button" class="btn btn-primary px-4" matStepperNext>
                   Next <i class="bi bi-arrow-right ms-2"></i>
                 </button>
               </div>
@@ -812,11 +910,23 @@ import { environment } from '../../../../environments/environment';
                     </div>
                     <div class="col-md-6">
                       <p class="text-muted small mb-1">Price</p>
-                      <p class="fw-medium">₹{{ pricingForm.get('price')?.value || 0 }}</p>
+                      <p class="fw-medium">
+                        @if (sizeRowsPriced() && sizesArray.controls.length > 0) {
+                          From ₹{{ cheapestPackPrice() | number:'1.2-2' }} <span class="text-muted small">(per {{ sizeDimensionName() }})</span>
+                        } @else {
+                          ₹{{ pricingForm.get('price')?.value || 0 }}
+                        }
+                      </p>
                     </div>
                     <div class="col-md-6">
                       <p class="text-muted small mb-1">Stock</p>
-                      <p class="fw-medium">{{ pricingForm.get('stockQuantity')?.value || 0 }} units</p>
+                      <p class="fw-medium">
+                        @if (sizesArray.controls.length > 0) {
+                          {{ getSizesTotalStock() }} units <span class="text-muted small">(across packs)</span>
+                        } @else {
+                          {{ pricingForm.get('stockQuantity')?.value || 0 }} units
+                        }
+                      </p>
                     </div>
                     <div class="col-md-6">
                       <p class="text-muted small mb-1">Tax</p>
@@ -834,26 +944,22 @@ import { environment } from '../../../../environments/environment';
                       <p class="text-muted small mb-1">Images</p>
                       <p class="fw-medium">{{ imagesArray.controls.length }} image(s) added</p>
                     </div>
-                    <div class="col-md-6">
-                      <p class="text-muted small mb-1">Colors</p>
-                      <p class="fw-medium">
-                        @if (colorsArray.controls.length > 0) {
-                          {{ getColorNames() }}
-                        } @else {
-                          <span class="text-muted">None</span>
-                        }
-                      </p>
-                    </div>
                     <div class="col-12">
-                      <p class="text-muted small mb-1">Sizes</p>
+                      <p class="text-muted small mb-1">{{ hasSizeDimension() ? sizeDimensionName() : 'Variants' }}</p>
                       <p class="fw-medium">
                         @if (sizesArray.controls.length > 0) {
                           {{ getSizeNames() }}
                         } @else {
-                          <span class="text-muted">None</span>
+                          <span class="text-muted">{{ hasSizeDimension() ? 'None yet' : 'Single unit' }}</span>
                         }
                       </p>
                     </div>
+                    @if (showColors() && colorsArray.controls.length > 0) {
+                      <div class="col-12">
+                        <p class="text-muted small mb-1">Colors</p>
+                        <p class="fw-medium">{{ getColorNames() }}</p>
+                      </div>
+                    }
                   </div>
                 </div>
               </div>
@@ -1057,15 +1163,65 @@ import { environment } from '../../../../environments/environment';
       border-color: #0d6efd;
     }
 
-    .tax-toggle {
+    /* Self-contained tax toggle (independent of Bootstrap's form-switch) */
+    .tax-switch {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+      padding: 1rem;
+      margin: 0;
       background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
       border: 1px solid #dee2e6;
+      border-radius: 0.5rem;
     }
-
-    .tax-toggle .form-check-input {
+    .tax-switch > input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .tax-slider {
+      position: relative;
+      flex: 0 0 auto;
       width: 2.75rem;
-      height: 1.4rem;
-      cursor: pointer;
+      height: 1.5rem;
+      margin-top: 2px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+    .tax-slider::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 1.1rem;
+      height: 1.1rem;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+    .tax-switch > input:checked + .tax-slider {
+      background: var(--primary-color, #0d6efd);
+    }
+    .tax-switch > input:checked + .tax-slider::after {
+      transform: translateX(1.25rem);
+    }
+    .tax-switch > input:focus-visible + .tax-slider {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    .tax-switch-text { user-select: none; }
+
+    /* Tax Class + HSN dim out when "Charge tax" is off */
+    .tax-fields {
+      transition: opacity 0.2s ease;
+    }
+    .tax-fields.tax-off {
+      opacity: 0.5;
+      pointer-events: none;
     }
 
     .drop-zone {
@@ -1234,9 +1390,20 @@ import { environment } from '../../../../environments/environment';
     .size-row-head,
     .size-row {
       display: grid;
-      grid-template-columns: 1fr 140px 44px;
+      grid-template-columns: 1fr 150px 120px 44px;
       gap: 0.75rem;
       align-items: center;
+    }
+
+    /* Apparel sizes have no per-pack price column */
+    .size-row-head.apparel,
+    .size-row.apparel {
+      grid-template-columns: 1fr 140px 44px;
+    }
+
+    .size-row .pack-price .form-control[readonly] {
+      background-color: #f8f9fa;
+      color: #495057;
     }
 
     .size-row-head {
@@ -1283,6 +1450,14 @@ export class ProductFormComponent implements OnInit {
   isEdit = false;
   productId: string | null = null;
   categories = signal<CategoryDto[]>([]);
+  // Variant style of the selected category — drives which fields the form shows.
+  categoryVariantType = signal<CategoryVariantType>('weight');
+  // Parsed config of the selected category — the source of truth for the form.
+  categoryConfig = signal<{ pricingMode: 'fixed' | 'per_measure'; unitLabel: string; dimensions: CategoryOptionType[]; attributeDefs: CategoryAttributeDef[] }>(
+    { pricingMode: 'fixed', unitLabel: 'kg', dimensions: [], attributeDefs: [] }
+  );
+  // Dynamic form holding this product's attribute values (controls keyed by attribute name).
+  attributeValuesForm = new UntypedFormGroup({});
   taxClasses = signal<TaxClassDto[]>([]);
   sizeCharts = signal<SizeChartSummary[]>([]);
 
@@ -1351,7 +1526,9 @@ export class ProductFormComponent implements OnInit {
     this.variantsForm = this.fb.group({
       colors: this.fb.array([]),
       sizes: this.fb.array([]),
-      sizeChartId: [null as string | null]
+      sizeChartId: [null as string | null],
+      // Price per kg drives each pack's auto-computed price (not persisted itself).
+      pricePerKg: [null as number | null]
     });
 
     this.settingsForm = this.fb.group({
@@ -1365,6 +1542,75 @@ export class ProductFormComponent implements OnInit {
         const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
         this.basicInfoForm.patchValue({ slug }, { emitEvent: false });
       }
+    });
+
+    // The chosen category decides the product type (simple/weight/apparel).
+    this.basicInfoForm.get('categoryId')?.valueChanges.subscribe(() => {
+      this.syncVariantTypeFromCategory();
+    });
+  }
+
+  /** Parse the selected category's config into the driving signals. */
+  private syncVariantTypeFromCategory(): void {
+    const id = this.basicInfoForm.get('categoryId')?.value;
+    const cat = this.categories().find(c => c.id === id);
+    this.categoryVariantType.set(cat?.variantType ?? 'simple');
+    this.categoryConfig.set({
+      pricingMode: (cat?.pricingMode as any) ?? 'fixed',
+      unitLabel: cat?.unitLabel || 'kg',
+      dimensions: parseOptionTypes(cat?.optionTypes),
+      attributeDefs: parseAttributeDefs(cat?.attributes)
+    });
+    this.rebuildAttributeControls();
+  }
+
+  // ---- Config-derived helpers (drive the whole Pricing & Variants step) ----
+  /** The one variant dimension that maps to the ProductSizes table (non-swatch). */
+  pricedDimension(): CategoryOptionType | undefined {
+    return this.categoryConfig().dimensions.find(d => d.inputType !== 'swatch');
+  }
+  /** The color-swatch dimension that maps to ProductColors, if any. */
+  swatchDimension(): CategoryOptionType | undefined {
+    return this.categoryConfig().dimensions.find(d => d.inputType === 'swatch');
+  }
+  attributeDefs(): CategoryAttributeDef[] { return this.categoryConfig().attributeDefs; }
+  isPerMeasure(): boolean { return this.categoryConfig().pricingMode === 'per_measure'; }
+  unitLabel(): string { return this.categoryConfig().unitLabel || 'kg'; }
+  hasSizeDimension(): boolean { return !!this.pricedDimension(); }
+  sizeDimensionName(): string { return this.pricedDimension()?.name || 'Option'; }
+  sizeDimensionPresets(): string[] { return this.pricedDimension()?.presets || []; }
+  /** Do the variant rows carry their own price (per-measure, or a fixed priced dimension)? */
+  sizeRowsPriced(): boolean {
+    const d = this.pricedDimension();
+    return !!d && (this.isPerMeasure() || !!d.affectsPrice);
+  }
+  showColors(): boolean { return !!this.swatchDimension(); }
+  showSizeChart(): boolean { return !!this.swatchDimension(); }
+  /** Base Price shown unless the variant rows already carry their own price. */
+  showBasePrice(): boolean { return !this.sizeRowsPriced(); }
+  /** Base Stock shown only when there is no variant dimension to sum stock from. */
+  showBaseStock(): boolean { return !this.hasSizeDimension(); }
+
+  variantTypeLabel(): string {
+    const c = this.categoryConfig();
+    if (!this.basicInfoForm.get('categoryId')?.value) return 'choose a category';
+    const dims = c.dimensions.map(d => d.name).join(' + ') || 'no variants';
+    const price = c.pricingMode === 'per_measure' ? `priced per ${c.unitLabel}` : 'fixed price';
+    return `${dims} · ${price}`;
+  }
+
+  /** Saved attribute values from an edited product, applied once defs are known. */
+  private loadedAttributeValues: Record<string, any> | null = null;
+
+  /** Rebuild attribute-value controls to match the category's attribute defs. */
+  private rebuildAttributeControls(existing?: Record<string, any>): void {
+    const defs = this.attributeDefs();
+    // Prefer values the user has already typed; fall back to saved (edit) values.
+    const current = existing ?? { ...(this.loadedAttributeValues || {}), ...(this.attributeValuesForm.value || {}) };
+    Object.keys(this.attributeValuesForm.controls).forEach(k => this.attributeValuesForm.removeControl(k, { emitEvent: false }));
+    defs.forEach(d => {
+      const initial = current[d.name] ?? (d.dataType === 'bool' ? false : '');
+      this.attributeValuesForm.addControl(d.name, new FormControl(initial), { emitEvent: false });
     });
   }
 
@@ -1483,6 +1729,8 @@ export class ProductFormComponent implements OnInit {
       next: (response) => {
         if (response.success && response.data) {
           this.categories.set(response.data.filter((c: any) => c.isActive));
+          // A category may already be selected (edit mode or a preselected value).
+          this.syncVariantTypeFromCategory();
         }
       },
       error: () => {
@@ -1557,7 +1805,15 @@ export class ProductFormComponent implements OnInit {
           // Load sizes
           if (product.sizes) {
             product.sizes.forEach(size => this.addSize(size));
+            this.derivePricePerKgFromPacks();
           }
+
+          // Remember saved attribute values; controls are (re)built once the
+          // category config is known (may arrive after this via loadCategories).
+          try {
+            this.loadedAttributeValues = product.attributeValues ? JSON.parse(product.attributeValues) : {};
+          } catch { this.loadedAttributeValues = {}; }
+          this.rebuildAttributeControls();
         }
         this.loading.set(false);
       },
@@ -1758,9 +2014,66 @@ export class ProductFormComponent implements OnInit {
     const sizeGroup = this.fb.group({
       name: [size?.name || '', Validators.required],
       displayOrder: [size?.displayOrder || this.sizesArray.length],
-      stock: [size?.stock ?? 0, [Validators.required, Validators.min(0)]]
+      stock: [size?.stock ?? 0, [Validators.required, Validators.min(0)]],
+      // Per-pack price — auto-computed from price-per-kg, or typed manually.
+      price: [size?.price ?? 0, [Validators.min(0)]]
     });
     this.sizesArray.push(sizeGroup);
+    this.recalcPackPrices();
+  }
+
+  /**
+   * Parse a variant label into a quantity expressed in the category's rate unit.
+   * Handles weight (g/kg) and volume (ml/l); for count units (piece/dozen) the
+   * leading number is taken as-is. Returns 0 if unparseable.
+   */
+  private measureQty(name: string): number {
+    if (!name) return 0;
+    const m = name.trim().toLowerCase().match(/([\d.]+)\s*(kg|kgs|g|gm|gms|gram|grams|l|ltr|litre|litres|liter|liters|ml)?/);
+    if (!m) return 0;
+    const val = parseFloat(m[1]);
+    if (isNaN(val)) return 0;
+    const u = m[2] || '';
+    const unit = this.unitLabel().toLowerCase();
+    if (unit === 'kg') return (u === 'g' || u === 'gm' || u === 'gms' || u === 'gram' || u === 'grams') ? val / 1000 : val;
+    if (unit === 'g')  return u.startsWith('k') ? val * 1000 : val;
+    if (unit === 'litre' || unit === 'l') return (u === 'ml') ? val / 1000 : val;
+    if (unit === 'ml') return (u === 'l' || u.startsWith('lit') || u.startsWith('liter')) ? val * 1000 : val;
+    return val; // piece / dozen / other: number = count in the rate unit
+  }
+
+  /**
+   * On edit, back-compute the per-unit rate from the first variant that has a
+   * parseable measure and a stored price, so the rate field is populated.
+   */
+  private derivePricePerKgFromPacks(): void {
+    if (!this.isPerMeasure()) return;
+    for (const ctrl of this.sizesArray.controls) {
+      const qty = this.measureQty(ctrl.get('name')?.value || '');
+      const price = Number(ctrl.get('price')?.value) || 0;
+      if (qty > 0 && price > 0) {
+        const rate = Math.round((price / qty) * 100) / 100;
+        this.variantsForm.get('pricePerKg')?.setValue(rate, { emitEvent: false });
+        return;
+      }
+    }
+  }
+
+  /**
+   * Recompute each variant's price from the entered per-unit rate and its measure.
+   * Only applies to per-measure categories; otherwise prices are typed manually.
+   */
+  recalcPackPrices(): void {
+    if (!this.isPerMeasure()) return;
+    const rate = Number(this.variantsForm.get('pricePerKg')?.value) || 0;
+    if (rate <= 0) return;
+    this.sizesArray.controls.forEach(ctrl => {
+      const qty = this.measureQty(ctrl.get('name')?.value || '');
+      if (qty > 0) {
+        const price = Math.round(rate * qty * 100) / 100;
+        ctrl.get('price')?.setValue(price, { emitEvent: false });
+      }
+    });
   }
 
   removeSize(index: number): void {
@@ -1771,44 +2084,37 @@ export class ProductFormComponent implements OnInit {
     });
   }
 
-  /** Total inventory entered on the Pricing tab — the cap for size distribution. */
-  get totalStockCap(): number {
-    return Number(this.pricingForm.get('stockQuantity')?.value) || 0;
-  }
-
+  /** Total inventory = the sum of every pack's stock (packs define the total now). */
   getSizesTotalStock(): number {
     return this.sizesArray.controls
       .reduce((sum, c) => sum + (Number(c.get('stock')?.value) || 0), 0);
   }
 
-  getRemainingStock(): number {
-    return this.totalStockCap - this.getSizesTotalStock();
+  /** Cheapest pack price — shown as the "from"/base price for a packed product. */
+  cheapestPackPrice(): number {
+    const prices = this.sizesArray.controls
+      .map(c => Number(c.get('price')?.value) || 0)
+      .filter(p => p > 0);
+    return prices.length > 0 ? Math.min(...prices) : 0;
   }
 
-  isOverAllocated(): boolean {
-    return this.getSizesTotalStock() > this.totalStockCap;
-  }
-
-  /** Clamp a size's quantity so the allocated total never exceeds the Pricing cap. */
+  /** Keep a pack's quantity non-negative. Packs define the total, so no cap. */
   onSizeStockChange(index: number): void {
     const ctrl = this.sizesArray.at(index).get('stock');
-    let val = Math.max(0, Number(ctrl?.value) || 0);
-    const others = this.sizesArray.controls
-      .reduce((sum, c, i) => i === index ? sum : sum + (Number(c.get('stock')?.value) || 0), 0);
-    const maxForThis = Math.max(0, this.totalStockCap - others);
-    if (val > maxForThis) val = maxForThis;
+    const val = Math.max(0, Number(ctrl?.value) || 0);
     ctrl?.setValue(val, { emitEvent: false });
   }
 
   addCommonSizes(): void {
-    const commonSizes = ['S', 'M', 'L', 'XL', 'XXL'];
-    // Clear existing sizes
+    // Presets come from the category's variant-dimension config.
+    const presets = this.sizeDimensionPresets();
+    if (presets.length === 0) { this.addSize(); return; }
+    // Clear existing entries
     while (this.sizesArray.length > 0) {
       this.sizesArray.removeAt(0);
     }
-    // Add common sizes
-    commonSizes.forEach((size, index) => {
-      this.addSize({ name: size, displayOrder: index });
+    presets.forEach((name, index) => {
+      this.addSize({ name, displayOrder: index });
     });
   }
 
@@ -1885,35 +2191,38 @@ export class ProductFormComponent implements OnInit {
 
     const slug = basicInfo.slug?.trim() || this.generateSlug(trimmedName);
 
-    // Format colors array
-    const colors: ProductColorSaveDto[] = variantsData.colors
-      .filter((color: any) => color.name?.trim())
-      .map((color: any, index: number) => ({
-        name: color.name.trim(),
-        colorCode: color.colorCode || '#000000',
-        displayOrder: index
-      }));
+    // Format colors array — only when the category has a color-swatch dimension.
+    const colors: ProductColorSaveDto[] = this.showColors()
+      ? variantsData.colors
+          .filter((color: any) => color.name?.trim())
+          .map((color: any, index: number) => ({
+            name: color.name.trim(),
+            colorCode: color.colorCode || '#000000',
+            displayOrder: index
+          }))
+      : [];
 
-    // Format sizes array (with per-size stock)
+    // Format sizes array (per-pack stock + auto-computed per-pack price)
     const sizes: ProductSizeSaveDto[] = variantsData.sizes
       .filter((size: any) => size.name?.trim())
       .map((size: any, index: number) => ({
         name: size.name.trim(),
         displayOrder: index,
-        stock: Number(size.stock) || 0
+        stock: Number(size.stock) || 0,
+        price: Number(size.price) || 0
       }));
 
-    // Sizes distribute within the total stock entered on the Pricing tab (the cap).
-    const sizesTotalStock = sizes.reduce((sum, s) => sum + (s.stock || 0), 0);
-    const totalStock = Number(pricing.stockQuantity) || 0;
-    if (sizes.length > 0 && sizesTotalStock > totalStock) {
-      this.snackBar.open(
-        `Per-size quantities (${sizesTotalStock}) exceed the total stock (${totalStock}). Reduce sizes or increase Stock Quantity.`,
-        'Close',
-        { duration: 4000, horizontalPosition: 'end', verticalPosition: 'top' }
-      );
-      return;
-    }
+    // When the product is sold in priced packs, the base Product.Price shown on
+    // listing cards should be the cheapest pack (a sensible "from" price).
+    const pricedPacks = sizes.filter(s => s.price > 0);
+    const basePrice = pricedPacks.length > 0
+      ? Math.min(...pricedPacks.map(s => s.price))
+      : (Number(pricing.price) || 0);
+
+    // Packs define the total inventory (sum of pack stock). Only single-unit
+    // products (no packs) use the manually-entered Stock Quantity.
+    const packStockTotal = sizes.reduce((sum, s) => sum + (s.stock || 0), 0);
+    const totalStock = sizes.length > 0 ? packStockTotal : (Number(pricing.stockQuantity) || 0);
 
     const productData: ProductSaveDto = {
       name: trimmedName,
@@ -1922,14 +2231,15 @@ export class ProductFormComponent implements OnInit {
       description: basicInfo.description?.trim() || undefined,
       shortDescription: basicInfo.shortDescription?.trim() || undefined,
       categoryId: basicInfo.categoryId,
-      price: Number(pricing.price) || 0,
+      price: basePrice,
       compareAtPrice: pricing.compareAtPrice ? Number(pricing.compareAtPrice) : undefined,
       stock: totalStock,
       lowStockThreshold: pricing.lowStockThreshold ? Number(pricing.lowStockThreshold) : 10,
       taxClassId: pricing.taxClassId || null,
       hsnCode: pricing.hsnCode?.trim() || undefined,
       isTaxable: pricing.isTaxable ?? true,
-      sizeChartId: variantsData.sizeChartId || null,
+      sizeChartId: this.showSizeChart() ? (variantsData.sizeChartId || null) : null,
+      attributeValues: JSON.stringify(this.attributeValuesForm.value || {}),
       isFeatured: settings.isFeatured ?? false,
       isActive: settings.isActive ?? true,
       images: images,

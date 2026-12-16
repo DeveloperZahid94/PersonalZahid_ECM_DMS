@@ -184,6 +184,13 @@ export class CartService {
                     item.color === (color || null)
           );
 
+          // When a weight/pack (size) is chosen and it carries its own price,
+          // snapshot that pack price; otherwise fall back to the base price.
+          const packPrice = size && Array.isArray(product.sizes)
+            ? (product.sizes.find((s: any) => s.name === size)?.price || 0)
+            : 0;
+          const unitPrice = packPrice > 0 ? packPrice : product.price;
+
           if (existingIndex >= 0) {
             // Update quantity
             guestCart[existingIndex].quantity += quantity;
@@ -194,7 +201,7 @@ export class CartService {
               productId: productId,
               productName: product.name,
               productImage: product.images?.[0]?.imageUrl || product.primaryImage || null,
-              productPrice: product.price,
+              productPrice: unitPrice,
               quantity: quantity,
               size: size || null,
               color: color || null,

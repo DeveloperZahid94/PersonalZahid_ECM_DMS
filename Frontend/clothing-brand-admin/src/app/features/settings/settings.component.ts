@@ -274,6 +274,32 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
               </div>
             </div>
           </div>
+
+          <div class="settings-card">
+            <div class="card-header">
+              <h2><i class="bi bi-truck"></i> Shipping</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Shipping Charge (₹)</label>
+                <input type="number"
+                       [(ngModel)]="settings.shippingCharge"
+                       min="0"
+                       step="0.01"
+                       placeholder="50">
+                <span class="help-text">Flat shipping fee added to every order at checkout. Set to <strong>0</strong> for always-free shipping.</span>
+              </div>
+              <div class="form-group">
+                <label>Free Shipping Threshold (₹)</label>
+                <input type="number"
+                       [(ngModel)]="settings.freeShippingThreshold"
+                       min="0"
+                       step="0.01"
+                       placeholder="500">
+                <span class="help-text">Orders with a subtotal at or above this amount ship free. Set to <strong>0</strong> to disable free shipping (the flat charge always applies).</span>
+              </div>
+            </div>
+          </div>
         }
 
         @case ('system') {
@@ -765,7 +791,9 @@ export class SettingsComponent implements OnInit {
     linkedinUrl: '',
     pinterestUrl: '',
     chatRetentionHours: 24,
-    idleTimeoutMinutes: 5
+    idleTimeoutMinutes: 5,
+    shippingCharge: 50,
+    freeShippingThreshold: 500
   };
 
   ngOnInit(): void {
@@ -800,7 +828,9 @@ export class SettingsComponent implements OnInit {
             linkedinUrl: response.data.linkedinUrl || '',
             pinterestUrl: response.data.pinterestUrl || '',
             chatRetentionHours: response.data.chatRetentionHours ?? 24,
-            idleTimeoutMinutes: response.data.idleTimeoutMinutes ?? 5
+            idleTimeoutMinutes: response.data.idleTimeoutMinutes ?? 5,
+            shippingCharge: response.data.shippingCharge ?? 50,
+            freeShippingThreshold: response.data.freeShippingThreshold ?? 500
           };
         }
         this.loading.set(false);

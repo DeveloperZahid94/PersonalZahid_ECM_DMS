@@ -57,6 +57,13 @@ namespace ClothingBrand.API.DomainModels
         public string? MerchantState { get; set; }
         public string? Gstin { get; set; }
 
+        // Shipping Configuration
+        // ShippingCharge = flat fee billed per order. FreeShippingThreshold =
+        // subtotal at/above which shipping is free; 0 disables free shipping.
+        // Consumed by BOTH the storefront checkout preview and order creation.
+        public decimal ShippingCharge { get; set; } = 50m;
+        public decimal FreeShippingThreshold { get; set; } = 500m;
+
         // Business Registration
         public string? BusinessRegistrationNumber { get; set; }
         public string? WhatsappNumber { get; set; }

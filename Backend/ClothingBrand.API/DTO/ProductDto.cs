@@ -12,6 +12,10 @@ namespace ClothingBrand.API.DTO
         public decimal? CompareAtPrice { get; set; }
         public Guid CategoryId { get; set; }
         public string? CategoryName { get; set; }
+        // Category config surfaced on the product so the storefront needs no extra call.
+        public string? CategoryPricingMode { get; set; }
+        public string? CategoryUnitLabel { get; set; }
+        public string? CategoryAttributes { get; set; }
         public bool IsActive { get; set; }
         public bool IsFeatured { get; set; }
         public int Stock { get; set; }
@@ -23,6 +27,8 @@ namespace ClothingBrand.API.DTO
         public bool IsTaxable { get; set; } = true;
         public Guid? SizeChartId { get; set; }
         public string? SizeChartName { get; set; }
+        // Product's attribute values as JSON, keyed by attribute name (raw JSON string).
+        public string AttributeValues { get; set; } = "{}";
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
         public List<ProductImageDto> Images { get; set; } = new List<ProductImageDto>();
@@ -48,6 +54,8 @@ namespace ClothingBrand.API.DTO
         public string? HsnCode { get; set; }
         public bool IsTaxable { get; set; } = true;
         public Guid? SizeChartId { get; set; }
+        // Attribute values keyed by attribute name (raw JSON string from the admin form).
+        public string AttributeValues { get; set; } = "{}";
         public List<ProductImageSaveDto>? Images { get; set; }
         public List<ProductColorSaveDto>? Colors { get; set; }
         public List<ProductSizeSaveDto>? Sizes { get; set; }

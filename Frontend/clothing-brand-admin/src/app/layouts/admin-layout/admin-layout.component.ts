@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ImpersonationBannerComponent } from '../../shared/impersonation-banner/impersonation-banner.component';
+import { AdminAlertsBannerComponent } from '../../shared/components/admin-alerts-banner/admin-alerts-banner.component';
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { LoadingService } from '../../core/services/loading.service';
@@ -26,7 +27,8 @@ interface NavItem {
     RouterLink,
     RouterLinkActive,
     MatProgressBarModule,
-    ImpersonationBannerComponent
+    ImpersonationBannerComponent,
+    AdminAlertsBannerComponent
   ],
   template: `
     <!-- Sidebar -->
@@ -104,6 +106,7 @@ interface NavItem {
     <!-- Main Content -->
     <div class="main-content" [class.sidebar-collapsed-content]="sidebarCollapsed()">
       <app-impersonation-banner></app-impersonation-banner>
+      <app-admin-alerts-banner></app-admin-alerts-banner>
       <!-- Top Navbar -->
       <nav class="navbar top-navbar px-4">
         <div class="d-flex align-items-center">
@@ -114,6 +117,14 @@ interface NavItem {
         </div>
 
         <div class="d-flex align-items-center gap-3">
+          <!-- Settings -->
+          <a class="btn btn-link text-dark p-2"
+             routerLink="/settings"
+             routerLinkActive="text-primary"
+             title="Settings">
+            <i class="bi bi-gear fs-5"></i>
+          </a>
+
           <!-- Notifications Dropdown -->
           <div class="dropdown">
             <button class="btn btn-link text-dark position-relative p-2"
@@ -318,8 +329,8 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
     { label: 'Banners', icon: 'images', route: '/banners' },
     { label: 'Reports', icon: 'graph-up', route: '/reports' },
     { label: 'Notifications', icon: 'bell', route: '/notifications' },
-    { label: 'Stock Alerts', icon: 'bell-fill', route: '/stock-notifications' },
-    { label: 'Settings', icon: 'gear', route: '/settings' }
+    { label: 'Stock Alerts', icon: 'bell-fill', route: '/stock-notifications' }
+    // Settings lives in the top toolbar (gear icon), not the sidebar.
     // 'Chat' is intentionally NOT in the fallback list. It only appears in the sidebar
     // when SuperAdmin grants the 'chat' menu key under Menu Access; visibility is
     // driven by `userMenus` below (the dynamic, permission-aware path).
@@ -348,12 +359,15 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
       return this.menusLoading() ? [] : this.defaultNavItems;
     }
 
-    return userMenus.map(menu => ({
-      label: menu.label,
-      icon: menu.icon,
-      route: menu.route,
-      badge: undefined
-    }));
+    return userMenus
+      // Settings now lives in the top toolbar, so keep it out of the sidebar.
+      .filter(menu => menu.route !== '/settings')
+      .map(menu => ({
+        label: menu.label,
+        icon: menu.icon,
+        route: menu.route,
+        badge: undefined
+      }));
   });
 
   pageTitle = computed(() => {

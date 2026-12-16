@@ -18,6 +18,8 @@ namespace ClothingBrand.API.ServicesRepo.IServiceRepo
         // Marks payment as received (Paid) for a Delivered order, e.g. COD collected on delivery.
         Task<(bool Ok, string? Error)> MarkPaymentReceivedAsync(Guid orderId);
         Task<bool> CancelOrderAsync(Guid id);
+        // Permanently delete one or more orders (and their dependent rows).
+        Task<int> DeleteOrdersAsync(IEnumerable<Guid> ids);
         Task<DashboardStatsDto> GetDashboardStatsAsync();
     }
 }

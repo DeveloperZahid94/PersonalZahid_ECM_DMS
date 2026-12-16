@@ -83,7 +83,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                         <i class="bi ms-1" [class]="sortDirection === 'asc' ? 'bi-arrow-up' : 'bi-arrow-down'"></i>
                       }
                     </th>
-                    <th scope="col" class="border-0">Description</th>
+                    <th scope="col" class="border-0">Type</th>
                     <th scope="col" class="border-0 text-center sortable" (click)="sortBy('productCount')">
                       Products
                       @if (sortColumn === 'productCount') {
@@ -129,9 +129,8 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                           </div>
                         </td>
                         <td>
-                          <p class="text-muted mb-0 text-truncate" style="max-width: 250px;">
-                            {{ category.description || '-' }}
-                          </p>
+                          <span class="type-badge">{{ categoryType(category).label }}</span>
+                          <div class="text-muted small mt-1">{{ categoryType(category).detail }}</div>
                         </td>
                         <td class="text-center">
                           <span class="badge bg-primary bg-opacity-10 text-primary">
@@ -183,6 +182,11 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     </div>
   `,
   styles: [`
+    /* Keep the listing area a consistent height even with a single row. */
+    .table-responsive {
+      min-height: 420px;
+    }
+
     .table > :not(caption) > * > * {
       padding: 1rem 0.75rem;
     }
@@ -255,6 +259,17 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       font-size: 0.75rem;
       font-weight: 600;
     }
+
+    .type-badge {
+      display: inline-block;
+      padding: 0.25rem 0.625rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #3730a3;
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+    }
   `]
 })
 export class CategoryListComponent implements OnInit {
@@ -275,6 +290,16 @@ export class CategoryListComponent implements OnInit {
   // Pagination
   currentPage = 1;
   pageSize = 10;
+
+  /** Summarize a category's config for the list: pricing label + variant options. */
+  categoryType(c: CategoryDto): { label: string; detail: string } {
+    const label = c.pricingMode === 'per_measure'
+      ? `Per ${c.unitLabel || 'unit'}`
+      : 'Fixed price';
+    let dims: string[] = [];
+    try { dims = c.optionTypes ? (JSON.parse(c.optionTypes) as any[]).map(d => d.name) : []; } catch { dims = []; }
+    return { label, detail: dims.length ? dims.join(' · ') : 'No variants' };
+  }
 
   paginatedCategories(): CategoryDto[] {
     const startIndex = (this.currentPage - 1) * this.pageSize;

@@ -39,15 +39,22 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 return new CartDto { Id = newCartId, UserId = userId, CartItems = new List<CartItemDto>(), TotalAmount = 0, TotalItems = 0 };
             }
 
+            // When a weight/pack (Size) was chosen and that pack carries its own
+            // price, charge the pack price; otherwise fall back to the product's
+            // base price. ps.Price defaults to 0 for products without priced packs,
+            // so guard with > 0 before preferring it.
             var itemsSql = @"
                 SELECT
                     ci.Id, ci.ProductId, ci.Quantity, ci.Size, ci.Color,
-                    p.Name as ProductName, p.Price as ProductPrice, p.Stock as StockAvailable,
+                    p.Name as ProductName,
+                    CASE WHEN ps.Price IS NOT NULL AND ps.Price > 0 THEN ps.Price ELSE p.Price END as ProductPrice,
+                    p.Stock as StockAvailable,
                     p.HsnCode, COALESCE(p.IsTaxable, TRUE) as IsTaxable,
                     COALESCE(tc.RatePercent, 0) as TaxRatePercent,
                     pi.ImageUrl as ProductImage
                 FROM CartItems ci
                 JOIN Products p ON ci.ProductId = p.Id
+                LEFT JOIN ProductSizes ps ON ps.ProductId = ci.ProductId AND ps.Name = ci.Size
                 LEFT JOIN TaxClasses tc ON p.TaxClassId = tc.Id AND tc.IsActive = TRUE
                 LEFT JOIN ProductImages pi ON p.Id = pi.ProductId AND pi.IsPrimary = true
                 WHERE ci.CartId = @CartId AND p.IsActive = true";
@@ -80,8 +87,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 await connection.ExecuteAsync(createCartSql, new { Id = cartId, UserId = userId, CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow });
             }
 
-            var existingSql = "SELECT Id, Quantity FROM CartItems WHERE CartId = @CartId AND ProductId = @ProductId";
-            var existingItem = await connection.QueryFirstOrDefaultAsync<dynamic>(existingSql, new { CartId = cartId, cartItemDto.ProductId });
+            // Match on Size/Color too so different weight packs (e.g. 250g vs 1kg)
+            // of the same product stay as separate, independently-priced lines.
+            var existingSql = @"SELECT Id, Quantity FROM CartItems
+                WHERE CartId = @CartId AND ProductId = @ProductId
+                  AND COALESCE(Size, '') = COALESCE(@Size, '')
+                  AND COALESCE(Color, '') = COALESCE(@Color, '')";
+            var existingItem = await connection.QueryFirstOrDefaultAsync<dynamic>(existingSql,
+                new { CartId = cartId, cartItemDto.ProductId, cartItemDto.Size, cartItemDto.Color });
 
             if (existingItem != null)
             {
