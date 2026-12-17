@@ -1,0 +1,177 @@
+<div class="page">
+  <header>
+    <a class="back" routerLink="/super-admin/dashboard" aria-label="Back to the dashboard"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+    <div><h1>WhatsApp &amp; SMS</h1><p>Order updates for your customers, and for you.</p></div>
+    @if (s(); as s) {
+      <span class="lamp" [class.on]="s.whatsAppEnabled"><i class="bi bi-whatsapp" aria-hidden="true"></i> {{ s.whatsAppEnabled ? 'On' : 'Off' }}</span>
+      <span class="lamp" [class.on]="s.smsEnabled"><i class="bi bi-chat-left-text" aria-hidden="true"></i> {{ s.smsEnabled ? 'On' : 'Off' }}</span>
+    }
+  </header>
+
+  @if (loading()) {
+    <div class="card wait"><span class="spinner-border"></span> Loading</div>
+  } @else if (failed()) {
+    <div class="card wait"><p>{{ failed() }}</p><button type="button" class="main" (click)="load()">Try again</button></div>
+  } @else if (s(); as s) {
+    <nav aria-label="Parts of this page">
+      <button type="button" [class.on]="tab() === 'setup'" (click)="go('setup')">Setup</button>
+      <button type="button" [class.on]="tab() === 'messages'" (click)="go('messages')">Messages</button>
+      <button type="button" [class.on]="tab() === 'history'" (click)="go('history')">History</button>
+    </nav>
+
+    @switch (tab()) {
+      @case ('setup') {
+        <div class="cards">
+          <section class="card">
+            <label class="switch"><input type="checkbox" role="switch" [ngModel]="s.whatsAppEnabled" (ngModelChange)="set({ whatsAppEnabled: $event })"><span><strong>WhatsApp</strong><small>Sent from your business number.</small></span></label>
+            <fieldset><legend>Sent through</legend>
+              <div class="picks">
+                <label [class.on]="s.whatsAppProvider === 'Meta'"><input type="radio" name="wa" value="Meta" [ngModel]="s.whatsAppProvider" (ngModelChange)="set({ whatsAppProvider: $event })"><span><strong>Meta</strong><small>Direct from WhatsApp</small></span></label>
+                <label [class.on]="s.whatsAppProvider === 'Twilio'"><input type="radio" name="wa" value="Twilio" [ngModel]="s.whatsAppProvider" (ngModelChange)="set({ whatsAppProvider: $event })"><span><strong>Twilio</strong><small>One account for both</small></span></label>
+              </div>
+            </fieldset>
+            @if (s.whatsAppProvider === 'Meta') {
+              <label>Phone number ID<input autocomplete="off" placeholder="106540352242922" [ngModel]="s.metaPhoneNumberId" (ngModelChange)="set({ metaPhoneNumberId: $event })"></label>
+              <label>Access token<input type="password" autocomplete="new-password" [placeholder]="s.hasMetaAccessToken ? 'Saved. Leave empty to keep it' : 'Permanent token'" [(ngModel)]="keys.metaAccessToken"></label>
+              <p class="hint">Both are in Meta for Developers, under your app: WhatsApp, API Setup. Use a permanent token: the one shown there first stops after a day.</p>
+            } @else {
+              <ng-container [ngTemplateOutlet]="twilio" />
+              <label>WhatsApp number<input autocomplete="off" placeholder="+14155238886" [ngModel]="s.twilioWhatsAppFrom" (ngModelChange)="set({ twilioWhatsAppFrom: $event })"></label>
+            }
+          </section>
+
+          <section class="card">
+            <label class="switch"><input type="checkbox" role="switch" [ngModel]="s.smsEnabled" (ngModelChange)="set({ smsEnabled: $event })"><span><strong>SMS</strong><small>Reaches phones without internet.</small></span></label>
+            <fieldset><legend>Sent through</legend>
+              <div class="picks">
+                <label [class.on]="s.smsProvider === 'Msg91'"><input type="radio" name="sms" value="Msg91" [ngModel]="s.smsProvider" (ngModelChange)="set({ smsProvider: $event })"><span><strong>MSG91</strong><small>Best for India</small></span></label>
+                <label [class.on]="s.smsProvider === 'Twilio'"><input type="radio" name="sms" value="Twilio" [ngModel]="s.smsProvider" (ngModelChange)="set({ smsProvider: $event })"><span><strong>Twilio</strong><small>Best outside India</small></span></label>
+              </div>
+            </fieldset>
+            @if (s.smsProvider === 'Msg91') {
+              <label>Auth key<input type="password" autocomplete="new-password" [placeholder]="s.hasMsg91AuthKey ? 'Saved. Leave empty to keep it' : 'From your MSG91 account'" [(ngModel)]="keys.msg91AuthKey"></label>
+              <p class="hint">In India every business SMS needs a sender name and templates approved under DLT. MSG91 helps you register them.</p>
+            } @else {
+              @if (s.whatsAppProvider === 'Twilio') { <p class="hint">Uses the Twilio account entered for WhatsApp.</p> } @else { <ng-container [ngTemplateOutlet]="twilio" /> }
+              <label>Sender<input autocomplete="off" placeholder="+15005550006 or MG…" [ngModel]="s.twilioSmsFrom" (ngModelChange)="set({ twilioSmsFrom: $event })"></label>
+            }
+          </section>
+
+          <section class="card">
+            <h2>Your own updates</h2>
+            <label>Owner's phone numbers<textarea rows="2" placeholder="9876543210, 9876543211" [ngModel]="s.ownerNumbers" (ngModelChange)="set({ ownerNumbers: $event })"></textarea></label>
+            <p class="hint">Up to five, with a comma between them. They hear about new orders, cancellations and returns. Choose which under Messages.</p>
+            <label class="short">Country code<input inputmode="numeric" maxlength="4" [ngModel]="s.countryCode" (ngModelChange)="set({ countryCode: $event })"></label>
+            <p class="hint">Added to 10-digit numbers. India is 91.</p>
+          </section>
+        </div>
+        <div class="bar"><ng-container [ngTemplateOutlet]="said" /><button type="button" class="main" [disabled]="!!busy()" (click)="saveSettings()">@if (busy() === 'settings') { <span class="spinner-border spinner-border-sm"></span> } Save setup</button></div>
+      }
+
+      @case ('messages') {
+        @if (!s.whatsAppEnabled && !s.smsEnabled) { <p class="tell"><i class="bi bi-info-circle" aria-hidden="true"></i> WhatsApp and SMS are both off, so nothing is sent yet. Turn one on under Setup.</p> }
+        <div class="split">
+          <div class="list">
+            @for (g of groups(); track g.title) {
+              <h2>{{ g.title }}</h2>
+              @for (x of g.items; track id(x)) {
+                <button type="button" [class.on]="t() && id(t()!) === id(x)" [attr.aria-current]="t() && id(t()!) === id(x) ? 'true' : null" (click)="pick(x); show()">
+                  <span><strong>{{ nameOf(x.event) }}</strong><small [class.need]="lacks(x)">{{ lacks(x) || whenOf(x.event) }}</small></span>
+                  <i class="bi bi-whatsapp" [class.lit]="x.whatsAppOn" [title]="x.whatsAppOn ? 'WhatsApp on' : 'WhatsApp off'"></i><i class="bi bi-chat-left-text" [class.lit]="x.smsOn" [title]="x.smsOn ? 'SMS on' : 'SMS off'"></i>
+                </button>
+              }
+            }
+          </div>
+
+          @if (t(); as t) {
+            <div class="card" #editor>
+              <div class="top">
+                <div><h2>{{ nameOf(t.event) }}</h2><p class="hint">{{ whenOf(t.event) }}</p></div>
+                <label class="switch"><input type="checkbox" role="switch" [ngModel]="t.whatsAppOn" (ngModelChange)="edit({ whatsAppOn: $event })"><span><strong>WhatsApp</strong></span></label>
+                <label class="switch"><input type="checkbox" role="switch" [ngModel]="t.smsOn" (ngModelChange)="edit({ smsOn: $event })"><span><strong>SMS</strong></span></label>
+              </div>
+
+              <div class="two">
+                <div class="stack">
+                  <label>Message<textarea #box rows="5" maxlength="900" [ngModel]="t.text" (ngModelChange)="edit({ text: $event })"></textarea></label>
+                  <div class="chips" role="group" aria-label="Add to the message">@for (b of blanks; track b.key) { <button type="button" (click)="insert(b.key)"><i class="bi bi-plus" aria-hidden="true"></i>{{ b.name }}</button> }</div>
+                </div>
+                <div class="phone" aria-label="How it looks"><p>{{ preview() }}</p></div>
+              </div>
+
+              <div class="two">
+                <div class="stack reg">
+                  <h3><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp template</h3>
+                  <p class="hint">Register this text with {{ s.whatsAppProvider === 'Meta' ? 'Meta, in WhatsApp Manager (category: Utility)' : 'Twilio, in the Content Template Builder' }}. Once it is approved, enter its {{ s.whatsAppProvider === 'Meta' ? 'name' : 'ID' }} here.</p>
+                  <div class="code"><code>{{ forWhatsApp() }}</code><button type="button" (click)="copy(forWhatsApp())" aria-label="Copy the WhatsApp text"><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+                  <div class="pair">
+                    <label>{{ s.whatsAppProvider === 'Meta' ? 'Template name' : 'Content SID' }}<input autocomplete="off" [placeholder]="s.whatsAppProvider === 'Meta' ? t.event : 'HX…'" [ngModel]="t.whatsAppTemplate" (ngModelChange)="edit({ whatsAppTemplate: $event })"></label>
+                    @if (s.whatsAppProvider === 'Meta') { <label>Language<input autocomplete="off" placeholder="en" [ngModel]="t.whatsAppLanguage" (ngModelChange)="edit({ whatsAppLanguage: $event })"></label> }
+                  </div>
+                </div>
+                <div class="stack reg">
+                  <h3><i class="bi bi-chat-left-text" aria-hidden="true"></i> SMS template</h3>
+                  @if (s.smsProvider === 'Msg91') {
+                    <p class="hint">Register this text in MSG91 with your DLT template. Once it is approved, enter its template ID here.</p>
+                    <div class="code"><code>{{ forSms() }}</code><button type="button" (click)="copy(forSms())" aria-label="Copy the SMS text"><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+                    <label>Template ID<input autocomplete="off" placeholder="From MSG91" [ngModel]="t.smsTemplateId" (ngModelChange)="edit({ smsTemplateId: $event })"></label>
+                  } @else { <p class="hint">Twilio sends the message as written, so there is nothing to register here.</p> }
+                </div>
+              </div>
+              <p class="hint">If you change the words later, change the approved template too. They have to match.</p>
+
+              <div class="bar in">
+                <ng-container [ngTemplateOutlet]="said" />
+                <button type="button" class="main" [disabled]="!!busy() || !unsaved()" (click)="saveTemplate()">@if (busy() === 'template') { <span class="spinner-border spinner-border-sm"></span> } Save message</button>
+              </div>
+              <div class="try">
+                <label>Try it on your phone<input type="tel" placeholder="9876543210" [(ngModel)]="testPhone"></label>
+                <button type="button" class="plain" [disabled]="!!busy() || unsaved() || !testPhone.trim()" (click)="test('whatsapp')">@if (busy() === 'whatsapp') { <span class="spinner-border spinner-border-sm"></span> } Send WhatsApp</button>
+                <button type="button" class="plain" [disabled]="!!busy() || unsaved() || !testPhone.trim()" (click)="test('sms')">@if (busy() === 'sms') { <span class="spinner-border spinner-border-sm"></span> } Send SMS</button>
+                <p class="hint">{{ unsaved() ? 'Save the message first.' : 'Sends this message with made-up order details. Your provider charges for it as usual.' }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      @case ('history') {
+        @if (log(); as l) {
+          <div class="stats">
+            <div><b>{{ l.sent24h }}</b> sent in the last day</div>
+            <div [class.need]="l.failed24h"><b>{{ l.failed24h }}</b> failed in the last day</div>
+            <div><b>{{ l.waiting }}</b> waiting</div>
+          </div>
+        }
+        <form class="find" (ngSubmit)="loadLog(1)">
+          <input type="search" name="search" placeholder="Order number or phone" aria-label="Search" [(ngModel)]="search">
+          <select name="status" aria-label="Show" [(ngModel)]="status" (ngModelChange)="loadLog(1)"><option value="">All messages</option><option value="Sent">Sent</option><option value="Failed">Failed</option><option value="Queued">Waiting</option></select>
+          <button type="submit" class="plain" [disabled]="busy() === 'log'">@if (busy() === 'log') { <span class="spinner-border spinner-border-sm"></span> } Search</button>
+          <ng-container [ngTemplateOutlet]="said" />
+        </form>
+        <div class="card rows">
+          @for (m of log()?.items; track m.id) {
+            <article>
+              <i class="bi" [class]="m.channel === 'whatsapp' ? 'bi-whatsapp' : 'bi-chat-left-text'" [title]="m.channel === 'whatsapp' ? 'WhatsApp' : 'SMS'"></i>
+              <div class="who"><strong>{{ nameOf(m.event) }} · {{ m.orderNumber }}</strong><small>{{ m.audience === 'owner' ? 'To you' : 'To the customer' }}, {{ m.recipient }}</small></div>
+              <p>{{ m.text }}@if (m.error) { <span class="need">{{ m.error }}</span> }</p>
+              <div class="end"><span class="state" [attr.data-s]="m.status">{{ m.status === 'Queued' || m.status === 'Sending' ? 'Waiting' : m.status }}</span><small>{{ m.createdAt | date: 'd MMM, h:mm a' }}</small>
+                @if (m.status === 'Failed' && m.orderNumber !== 'Test') { <button type="button" class="plain" [disabled]="!!busy()" (click)="sendAgain(m.id)">Send again</button> }</div>
+            </article>
+          } @empty { <p class="hint wait">{{ search || status ? 'No messages match.' : 'No messages yet. They appear here after the first order.' }}</p> }
+        </div>
+        @if (pages() > 1) {
+          <div class="pager"><button type="button" class="plain" [disabled]="page() === 1" (click)="loadLog(page() - 1)">Newer</button><span>Page {{ page() }} of {{ pages() }}</span><button type="button" class="plain" [disabled]="page() === pages()" (click)="loadLog(page() + 1)">Older</button></div>
+        }
+        <p class="hint">“Sent” means your provider accepted the message. Whether it reached the phone is shown in the provider's own account.</p>
+      }
+    }
+
+    <ng-template #twilio>
+      <label>Account SID<input autocomplete="off" placeholder="AC…" [ngModel]="s.twilioAccountSid" (ngModelChange)="set({ twilioAccountSid: $event })"></label>
+      <label>Auth token<input type="password" autocomplete="new-password" [placeholder]="s.hasTwilioAuthToken ? 'Saved. Leave empty to keep it' : 'From the Twilio console'" [(ngModel)]="keys.twilioAuthToken"></label>
+    </ng-template>
+  }
+
+  <ng-template #said><p class="said" role="status" [class.need]="note() && !note()!.ok">{{ note()?.text }}</p></ng-template>
+</div>

@@ -29,6 +29,7 @@
               <label for="co-phone">Phone</label>
               <input id="co-phone" type="tel" class="sh-input" formControlName="phoneNumber" autocomplete="tel">
               @if (bad('phoneNumber')) { <span class="sh-error">Enter a 10-digit number</span> }
+              @else if (updatesBy()) { <span class="sh-muted">We send order updates to this number by {{ updatesBy() }}.</span> }
             </div>
           </div>
           <div class="sh-field">

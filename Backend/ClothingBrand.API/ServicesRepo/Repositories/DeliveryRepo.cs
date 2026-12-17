@@ -11,13 +11,15 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         private readonly DapperContext _context;
         private readonly INotification _notificationService;
         private readonly IEmailService _emailService;
+        private readonly IMessaging _messaging;
         private readonly ILogger<DeliveryRepo> _logger;
 
-        public DeliveryRepo(DapperContext context, INotification notificationService, IEmailService emailService, ILogger<DeliveryRepo> logger)
+        public DeliveryRepo(DapperContext context, INotification notificationService, IEmailService emailService, IMessaging messaging, ILogger<DeliveryRepo> logger)
         {
             _context = context;
             _notificationService = notificationService;
             _emailService = emailService;
+            _messaging = messaging;
             _logger = logger;
         }
 
@@ -575,6 +577,15 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     dto.PhotoUrl, dto.Latitude, dto.Longitude, dto.RecipientName, dto.FailureReason);
 
                 transaction.Commit();
+
+                var orderEvent = dto.Status switch
+                {
+                    DeliveryStatus.InTransit => OrderEvents.Shipped,
+                    DeliveryStatus.OutForDelivery => OrderEvents.OutForDelivery,
+                    DeliveryStatus.Delivered => OrderEvents.Delivered,
+                    _ => null
+                };
+                if (orderEvent != null) await _messaging.QueueOrderEventAsync(assignment.OrderId, orderEvent);
 
                 // Add earning when delivery is completed
                 if (dto.Status == DeliveryStatus.Delivered)

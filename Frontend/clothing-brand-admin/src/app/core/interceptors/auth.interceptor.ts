@@ -19,7 +19,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
     const authReq = req.clone({
       setHeaders: {
-        Authorization: `Bearer ${token}`,
+        // Super Admin calls bring their own token.
+        ...(req.headers.has('Authorization') ? {} : { Authorization: `Bearer ${token}` }),
         'X-User-Id': userId || '',
         'X-User-Role': userRole || ''
       }

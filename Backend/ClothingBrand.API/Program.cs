@@ -147,6 +147,12 @@ try
     builder.Services.AddScoped<ResendEmailProvider>();
     builder.Services.AddScoped<IEmailService, EmailServiceRepo>();
 
+    // WhatsApp and SMS: order updates are queued in the database and sent in the background.
+    builder.Services.AddHttpClient<MessageSender>(client => client.Timeout = TimeSpan.FromSeconds(20));
+    builder.Services.AddSingleton<MessageSignal>();
+    builder.Services.AddScoped<IMessaging, MessagingRepo>();
+    builder.Services.AddHostedService<MessageDispatcher>();
+
     var app = builder.Build();
 
     // ADD THIS: Configure Forwarded Headers //Added on 2024-06-15 to handle reverse proxy scenarios (e.g., Nginx, Apache)

@@ -14,7 +14,7 @@ namespace ClothingBrand.API.Demo
         // Identity, permissions, branding and super-admin tools always use the real store.
         private static readonly string[] AlwaysReal =
         [
-            "/api/auth", "/api/superadmin", "/api/menuaccess", "/api/brand", "/api/emailservice", "/api/webhooks", "/api/demo"
+            "/api/auth", "/api/superadmin", "/api/menuaccess", "/api/brand", "/api/emailservice", "/api/messaging", "/api/webhooks", "/api/demo"
         ];
 
         public static bool IsActive => Active.Value;

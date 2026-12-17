@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal, computed, effect } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
+import { map } from 'rxjs';
+import { MessagingService } from '../../../core/services/messaging.service';
 import { CartService } from '../../../core/services/cart.service';
 import { OrderService } from '../../../core/services/order.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -45,6 +48,12 @@ export class CheckoutComponent implements OnInit {
   private skin = inject(AdminSkinService);
 
   private paymentService = inject(PaymentService);
+
+  /** How the shop will message this customer about the order, or '' when it will not. */
+  protected readonly updatesBy = toSignal(
+    inject(MessagingService).status().pipe(map((s) => [s.whatsApp && 'WhatsApp', s.sms && 'SMS'].filter(Boolean).join(' and '))),
+    { initialValue: '' },
+  );
 
   processing = signal(false);
 

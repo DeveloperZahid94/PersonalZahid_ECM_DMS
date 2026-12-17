@@ -11,17 +11,20 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         private readonly DapperContext _context;
         private readonly IEmailService _emailService;
         private readonly IPromoCode _promoCodeService;
+        private readonly IMessaging _messaging;
         private readonly ILogger<OrderRepo> _logger;
 
         public OrderRepo(
             DapperContext context,
             IEmailService emailService,
             IPromoCode promoCodeService,
+            IMessaging messaging,
             ILogger<OrderRepo> logger)
         {
             _context = context;
             _emailService = emailService;
             _promoCodeService = promoCodeService;
+            _messaging = messaging;
             _logger = logger;
         }
 
@@ -400,6 +403,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 }
 
                 transaction.Commit();
+                await _messaging.QueueOrderEventAsync(orderId, OrderEvents.Placed);
                 return orderId;
             }
             catch
@@ -597,6 +601,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 }
 
                 transaction.Commit();
+                await _messaging.QueueOrderEventAsync(orderId, OrderEvents.Placed);
 
                 // Send order confirmation email (fire and forget, don't block the response)
                 _ = Task.Run(async () =>
@@ -698,6 +703,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             using var connection = _context.CreateConnection();
             var now = DateTime.UtcNow;
 
+            // Saving the same status again, for example to change the notes, is not news for the customer.
+            var previous = await connection.ExecuteScalarAsync<string>("SELECT Status FROM Orders WHERE Id = @Id", new { Id = id });
+
             // Build SQL dynamically based on the new status to set the appropriate timestamp
             var sql = statusDto.OrderStatus switch
             {
@@ -759,6 +767,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 Now = now
             });
 
+            if (rowsAffected > 0 && previous != statusDto.OrderStatus && OrderEvents.ForStatus(statusDto.OrderStatus) is { } orderEvent)
+                await _messaging.QueueOrderEventAsync(id, orderEvent);
+
             return rowsAffected > 0;
         }
 
@@ -799,6 +810,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 await connection.ExecuteAsync(sql, new { Id = id, Now = DateTime.UtcNow }, transaction);
 
                 transaction.Commit();
+                await _messaging.QueueOrderEventAsync(id, OrderEvents.Cancelled);
                 return true;
             }
             catch
@@ -1177,6 +1189,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 }
 
                 transaction.Commit();
+                await _messaging.QueueOrderEventAsync(orderId, OrderEvents.Placed);
 
                 // Send order confirmation email for guest checkout (fire and forget)
                 _ = Task.Run(async () =>

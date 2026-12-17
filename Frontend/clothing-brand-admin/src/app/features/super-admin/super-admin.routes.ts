@@ -96,5 +96,11 @@ export const SUPER_ADMIN_ROUTES: Routes = [
       .then(m => m.EmailSettingsComponent),
     canActivate: [superAdminGuard],
     title: 'Email Service Settings'
+  },
+  {
+    path: 'messaging',
+    loadComponent: () => import('./messaging/messaging.component').then(m => m.MessagingComponent),
+    canActivate: [superAdminGuard],
+    title: 'WhatsApp & SMS'
   }
 ];

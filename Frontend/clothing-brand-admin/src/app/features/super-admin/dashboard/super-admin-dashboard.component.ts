@@ -185,6 +185,18 @@ import { ThemeService } from '../../../core/services/theme.service';
             <i class="bi bi-chevron-right card-arrow"></i>
           </div>
 
+          <!-- WhatsApp & SMS Card -->
+          <div class="action-card" routerLink="/super-admin/messaging">
+            <div class="card-icon" style="--c: #2f9e52; --e: #1c6433">
+              <i class="bi bi-whatsapp"></i>
+            </div>
+            <div class="card-content">
+              <h3>WhatsApp &amp; SMS</h3>
+              <p>Order updates for customers and the owner</p>
+            </div>
+            <i class="bi bi-chevron-right card-arrow"></i>
+          </div>
+
           <!-- Quick Links -->
           <div class="action-card" routerLink="/admin/dashboard">
             <div class="card-icon" style="--c: var(--adm-accent); --e: var(--adm-accent-edge)">

@@ -11,6 +11,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         private readonly DapperContext _context;
         private readonly IOrder _orderService;
         private readonly IEmailService _emailService;
+        private readonly IMessaging _messaging;
         private readonly ILogger<ReturnRepo> _logger;
 
         // Shared synthetic account that owns all guest orders.
@@ -21,11 +22,12 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         // than they ordered across multiple requests.
         private const string ActiveStatusesSql = "('Requested','Approved','Refunded')";
 
-        public ReturnRepo(DapperContext context, IOrder orderService, IEmailService emailService, ILogger<ReturnRepo> logger)
+        public ReturnRepo(DapperContext context, IOrder orderService, IEmailService emailService, IMessaging messaging, ILogger<ReturnRepo> logger)
         {
             _context = context;
             _orderService = orderService;
             _emailService = emailService;
+            _messaging = messaging;
             _logger = logger;
         }
 
@@ -218,6 +220,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 }
 
                 tx.Commit();
+                // One order can have several returns, so each is its own piece of news.
+                await _messaging.QueueOrderEventAsync(dto.OrderId, OrderEvents.ReturnRequested, returnId.ToString());
                 return (returnId, null);
             }
             catch (Exception ex)
