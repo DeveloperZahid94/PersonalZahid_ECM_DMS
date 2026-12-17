@@ -399,9 +399,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 sqlParts.Add("ResendApiKey = @ResendApiKey");
             }
 
-            // Update configured flags
-            sqlParts.Add("BrevoIsConfigured = CASE WHEN BrevoApiKey IS NOT NULL AND BrevoSenderEmail IS NOT NULL THEN true ELSE false END");
-            sqlParts.Add("ResendIsConfigured = CASE WHEN ResendApiKey IS NOT NULL AND ResendSenderEmail IS NOT NULL THEN true ELSE false END");
+            // In an UPDATE a column still has its old value, so look at what is being saved first.
+            sqlParts.Add("BrevoIsConfigured = COALESCE(NULLIF(@BrevoApiKey::text, ''), BrevoApiKey) IS NOT NULL AND COALESCE(NULLIF(@BrevoSenderEmail::text, ''), BrevoSenderEmail) IS NOT NULL");
+            sqlParts.Add("ResendIsConfigured = COALESCE(NULLIF(@ResendApiKey::text, ''), ResendApiKey) IS NOT NULL AND COALESCE(NULLIF(@ResendSenderEmail::text, ''), ResendSenderEmail) IS NOT NULL");
 
             if (!string.IsNullOrEmpty(updatedBy))
                 sqlParts.Add("UpdatedBy = @UpdatedBy");

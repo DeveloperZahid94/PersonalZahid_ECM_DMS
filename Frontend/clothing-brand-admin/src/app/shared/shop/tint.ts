@@ -1,10 +1,10 @@
 import type { JarFill } from '../components/nut-bowl/nut-shapes';
 
-export type Tint = 'almond' | 'cashew' | 'pistachio' | 'walnut' | 'raisin' | 'date' | 'mix' | 'saffron' | 'honey';
+export type Tint = 'almond' | 'cashew' | 'pistachio' | 'walnut' | 'raisin' | 'date' | 'mix' | 'saffron' | 'honey' | 'shilajit';
 
 /** Flood colours. White text on each meets AA. Also in styles/_shop.scss as `.tint-*`. */
 export const TINT_HEX: Record<Tint, string> = {
-  almond: '#b5440c', cashew: '#8f6200', pistachio: '#4b760f', walnut: '#5a3ec8', raisin: '#1262a5', date: '#12704a', mix: '#bd1040', saffron: '#c93a04', honey: '#a95800',
+  almond: '#b5440c', cashew: '#8f6200', pistachio: '#4b760f', walnut: '#5a3ec8', raisin: '#1262a5', date: '#12704a', mix: '#bd1040', saffron: '#c93a04', honey: '#a95800', shilajit: '#6b4423',
 };
 
 const WORDS: [RegExp, Tint, JarFill | null][] = [
@@ -19,7 +19,8 @@ const WORDS: [RegExp, Tint, JarFill | null][] = [
   [/ajwa/i, 'date', 'dark-date'],
   [/date|khajoor|khajur|fig|anjeer|prune/i, 'date', 'date'],
   [/saffron|kesar|zafran/i, 'saffron', 'saffron'],
-  [/shilajit|apricot|spice/i, 'saffron', null],
+  [/shilaj(i|ee)t|salajeet|mumiyo/i, 'shilajit', 'shilajit'],
+  [/apricot|spice/i, 'saffron', null],
 ];
 const ANY = Object.keys(TINT_HEX) as Tint[];
 

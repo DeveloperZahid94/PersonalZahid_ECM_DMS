@@ -23,6 +23,8 @@ export interface StorefrontContent {
   picks: { intro: string };
   about: { storyTitle: string; showPoints: boolean; points: Picture[]; closing: string };
   contact: { title: string; intro: string; showFaqs: boolean; autoFaqs: boolean; faqs: Faq[] };
+  /** The picture beside the sign-in form, and the words on it (wide screens). Empty image: the built-in photo. */
+  signIn: Picture;
 }
 
 /** What the shop shows until an admin changes it. */
@@ -49,6 +51,7 @@ export const DEFAULT_STOREFRONT: StorefrontContent = {
     closing: 'Come and taste the difference',
   },
   contact: { title: 'Talk to us', intro: 'About an order, a bulk purchase, or which almond to choose.', showFaqs: true, autoFaqs: true, faqs: [] },
+  signIn: { title: 'Weighed, packed and sent to you', text: '', image: '' },
 };
 
 /** Saved content over the defaults, so a section added later still has something to show. */

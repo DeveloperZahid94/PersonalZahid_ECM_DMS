@@ -139,6 +139,16 @@
             </section>
           }
 
+          @case ('signin') {
+            <section class="card fields">
+              <h2>Sign-in pages</h2>
+              <div class="wide"><app-picture-field [(url)]="c.signIn.image" hint="Without one, the photo of dried fruit is used." clearText="Use the standard photo" /></div>
+              <label class="wide">Words on the picture<input class="form-control" maxlength="50" [(ngModel)]="c.signIn.title"></label>
+              <label class="wide">Line under them<input class="form-control" maxlength="140" [(ngModel)]="c.signIn.text" placeholder="Leave empty for none"></label>
+              <p class="hint wide">On phones only the picture shows, above the form. Choose one that still works when its edges are cut off.</p>
+            </section>
+          }
+
           @case ('contact') {
             <section class="card fields">
               <label>Heading<input class="form-control" maxlength="40" [(ngModel)]="c.contact.title"></label>

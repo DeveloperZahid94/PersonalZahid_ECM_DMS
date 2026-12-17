@@ -20,7 +20,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         // Returns whose items still "reserve" quantity against the order
         // (i.e. not rejected/cancelled). Used so a customer can't return more
         // than they ordered across multiple requests.
-        private const string ActiveStatusesSql = "('Requested','Approved','Refunded')";
+        private const string ActiveStatusesSql = "('Requested','Approved','PickupScheduled','PickedUp','Received','Refunded')";
 
         public ReturnRepo(DapperContext context, IOrder orderService, IEmailService emailService, IMessaging messaging, ILogger<ReturnRepo> logger)
         {
@@ -291,12 +291,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 To = normalizedEmail,
                 Subject = $"Your return verification code for order {order.OrderNumber}",
                 EmailType = "GuestReturnOtp",
-                HtmlBody = $@"
-                    <p>Hi,</p>
-                    <p>Use the code below to confirm your return request for order
-                       <strong>{order.OrderNumber}</strong>:</p>
-                    <p style=""font-size:28px;font-weight:bold;letter-spacing:4px;"">{otp}</p>
-                    <p>This code expires in 10 minutes. If you didn't request a return, you can ignore this email.</p>",
+                HtmlBody = await ReturnCodeEmailAsync(order.OrderNumber, otp),
                 TextBody = $"Your return verification code for order {order.OrderNumber} is {otp}. It expires in 10 minutes."
             });
 
@@ -307,6 +302,28 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             }
 
             return (true, null);
+        }
+
+        /// <summary>Looks like the other emails of the shop (see the otp_login template).</summary>
+        private async Task<string> ReturnCodeEmailAsync(string orderNumber, string code)
+        {
+            using var connection = _context.CreateConnection();
+            var (name, color, dark, copyright) = await connection.QueryFirstOrDefaultAsync<(string? name, string? color, string? dark, string? copyright)>(
+                "SELECT BrandName, PrimaryColor, PrimaryDark, CopyrightText FROM BrandSettings WHERE IsActive = true ORDER BY UpdatedAt DESC LIMIT 1");
+            static string Safe(string? text) => System.Net.WebUtility.HtmlEncode(text ?? "");
+            color = Safe(color ?? "#53d22d");
+            return $@"<!DOCTYPE html>
+<html><head><meta charset=""utf-8""><meta name=""viewport"" content=""width=device-width, initial-scale=1.0""></head>
+<body style=""font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 0; background-color: #f5f5f5;"">
+  <div style=""background: linear-gradient(135deg, {color} 0%, {Safe(dark ?? "#3ba821")} 100%); padding: 30px 20px; text-align: center;""><h1 style=""color: white; margin: 0; font-size: 28px;"">{Safe(name ?? "Our Store")}</h1></div>
+  <div style=""padding: 40px 30px; background: white;"">
+    <h2 style=""color: #333; margin-top: 0;"">Confirm your return</h2>
+    <p style=""color: #666; font-size: 16px; line-height: 1.6;"">Use this code to confirm the return for order <strong>{Safe(orderNumber)}</strong>:</p>
+    <div style=""background: #f8f9fa; border: 2px dashed {color}; padding: 25px; text-align: center; margin: 30px 0; border-radius: 8px;""><span style=""font-size: 36px; font-weight: bold; letter-spacing: 8px; color: {color};"">{code}</span></div>
+    <p style=""color: #666; font-size: 14px; line-height: 1.6;"">The code works for <strong>10 minutes</strong>. If you did not ask for a return, you can ignore this email.</p>
+  </div>
+  <div style=""padding: 20px; text-align: center; background: #f8f9fa; border-top: 1px solid #eee;""><p style=""color: #999; font-size: 12px; margin: 0;"">{Safe(copyright)}</p></div>
+</body></html>";
         }
 
         public async Task<(Guid? Id, string? Error)> CreateGuestReturnAsync(GuestReturnCreateDto dto)
@@ -360,7 +377,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             SELECT
                 rr.Id, rr.ReturnNumber, rr.OrderId, o.OrderNumber,
                 rr.CustomerId,
-                CASE WHEN rr.GuestEmail IS NOT NULL THEN 'Guest' ELSE u.FirstName || ' ' || u.LastName END AS CustomerName,
+                CASE WHEN rr.GuestEmail IS NOT NULL THEN COALESCE((SELECT ga.FullName FROM Orders go JOIN Addresses ga ON ga.Id = go.ShippingAddressId WHERE go.Id = rr.OrderId), 'Guest') ELSE u.FirstName || ' ' || u.LastName END AS CustomerName,
                 COALESCE(rr.GuestEmail, u.Email) AS CustomerEmail,
                 rr.Status, rr.Reason, rr.AdminNotes, rr.RefundAmount,
                 rr.PickupScheduledDate, rr.ProcessedAt, rr.CreatedAt, rr.UpdatedAt

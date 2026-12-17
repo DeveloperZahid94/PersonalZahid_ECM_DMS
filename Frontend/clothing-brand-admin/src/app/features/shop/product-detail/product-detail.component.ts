@@ -72,6 +72,8 @@ export class ProductDetailComponent implements OnInit {
 
   // ---- About it ----
   protected readonly tint = computed(() => tintOf(this.product()?.name, this.product()?.categoryName));
+  /** Letters in the longest word of the name, so the heading can shrink to keep it on one line. */
+  protected readonly longestWord = computed(() => Math.max(1, ...(this.product()?.name ?? '').split(/\s+/).map((w) => w.length)));
   protected readonly category = computed(() => this.catalog.category(this.product()?.categoryId ?? ''));
   protected readonly specs = computed(() => {
     const p = this.product();

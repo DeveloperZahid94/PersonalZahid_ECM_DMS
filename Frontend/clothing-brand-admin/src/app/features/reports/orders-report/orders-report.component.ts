@@ -371,6 +371,7 @@ export class OrdersReportComponent implements OnInit {
     const a = o.shippingAddress;
 
     const isCOD = (o.paymentMethod || '').toUpperCase().includes('COD');
+    const amount = (o.totalAmount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const itemRows = (o.items ?? []).map(i => {
       const variant = [i.size, i.color].filter(Boolean).join(' / ');
       return `<tr>
@@ -425,8 +426,8 @@ export class OrdersReportComponent implements OnInit {
     </div>
 
     ${isCOD
-      ? `<div class="cod">COD: collect ₹${this.esc((o.totalAmount || 0).toLocaleString('en-IN'))}</div>`
-      : `<div class="prepaid">PREPAID &middot; ₹${this.esc((o.totalAmount || 0).toLocaleString('en-IN'))}</div>`}
+      ? `<div class="cod">COD: collect ₹${this.esc(amount)}</div>`
+      : `<div class="prepaid">PREPAID &middot; ₹${this.esc(amount)}</div>`}
 
     <div class="meta">
       <div class="section-title">Contents (${this.esc(this.countItems(o))} item${this.countItems(o) === 1 ? '' : 's'})</div>

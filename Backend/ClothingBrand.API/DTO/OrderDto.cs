@@ -33,6 +33,8 @@ namespace ClothingBrand.API.DTO
         public string? CustomerNotes { get; set; }
         public string? AdminNotes { get; set; }
         public DateTime OrderDate { get; set; }
+        /// <summary>The delivery person, once one is assigned.</summary>
+        public Guid? DeliveryAgentId { get; set; }
         // Status timestamps
         public DateTime? ConfirmedAt { get; set; }
         public DateTime? ProcessingAt { get; set; }

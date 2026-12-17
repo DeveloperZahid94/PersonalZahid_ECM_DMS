@@ -9,7 +9,7 @@ import { AuthShellComponent } from '../auth-shell.component';
   selector: 'app-reset-password',
   imports: [ReactiveFormsModule, RouterModule, AuthShellComponent, PasswordFieldComponent],
   template: `
-    <app-auth-shell heading="Set a new password" picture="golden-raisins" tint="raisin">
+    <app-auth-shell heading="Set a new password">
       @if (errorMessage()) { <p class="sh-note sh-note--bad" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ errorMessage() }}</span></p> }
       @if (successMessage()) {
         <p class="sh-note sh-note--ok" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><span>{{ successMessage() }}</span></p>

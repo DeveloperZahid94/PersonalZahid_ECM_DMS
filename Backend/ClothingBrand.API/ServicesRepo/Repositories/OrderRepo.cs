@@ -112,8 +112,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
                     a.City as ShippingCity, a.State as ShippingState,
                     a.PostalCode as ShippingPostalCode, a.Country as ShippingCountry,
-                    u.FirstName || ' ' || u.LastName as UserName,
-                    u.Email as UserEmail
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE u.FirstName || ' ' || u.LastName END as UserName,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE u.Email END as UserEmail
                 FROM Orders o
                 LEFT JOIN Users u ON o.CustomerId = u.Id
                 LEFT JOIN Addresses a ON o.ShippingAddressId = a.Id
@@ -139,14 +139,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
                     o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
-                    o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt,
+                    o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt, o.DeliveryAgentId,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     a.FullName as ShippingFullName, a.PhoneNumber as ShippingPhone,
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
                     a.City as ShippingCity, a.State as ShippingState,
                     a.PostalCode as ShippingPostalCode, a.Country as ShippingCountry,
-                    u.FirstName || ' ' || u.LastName as UserName,
-                    u.Email as UserEmail
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE u.FirstName || ' ' || u.LastName END as UserName,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE u.Email END as UserEmail
                 FROM Orders o
                 LEFT JOIN Users u ON o.CustomerId = u.Id
                 LEFT JOIN Addresses a ON o.ShippingAddressId = a.Id
@@ -177,8 +177,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
                     a.City as ShippingCity, a.State as ShippingState,
                     a.PostalCode as ShippingPostalCode, a.Country as ShippingCountry,
-                    u.FirstName || ' ' || u.LastName as UserName,
-                    u.Email as UserEmail
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE u.FirstName || ' ' || u.LastName END as UserName,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE u.Email END as UserEmail
                 FROM Orders o
                 LEFT JOIN Users u ON o.CustomerId = u.Id
                 LEFT JOIN Addresses a ON o.ShippingAddressId = a.Id
@@ -204,14 +204,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
                     o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
-                    o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt,
+                    o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt, o.DeliveryAgentId,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     a.FullName as ShippingFullName, a.PhoneNumber as ShippingPhone,
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
                     a.City as ShippingCity, a.State as ShippingState,
                     a.PostalCode as ShippingPostalCode, a.Country as ShippingCountry,
-                    u.FirstName || ' ' || u.LastName as UserName,
-                    u.Email as UserEmail
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE u.FirstName || ' ' || u.LastName END as UserName,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE u.Email END as UserEmail
                 FROM Orders o
                 LEFT JOIN Users u ON o.CustomerId = u.Id
                 LEFT JOIN Addresses a ON o.ShippingAddressId = a.Id
@@ -243,8 +243,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
                     a.City as ShippingCity, a.State as ShippingState,
                     a.PostalCode as ShippingPostalCode, a.Country as ShippingCountry,
-                    u.FirstName || ' ' || u.LastName as UserName,
-                    u.Email as UserEmail
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE u.FirstName || ' ' || u.LastName END as UserName,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE u.Email END as UserEmail
                 FROM Orders o
                 LEFT JOIN Users u ON o.CustomerId = u.Id
                 LEFT JOIN Addresses a ON o.ShippingAddressId = a.Id
@@ -706,20 +706,21 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             // Saving the same status again, for example to change the notes, is not news for the customer.
             var previous = await connection.ExecuteScalarAsync<string>("SELECT Status FROM Orders WHERE Id = @Id", new { Id = id });
 
+            // Notes also holds a guest's email and phone, and what the customer asked for. Without a new note they stay as they are.
             // Build SQL dynamically based on the new status to set the appropriate timestamp
             var sql = statusDto.OrderStatus switch
             {
                 "Confirmed" => @"
                     UPDATE Orders
                     SET Status = @Status,
-                        Notes = @Notes,
+                        Notes = CASE WHEN COALESCE(@Notes::text, '') = '' THEN Notes ELSE CONCAT_WS(' ', substring(Notes from '^\[GUEST:[^\]]*\]'), @Notes::text) END,
                         ConfirmedAt = COALESCE(ConfirmedAt, @Now),
                         UpdatedAt = @Now
                     WHERE Id = @Id",
                 "Processing" => @"
                     UPDATE Orders
                     SET Status = @Status,
-                        Notes = @Notes,
+                        Notes = CASE WHEN COALESCE(@Notes::text, '') = '' THEN Notes ELSE CONCAT_WS(' ', substring(Notes from '^\[GUEST:[^\]]*\]'), @Notes::text) END,
                         ConfirmedAt = COALESCE(ConfirmedAt, @Now),
                         ProcessingAt = COALESCE(ProcessingAt, @Now),
                         UpdatedAt = @Now
@@ -727,7 +728,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 "Shipped" => @"
                     UPDATE Orders
                     SET Status = @Status,
-                        Notes = @Notes,
+                        Notes = CASE WHEN COALESCE(@Notes::text, '') = '' THEN Notes ELSE CONCAT_WS(' ', substring(Notes from '^\[GUEST:[^\]]*\]'), @Notes::text) END,
                         ConfirmedAt = COALESCE(ConfirmedAt, @Now),
                         ProcessingAt = COALESCE(ProcessingAt, @Now),
                         ShippedAt = COALESCE(ShippedAt, @Now),
@@ -736,7 +737,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 "Delivered" => @"
                     UPDATE Orders
                     SET Status = @Status,
-                        Notes = @Notes,
+                        Notes = CASE WHEN COALESCE(@Notes::text, '') = '' THEN Notes ELSE CONCAT_WS(' ', substring(Notes from '^\[GUEST:[^\]]*\]'), @Notes::text) END,
                         ConfirmedAt = COALESCE(ConfirmedAt, @Now),
                         ProcessingAt = COALESCE(ProcessingAt, @Now),
                         ShippedAt = COALESCE(ShippedAt, @Now),
@@ -747,14 +748,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 "Cancelled" => @"
                     UPDATE Orders
                     SET Status = @Status,
-                        Notes = @Notes,
+                        Notes = CASE WHEN COALESCE(@Notes::text, '') = '' THEN Notes ELSE CONCAT_WS(' ', substring(Notes from '^\[GUEST:[^\]]*\]'), @Notes::text) END,
                         CancelledAt = COALESCE(CancelledAt, @Now),
                         UpdatedAt = @Now
                     WHERE Id = @Id",
                 _ => @"
                     UPDATE Orders
                     SET Status = @Status,
-                        Notes = @Notes,
+                        Notes = CASE WHEN COALESCE(@Notes::text, '') = '' THEN Notes ELSE CONCAT_WS(' ', substring(Notes from '^\[GUEST:[^\]]*\]'), @Notes::text) END,
                         UpdatedAt = @Now
                     WHERE Id = @Id"
             };
@@ -917,12 +918,13 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 SELECT
                     o.Id as OrderId,
                     o.OrderNumber,
-                    u.FirstName || ' ' || u.LastName as CustomerName,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE u.FirstName || ' ' || u.LastName END as CustomerName,
                     o.TotalAmount,
                     o.Status,
                     o.OrderDate
                 FROM Orders o
                 JOIN Users u ON o.CustomerId = u.Id
+                LEFT JOIN Addresses a ON o.ShippingAddressId = a.Id
                 ORDER BY o.OrderDate DESC
                 LIMIT 10";
             stats.RecentOrders = (await connection.QueryAsync<RecentOrderDto>(recentOrdersSql)).ToList();
@@ -1326,7 +1328,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
                     o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
-                    o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt,
+                    o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt, o.DeliveryAgentId,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     COALESCE(u.FirstName || ' ' || u.LastName, a.FullName, 'Guest') as UserName,
                     COALESCE(u.Email, @Email, '') as UserEmail

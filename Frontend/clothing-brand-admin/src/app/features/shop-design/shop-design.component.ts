@@ -18,11 +18,12 @@ interface Row {
   autoColor: string;
   soldOut: boolean;
 }
-type PartId = 'opening' | 'home' | 'facts' | 'about' | 'contact';
+type PartId = 'opening' | 'home' | 'facts' | 'about' | 'contact' | 'signin';
 
 const FILLS: { value: JarFill; name: string }[] = [
   { value: 'honey', name: 'Honey' },
   { value: 'saffron', name: 'Saffron' },
+  { value: 'shilajit', name: 'Shilajit' },
   { value: 'almond', name: 'Almonds' },
   { value: 'cashew', name: 'Cashews' },
   { value: 'pistachio', name: 'Pistachios' },
@@ -40,6 +41,7 @@ const PARTS: { id: PartId; name: string; icon: string; keys: (keyof StorefrontCo
   { id: 'facts', name: 'Promises', icon: 'patch-check', keys: ['facts'] },
   { id: 'about', name: 'About page', icon: 'info-circle', keys: ['about'] },
   { id: 'contact', name: 'Contact page', icon: 'chat-dots', keys: ['contact'] },
+  { id: 'signin', name: 'Sign-in pages', icon: 'box-arrow-in-right', keys: ['signIn'] },
 ];
 
 /** Admin > Shop Design: what the shop shows. Nothing reaches shoppers until Save. */

@@ -42,9 +42,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     agent.FirstName || ' ' || agent.LastName as DeliveryAgentName,
                     agent.PhoneNumber as DeliveryAgentPhone,
                     assigner.FirstName || ' ' || assigner.LastName as AssignedByName,
-                    customer.FirstName || ' ' || customer.LastName as CustomerName,
-                    customer.PhoneNumber as CustomerPhone,
-                    customer.Email as CustomerEmail
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(addr.FullName, 'Guest') ELSE customer.FirstName || ' ' || customer.LastName END as CustomerName,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN addr.PhoneNumber ELSE customer.PhoneNumber END as CustomerPhone,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE customer.Email END as CustomerEmail
                 FROM DeliveryAssignments da
                 INNER JOIN Orders o ON da.OrderId = o.Id
                 INNER JOIN Users agent ON da.DeliveryAgentId = agent.Id
@@ -78,9 +78,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     agent.FirstName || ' ' || agent.LastName as DeliveryAgentName,
                     agent.PhoneNumber as DeliveryAgentPhone,
                     assigner.FirstName || ' ' || assigner.LastName as AssignedByName,
-                    customer.FirstName || ' ' || customer.LastName as CustomerName,
-                    customer.PhoneNumber as CustomerPhone,
-                    customer.Email as CustomerEmail
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(addr.FullName, 'Guest') ELSE customer.FirstName || ' ' || customer.LastName END as CustomerName,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN addr.PhoneNumber ELSE customer.PhoneNumber END as CustomerPhone,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE customer.Email END as CustomerEmail
                 FROM DeliveryAssignments da
                 INNER JOIN Orders o ON da.OrderId = o.Id
                 INNER JOIN Users agent ON da.DeliveryAgentId = agent.Id
@@ -107,9 +107,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     agent.FirstName || ' ' || agent.LastName as DeliveryAgentName,
                     agent.PhoneNumber as DeliveryAgentPhone,
                     assigner.FirstName || ' ' || assigner.LastName as AssignedByName,
-                    customer.FirstName || ' ' || customer.LastName as CustomerName,
-                    customer.PhoneNumber as CustomerPhone,
-                    customer.Email as CustomerEmail
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(addr.FullName, 'Guest') ELSE customer.FirstName || ' ' || customer.LastName END as CustomerName,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN addr.PhoneNumber ELSE customer.PhoneNumber END as CustomerPhone,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE customer.Email END as CustomerEmail
                 FROM DeliveryAssignments da
                 INNER JOIN Orders o ON da.OrderId = o.Id
                 INNER JOIN Users agent ON da.DeliveryAgentId = agent.Id
@@ -144,9 +144,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     agent.FirstName || ' ' || agent.LastName as DeliveryAgentName,
                     agent.PhoneNumber as DeliveryAgentPhone,
                     assigner.FirstName || ' ' || assigner.LastName as AssignedByName,
-                    customer.FirstName || ' ' || customer.LastName as CustomerName,
-                    customer.PhoneNumber as CustomerPhone,
-                    customer.Email as CustomerEmail
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(addr.FullName, 'Guest') ELSE customer.FirstName || ' ' || customer.LastName END as CustomerName,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN addr.PhoneNumber ELSE customer.PhoneNumber END as CustomerPhone,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE customer.Email END as CustomerEmail
                 FROM DeliveryAssignments da
                 INNER JOIN Orders o ON da.OrderId = o.Id
                 INNER JOIN Users agent ON da.DeliveryAgentId = agent.Id
@@ -174,9 +174,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     agent.FirstName || ' ' || agent.LastName as DeliveryAgentName,
                     agent.PhoneNumber as DeliveryAgentPhone,
                     assigner.FirstName || ' ' || assigner.LastName as AssignedByName,
-                    customer.FirstName || ' ' || customer.LastName as CustomerName,
-                    customer.PhoneNumber as CustomerPhone,
-                    customer.Email as CustomerEmail
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(addr.FullName, 'Guest') ELSE customer.FirstName || ' ' || customer.LastName END as CustomerName,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN addr.PhoneNumber ELSE customer.PhoneNumber END as CustomerPhone,
+                    CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE customer.Email END as CustomerEmail
                 FROM DeliveryAssignments da
                 INNER JOIN Orders o ON da.OrderId = o.Id
                 INNER JOIN Users agent ON da.DeliveryAgentId = agent.Id
@@ -627,7 +627,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                                 string customerName = $"{orderDetails.firstname} {orderDetails.lastname}".Trim();
 
                                 // Check if guest order (email stored in Notes)
-                                if (string.IsNullOrEmpty(customerEmail) && !string.IsNullOrEmpty((string?)orderDetails.notes))
+                                if ((string.IsNullOrEmpty(customerEmail) || customerEmail == "guest@system.internal") && !string.IsNullOrEmpty((string?)orderDetails.notes))
                                 {
                                     var notes = (string)orderDetails.notes;
                                     if (notes.StartsWith("[GUEST:"))
@@ -779,9 +779,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                         o.OrderNumber, o.TotalAmount as OrderAmount, o.PaymentStatus,
                         o.PaymentMethod, o.OrderDate,
                         COALESCE(a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode, '') as ShippingAddress,
-                        customer.FirstName || ' ' || customer.LastName as CustomerName,
-                        customer.PhoneNumber as CustomerPhone,
-                        customer.Email as CustomerEmail
+                        CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE customer.FirstName || ' ' || customer.LastName END as CustomerName,
+                        CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN a.PhoneNumber ELSE customer.PhoneNumber END as CustomerPhone,
+                        CASE WHEN customer.Id = '00000000-0000-0000-0000-000000000001' THEN split_part(substring(o.Notes from '\[GUEST:([^\]]*)\]'), '|', 1) ELSE customer.Email END as CustomerEmail
                     FROM DeliveryAssignments da
                     INNER JOIN Orders o ON da.OrderId = o.Id
                     INNER JOIN Users customer ON o.CustomerId = customer.Id
@@ -1064,8 +1064,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.Id, o.OrderNumber, o.TotalAmount, o.PaymentStatus,
                     o.PaymentMethod, o.OrderDate, o.Status as OrderStatus,
                     COALESCE(a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode, '') as ShippingAddress,
-                    u.FirstName || ' ' || u.LastName as CustomerName,
-                    u.PhoneNumber as CustomerPhone,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN COALESCE(a.FullName, 'Guest') ELSE u.FirstName || ' ' || u.LastName END as CustomerName,
+                    CASE WHEN u.Id = '00000000-0000-0000-0000-000000000001' THEN a.PhoneNumber ELSE u.PhoneNumber END as CustomerPhone,
                     (SELECT COUNT(*) FROM OrderItems oi WHERE oi.OrderId = o.Id) as ItemCount
                 FROM Orders o
                 INNER JOIN Users u ON o.CustomerId = u.Id

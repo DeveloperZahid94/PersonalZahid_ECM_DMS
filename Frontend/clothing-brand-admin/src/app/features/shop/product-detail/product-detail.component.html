@@ -24,7 +24,7 @@
       </div>
 
       <div class="info">
-        <h1 class="title">{{ p.name }}</h1>
+        <div class="headline" [style.--n]="longestWord()"><h1 class="title">{{ p.name }}</h1></div>
         @if (p.shortDescription) { <p class="sh-lead">{{ p.shortDescription }}</p> }
         @if (reviews().length) {
           <a class="rated" href="#reviews" (click)="$event.preventDefault(); reviewsAt.scrollIntoView({ behavior: 'smooth' })">

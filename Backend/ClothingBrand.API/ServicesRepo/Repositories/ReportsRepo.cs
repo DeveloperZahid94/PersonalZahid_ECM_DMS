@@ -69,6 +69,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     c.Id as CategoryId,
                     c.Name as CategoryName,
                     SUM(oi.Quantity) as TotalProductsSold,
+                    SUM(oi.Quantity) as TotalQuantitySold,
+                    COUNT(DISTINCT p.Id) as TotalProducts,
+                    ROUND(100.0 * SUM(oi.TotalPrice) / NULLIF(SUM(SUM(oi.TotalPrice)) OVER (), 0), 1) as PercentageOfTotal,
                     SUM(oi.TotalPrice) as TotalRevenue,
                     COUNT(DISTINCT o.Id) as TotalOrders,
                     AVG(o.TotalAmount) as AverageOrderValue

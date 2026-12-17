@@ -118,7 +118,8 @@ namespace ClothingBrand.API.Controllers
                     processingAt = order.ProcessingAt,
                     shippedAt = order.ShippedAt,
                     deliveredAt = order.DeliveredAt,
-                    cancelledAt = order.CancelledAt
+                    cancelledAt = order.CancelledAt,
+                    deliveryAgentId = Request.Headers["X-User-Role"] == "Admin" ? order.DeliveryAgentId : null
                 };
 
                 return Ok(new { success = true, data = mappedOrder });

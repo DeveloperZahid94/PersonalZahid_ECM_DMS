@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, effect, untracked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -438,6 +438,10 @@ export class OrderDetailComponent implements OnInit {
   loading = signal(true);
   order = signal<OrderDto | null>(null);
   availableAgents = signal<DeliveryAgent[]>([]);
+  // The permissions arrive after this page when it is opened directly or refreshed, so wait for them.
+  private readonly agentsWhenAllowed = effect(() => {
+    if (this.isDeliveryEnabled()) untracked(() => this.loadAvailableAgents());
+  });
   newStatus = '';
   updating = false;
   markingPaid = false;
@@ -460,10 +464,6 @@ export class OrderDetailComponent implements OnInit {
       this.loadOrder(orderId);
     }
 
-    // Load available delivery agents if user has delivery-management menu access
-    if (this.menuAccessService.hasMenuAccess('delivery-management')) {
-      this.loadAvailableAgents();
-    }
   }
 
   // Check if delivery module is enabled (based on menu access)

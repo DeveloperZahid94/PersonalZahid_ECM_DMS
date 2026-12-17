@@ -15,7 +15,7 @@ import { AuthShellComponent } from '../auth-shell.component';
   selector: 'app-force-change-password',
   imports: [ReactiveFormsModule, AuthShellComponent],
   template: `
-    <app-auth-shell heading="Set a new password" text="An administrator reset your password. Choose a new one to continue; the temporary one stops working." picture="whole-cashews" tint="cashew">
+    <app-auth-shell heading="Set a new password" text="An administrator reset your password. Choose a new one to continue; the temporary one stops working.">
       @if (errorMessage()) { <p class="sh-note sh-note--bad" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ errorMessage() }}</span></p> }
       <form [formGroup]="form" (ngSubmit)="onSubmit()" class="sh-form">
         <div class="sh-field"><label for="fc-now">Temporary password</label><input id="fc-now" type="password" class="sh-input" formControlName="currentPassword" autocomplete="current-password"></div>

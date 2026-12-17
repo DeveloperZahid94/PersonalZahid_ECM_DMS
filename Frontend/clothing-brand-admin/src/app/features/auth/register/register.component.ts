@@ -10,7 +10,7 @@ import { AuthShellComponent } from '../auth-shell.component';
   selector: 'app-register',
   imports: [ReactiveFormsModule, RouterModule, AuthShellComponent, PasswordFieldComponent],
   template: `
-    <app-auth-shell heading="Create an account" text="Follow your orders and check out faster next time." picture="iranian-pistachios" tint="pistachio">
+    <app-auth-shell heading="Create an account" text="Follow your orders and check out faster next time.">
       @if (errorMessage()) { <p class="sh-note sh-note--bad" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ errorMessage() }}</span></p> }
       @if (successMessage()) { <p class="sh-note sh-note--ok" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><span>{{ successMessage() }}</span></p> }
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="sh-form">
@@ -40,12 +40,14 @@ import { AuthShellComponent } from '../auth-shell.component';
         @if (registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched) { <span class="sh-error">The two passwords are different</span> }
         <button type="submit" class="sh-btn sh-btn--lg sh-btn--block" [disabled]="loading()">@if (loading()) { <span class="sh-spin"></span> Creating your account } @else { Create account }</button>
       </form>
-      <p class="swap">Have an account? <a class="sh-link" routerLink="/auth/login" [queryParams]="{ returnUrl: route.snapshot.queryParams['returnUrl'] }">Sign in</a></p>
+      <div class="swap">
+        <span>Have an account?</span>
+        <a class="sh-btn sh-btn--line sh-btn--block" routerLink="/auth/login" [queryParams]="{ returnUrl: route.snapshot.queryParams['returnUrl'] }">Sign in</a>
+      </div>
     </app-auth-shell>
   `,
   styles: `
     .names { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .swap { padding-top: 1.25rem; border-top: 1px solid var(--sh-line); }
   `,
 })
 export class RegisterComponent {

@@ -54,7 +54,7 @@
 }
 
 // One flood colour per kind of product. White text on each meets AA. Same values as TINT_HEX.
-$tints: (almond: #b5440c, cashew: #8f6200, pistachio: #4b760f, walnut: #5a3ec8, raisin: #1262a5, date: #12704a, mix: #bd1040, saffron: #c93a04, honey: #a95800);
+$tints: (almond: #b5440c, cashew: #8f6200, pistachio: #4b760f, walnut: #5a3ec8, raisin: #1262a5, date: #12704a, mix: #bd1040, saffron: #c93a04, honey: #a95800, shilajit: #6b4423);
 @each $name, $color in $tints { .tint-#{$name} { --tint: #{$color}; --tint-ink: #fff; } }
 // On a flood of colour the crimson would fight: words, links and the main button turn white.
 [class*='tint-'] { --sh-accent-text: #fff; --btn: #fff; --btn-ink: #1c0d15; --btn-hover: #ffe3c7; }

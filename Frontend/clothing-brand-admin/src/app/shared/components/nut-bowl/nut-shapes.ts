@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 export type NutKind = 'mix' | 'almond' | 'cashew' | 'pistachio' | 'walnut' | 'raisin' | 'golden-raisin' | 'date' | 'dark-date';
 
 /** What a 3D jar can hold. */
-export type JarFill = NutKind | 'honey' | 'saffron';
+export type JarFill = NutKind | 'honey' | 'saffron' | 'shilajit';
 
 /** Repeatable randomness, so the bowl is composed the same way on every visit. */
 export function seeded(seed: number) {
@@ -99,6 +99,15 @@ export const pistachioKernel = (detail = 1) =>
   sculpt(new SphereGeometry(0.135, seg(26, detail), seg(20, detail)), (v) => {
     const t = v.y / 0.135;
     v.set(v.x * (t > 0 ? 1 - 0.35 * t * t : 1) * 0.84, v.y * 1.4, v.z * 0.72);
+  });
+
+/** A broken piece of shilajit resin: smooth, glassy, with soft dents. */
+export const resin = (detail = 1) =>
+  sculpt(new SphereGeometry(0.16, seg(34, detail), seg(24, detail)), (v) => {
+    const n = v.clone().normalize();
+    const dents = Math.sin(n.x * 4.1 + 1) * Math.sin(n.y * 3.7) * 0.12 + Math.sin(n.z * 5.3 + n.x * 2.2) * 0.07;
+    v.multiplyScalar(1 + dents);
+    v.set(v.x * 1.2, v.y * 0.86, v.z);
   });
 
 /** A pinch of saffron: thin curved threads that open out at one end. */

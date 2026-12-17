@@ -25,6 +25,10 @@ namespace ClothingBrand.API.DTO
         public Guid CategoryId { get; set; }
         public string CategoryName { get; set; } = string.Empty;
         public int TotalProductsSold { get; set; }
+        public int TotalQuantitySold { get; set; }
+        /// <summary>How many different products of this category were sold.</summary>
+        public int TotalProducts { get; set; }
+        public decimal? PercentageOfTotal { get; set; }
         public decimal TotalRevenue { get; set; }
         public int TotalOrders { get; set; }
         public decimal AverageOrderValue { get; set; }

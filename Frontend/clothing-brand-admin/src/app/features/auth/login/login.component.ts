@@ -11,7 +11,7 @@ import { AuthShellComponent } from '../auth-shell.component';
   selector: 'app-login',
   imports: [ReactiveFormsModule, RouterModule, AuthShellComponent, PasswordFieldComponent],
   template: `
-    <app-auth-shell heading="Sign in" picture="trail-mix" tint="mix">
+    <app-auth-shell heading="Welcome back" [text]="cart.isGuestCart() ? 'Sign in, and your bag comes with you.' : 'Sign in to your account.'">
       @if (isEmailServiceEnabled()) {
         <div class="modes" role="group" aria-label="How to sign in">
           <button type="button" [attr.aria-pressed]="loginMode() === 'password'" (click)="switchToPasswordLogin()">Password</button>
@@ -30,7 +30,7 @@ import { AuthShellComponent } from '../auth-shell.component';
         </div>
         <div>
           <app-password-field name="password" [control]="control(loginForm, 'password')" />
-          <a class="sh-link forgot" routerLink="/auth/forgot-password">Forgot it?</a>
+          <a class="sh-link forgot" routerLink="/auth/forgot-password">Forgot password?</a>
         </div>
         <button type="submit" class="sh-btn sh-btn--lg sh-btn--block" [disabled]="loading()">@if (loading()) { <span class="sh-spin"></span> Signing in } @else { Sign in }</button>
       </form>
@@ -55,25 +55,29 @@ import { AuthShellComponent } from '../auth-shell.component';
         <div class="two"><button type="button" class="sh-link" (click)="resendOtp()" [disabled]="loading()">Send it again</button><button type="button" class="sh-link" (click)="backToOtpRequest()">Use another email</button></div>
       </form>
       }
-      <p class="swap">New here? <a class="sh-link" routerLink="/auth/register" [queryParams]="{ returnUrl: route.snapshot.queryParams['returnUrl'] }">Create an account</a></p>
+      <div class="swap">
+        <span>New here?</span>
+        <a class="sh-btn sh-btn--line sh-btn--block" routerLink="/auth/register" [queryParams]="{ returnUrl: route.snapshot.queryParams['returnUrl'] }">Create an account</a>
+        @if (buying) { <a class="sh-link" routerLink="/shop/checkout" [queryParams]="{ mode: 'guest' }">Check out as a guest</a> }
+      </div>
     </app-auth-shell>
   `,
   styles: `
     .modes { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 99px; background: var(--sh-wash); }
     .modes button { min-height: 44px; border: 0; border-radius: 99px; background: none; font-weight: 650; cursor: pointer; }
     .modes button[aria-pressed='true'] { background: var(--sh-ink); color: var(--sh-bg); }
-    .forgot { display: inline-block; margin-top: 0.6rem; }
     .code { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.4em; }
     .two { display: flex; justify-content: space-between; gap: 1rem; }
-    .swap { padding-top: 1.25rem; border-top: 1px solid var(--sh-line); }
   `,
 })
 export class LoginComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
-  private cart = inject(CartService);
+  protected cart = inject(CartService);
   route = inject(ActivatedRoute); // Public for template access
+  /** Came here from checkout: they can still buy without an account. */
+  protected readonly buying = String(this.route.snapshot.queryParams['returnUrl'] ?? '').startsWith('/shop/checkout') && this.cart.isGuestCart();
 
   loginForm: FormGroup;
   otpRequestForm: FormGroup;

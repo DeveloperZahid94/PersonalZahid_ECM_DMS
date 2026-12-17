@@ -5,7 +5,7 @@ import {
   ShadowMaterial, SpotLight, TorusGeometry, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import {
-  JarFill, almond, cashew, pistachioKernel, pistachioShell, raisin, saffron, seeded, walnut,
+  JarFill, almond, cashew, pistachioKernel, pistachioShell, raisin, resin, saffron, seeded, walnut,
 } from '../../../../shared/components/nut-bowl/nut-shapes';
 
 export interface JarSpec {
@@ -214,6 +214,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: StageOptions) {
         { g: S, c: '#dcbd86', r: 0.5, o: shellOffsets[1] },
       ],
       saffron: [{ g: big(saffron(detail), 0.82), c: '#b5140a', r: 0.5, o: I }],
+      shilajit: [{ g: big(resin(detail), 0.95), c: '#1d100a', r: 0.14, o: I }],
       honey: [{ g: cell, c: '#d27a06', r: 0.16, o: I }],
     };
   })();

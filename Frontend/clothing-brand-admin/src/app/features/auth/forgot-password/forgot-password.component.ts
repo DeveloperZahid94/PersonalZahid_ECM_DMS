@@ -8,7 +8,7 @@ import { AuthShellComponent } from '../auth-shell.component';
   selector: 'app-forgot-password',
   imports: [ReactiveFormsModule, RouterModule, AuthShellComponent],
   template: `
-    <app-auth-shell heading="Forgot your password?" text="Tell us your email and we will send a code to set a new one." picture="golden-raisins" tint="raisin">
+    <app-auth-shell heading="Forgot your password?" text="Tell us your email and we will send a code to set a new one.">
       @if (errorMessage()) { <p class="sh-note sh-note--bad" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ errorMessage() }}</span></p> }
       @if (successMessage()) {
   <p class="sh-note sh-note--ok" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><span>{{ successMessage() }}</span></p>

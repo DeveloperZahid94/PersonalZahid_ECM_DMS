@@ -11,7 +11,8 @@
   .sh-qty { background: rgb(0 0 0 / 0.22); border-color: rgb(255 255 255 / 0.4); color: #fff; button:hover:not(:disabled) { color: #ffe3c7; } }
   .sh-link { color: #fff; }
 }
-.title { font-size: clamp(4.2rem, 2rem + 8.5vw, 9.5rem); font-weight: 900; line-height: 0.78; text-transform: uppercase; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.headline { container-type: inline-size; }
+.title { font-size: min(clamp(4.2rem, 2rem + 8.5vw, 9.5rem), 215cqi / var(--n)); font-weight: 900; line-height: 0.78; text-transform: uppercase; letter-spacing: -0.015em; overflow-wrap: anywhere; }
 .top { display: grid; gap: 1.5rem; @media (min-width: 900px) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
 
 .gallery { min-width: 0; @media (min-width: 900px) { position: sticky; top: 104px; } }
