@@ -1,3 +1,4 @@
+using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
@@ -58,6 +59,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpPost]
+        [RoleAuthorization("Admin")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -90,6 +92,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [RoleAuthorization("Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -122,6 +125,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpPatch("{id}/toggle-active")]
+        [RoleAuthorization("Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -144,6 +148,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [RoleAuthorization("Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]

@@ -44,6 +44,8 @@ namespace ClothingBrand.API.DTO
         // endpoint. Frontend shows a banner and offers an "Exit" action.
         public bool IsImpersonated { get; set; }
         public string? ImpersonatedByEmail { get; set; }
+        // Signed proof of who this is; sent back as "Authorization: Bearer ..." on every call.
+        public string? Token { get; set; }
     }
 
     public class CustomerRegisterDto

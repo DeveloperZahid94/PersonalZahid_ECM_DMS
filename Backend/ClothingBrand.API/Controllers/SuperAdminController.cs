@@ -1,8 +1,10 @@
 using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Dapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Npgsql;
 
 namespace ClothingBrand.API.Controllers
@@ -39,6 +41,7 @@ namespace ClothingBrand.API.Controllers
         /// SuperAdmin Login - Password-based authentication
         /// </summary>
         [HttpPost("login")]
+        [EnableRateLimiting(RateLimits.SignIn)]
         public async Task<IActionResult> Login([FromBody] SuperAdminLoginDto loginDto)
         {
             try
@@ -1491,7 +1494,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     Success = true,
                     Message = "Impersonation session started.",
-                    User = new AuthResponseDto
+                    User = await HttpContext.RequestServices.GetRequiredService<UserTokens>().SignAsync(new AuthResponseDto
                     {
                         UserId = target.id,
                         Email = target.email,
@@ -1501,7 +1504,7 @@ namespace ClothingBrand.API.Controllers
                         Role = target.role,
                         IsImpersonated = true,
                         ImpersonatedByEmail = "SuperAdmin"
-                    }
+                    })
                 });
             }
             catch (Exception ex)

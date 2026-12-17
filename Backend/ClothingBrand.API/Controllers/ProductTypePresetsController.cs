@@ -23,6 +23,7 @@ namespace ClothingBrand.API.Controllers
         // page. Left unauthenticated to match Categories/TaxClasses GET (the admin app and
         // the SuperAdmin app authenticate via different schemes). Writes stay SuperAdmin-only.
         [HttpGet]
+        [RoleAuthorization("Admin", "SuperAdmin")]
         public async Task<IActionResult> GetPresets([FromQuery] bool includeInactive = false)
         {
             try

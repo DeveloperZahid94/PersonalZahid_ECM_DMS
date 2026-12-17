@@ -15,17 +15,18 @@ namespace ClothingBrand.API.Attributes
 
         public void OnAuthorization(AuthorizationFilterContext context)
         {
-            // Get user role from header (simulating authentication without JWT)
+            // Put there by IdentityMiddleware from the signed token; a caller cannot set these.
             var userRole = context.HttpContext.Request.Headers["X-User-Role"].FirstOrDefault();
             var userId = context.HttpContext.Request.Headers["X-User-Id"].FirstOrDefault();
 
             // Check if user is authenticated
-            if (string.IsNullOrEmpty(userId))
+            var isSuperAdmin = userRole == "SuperAdmin"; // Signs in separately and has no user record.
+            if (string.IsNullOrEmpty(userId) && !isSuperAdmin)
             {
                 context.Result = new UnauthorizedObjectResult(new
                 {
                     success = false,
-                    message = "Authentication required. Please provide X-User-Id header.",
+                    message = "Please sign in to continue.",
                     statusCode = 401
                 });
                 return;
@@ -46,7 +47,7 @@ namespace ClothingBrand.API.Attributes
             }
 
             // Store user info in HttpContext for use in controllers
-            context.HttpContext.Items["UserId"] = Guid.Parse(userId);
+            context.HttpContext.Items["UserId"] = isSuperAdmin ? Guid.Empty : Guid.Parse(userId!);
             context.HttpContext.Items["UserRole"] = userRole;
         }
     }

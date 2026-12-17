@@ -1,7 +1,9 @@
 using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ClothingBrand.API.Controllers
 {
@@ -28,6 +30,7 @@ namespace ClothingBrand.API.Controllers
 
         /// <summary>Public endpoint — anonymous customers submit the "Send Us a Message" form.</summary>
         [HttpPost]
+        [EnableRateLimiting(RateLimits.Visitor)]
         public async Task<IActionResult> Submit([FromBody] ContactMessageSubmitDto dto)
         {
             try

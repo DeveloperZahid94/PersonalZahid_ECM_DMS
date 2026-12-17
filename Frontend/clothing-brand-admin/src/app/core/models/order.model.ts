@@ -1,3 +1,5 @@
+import { PaymentProof } from './payment-gateway.model';
+
 export interface Order {
   id: string;
   orderNumber: string;
@@ -158,6 +160,7 @@ export interface CheckoutRequest {
   customerNotes?: string;
   items: CheckoutItem[];
   paymentId?: string;
+  paymentProof?: PaymentProof;
   // Optional promo code applied at checkout. Server re-validates and computes
   // the discount; the discount is then persisted on the order row.
   promoCode?: string;
@@ -174,6 +177,7 @@ export interface GuestCheckoutRequest {
   customerNotes?: string;
   items: CheckoutItem[];
   paymentId?: string;
+  paymentProof?: PaymentProof;
   promoCode?: string;
   guestEmail: string;
   guestPhone: string;

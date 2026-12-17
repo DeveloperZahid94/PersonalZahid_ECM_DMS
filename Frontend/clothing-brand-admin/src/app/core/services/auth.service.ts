@@ -7,6 +7,16 @@ import { AuthUser, LoginRequest, LoginResponse, UserRole, RegisterRequest, Regis
 
 const AUTH_KEY = 'clothing_brand_admin_auth';
 
+/** Whether a token from the API is still within its time. The API itself checks that it is genuine. */
+function isLive(token: string | undefined): boolean {
+  try {
+    const claims = JSON.parse(atob(token!.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    return claims.exp * 1000 > Date.now();
+  } catch {
+    return false;
+  }
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -48,7 +58,7 @@ export class AuthService {
             firstName: data.firstName,
             lastName: data.lastName,
             role: data.role as UserRole || UserRole.Customer,
-            token: data.token || 'customer-token-' + Date.now()
+            token: data.token
           };
           this.setSession(authUser);
           return authUser;
@@ -76,7 +86,7 @@ export class AuthService {
             firstName: data.firstName,
             lastName: data.lastName,
             role: data.role as UserRole,
-            token: data.token || 'auth-token-' + Date.now(), // Generate temp token if not provided
+            token: data.token,
             mustChangePassword: data.mustChangePassword === true,
             isImpersonated: false
           };
@@ -105,7 +115,7 @@ export class AuthService {
       firstName: data.firstName,
       lastName: data.lastName,
       role: data.role as UserRole,
-      token: data.token || 'impersonation-' + Date.now(),
+      token: data.token,
       mustChangePassword: data.mustChangePassword === true,
       isImpersonated: data.isImpersonated === true,
       impersonatedByEmail: opts.impersonatedByEmail ?? data.impersonatedByEmail
@@ -114,24 +124,21 @@ export class AuthService {
     return authUser;
   }
 
-  changePassword(currentPassword: string, newPassword: string): Observable<{ success: boolean; message: string }> {
+  changePassword(currentPassword: string, newPassword: string): Observable<{ success: boolean; message: string; token?: string }> {
     const userId = this.getUserId();
     if (!userId) {
       return throwError(() => new Error('Not authenticated'));
     }
-    return this.apiService.post<{ success: boolean; message: string }>(
+    return this.apiService.post<{ success: boolean; message: string; token?: string }>(
       'auth/change-password',
       { userId, currentPassword, newPassword }
     ).pipe(
       tap(response => {
-        // After a successful change, clear the mustChangePassword flag locally so
-        // route guards stop redirecting back to the force-change screen.
-        if (response.success) {
-          const current = this._currentUser();
-          if (current?.mustChangePassword) {
-            const updated: AuthUser = { ...current, mustChangePassword: false };
-            this.setSession(updated);
-          }
+        // The old token stops working with the old password. Clearing mustChangePassword stops
+        // route guards from redirecting back to the force-change screen.
+        const current = this._currentUser();
+        if (response.success && current) {
+          this.setSession({ ...current, token: response.token ?? current.token, mustChangePassword: false });
         }
       }),
       catchError(error => {
@@ -151,7 +158,7 @@ export class AuthService {
             firstName: response.data.firstName,
             lastName: response.data.lastName,
             role: response.data.role as UserRole,
-            token: 'registered-user-' + Date.now() // Temporary token until JWT is implemented
+            token: response.data.token
           };
           this.setSession(authUser);
           return authUser;
@@ -208,7 +215,10 @@ export class AuthService {
   private getStoredUser(): AuthUser | null {
     try {
       const stored = localStorage.getItem(AUTH_KEY);
-      return stored ? JSON.parse(stored) : null;
+      const user: AuthUser | null = stored ? JSON.parse(stored) : null;
+      // An expired session, or one from before tokens were signed, is simply over: the visitor
+      // carries on signed out instead of being sent to the sign-in page by the first failed call.
+      return user && isLive(user.token) ? user : null;
     } catch {
       return null;
     }
@@ -270,7 +280,7 @@ export class AuthService {
             firstName: data.firstName,
             lastName: data.lastName,
             role: data.role as UserRole,
-            token: data.token || 'otp-auth-' + Date.now()
+            token: data.token
           };
           this.setSession(authUser);
           return authUser;

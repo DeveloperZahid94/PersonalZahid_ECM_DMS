@@ -1,5 +1,6 @@
 using ClothingBrand.API.Data;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Dapper;
 using System.Data;
@@ -12,6 +13,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         private readonly IEmailService _emailService;
         private readonly IPromoCode _promoCodeService;
         private readonly IMessaging _messaging;
+        private readonly OnlinePayments _payments;
         private readonly ILogger<OrderRepo> _logger;
 
         public OrderRepo(
@@ -19,12 +21,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             IEmailService emailService,
             IPromoCode promoCodeService,
             IMessaging messaging,
+            OnlinePayments payments,
             ILogger<OrderRepo> logger)
         {
             _context = context;
             _emailService = emailService;
             _promoCodeService = promoCodeService;
             _messaging = messaging;
+            _payments = payments;
             _logger = logger;
         }
 
@@ -415,6 +419,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
         public async Task<CheckoutResponse> ProcessCheckoutAsync(CheckoutDto checkout)
         {
+            if (checkout.Items.Any(i => i.Quantity is < 1 or > 1000))
+                return new CheckoutResponse { Success = false, Message = "Please check the quantities in your cart." };
+
+            var isCOD = checkout.PaymentMethod?.Equals("COD", StringComparison.OrdinalIgnoreCase) == true;
+            var payment = isCOD ? new PaymentCheck() : await _payments.CheckAsync(checkout.PaymentId, checkout.PaymentProof);
+            if (payment.Error != null)
+                return new CheckoutResponse { Success = false, Message = payment.Error };
+
             using var connection = _context.CreateConnection();
             connection.Open();
             using var transaction = connection.BeginTransaction();
@@ -492,10 +504,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
                 // Insert order with correct column names matching database schema
                 var now = DateTime.UtcNow;
-                // For COD orders, payment status is "Pending" (to be collected on delivery)
-                // For Card/UPI/NetBanking, payment status is "Paid" (already paid online)
-                var isCOD = checkout.PaymentMethod?.Equals("COD", StringComparison.OrdinalIgnoreCase) == true;
-                var paymentStatus = isCOD ? "Pending" : "Paid";
+                var (paymentStatus, paymentNote) = isCOD
+                    ? ("Pending", null) // Collected on delivery.
+                    : await SettleAsync(connection, transaction, checkout.PaymentId, payment, totalAmount);
 
                 var orderSql = @"
                     INSERT INTO Orders
@@ -521,7 +532,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     checkout.PaymentMethod,
                     PaymentTransactionId = isCOD ? null : checkout.PaymentId,
                     ShippingAddressId = shippingAddressId,
-                    Notes = checkout.CustomerNotes,
+                    Notes = $"{checkout.CustomerNotes} {paymentNote}".Trim() is { Length: > 0 } notes ? notes : null,
                     ConfirmedAt = now,
                     PromoCode = resolvedPromoCode,
                     DiscountAmount = promoDiscount
@@ -655,6 +666,26 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             }
         }
 
+        /// <summary>
+        /// Whether a checked online payment pays for this order. One payment pays for one order, and an
+        /// amount that does not match leaves the order unpaid with a note, so the owner can sort it out.
+        /// </summary>
+        private static async Task<(string Status, string? Note)> SettleAsync(
+            IDbConnection connection, IDbTransaction transaction, string? paymentId, PaymentCheck payment, decimal total)
+        {
+            if (payment.Trusted) return ("Paid", null);
+
+            // Held until the order is saved, so the same payment cannot be used twice at the same moment.
+            await connection.ExecuteAsync("SELECT pg_advisory_xact_lock(hashtext(@paymentId))", new { paymentId }, transaction);
+            if (await connection.ExecuteScalarAsync<bool>("SELECT EXISTS (SELECT 1 FROM Orders WHERE PaymentTransactionId = @paymentId)", new { paymentId }, transaction))
+                throw new InvalidOperationException("This payment was already used for an order.");
+
+            if (payment.Amount == null) return ("Pending", $"[Check payment {paymentId}: the gateway did not confirm the amount]");
+            return payment.Amount >= total - 1 // Rounding in the browser.
+                ? ("Paid", null)
+                : ("Pending", $"[Check payment {paymentId}: {payment.Amount:0.00} was paid, the order is {total:0.00}]");
+        }
+
         public async Task<bool> UpdatePaymentStatusAsync(Guid orderId, string paymentStatus, string? paymentId)
         {
             using var connection = _context.CreateConnection();
@@ -782,6 +813,20 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
             try
             {
+                // First, so that cancelling twice cannot put the same stock back twice.
+                var cancelled = await connection.ExecuteAsync(@"
+                    UPDATE Orders
+                    SET Status = 'Cancelled',
+                        CancelledAt = @Now,
+                        UpdatedAt = @Now
+                    WHERE Id = @Id AND Status NOT IN ('Cancelled', 'Delivered', 'Returned', 'Refunded')",
+                    new { Id = id, Now = DateTime.UtcNow }, transaction);
+                if (cancelled == 0)
+                {
+                    transaction.Rollback();
+                    return false;
+                }
+
                 // Get order items
                 var items = await GetOrderItemsAsync(id);
 
@@ -799,16 +844,6 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                             new { item.Quantity, item.ProductId, item.Size }, transaction);
                     }
                 }
-
-                // Update order status with CancelledAt timestamp
-                var sql = @"
-                    UPDATE Orders
-                    SET Status = 'Cancelled',
-                        CancelledAt = @Now,
-                        UpdatedAt = @Now
-                    WHERE Id = @Id";
-
-                await connection.ExecuteAsync(sql, new { Id = id, Now = DateTime.UtcNow }, transaction);
 
                 transaction.Commit();
                 await _messaging.QueueOrderEventAsync(id, OrderEvents.Cancelled);
@@ -998,6 +1033,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
         public async Task<CheckoutResponse> ProcessGuestCheckoutAsync(GuestCheckoutDto guestCheckout)
         {
+            if (guestCheckout.Items.Any(i => i.Quantity is < 1 or > 1000))
+                return new CheckoutResponse { Success = false, Message = "Please check the quantities in your cart." };
+
+            var isCOD = guestCheckout.PaymentMethod?.Equals("COD", StringComparison.OrdinalIgnoreCase) == true;
+            var payment = isCOD ? new PaymentCheck() : await _payments.CheckAsync(guestCheckout.PaymentId, guestCheckout.PaymentProof);
+            if (payment.Error != null)
+                return new CheckoutResponse { Success = false, Message = payment.Error };
+
             using var connection = _context.CreateConnection();
             connection.Open();
             using var transaction = connection.BeginTransaction();
@@ -1078,8 +1121,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
                 // Insert order with NULL CustomerId for guest orders
                 var now = DateTime.UtcNow;
-                var isCOD = guestCheckout.PaymentMethod?.Equals("COD", StringComparison.OrdinalIgnoreCase) == true;
-                var paymentStatus = isCOD ? "Pending" : "Paid";
+                var (paymentStatus, paymentNote) = isCOD
+                    ? ("Pending", null)
+                    : await SettleAsync(connection, transaction, guestCheckout.PaymentId, payment, totalAmount);
 
                 // Store guest info in Notes field (for compatibility without schema changes)
                 // Format: [GUEST:email@example.com|phone] followed by any customer notes
@@ -1087,6 +1131,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 var notesWithGuestInfo = string.IsNullOrEmpty(guestCheckout.CustomerNotes)
                     ? guestInfo
                     : $"{guestInfo} {guestCheckout.CustomerNotes}";
+                if (paymentNote != null) notesWithGuestInfo += $" {paymentNote}";
 
                 var orderSql = @"
                     INSERT INTO Orders

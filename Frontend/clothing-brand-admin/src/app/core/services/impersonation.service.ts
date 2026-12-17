@@ -77,6 +77,7 @@ export class ImpersonationService {
           firstName: prior.firstName,
           lastName: prior.lastName,
           role: prior.role,
+          token: prior.token,
           mustChangePassword: prior.mustChangePassword,
           isImpersonated: false
         });

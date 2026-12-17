@@ -1,6 +1,7 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://arn-me.com/api',
+  // The shop and its API share one address, so the same build works on any domain.
+  apiUrl: '/api',
   appName: 'Clothing Brand Admin',
   version: '1.0.0'
 };

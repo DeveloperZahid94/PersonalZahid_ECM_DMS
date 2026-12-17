@@ -1,0 +1,107 @@
+name: Build and deploy
+
+# Every push is built. A push to main is also installed on the server, once deploy/server.conf exists.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Frontend/clothing-brand-admin/package-lock.json
+
+      - name: Build the API
+        # Brings its own .NET, so the server needs none and other sites keep theirs.
+        run: dotnet publish Backend/ClothingBrand.API/ClothingBrand.API.csproj -c Release -r linux-x64 --self-contained -o release/api -nologo -v q
+
+      - name: Build the website
+        working-directory: Frontend/clothing-brand-admin
+        env:
+          NG_CLI_ANALYTICS: "false"
+        run: |
+          npm ci --no-audit --no-fund
+          npx ng build --configuration production --output-path "$GITHUB_WORKSPACE/release/site"
+
+      - name: Pack
+        run: |
+          mv release/site/browser release/web
+          rm -rf release/site release/api/wwwroot/uploads
+          mkdir release/db
+          cp Database/FRESH_DATABASE_SETUP.sql Database/20*.sql release/db/
+          tar -czf release.tar.gz -C release api web db
+          ls -lh release.tar.gz
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: release.tar.gz
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: deploy
+
+      - name: Is there a server yet?
+        id: server
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ ! -f deploy/server.conf ]; then
+            echo "::notice::Nothing was deployed: run deploy/Setup-Server.ps1 first."
+          elif [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::The secret DEPLOY_KEY is missing (Settings > Secrets and variables > Actions)."
+            exit 1
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@v8
+        if: steps.server.outputs.ready
+        with:
+          name: release
+
+      - name: Install on the server
+        if: steps.server.outputs.ready
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          . deploy/server.conf
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
+          ssh -i "$RUNNER_TEMP/key" -p "$SSH_PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=30 \
+              -o StrictHostKeyChecking=yes -o UserKnownHostsFile=deploy/known_hosts \
+              "$NAME-deploy@$SERVER" < release.tar.gz
+          rm -f "$RUNNER_TEMP/key"
+
+      - name: Is the shop open?
+        if: steps.server.outputs.ready
+        run: |
+          . deploy/server.conf
+          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "https://$DOMAIN/api/health"

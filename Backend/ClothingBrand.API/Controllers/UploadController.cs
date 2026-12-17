@@ -88,7 +88,7 @@ namespace ClothingBrand.API.Controllers
         {
             try
             {
-                var filePath = Path.Combine(_environment.WebRootPath, "uploads", "products", filename);
+                var filePath = Path.Combine(_environment.WebRootPath, "uploads", "products", Path.GetFileName(filename));
 
                 if (System.IO.File.Exists(filePath))
                 {

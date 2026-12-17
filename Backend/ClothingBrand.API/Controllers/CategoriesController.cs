@@ -1,3 +1,4 @@
+using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
@@ -139,6 +140,7 @@ namespace ClothingBrand.API.Controllers
         /// <param name="categoryDto">Category data</param>
         /// <returns>Created category ID</returns>
         [HttpPost]
+        [RoleAuthorization("Admin")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -173,6 +175,7 @@ namespace ClothingBrand.API.Controllers
         /// <param name="categoryDto">Updated category data</param>
         /// <returns>Success status</returns>
         [HttpPut("{id}")]
+        [RoleAuthorization("Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -215,6 +218,7 @@ namespace ClothingBrand.API.Controllers
         /// <param name="id">Category ID</param>
         /// <returns>Success status with deletion details</returns>
         [HttpDelete("{id}")]
+        [RoleAuthorization("Admin")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

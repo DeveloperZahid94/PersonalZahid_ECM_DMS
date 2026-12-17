@@ -73,6 +73,14 @@ namespace ClothingBrand.API.DTO
         public string Provider { get; set; } = string.Empty;
     }
 
+    /// <summary>What the gateway gave the browser after paying. Checked again when the order is placed.</summary>
+    public class PaymentProofDto
+    {
+        public Guid GatewayId { get; set; }
+        public string ProviderOrderId { get; set; } = string.Empty;
+        public string Signature { get; set; } = string.Empty;
+    }
+
     public class VerifyPaymentRequestDto
     {
         public Guid GatewayId { get; set; }

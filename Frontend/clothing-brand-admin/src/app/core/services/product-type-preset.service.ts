@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ApiService } from './api.service';
 import { SuperAdminService } from './super-admin.service';
 import { environment } from '../../../environments/environment';
 import {
@@ -12,22 +11,19 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class ProductTypePresetService {
-  private api = inject(ApiService);
   private http = inject(HttpClient);
   private superAdmin = inject(SuperAdminService);
 
-  // Controller route token resolves to "ProductTypePresets" (case-insensitive match).
-  private endpoint = 'producttypepresets';
   private base = `${environment.apiUrl}/producttypepresets`;
 
-  // Writes are SuperAdmin-only on the backend, so they must carry the SuperAdmin
-  // Bearer token explicitly (the shared interceptor only sends the admin token).
+  // The Super Admin pages must send their own token: the shared interceptor only adds the admin's.
   private superHeaders() {
     return { Authorization: `Bearer ${this.superAdmin.getToken() || ''}` };
   }
 
   getAll(includeInactive = false): Observable<ProductTypePresetListResponse> {
-    return this.api.get<ProductTypePresetListResponse>(`${this.endpoint}?includeInactive=${includeInactive}`);
+    return this.http.get<ProductTypePresetListResponse>(`${this.base}?includeInactive=${includeInactive}`,
+      includeInactive ? { headers: this.superHeaders() } : {});
   }
 
   create(preset: ProductTypePresetSave): Observable<{ success: boolean; message?: string; data?: { id: string } }> {

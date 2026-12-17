@@ -71,7 +71,8 @@ namespace ClothingBrand.API.Controllers
             {
                 success = false,
                 message = userMessage,
-                error = ex.Message
+                // Technical details help while developing; visitors of a live shop must not see them.
+                error = HttpContext.RequestServices.GetRequiredService<IHostEnvironment>().IsDevelopment() ? ex.Message : null
             });
         }
 

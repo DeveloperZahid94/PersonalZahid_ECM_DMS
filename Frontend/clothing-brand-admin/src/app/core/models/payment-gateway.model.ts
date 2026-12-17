@@ -58,6 +58,13 @@ export interface CreatePaymentOrderResponse {
   provider?: string;
 }
 
+/** Sent along with the order, so the API can check for itself that it was paid. */
+export interface PaymentProof {
+  gatewayId: string;
+  providerOrderId: string;
+  signature: string;
+}
+
 export interface VerifyPaymentRequest {
   gatewayId: string;
   providerOrderId: string;

@@ -1,5 +1,6 @@
 using ClothingBrand.API.Data;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Dapper;
 using System.Data;
@@ -12,6 +13,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         private readonly IOrder _orderService;
         private readonly IEmailService _emailService;
         private readonly IMessaging _messaging;
+        private readonly CodeAttempts _attempts;
         private readonly ILogger<ReturnRepo> _logger;
 
         // Shared synthetic account that owns all guest orders.
@@ -22,12 +24,13 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         // than they ordered across multiple requests.
         private const string ActiveStatusesSql = "('Requested','Approved','PickupScheduled','PickedUp','Received','Refunded')";
 
-        public ReturnRepo(DapperContext context, IOrder orderService, IEmailService emailService, IMessaging messaging, ILogger<ReturnRepo> logger)
+        public ReturnRepo(DapperContext context, IOrder orderService, IEmailService emailService, IMessaging messaging, CodeAttempts attempts, ILogger<ReturnRepo> logger)
         {
             _context = context;
             _orderService = orderService;
             _emailService = emailService;
             _messaging = messaging;
+            _attempts = attempts;
             _logger = logger;
         }
 
@@ -270,7 +273,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             if (!eligibility.IsEligible)
                 return (false, eligibility.Reason ?? "This order is not eligible for return.");
 
-            var otp = new Random().Next(100000, 999999).ToString();
+            var otp = CodeAttempts.NewCode();
             var expiry = DateTime.UtcNow.AddMinutes(10);
             var normalizedEmail = email.Trim();
 
@@ -284,6 +287,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     @"INSERT INTO GuestReturnOtps (Id, OrderId, Email, OtpCode, OtpExpiry, CreatedAt)
                       VALUES (@Id, @OrderId, @Email, @OtpCode, @OtpExpiry, @Now)",
                     new { Id = Guid.NewGuid(), OrderId = order.Id, Email = normalizedEmail, OtpCode = otp, OtpExpiry = expiry, Now = DateTime.UtcNow });
+                _attempts.Clear("return", $"{order.Id}/{normalizedEmail}");
             }
 
             var emailResult = await _emailService.SendEmailAsync(new SendEmailRequest
@@ -343,8 +347,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                       ORDER BY CreatedAt DESC LIMIT 1",
                     new { OrderId = order.Id, Email = normalizedEmail });
 
+                var owner = $"{order.Id}/{normalizedEmail}";
+                if (_attempts.Exhausted("return", owner))
+                    return (null, "Too many wrong codes. Please request a new one.");
                 if (string.IsNullOrEmpty(row.otpcode) || row.otpcode != dto.Otp?.Trim())
+                {
+                    _attempts.Wrong("return", owner);
                     return (null, "Invalid verification code.");
+                }
                 if (row.otpexpiry < DateTime.UtcNow)
                     return (null, "Your verification code has expired. Please request a new one.");
             }

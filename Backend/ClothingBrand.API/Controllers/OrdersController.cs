@@ -1,6 +1,10 @@
+using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Middleware;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ClothingBrand.API.Controllers
 {
@@ -19,6 +23,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpGet]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> GetAllOrders()
         {
             try
@@ -71,12 +76,16 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpGet("{id}")]
+        [RoleAuthorization("Admin", "Customer")]
         public async Task<IActionResult> GetOrderById(Guid id)
         {
             try
             {
                 var order = await _orderService.GetOrderByIdAsync(id);
                 if (order == null)
+                    return NotFound(new { success = false, message = "Order not found" });
+
+                if (!Request.IsAdmin() && order.UserId != Request.CallerId())
                     return NotFound(new { success = false, message = "Order not found" });
 
                 // Map to frontend-expected format
@@ -119,7 +128,7 @@ namespace ClothingBrand.API.Controllers
                     shippedAt = order.ShippedAt,
                     deliveredAt = order.DeliveredAt,
                     cancelledAt = order.CancelledAt,
-                    deliveryAgentId = Request.Headers["X-User-Role"] == "Admin" ? order.DeliveryAgentId : null
+                    deliveryAgentId = Request.IsAdmin() ? order.DeliveryAgentId : null
                 };
 
                 return Ok(new { success = true, data = mappedOrder });
@@ -132,12 +141,16 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpGet("order-number/{orderNumber}")]
+        [RoleAuthorization("Admin", "Customer")]
         public async Task<IActionResult> GetOrderByOrderNumber(string orderNumber)
         {
             try
             {
                 var order = await _orderService.GetOrderByOrderNumberAsync(orderNumber);
                 if (order == null)
+                    return NotFound(new { success = false, message = "Order not found" });
+
+                if (!Request.IsAdmin() && order.UserId != Request.CallerId())
                     return NotFound(new { success = false, message = "Order not found" });
 
                 return Ok(new { success = true, data = order });
@@ -150,10 +163,14 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpGet("user/{userId}")]
+        [RoleAuthorization("Admin", "Customer", "DeliveryAgent")]
         public async Task<IActionResult> GetOrdersByUserId(Guid userId)
         {
             try
             {
+                if (!Request.IsAdmin() && userId != Request.CallerId())
+                    return StatusCode(403, new { success = false, message = "You can only see your own orders." });
+
                 var orders = await _orderService.GetOrdersByUserIdAsync(userId);
 
                 // Map to frontend-expected format
@@ -253,6 +270,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpGet("status/{status}")]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> GetOrdersByStatus(string status)
         {
             try
@@ -268,6 +286,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpPost]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> CreateOrder([FromBody] OrderCreateDto orderDto)
         {
             try
@@ -292,6 +311,10 @@ namespace ClothingBrand.API.Controllers
             {
                 if (!ModelState.IsValid)
                     return BadRequest(new { success = false, message = "Invalid checkout data", errors = ModelState });
+
+                if (Request.CallerId() is not { } callerId)
+                    return Unauthorized(new { success = false, message = "Please sign in to place this order." });
+                checkoutDto.UserId = callerId;
 
                 if (checkoutDto.Items == null || !checkoutDto.Items.Any())
                     return BadRequest(new { success = false, message = "Cart is empty" });
@@ -328,6 +351,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpPut("{id}/status")]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> UpdateOrderStatus(Guid id, [FromBody] OrderUpdateStatusDto statusDto)
         {
             try
@@ -350,6 +374,7 @@ namespace ClothingBrand.API.Controllers
         /// order is Delivered - typically used to record COD cash collected.
         /// </summary>
         [HttpPut("{id}/mark-paid")]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> MarkPaymentReceived(Guid id)
         {
             try
@@ -368,13 +393,20 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpPut("{id}/cancel")]
+        [RoleAuthorization("Admin", "Customer")]
         public async Task<IActionResult> CancelOrder(Guid id)
         {
             try
             {
+                var order = await _orderService.GetOrderByIdAsync(id);
+                if (order == null || (!Request.IsAdmin() && order.UserId != Request.CallerId()))
+                    return NotFound(new { success = false, message = "Order not found" });
+                if (!Request.IsAdmin() && order.OrderStatus is not ("Pending" or "Confirmed"))
+                    return BadRequest(new { success = false, message = "This order is already being prepared. Please contact us to cancel it." });
+
                 var success = await _orderService.CancelOrderAsync(id);
                 if (!success)
-                    return NotFound(new { success = false, message = "Order not found" });
+                    return BadRequest(new { success = false, message = "This order can no longer be cancelled." });
 
                 return Ok(new { success = true, message = "Order cancelled successfully" });
             }
@@ -386,6 +418,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> DeleteOrder(Guid id)
         {
             try
@@ -404,6 +437,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpPost("bulk-delete")]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> BulkDeleteOrders([FromBody] List<Guid> ids)
         {
             try
@@ -422,6 +456,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpGet("dashboard/stats")]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> GetDashboardStats()
         {
             try
@@ -440,6 +475,7 @@ namespace ClothingBrand.API.Controllers
         /// Process guest checkout without requiring authentication
         /// </summary>
         [HttpPost("guest-checkout")]
+        [EnableRateLimiting(RateLimits.Visitor)]
         public async Task<IActionResult> GuestCheckout([FromBody] GuestCheckoutDto guestCheckoutDto)
         {
             try
@@ -488,13 +524,14 @@ namespace ClothingBrand.API.Controllers
         /// Lookup guest order by email OR order number (or both for more specific match)
         /// </summary>
         [HttpPost("guest-order-lookup")]
+        [EnableRateLimiting(RateLimits.SignIn)]
         public async Task<IActionResult> GuestOrderLookup([FromBody] GuestOrderLookupDto lookupDto)
         {
             try
             {
-                // Require at least one search criteria
-                if (string.IsNullOrWhiteSpace(lookupDto.Email) && string.IsNullOrWhiteSpace(lookupDto.OrderNumber))
-                    return BadRequest(new { success = false, message = "Please provide either email or order number" });
+                // The answer holds a name, phone and address. An email address is easy to know, an order number is not.
+                if (string.IsNullOrWhiteSpace(lookupDto.OrderNumber))
+                    return BadRequest(new { success = false, message = "Please enter your order number. It is in your confirmation email." });
 
                 var order = await _orderService.GetGuestOrderAsync(lookupDto.Email, lookupDto.OrderNumber);
 

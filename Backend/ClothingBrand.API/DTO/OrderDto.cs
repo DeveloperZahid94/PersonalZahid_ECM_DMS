@@ -103,6 +103,8 @@ namespace ClothingBrand.API.DTO
         public string? CustomerNotes { get; set; }
         public List<CheckoutItemDto> Items { get; set; } = new();
         public string? PaymentId { get; set; }
+        // Proof of an online payment; not needed for cash on delivery.
+        public PaymentProofDto? PaymentProof { get; set; }
 
         // Optional promo code applied at checkout. Server re-validates via
         // IPromoCode.ApplyCodeAsync before persisting the discount on the order.
@@ -123,6 +125,8 @@ namespace ClothingBrand.API.DTO
         public string? CustomerNotes { get; set; }
         public List<CheckoutItemDto> Items { get; set; } = new();
         public string? PaymentId { get; set; }
+        // Proof of an online payment; not needed for cash on delivery.
+        public PaymentProofDto? PaymentProof { get; set; }
         public string GuestEmail { get; set; } = string.Empty;
         public string GuestPhone { get; set; } = string.Empty;
 

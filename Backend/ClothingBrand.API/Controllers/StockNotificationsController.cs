@@ -1,7 +1,9 @@
 using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 
 namespace ClothingBrand.API.Controllers
@@ -38,6 +40,7 @@ namespace ClothingBrand.API.Controllers
         /// endpoint but we also attach their userId for the admin's reference.
         /// </summary>
         [HttpPost]
+        [EnableRateLimiting(RateLimits.Visitor)]
         public async Task<IActionResult> Register([FromBody] StockNotificationCreateDto dto)
         {
             try

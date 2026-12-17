@@ -1,28 +1,26 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ApiService } from './api.service';
 import { SuperAdminService } from './super-admin.service';
 import { environment } from '../../../environments/environment';
 import { AdminAlertSave, AdminAlertListResponse } from '../models';
 
 @Injectable({ providedIn: 'root' })
 export class AdminAlertService {
-  private api = inject(ApiService);
   private http = inject(HttpClient);
   private superAdmin = inject(SuperAdminService);
 
-  private endpoint = 'adminalerts';
   private base = `${environment.apiUrl}/adminalerts`;
 
-  // Writes are SuperAdmin-only → attach the SuperAdmin Bearer explicitly.
+  // The Super Admin pages must send their own token: the shared interceptor only adds the admin's.
   private superHeaders() {
     return { Authorization: `Bearer ${this.superAdmin.getToken() || ''}` };
   }
 
   /** Active alerts (for the admin banner) or all (SuperAdmin list). */
   getAll(includeInactive = false): Observable<AdminAlertListResponse> {
-    return this.api.get<AdminAlertListResponse>(`${this.endpoint}?includeInactive=${includeInactive}`);
+    return this.http.get<AdminAlertListResponse>(`${this.base}?includeInactive=${includeInactive}`,
+      includeInactive ? { headers: this.superHeaders() } : {});
   }
 
   create(alert: AdminAlertSave): Observable<{ success: boolean; message?: string; data?: { id: string } }> {

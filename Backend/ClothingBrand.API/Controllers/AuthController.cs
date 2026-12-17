@@ -1,22 +1,28 @@
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Middleware;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ClothingBrand.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json")]
+    [EnableRateLimiting(RateLimits.SignIn)]
     public class AuthController : ApiControllerBase
     {
         private readonly IUser _userService;
         private readonly IEmailService _emailService;
+        private readonly UserTokens _tokens;
         private readonly ILogger<AuthController> _logger;
 
-        public AuthController(IUser userService, IEmailService emailService, ILogger<AuthController> logger)
+        public AuthController(IUser userService, IEmailService emailService, UserTokens tokens, ILogger<AuthController> logger)
         {
             _userService = userService;
             _emailService = emailService;
+            _tokens = tokens;
             _logger = logger;
         }
 
@@ -31,6 +37,8 @@ namespace ClothingBrand.API.Controllers
                 if (!ModelState.IsValid)
                     return BadRequest(new { success = false, message = "Invalid input data", errors = ModelState });
 
+                // Open to everyone, so it only ever makes customers. Admins are made by the Super Admin.
+                registerDto.Role = "Customer";
                 _logger.LogInformation("Registering new user: {Email}", registerDto.Email);
 
                 var user = await _userService.RegisterAsync(registerDto);
@@ -44,7 +52,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     success = true,
                     message = "User registered successfully",
-                    data = user
+                    data = await _tokens.SignAsync(user)
                 });
             }
             catch (Exception ex)
@@ -110,7 +118,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     success = true,
                     message = "Account created successfully",
-                    data = user
+                    data = await _tokens.SignAsync(user)
                 });
             }
             catch (Exception ex)
@@ -147,7 +155,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     success = true,
                     message = "Login successful",
-                    data = user
+                    data = await _tokens.SignAsync(user)
                 });
             }
             catch (Exception ex)
@@ -175,8 +183,7 @@ namespace ClothingBrand.API.Controllers
                 return Ok(new
                 {
                     success = result.Success,
-                    message = result.Message,
-                    resetToken = result.ResetToken // Only in dev mode for testing
+                    message = result.Message
                 });
             }
             catch (Exception ex)
@@ -244,7 +251,12 @@ namespace ClothingBrand.API.Controllers
         {
             try
             {
-                if (dto.UserId == Guid.Empty ||
+                // People change their own password only, whichever id was sent.
+                if (Request.CallerId() is not { } callerId)
+                    return Unauthorized(new { success = false, message = "Please sign in to continue." });
+                dto.UserId = callerId;
+
+                if (
                     string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
                     string.IsNullOrWhiteSpace(dto.NewPassword))
                 {
@@ -259,7 +271,11 @@ namespace ClothingBrand.API.Controllers
                 }
 
                 _logger.LogInformation("Password changed for user {UserId}", dto.UserId);
-                return Ok(new { success = true, message = result.Message });
+
+                // Tokens from before the change stop working, so this session gets a new one.
+                var user = await _userService.GetUserByIdAsync(dto.UserId);
+                var signed = await _tokens.SignAsync(new AuthResponseDto { UserId = dto.UserId, Email = user!.Email });
+                return Ok(new { success = true, message = result.Message, token = signed.Token });
             }
             catch (Exception ex)
             {
@@ -353,7 +369,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     success = true,
                     message = "Login successful",
-                    data = user
+                    data = await _tokens.SignAsync(user)
                 });
             }
             catch (Exception ex)
@@ -367,6 +383,7 @@ namespace ClothingBrand.API.Controllers
         /// Check if email service is enabled (for OTP login availability)
         /// </summary>
         [HttpGet("email-status")]
+        [DisableRateLimiting]
         public async Task<IActionResult> GetEmailStatus()
         {
             try

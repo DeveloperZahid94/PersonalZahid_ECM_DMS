@@ -53,38 +53,27 @@ export class PromoCodeService {
 
   listForProduct(productId: string): Observable<{ success: boolean; data: PromoCode[] }> {
     return this.http.get<{ success: boolean; data: PromoCode[] }>(
-      `${this.baseUrl}/promocodes/product/${productId}`,
-      { headers: this.adminHeaders() }
+      `${this.baseUrl}/promocodes/product/${productId}`
     );
   }
 
   create(dto: PromoCodeSave): Observable<{ success: boolean; message: string; data?: PromoCode }> {
     return this.http.post<{ success: boolean; message: string; data?: PromoCode }>(
       `${this.baseUrl}/promocodes`,
-      dto,
-      { headers: this.adminHeaders() }
+      dto
     );
   }
 
   update(id: string, dto: PromoCodeSave): Observable<{ success: boolean; message: string }> {
     return this.http.put<{ success: boolean; message: string }>(
       `${this.baseUrl}/promocodes/${id}`,
-      dto,
-      { headers: this.adminHeaders() }
+      dto
     );
   }
 
   delete(id: string): Observable<{ success: boolean; message: string }> {
     return this.http.delete<{ success: boolean; message: string }>(
-      `${this.baseUrl}/promocodes/${id}`,
-      { headers: this.adminHeaders() }
+      `${this.baseUrl}/promocodes/${id}`
     );
-  }
-
-  private adminHeaders(): HttpHeaders {
-    return new HttpHeaders({
-      'X-User-Id':   this.auth.getUserId() ?? '',
-      'X-User-Role': this.auth.getUserRole() ?? ''
-    });
   }
 }

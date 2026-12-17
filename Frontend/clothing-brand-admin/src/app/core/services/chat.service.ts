@@ -25,8 +25,8 @@ const GUEST_TOKEN_KEY = 'chat_guest_token';
  *  - REST endpoints under /api/chat
  *  - The SignalR /hubs/chat connection (lazy: only connects when the consumer calls connect()).
  *
- * Connection identity follows the rest of the app's convention: userId/userRole when
- * authenticated, or guestToken (browser-generated, persisted to localStorage) when not.
+ * Signed-in users are known by their sign-in token; visitors by a guestToken made by this
+ * browser and kept in localStorage.
  */
 @Injectable({ providedIn: 'root' })
 export class ChatService {
@@ -77,12 +77,7 @@ export class ChatService {
       guestEmail: opts.guestEmail
     };
 
-    const userId = this.authService.getUserId();
-    if (userId) {
-      body['userId'] = userId;
-    } else {
-      body['guestToken'] = this.getOrCreateGuestToken();
-    }
+    if (!this.authService.getUserId()) body['guestToken'] = this.getOrCreateGuestToken();
 
     return this.http
       .post<ApiResponse<ChatConversationWithMessages>>(`${this.apiUrl}/chat/conversations/start`, body)
@@ -153,7 +148,7 @@ export class ChatService {
     const url = `${this.hubUrl}${this.buildHubQueryString()}`;
 
     this.connection = new signalR.HubConnectionBuilder()
-      .withUrl(url)
+      .withUrl(url, { accessTokenFactory: () => this.authService.getToken() ?? '' })
       .withAutomaticReconnect([0, 2000, 5000, 10000, 30000])
       .configureLogging(signalR.LogLevel.Warning)
       .build();
@@ -217,32 +212,12 @@ export class ChatService {
   // ----- helpers -----
 
   private buildHubQueryString(): string {
-    const userId = this.authService.getUserId();
-    const userRole = this.authService.getUserRole();
-    const params = new URLSearchParams();
-
-    if (userId) params.set('userId', userId);
-    if (userRole) params.set('userRole', userRole);
-    if (!userId) params.set('guestToken', this.getOrCreateGuestToken());
-
-    const qs = params.toString();
-    return qs ? `?${qs}` : '';
+    return this.authService.getUserId() ? '' : `?${new URLSearchParams({ guestToken: this.getOrCreateGuestToken() })}`;
   }
 
-  /**
-   * Identity params for customer-side REST calls. Admin calls inherit identity from
-   * the X-User-Id / X-User-Role headers added by the auth interceptor.
-   */
+  /** Visitors name their chat; signed-in users are known by the token the auth interceptor adds. */
   private identityParams(): Record<string, string> {
-    const params: Record<string, string> = {};
-    const userId = this.authService.getUserId();
-    const role = this.authService.getUserRole();
-
-    if (role !== 'Admin') {
-      if (userId) params['userId'] = userId;
-      else params['guestToken'] = this.getOrCreateGuestToken();
-    }
-    return params;
+    return this.authService.getUserId() ? {} : { guestToken: this.getOrCreateGuestToken() };
   }
 
   private unwrap<T>(r: ApiResponse<T>): T {

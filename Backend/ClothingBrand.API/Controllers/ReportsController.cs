@@ -1,3 +1,4 @@
+using ClothingBrand.API.Attributes;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,6 +7,7 @@ namespace ClothingBrand.API.Controllers
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json")]
+    [RoleAuthorization("Admin")]
     public class ReportsController : ApiControllerBase
     {
         private readonly IReports _reportsService;

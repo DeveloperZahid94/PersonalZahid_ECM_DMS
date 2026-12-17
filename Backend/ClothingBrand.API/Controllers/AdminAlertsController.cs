@@ -22,6 +22,7 @@ namespace ClothingBrand.API.Controllers
         // Open read (like Categories) so the admin banner and the SuperAdmin list can
         // both fetch. Pass includeInactive=true for the SuperAdmin management view.
         [HttpGet]
+        [RoleAuthorization("Admin", "SuperAdmin")]
         public async Task<IActionResult> GetAlerts([FromQuery] bool includeInactive = false)
         {
             try

@@ -32,10 +32,10 @@ import { RupeePipe } from '../../../shared/shop/rupee.pipe';
         <div class="find tint-walnut">
           <div class="form">
             <h1 class="sh-h1">Where is my order?</h1>
-            <p>Type the order number from your confirmation, or the email you ordered with.</p>
+            <p>Type the order number from your confirmation. It starts with ORD.</p>
             <form class="sh-form" (ngSubmit)="search()">
               <div class="sh-field"><label for="t-number">Order number</label><input id="t-number" name="number" class="sh-input" [(ngModel)]="number" autocomplete="off" autocapitalize="characters" placeholder="ORD-20261216-AB12CD"></div>
-              <div class="sh-field"><label for="t-email">Email</label><input id="t-email" name="email" type="email" class="sh-input" [(ngModel)]="email" autocomplete="email"></div>
+              <div class="sh-field"><label for="t-email">Email <small>(optional)</small></label><input id="t-email" name="email" type="email" class="sh-input" [(ngModel)]="email" autocomplete="email"></div>
               @if (problem()) { <p class="sh-note sh-note--bad" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>{{ problem() }}</span></p> }
               <button type="submit" class="sh-btn sh-btn--lg" [disabled]="loading()">@if (loading()) { <span class="sh-spin"></span> } Track it</button>
             </form>
@@ -134,11 +134,11 @@ export class GuestOrderTrackingComponent implements OnInit {
   protected search(): void {
     const email = this.email.trim();
     const orderNumber = this.number.trim();
-    if (!email && !orderNumber) return this.problem.set('Enter the order number or your email.');
+    if (!orderNumber) return this.problem.set('Enter the order number. It is in your confirmation email.');
     if (email && !/^\S+@\S+\.\S+$/.test(email)) return this.problem.set('That email looks incomplete.');
     this.problem.set(null);
     this.loading.set(true);
-    this.api.lookupGuestOrder({ email: email || null, orderNumber: orderNumber || null }).subscribe({
+    this.api.lookupGuestOrder({ email: email || null, orderNumber }).subscribe({
       next: (r) => {
         this.loading.set(false);
         if (r.success && r.data) this.order.set(r.data);

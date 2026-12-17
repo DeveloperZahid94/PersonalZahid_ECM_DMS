@@ -101,6 +101,7 @@ namespace ClothingBrand.API.Controllers
         }
 
         [HttpGet("low-stock")]
+        [RoleAuthorization("Admin")]
         public async Task<IActionResult> GetLowStockProducts()
         {
             try

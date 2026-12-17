@@ -6,10 +6,12 @@ using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using ClothingBrand.API.ServicesRepo.Repositories;
 using ClothingBrand.API.ServicesRepo.EmailProviders;
+using Dapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using System.Text;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.FileProviders;
 
@@ -54,6 +56,12 @@ try
     var jwtSettings = builder.Configuration.GetSection("JwtSettings");
     var secretKey = jwtSettings["SecretKey"] ?? throw new InvalidOperationException("JWT SecretKey is not configured");
 
+    // The key in appsettings.json is in the source code, so anyone with the code could sign themselves
+    // in as an admin. It is for developing only; a live shop gets its own from the server's settings.
+    var sourceKey = new ConfigurationBuilder().SetBasePath(builder.Environment.ContentRootPath).AddJsonFile("appsettings.json").Build()["JwtSettings:SecretKey"];
+    if (!builder.Environment.IsDevelopment() && (secretKey == sourceKey || Encoding.UTF8.GetByteCount(secretKey) < 32))
+        throw new InvalidOperationException("Set JwtSettings__SecretKey to a private random value of at least 32 characters.");
+
     builder.Services.AddAuthentication(options =>
     {
         options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -72,9 +80,23 @@ try
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey)),
             ClockSkew = TimeSpan.Zero
         };
+        options.Events = new JwtBearerEvents
+        {
+            // Browsers cannot add headers to a WebSocket, so live chat sends its token in the address.
+            OnMessageReceived = context =>
+            {
+                if (context.HttpContext.Request.Path.StartsWithSegments("/hubs"))
+                    context.Token = context.Request.Query["access_token"];
+                return Task.CompletedTask;
+            }
+        };
     });
 
     builder.Services.AddAuthorization();
+    builder.Services.AddMemoryCache();
+    builder.Services.AddSingleton<UserTokens>();
+    builder.Services.AddSingleton<CodeAttempts>();
+    builder.Services.AddRateLimits();
 
     // Configure CORS for Angular frontend
     var allowedOrigins = builder.Configuration.GetValue<string>("AllowedOrigins") ?? "http://localhost:4200";
@@ -129,7 +151,14 @@ try
     // Payment gateways — abstraction lets us plug in Stripe/PayU/Cashfree later
     // by adding a new IPaymentProvider implementation here. PaymentProviderFactory
     // discovers all of them automatically by enumerating the DI container.
-    builder.Services.AddDataProtection();
+    var keys = builder.Services.AddDataProtection();
+    if (builder.Configuration["DataProtection:KeysPath"] is { Length: > 0 } keysPath)
+    {
+        // Saved Razorpay keys are locked with these. Kept outside the app's folder, and under a fixed
+        // name, so they still open after the next release is installed in a new folder.
+        keys.SetApplicationName("ClothingBrand").PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+    }
+    builder.Services.AddScoped<OnlinePayments>();
     builder.Services.AddSingleton<IPaymentSecretProtector, PaymentSecretProtector>();
     builder.Services.AddScoped<IPaymentGateway, PaymentGatewayRepo>();
     builder.Services.AddScoped<IPaymentProvider, RazorpayProvider>();
@@ -186,13 +215,16 @@ try
     app.UseMiddleware<ErrorHandlingMiddleware>();
     app.UseMiddleware<RequestLoggingMiddleware>();
 
-    // Enable Swagger in all environments for now
-    app.UseSwagger();
-    app.UseSwaggerUI(options =>
+    // A list of every address of the API: for developers, not for visitors of a live shop.
+    if (app.Environment.IsDevelopment())
     {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Clothing Brand API v1");
-        options.RoutePrefix = string.Empty; // Set Swagger UI at app root
-    });
+        app.UseSwagger();
+        app.UseSwaggerUI(options =>
+        {
+            options.SwaggerEndpoint("/swagger/v1/swagger.json", "Clothing Brand API v1");
+            options.RoutePrefix = string.Empty; // Set Swagger UI at app root
+        });
+    }
 
     // Temporarily disable HTTPS redirection for development
     // app.UseHttpsRedirection();
@@ -205,9 +237,12 @@ try
 
     app.UseCors("AllowAngular");
 
-    app.UseDemoMode();
+    app.UseRateLimiter();
 
+    // Before demo mode: accounts always come from the real store.
     app.UseAuthentication();
+    app.UseMiddleware<IdentityMiddleware>();
+    app.UseDemoMode();
     app.UseAuthorization();
 
     app.UseResponseCaching();
@@ -216,13 +251,27 @@ try
     app.MapHub<ChatHub>("/hubs/chat");
 
     // Health check endpoint
-    app.MapGet("/api/health", () => Results.Ok(new
+    app.MapGet("/api/health", async (DapperContext database, ILogger<Program> logger) =>
     {
-        status = "Healthy",
-        timestamp = DateTime.UtcNow,
-        service = "ClothingBrand API",
-        version = "1.0.0"
-    }))
+        try
+        {
+            // Without its database the API runs but the shop does not.
+            using var connection = database.CreateConnection();
+            await connection.ExecuteScalarAsync("SELECT 1");
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Health check: the database does not answer");
+            return Results.Json(new { status = "Unhealthy", timestamp = DateTime.UtcNow }, statusCode: 503);
+        }
+        return Results.Ok(new
+        {
+            status = "Healthy",
+            timestamp = DateTime.UtcNow,
+            service = "ClothingBrand API",
+            version = "1.0.0"
+        });
+    })
     .WithName("HealthCheck")
     .WithTags("Health");
 

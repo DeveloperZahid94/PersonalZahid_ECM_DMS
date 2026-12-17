@@ -37,6 +37,7 @@ export interface RegisterRequest {
 }
 
 export interface AuthResponseDto {
+  token: string;
   userId: string;
   email: string;
   firstName: string;

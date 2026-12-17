@@ -1,5 +1,6 @@
 using ClothingBrand.API.Data;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Dapper;
 using Microsoft.Extensions.Logging;
@@ -10,12 +11,14 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
     {
         private readonly DapperContext _context;
         private readonly IEmailService _emailService;
+        private readonly CodeAttempts _attempts;
         private readonly ILogger<UserRepo> _logger;
 
-        public UserRepo(DapperContext context, IEmailService emailService, ILogger<UserRepo> logger)
+        public UserRepo(DapperContext context, IEmailService emailService, CodeAttempts attempts, ILogger<UserRepo> logger)
         {
             _context = context;
             _emailService = emailService;
+            _attempts = attempts;
             _logger = logger;
         }
 
@@ -269,7 +272,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             }
 
             // Generate reset token (6 digit code for simplicity)
-            var resetToken = new Random().Next(100000, 999999).ToString();
+            var resetToken = CodeAttempts.NewCode();
             var tokenExpiry = DateTime.UtcNow.AddHours(1); // Token valid for 1 hour
 
             // Store reset token in database
@@ -287,6 +290,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 ResetTokenExpiry = tokenExpiry,
                 UpdatedAt = DateTime.UtcNow
             });
+            _attempts.Clear("reset", email);
 
             // Send password reset email
             string userName = $"{user.firstname} {user.lastname}".Trim();
@@ -335,8 +339,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             string? storedToken = user.resettoken;
             DateTime? tokenExpiry = user.resettokenexpiry;
 
-            if (string.IsNullOrEmpty(storedToken) || storedToken != resetDto.Token)
+            if (_attempts.Exhausted("reset", resetDto.Email) || string.IsNullOrEmpty(storedToken) || storedToken != resetDto.Token)
             {
+                _attempts.Wrong("reset", resetDto.Email);
                 return new PasswordResetResponse
                 {
                     Success = false,
@@ -390,6 +395,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 AND ResetTokenExpiry > @Now
                 AND IsActive = true";
 
+            if (_attempts.Exhausted("reset", email)) return false;
+
             var count = await connection.ExecuteScalarAsync<int>(sql, new
             {
                 Email = email,
@@ -397,6 +404,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 Now = DateTime.UtcNow
             });
 
+            if (count == 0) _attempts.Wrong("reset", email);
             return count > 0;
         }
 
@@ -463,7 +471,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             }
 
             // Generate 6-digit OTP code
-            var otpCode = new Random().Next(100000, 999999).ToString();
+            var otpCode = CodeAttempts.NewCode();
             var otpExpiry = DateTime.UtcNow.AddMinutes(10); // OTP valid for 10 minutes
 
             // Store OTP in database (using OtpCode and OtpExpiry columns)
@@ -481,6 +489,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 OtpExpiry = otpExpiry,
                 UpdatedAt = DateTime.UtcNow
             });
+            _attempts.Clear("otp", email);
 
             // Send OTP email
             var emailResult = await _emailService.SendOtpLoginEmailAsync(email, otpCode);
@@ -532,8 +541,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             DateTime? otpExpiry = user.otpexpiry;
 
             // Validate OTP
-            if (string.IsNullOrEmpty(storedOtp) || storedOtp != otpCode)
+            if (_attempts.Exhausted("otp", email) || string.IsNullOrEmpty(storedOtp) || storedOtp != otpCode)
             {
+                _attempts.Wrong("otp", email);
                 _logger.LogWarning("Invalid OTP attempt for {Email}", email);
                 return null;
             }

@@ -14,7 +14,8 @@ import { ThemeService } from '../../../core/services/theme.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { CheckoutRequest, CheckoutAddress, CheckoutItem, GuestCheckoutRequest } from '../../../core/models/order.model';
 import { PaymentModalComponent, PaymentData, PaymentResult } from '../../../shared/components/payment-modal/payment-modal.component';
-import { EnabledGateway } from '../../../core/models/payment-gateway.model';
+import { EnabledGateway, PaymentProof } from '../../../core/models/payment-gateway.model';
+import { environment } from '../../../../environments/environment';
 import { PromoBoxComponent } from '../../../shared/shop/promo-box.component';
 import { RupeePipe } from '../../../shared/shop/rupee.pipe';
 import { tintOf } from '../../../shared/shop/tint';
@@ -79,9 +80,9 @@ export class CheckoutComponent implements OnInit {
     });
   }
 
-  // Payment gateways available at checkout (Razorpay etc.). If empty, the
-  // online-payment option falls back to the legacy mock modal so checkout
-  // doesn't break before a gateway is configured.
+  // Payment gateways available at checkout (Razorpay etc.). While developing, a
+  // practice payment stands in for a missing gateway; a live shop offers no
+  // online payment until one is set up.
   enabledGateways = signal<EnabledGateway[]>([]);
   defaultGateway = computed<EnabledGateway | null>(() => {
     const list = this.enabledGateways();
@@ -93,7 +94,8 @@ export class CheckoutComponent implements OnInit {
   // SuperAdmin toggles on the Payment Gateways page. Defaults to true so
   // existing installs keep their previous behaviour.
   showCod = computed(() => this.themeService.theme()?.allowCod !== false);
-  showOnlinePayment = computed(() => this.themeService.theme()?.allowOnlinePayment !== false);
+  showOnlinePayment = computed(() => this.themeService.theme()?.allowOnlinePayment !== false
+    && (!environment.production || this.enabledGateways().length > 0));
 
   // Guest checkout mode
   isGuestMode = signal(false);
@@ -269,8 +271,8 @@ export class CheckoutComponent implements OnInit {
     }
 
     // Online payment — route through a configured gateway if one exists.
-    // Falls back to the legacy mock modal only when no gateway is configured,
-    // which makes local dev usable before the SuperAdmin adds Razorpay keys.
+    // Falls back to the practice payment only while developing without a gateway;
+    // a live API refuses orders paid that way.
     const gateway = this.defaultGateway();
     if (gateway) {
       this.payWithGateway(gateway);
@@ -374,7 +376,11 @@ export class CheckoutComponent implements OnInit {
                 next: (verify) => {
                   
                   if (verify.success) {
-                    this.createOrder(rzpResp.razorpay_payment_id, 'Card');
+                    this.createOrder(rzpResp.razorpay_payment_id, 'Card', {
+                      gatewayId: gateway.id,
+                      providerOrderId: rzpResp.razorpay_order_id,
+                      signature: rzpResp.razorpay_signature
+                    });
                   } else {
                     console.error('Payment verification failed:', verify.message);
                     this.processing.set(false);
@@ -402,7 +408,7 @@ export class CheckoutComponent implements OnInit {
     });
   }
 
-  private createOrder(paymentId: string | undefined, paymentMethod: 'Card' | 'COD') {
+  private createOrder(paymentId: string | undefined, paymentMethod: 'Card' | 'COD', paymentProof?: PaymentProof) {
     this.processing.set(true);
 
     const shippingAddress: CheckoutAddress = {
@@ -430,10 +436,10 @@ export class CheckoutComponent implements OnInit {
 
     if (this.isGuestMode() || !this.authService.isAuthenticated()) {
       // Guest checkout
-      this.processGuestCheckout(shippingAddress, items, paymentMethod, paymentId);
+      this.processGuestCheckout(shippingAddress, items, paymentMethod, paymentId, paymentProof);
     } else {
       // Authenticated checkout
-      this.processAuthenticatedCheckout(shippingAddress, items, paymentMethod, paymentId);
+      this.processAuthenticatedCheckout(shippingAddress, items, paymentMethod, paymentId, paymentProof);
     }
   }
 
@@ -441,7 +447,8 @@ export class CheckoutComponent implements OnInit {
     shippingAddress: CheckoutAddress,
     items: CheckoutItem[],
     paymentMethod: 'Card' | 'COD',
-    paymentId?: string
+    paymentId?: string,
+    paymentProof?: PaymentProof
   ) {
     const guestEmail = this.shippingForm.get('email')?.value;
     const guestPhone = this.shippingForm.get('phoneNumber')?.value;
@@ -452,6 +459,7 @@ export class CheckoutComponent implements OnInit {
       customerNotes: this.orderNotes,
       items: items,
       paymentId: paymentId,
+      paymentProof: paymentProof,
       promoCode: this.cartService.appliedPromo()?.code,
       guestEmail: guestEmail,
       guestPhone: guestPhone
@@ -500,7 +508,8 @@ export class CheckoutComponent implements OnInit {
     shippingAddress: CheckoutAddress,
     items: CheckoutItem[],
     paymentMethod: 'Card' | 'COD',
-    paymentId?: string
+    paymentId?: string,
+    paymentProof?: PaymentProof
   ) {
     const userId = this.authService.getUserId();
     if (!userId) {
@@ -517,6 +526,7 @@ export class CheckoutComponent implements OnInit {
       customerNotes: this.orderNotes,
       items: items,
       paymentId: paymentId,
+      paymentProof: paymentProof,
       promoCode: this.cartService.appliedPromo()?.code
     };
 

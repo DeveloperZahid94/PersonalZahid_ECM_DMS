@@ -1,8 +1,11 @@
 using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Middleware;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.Hubs;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.SignalR;
 
 namespace ClothingBrand.API.Controllers
@@ -53,12 +56,14 @@ namespace ClothingBrand.API.Controllers
 
         /// <summary>Create-or-fetch the active conversation for a user or guest.</summary>
         [HttpPost("conversations/start")]
+        [EnableRateLimiting(RateLimits.Visitor)]
         public async Task<IActionResult> StartConversation([FromBody] StartChatConversationDto dto)
         {
             try
             {
+                dto.UserId = Request.CallerId(); // Never somebody else's chat.
                 if (dto.UserId == null && string.IsNullOrWhiteSpace(dto.GuestToken))
-                    return BadRequest(new { success = false, message = "Either userId or guestToken is required." });
+                    return BadRequest(new { success = false, message = "Please sign in again or reload the page to chat." });
 
                 var conv = await _chat.StartOrGetConversationAsync(dto);
                 var messages = await _chat.GetMessagesAsync(conv.Id);
@@ -84,12 +89,11 @@ namespace ClothingBrand.API.Controllers
         [HttpGet("conversations/{conversationId:guid}/messages")]
         public async Task<IActionResult> GetMessages(
             Guid conversationId,
-            [FromQuery] Guid? userId,
             [FromQuery] string? guestToken)
         {
             try
             {
-                if (!await IsCallerAuthorizedAsync(conversationId, userId, guestToken))
+                if (!await IsCallerAuthorizedAsync(conversationId, guestToken))
                     return Forbid();
 
                 var messages = await _chat.GetMessagesAsync(conversationId);
@@ -113,7 +117,6 @@ namespace ClothingBrand.API.Controllers
         public async Task<IActionResult> SendMessage(
             Guid conversationId,
             [FromBody] SendChatMessageDto body,
-            [FromQuery] Guid? userId,
             [FromQuery] string? guestToken)
         {
             try
@@ -121,15 +124,7 @@ namespace ClothingBrand.API.Controllers
                 if (body == null || string.IsNullOrWhiteSpace(body.Content))
                     return BadRequest(new { success = false, message = "Message content is required." });
 
-                var headerRole = Request.Headers["X-User-Role"].FirstOrDefault();
-                var headerUserId = Request.Headers["X-User-Id"].FirstOrDefault();
-                bool isAdminHeader = string.Equals(headerRole, "Admin", StringComparison.OrdinalIgnoreCase);
-
-                // Resolve caller's user id — prefer the explicit query param the customer
-                // widget sends, fall back to the X-User-Id auth header.
-                Guid? callerUserId = userId;
-                if (callerUserId == null && Guid.TryParse(headerUserId, out var parsedHeaderId))
-                    callerUserId = parsedHeaderId;
+                var callerUserId = Request.CallerId();
 
                 // The owner of the conversation is, by definition, the customer side —
                 // regardless of their global app role.
@@ -145,10 +140,10 @@ namespace ClothingBrand.API.Controllers
                     senderId = callerUserId;
                     // Leave senderName null; UI falls back to the conversation's DisplayName.
                 }
-                else if (isAdminHeader && Guid.TryParse(headerUserId, out var adminId))
+                else if (Request.IsAdmin())
                 {
                     senderRole = "admin";
-                    senderId = adminId;
+                    senderId = callerUserId;
                     senderName = "Support";
                 }
                 else
@@ -185,18 +180,11 @@ namespace ClothingBrand.API.Controllers
         [HttpPost("conversations/{conversationId:guid}/mark-read")]
         public async Task<IActionResult> MarkRead(
             Guid conversationId,
-            [FromQuery] Guid? userId,
             [FromQuery] string? guestToken)
         {
             try
             {
-                var headerRole = Request.Headers["X-User-Role"].FirstOrDefault();
-                var headerUserId = Request.Headers["X-User-Id"].FirstOrDefault();
-                bool isAdminHeader = string.Equals(headerRole, "Admin", StringComparison.OrdinalIgnoreCase);
-
-                Guid? callerUserId = userId;
-                if (callerUserId == null && Guid.TryParse(headerUserId, out var parsedHeaderId))
-                    callerUserId = parsedHeaderId;
+                var callerUserId = Request.CallerId();
 
                 bool ownsConversation = await _chat.IsConversationOwnedByAsync(conversationId, callerUserId, guestToken);
 
@@ -207,7 +195,7 @@ namespace ClothingBrand.API.Controllers
                     readerRole = "customer";
                     readerIsAdmin = false;
                 }
-                else if (isAdminHeader)
+                else if (Request.IsAdmin())
                 {
                     readerRole = "admin";
                     readerIsAdmin = true;
@@ -274,13 +262,9 @@ namespace ClothingBrand.API.Controllers
         /// <summary>
         /// Returns true when the caller is either an admin or owns the conversation.
         /// </summary>
-        private async Task<bool> IsCallerAuthorizedAsync(Guid conversationId, Guid? userId, string? guestToken)
+        private async Task<bool> IsCallerAuthorizedAsync(Guid conversationId, string? guestToken)
         {
-            var headerRole = Request.Headers["X-User-Role"].FirstOrDefault();
-            if (string.Equals(headerRole, "Admin", StringComparison.OrdinalIgnoreCase))
-                return true;
-
-            return await _chat.IsConversationOwnedByAsync(conversationId, userId, guestToken);
+            return Request.IsAdmin() || await _chat.IsConversationOwnedByAsync(conversationId, Request.CallerId(), guestToken);
         }
     }
 }

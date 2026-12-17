@@ -1,7 +1,9 @@
 using ClothingBrand.API.Attributes;
 using ClothingBrand.API.DTO;
+using ClothingBrand.API.Services;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ClothingBrand.API.Controllers
 {
@@ -109,6 +111,7 @@ namespace ClothingBrand.API.Controllers
         /// Returnable items for a guest order, verified by order number + email.
         /// </summary>
         [HttpPost("guest/eligibility")]
+        [EnableRateLimiting(RateLimits.SignIn)]
         public async Task<IActionResult> GetGuestEligibility([FromBody] GuestReturnOtpRequestDto dto)
         {
             try
@@ -127,6 +130,7 @@ namespace ClothingBrand.API.Controllers
         /// Email a one-time code to the guest so they can confirm a return.
         /// </summary>
         [HttpPost("guest/request-otp")]
+        [EnableRateLimiting(RateLimits.SignIn)]
         public async Task<IActionResult> RequestGuestOtp([FromBody] GuestReturnOtpRequestDto dto)
         {
             try
@@ -147,6 +151,7 @@ namespace ClothingBrand.API.Controllers
         /// Create a guest return after verifying the emailed OTP.
         /// </summary>
         [HttpPost("guest")]
+        [EnableRateLimiting(RateLimits.SignIn)]
         public async Task<IActionResult> CreateGuestReturn([FromBody] GuestReturnCreateDto dto)
         {
             try

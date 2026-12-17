@@ -136,7 +136,9 @@ namespace ClothingBrand.API.Middleware
             var response = new
             {
                 success = false,
-                message = exception.Message,
+                message = context.Response.StatusCode != 500 || context.RequestServices.GetRequiredService<IHostEnvironment>().IsDevelopment()
+                    ? exception.Message
+                    : "Something went wrong. Please try again.",
                 statusCode = context.Response.StatusCode,
                 timestamp = DateTime.UtcNow
             };

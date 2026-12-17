@@ -30,6 +30,9 @@ namespace ClothingBrand.API.ServicesRepo.IServiceRepo
             string signature,
             PaymentGatewayCredentials credentials);
 
+        /// <summary>Ask the gateway about a payment. Null when it could not be reached.</summary>
+        Task<GatewayPayment?> GetPaymentAsync(string providerPaymentId, PaymentGatewayCredentials credentials);
+
         /// <summary>
         /// Verify an inbound webhook payload's signature (separate from the
         /// payment-success signature above — uses the WebhookSecret).
@@ -39,6 +42,9 @@ namespace ClothingBrand.API.ServicesRepo.IServiceRepo
             string signatureHeader,
             PaymentGatewayCredentials credentials);
     }
+
+    /// <summary>A payment as the gateway knows it.</summary>
+    public sealed record GatewayPayment(string? ProviderOrderId, decimal Amount, bool IsPaid);
 
     /// <summary>
     /// Decrypted credentials handed to a provider. Held only in-memory during

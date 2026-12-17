@@ -142,28 +142,48 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             var expected = ComputeHmacSha256Hex(message, credentials.KeySecret);
             var receivedLower = signature.ToLowerInvariant();
 
-            _logger.LogInformation(
-                "Payment signature verification: OrderId={OrderId}, PaymentId={PaymentId}, MessageLen={MessageLen}, ExpectedSig={Expected..}, ReceivedSig={Received..}, Match={Match}",
-                providerOrderId,
-                providerPaymentId,
-                message.Length,
-                expected[..Math.Min(8, expected.Length)],
-                receivedLower[..Math.Min(8, receivedLower.Length)],
-                expected == receivedLower);
-
             var result = CryptographicOperations.FixedTimeEquals(
                 Encoding.UTF8.GetBytes(expected),
                 Encoding.UTF8.GetBytes(receivedLower));
 
             if (!result)
             {
-                _logger.LogWarning(
-                    "Payment signature MISMATCH: Expected={Expected}, Received={Received}",
-                    expected,
-                    receivedLower);
+                // The right signature is never logged: anyone who read it could use it.
+                _logger.LogWarning("Payment signature mismatch for {OrderId} / {PaymentId}", providerOrderId, providerPaymentId);
             }
 
             return result;
+        }
+
+        public async Task<GatewayPayment?> GetPaymentAsync(string providerPaymentId, PaymentGatewayCredentials credentials)
+        {
+            try
+            {
+                using var http = _httpClientFactory.CreateClient();
+                http.Timeout = TimeSpan.FromSeconds(15);
+                http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+                    "Basic",
+                    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{credentials.KeyId}:{credentials.KeySecret}")));
+
+                using var response = await http.GetAsync($"{ApiBase}/payments/{Uri.EscapeDataString(providerPaymentId)}");
+                if (!response.IsSuccessStatusCode)
+                {
+                    _logger.LogWarning("Razorpay did not return payment {PaymentId}: {Status}", providerPaymentId, response.StatusCode);
+                    return null;
+                }
+
+                using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                var payment = doc.RootElement;
+                return new GatewayPayment(
+                    payment.GetProperty("order_id").GetString(),
+                    payment.GetProperty("amount").GetInt64() / 100m,
+                    payment.GetProperty("status").GetString() is "captured" or "authorized");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Could not ask Razorpay about payment {PaymentId}", providerPaymentId);
+                return null;
+            }
         }
 
         public bool VerifyWebhookSignature(

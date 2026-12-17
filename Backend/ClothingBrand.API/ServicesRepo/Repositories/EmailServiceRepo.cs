@@ -17,6 +17,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
         private readonly BrevoEmailProvider _brevoProvider;
         private readonly ResendEmailProvider _resendProvider;
         private readonly string _encryptionKey;
+        private readonly string _shopUrl;
 
         public EmailServiceRepo(
             DapperContext context,
@@ -33,6 +34,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             _resendProvider = resendProvider;
             _encryptionKey = configuration["EmailService:EncryptionKey"]
                 ?? "DefaultEncryptionKey32CharsLong!";
+            _shopUrl = (configuration["PublicUrl"] ?? "http://localhost:4200").TrimEnd('/');
         }
 
         #region Core Email Sending
@@ -179,7 +181,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 ["primaryColor"] = brandTheme?.PrimaryColor ?? "#53d22d",
                 ["primaryDark"] = brandTheme?.PrimaryDark ?? "#3ba821",
                 ["copyrightText"] = brandTheme?.CopyrightText ?? "",
-                ["shopUrl"] = "http://localhost:4200" // Should come from config
+                ["shopUrl"] = _shopUrl
             };
 
             var subject = ReplaceVariables(template.subject, variables);
@@ -215,7 +217,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 ["totalAmount"] = orderDetails.TotalAmount.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-IN")),
                 ["paymentMethod"] = orderDetails.PaymentMethod,
                 ["shippingAddress"] = orderDetails.ShippingAddress,
-                ["trackOrderUrl"] = orderDetails.TrackOrderUrl ?? $"http://localhost:4200/shop/track-order?orderId={orderDetails.OrderId}",
+                ["trackOrderUrl"] = orderDetails.TrackOrderUrl ?? $"{_shopUrl}/shop/track-order?order={Uri.EscapeDataString(orderDetails.OrderId)}",
                 ["brandName"] = brandTheme?.BrandName ?? "Our Store",
                 ["primaryColor"] = brandTheme?.PrimaryColor ?? "#53d22d",
                 ["primaryDark"] = brandTheme?.PrimaryDark ?? "#3ba821",
@@ -253,7 +255,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                 ["orderId"] = orderDetails.OrderId,
                 ["deliveryDate"] = (orderDetails.DeliveryDate ?? DateTime.UtcNow).ToString("MMMM dd, yyyy"),
                 ["shippingAddress"] = orderDetails.ShippingAddress,
-                ["shopUrl"] = orderDetails.ShopUrl ?? "http://localhost:4200",
+                ["shopUrl"] = orderDetails.ShopUrl ?? _shopUrl,
                 ["brandName"] = brandTheme?.BrandName ?? "Our Store",
                 ["primaryColor"] = brandTheme?.PrimaryColor ?? "#53d22d",
                 ["primaryDark"] = brandTheme?.PrimaryDark ?? "#3ba821",

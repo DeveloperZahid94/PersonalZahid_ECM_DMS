@@ -1,0 +1,4 @@
+# These run on the Linux server, which cannot read Windows line endings.
+*.sh            text eol=lf
+deploy/known_hosts  text eol=lf
+deploy/server.conf  text eol=lf

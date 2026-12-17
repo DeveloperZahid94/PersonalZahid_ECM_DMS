@@ -525,12 +525,11 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
             var newHash = BCrypt.Net.BCrypt.HashPassword(newPassword);
 
-            // PasswordPlain is the personal-use recovery column (see
-            // add_superadmin_password_plain.sql). Kept in sync so the operator
-            // can recover their own password via `SELECT passwordplain ...`.
+            // PasswordPlain once held a readable copy. It is emptied now: anyone who could read the
+            // database could have signed in. A forgotten password is set again from the server instead.
             await connection.ExecuteAsync(
-                "UPDATE SuperAdminConfig SET PasswordHash = @Hash, PasswordPlain = @Plain, UpdatedAt = CURRENT_TIMESTAMP",
-                new { Hash = newHash, Plain = newPassword });
+                "UPDATE SuperAdminConfig SET PasswordHash = @Hash, PasswordPlain = NULL, UpdatedAt = CURRENT_TIMESTAMP",
+                new { Hash = newHash });
 
             _logger.LogInformation("SuperAdmin password changed successfully");
             return true;

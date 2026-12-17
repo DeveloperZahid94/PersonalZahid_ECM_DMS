@@ -1,3 +1,4 @@
+using ClothingBrand.API.Middleware;
 using ClothingBrand.API.ServicesRepo.IServiceRepo;
 using Microsoft.AspNetCore.SignalR;
 
@@ -6,10 +7,8 @@ namespace ClothingBrand.API.Hubs
     /// <summary>
     /// SignalR hub for the in-app chat.
     ///
-    /// Identity is sourced from the connection query string (browsers can't send custom
-    /// headers on the WebSocket upgrade). The same convention the rest of the app uses
-    /// for REST: 'userId' + 'userRole' for authenticated users, 'guestToken' for anon
-    /// visitors.
+    /// Signed-in users are known by their token, which browsers send here as ?access_token=
+    /// because a WebSocket cannot carry headers. Visitors send the 'guestToken' of their browser.
     ///
     /// Groups:
     ///   - conv:{id}  — both parties of a conversation. The controller broadcasts new
@@ -82,22 +81,15 @@ namespace ClothingBrand.API.Hubs
         }
 
         /// <summary>
-        /// Pull (userId, role, guestToken) out of the connection query string.
-        /// Matches the rest of the app's header-based auth (X-User-Id, X-User-Role).
+        /// Who connected, as checked by IdentityMiddleware when the connection was opened.
         /// </summary>
         private (Guid? userId, string? role, string? guestToken) ReadIdentity()
         {
-            var query = Context.GetHttpContext()?.Request.Query;
-            if (query == null) return (null, null, null);
+            var request = Context.GetHttpContext()?.Request;
+            if (request == null) return (null, null, null);
 
-            Guid? userId = null;
-            if (Guid.TryParse(query["userId"], out var parsed)) userId = parsed;
-
-            string? role = query["userRole"];
-            string? guestToken = query["guestToken"];
-            if (string.IsNullOrWhiteSpace(guestToken)) guestToken = null;
-
-            return (userId, role, guestToken);
+            string? guestToken = request.Query["guestToken"];
+            return (request.CallerId(), request.Headers[IdentityMiddleware.RoleHeader], string.IsNullOrWhiteSpace(guestToken) ? null : guestToken);
         }
 
         private static string? MaskToken(string? token)
