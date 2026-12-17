@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { CartService } from '../../../core/services/cart.service';
 import { PasswordFieldComponent } from '../../../shared/shop/password-field.component';
 import { AuthShellComponent } from '../auth-shell.component';
 
@@ -51,6 +52,7 @@ export class RegisterComponent {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private cart = inject(CartService);
   route = inject(ActivatedRoute); // Public for template access
 
   registerForm: FormGroup;
@@ -105,9 +107,8 @@ export class RegisterComponent {
         this.loading.set(false);
         this.successMessage.set('Account created successfully! Redirecting...');
         const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/shop';
-        setTimeout(() => {
-          this.router.navigateByUrl(returnUrl);
-        }, 1500);
+        // Takes the bag along first, so checkout does not open empty.
+        this.cart.syncGuestCartToServer().subscribe(() => setTimeout(() => this.router.navigateByUrl(returnUrl), 700));
       },
       error: (error) => {
         this.loading.set(false);

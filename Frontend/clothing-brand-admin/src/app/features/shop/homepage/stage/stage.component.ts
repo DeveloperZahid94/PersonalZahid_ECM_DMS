@@ -225,6 +225,6 @@ export class StageComponent implements OnDestroy {
     this.dead = true;
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
-    this.stage?.dispose();
+    this.stage?.dispose(true);
   }
 }

@@ -102,5 +102,7 @@ main { flex: 1; outline: 0; }
   nav a { display: flex; align-items: center; min-height: 52px; font-family: var(--sh-display); font-size: 1.9rem; font-weight: 850; border-bottom: 1px solid var(--sh-line); &:hover { color: var(--sh-accent-text); } }
   .auth { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; .sh-btn { padding-inline: 0.75rem; } }
 }
+// Blurring what scrolls underneath is heavy for a phone, and Safari draws it in patches.
+@media (hover: none), (pointer: coarse) { .top:not(.clear) { background: rgb(16 6 11 / 0.97); backdrop-filter: none; } }
 @media (prefers-reduced-transparency: reduce) { .top { background: var(--sh-surface); backdrop-filter: none; } }
 @media print { .top, .foot, .tabs, .strip, .whatsapp { display: none !important; } }

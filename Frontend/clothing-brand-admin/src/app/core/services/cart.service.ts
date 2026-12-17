@@ -1,9 +1,9 @@
 import { Injectable, inject, signal, computed, effect } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Observable, tap, catchError, of, map, throwError, forkJoin } from 'rxjs';
+import { Observable, tap, catchError, concatMap, from, of, map, forkJoin, switchMap, toArray } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { CartDto, CartItemDto, AddToCartDto, UpdateCartItemDto } from '../models';
+import { CartDto, CartItemDto, AddToCartDto, UpdateCartItemDto, UserRole } from '../models';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AuthService } from './auth.service';
 import { PromoCodeService } from './promo-code.service';
@@ -351,30 +351,36 @@ export class CartService {
     return of(true);
   }
 
-  // Sync guest cart to server cart after login
+  /**
+   * Moves what a guest put in the bag into their account. Call it right after signing in or
+   * registering, before leaving the page: from then on the bag shown is the account's.
+   * Anything the server turns down, such as a sold-out pack, waits in the guest bag.
+   */
   syncGuestCartToServer(): Observable<boolean> {
     const guestCart = this.guestCartState();
-    if (guestCart.length === 0 || !this.authService.isAuthenticated()) {
+    if (guestCart.length === 0 || this.authService.user()?.role !== UserRole.Customer) {
       return of(true);
     }
 
-    // Add each guest cart item to server cart
-    const addRequests = guestCart.map(item =>
-      this.http.post<{ success: boolean }>(`${this.baseUrl}/cart/add`, {
-        productId: item.productId,
-        quantity: item.quantity,
-        size: item.size,
-        color: item.color
-      }).pipe(catchError(() => of({ success: false })))
-    );
-
-    return forkJoin(addRequests).pipe(
-      tap(() => {
-        // Clear guest cart after sync
-        this.clearGuestCartFromStorage();
-        this.guestCartState.set([]);
-        // Reload server cart
-        this.loadCart().subscribe();
+    // One at a time: the first one may have to create the account's bag.
+    return from(guestCart).pipe(
+      concatMap(item =>
+        this.http.post<{ success: boolean }>(`${this.baseUrl}/cart/add`, {
+          productId: item.productId,
+          quantity: item.quantity,
+          size: item.size,
+          color: item.color
+        }).pipe(
+          map(response => (response.success ? null : item)),
+          catchError(() => of(item))
+        )
+      ),
+      toArray(),
+      switchMap(results => {
+        const left = results.filter((item): item is GuestCartItem => item !== null);
+        this.guestCartState.set(left);
+        this.saveGuestCartToStorage(left);
+        return this.loadCart();
       }),
       map(() => true),
       catchError(() => of(false))

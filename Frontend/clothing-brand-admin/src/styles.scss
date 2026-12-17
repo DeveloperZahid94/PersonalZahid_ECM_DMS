@@ -63,8 +63,11 @@ html {
 }
 
 // Global Styles
+// The page has to grow with what is in it. Fixed at one screen high (`height: 100%`), Safari cuts it
+// off there once `overflow-x: clip` is set: on an iPhone everything further down could not be
+// tapped, and some of it was not even drawn. Chrome does not do this, so check it in Safari.
 html, body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -81,8 +84,10 @@ body {
 // and makes tap targets (e.g. the header burger) hard to hit. `overflow-x: clip`
 // is used instead of `hidden` because `hidden` would create a scroll container
 // and break the `position: sticky` customer header.
-html, body {
+body {
   overflow-x: clip;
+}
+html, body {
   max-width: 100%;
 }
 

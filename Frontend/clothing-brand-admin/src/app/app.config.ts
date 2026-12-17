@@ -17,13 +17,19 @@ function initializeTheme(themeService: ThemeService) {
   return () => themeService.initializeTheme();
 }
 
+/**
+ * Animated page changes need pictures of the whole old and new page, and nothing can be tapped while
+ * they run. On phones and tablets that costs more than it gives, so pages simply change there.
+ */
+const PLAIN_PAGE_CHANGES = typeof matchMedia === 'function' && matchMedia('(hover: none), (pointer: coarse)').matches;
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(
       routes,
-      withViewTransitions(),
+      ...(PLAIN_PAGE_CHANGES ? [] : [withViewTransitions()]),
       // Scroll to top on new navigations (e.g. opening a product), but restore
       // the previous position on browser back/forward.
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })

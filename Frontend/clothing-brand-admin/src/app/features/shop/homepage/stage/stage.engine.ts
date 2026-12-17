@@ -86,7 +86,8 @@ interface Jar {
  * a line-up, a close-up, the jar bursting into its pack sizes, and the box closing on it.
  */
 export function createStage(canvas: HTMLCanvasElement, opts: StageOptions) {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  // A phone screen is fine enough to do without antialiasing, which would take four times the memory.
+  const renderer = new WebGLRenderer({ canvas, antialias: !opts.light, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.outputColorSpace = SRGBColorSpace;
@@ -123,7 +124,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: StageOptions) {
   const key = new SpotLight(0xfff1df, 260, 16, 0.5, 0.75, 1.9);
   key.position.set(-1.1, 6.4, 4.4);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(opts.light ? 512 : 1024, opts.light ? 512 : 1024);
   key.shadow.bias = -0.0008;
   key.shadow.normalBias = 0.02;
   key.shadow.radius = 6;
@@ -677,7 +678,11 @@ export function createStage(canvas: HTMLCanvasElement, opts: StageOptions) {
     pick(cluster: number) {
       picked = cluster;
     },
-    dispose() {
+    /**
+     * `leaving` hands the graphics memory back at once. Phones have little of it, and a browser
+     * that runs out stops painting parts of later pages. The canvas cannot be drawn on again.
+     */
+    dispose(leaving = false) {
       dead = true;
       cancelAnimationFrame(frame);
       ro.disconnect();
@@ -687,7 +692,9 @@ export function createStage(canvas: HTMLCanvasElement, opts: StageOptions) {
       trash.forEach((x) => x.dispose());
       env.dispose();
       pmrem.dispose();
+      key.shadow.dispose();
       renderer.dispose();
+      if (leaving) renderer.forceContextLoss();
     },
   };
 }

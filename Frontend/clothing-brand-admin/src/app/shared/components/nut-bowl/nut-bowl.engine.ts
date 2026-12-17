@@ -299,6 +299,8 @@ export function createNutBowl(canvas: HTMLCanvasElement, opts: NutBowlOptions) {
       env.dispose();
       pmrem.dispose();
       renderer.dispose();
+      // Hand the graphics memory back at once: phones have little of it.
+      renderer.forceContextLoss();
     },
   };
 }

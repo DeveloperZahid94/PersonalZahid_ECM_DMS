@@ -2,6 +2,7 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { CartService } from '../../../core/services/cart.service';
 import { UserRole } from '../../../core/models';
 import { PasswordFieldComponent } from '../../../shared/shop/password-field.component';
 import { AuthShellComponent } from '../auth-shell.component';
@@ -71,6 +72,7 @@ export class LoginComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private cart = inject(CartService);
   route = inject(ActivatedRoute); // Public for template access
 
   loginForm: FormGroup;
@@ -222,7 +224,12 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  /** Takes the bag along first, so checkout does not open empty. */
   private navigateAfterLogin(user: any): void {
+    this.cart.syncGuestCartToServer().subscribe(() => this.leave(user));
+  }
+
+  private leave(user: any): void {
     // If the SuperAdmin reset this user's password, force them through the
     // change-password screen before letting them into the app.
     if (user?.mustChangePassword) {
