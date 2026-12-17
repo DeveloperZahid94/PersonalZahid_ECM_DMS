@@ -254,7 +254,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       <!-- View Log Modal -->
       @if (selectedLog()) {
         <div class="modal-overlay" (click)="selectedLog.set(null)">
-          <div class="modal-content modal-lg" (click)="$event.stopPropagation()">
+          <div class="modal-content adm-modal" style="--w: 1200px" (click)="$event.stopPropagation()">
             <div class="modal-header">
               <div class="modal-title">
                 <span class="severity-badge" [class]="'severity-' + selectedLog()!.severity.toLowerCase()">
@@ -276,14 +276,6 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
                   <label>Time</label>
                   <p>{{ selectedLog()!.createdAt | date:'medium' }}</p>
                 </div>
-              </div>
-
-              <div class="detail-item full">
-                <label>Error Message</label>
-                <div class="error-message-box">{{ selectedLog()!.errorMessage }}</div>
-              </div>
-
-              <div class="detail-grid three-cols">
                 <div class="detail-item">
                   <label>Endpoint</label>
                   <p><code>{{ selectedLog()!.httpMethod }} {{ selectedLog()!.endpoint || '-' }}</code></p>
@@ -298,6 +290,12 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
                 </div>
               </div>
 
+              <div class="detail-item full">
+                <label>Error Message</label>
+                <div class="error-message-box">{{ selectedLog()!.errorMessage }}</div>
+              </div>
+
+              <div class="traces">
               @if (selectedLog()!.stackTrace) {
                 <div class="detail-item full">
                   <label>Stack Trace</label>
@@ -311,6 +309,7 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
                   <pre class="code-block">{{ selectedLog()!.requestBody }}</pre>
                 </div>
               }
+              </div>
 
               @if (selectedLog()!.isResolved) {
                 <div class="resolved-info">
@@ -530,7 +529,8 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
     }
 
     @media (max-width: 768px) {
-      .filters-grid { grid-template-columns: repeat(2, 1fr); }
+      .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters-grid :is(select, input) { width: 100%; min-width: 0; }
     }
 
     .filter-group {
@@ -863,8 +863,6 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
       border-radius: 12px;
     }
 
-    .modal-content.modal-lg { max-width: 800px; }
-
     .modal-header {
       display: flex;
       justify-content: space-between;
@@ -895,12 +893,17 @@ import { ErrorLog, ErrorLogSummary, ErrorLogPagination } from '../../../core/mod
 
     .detail-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.75rem 1.25rem;
       margin-bottom: 1rem;
     }
 
-    .detail-grid.three-cols { grid-template-columns: repeat(3, 1fr); }
+    .detail-item { min-width: 0; overflow-wrap: anywhere; }
+
+    /* The trace and what was sent, side by side when there is room. */
+    .traces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; }
+    .traces .detail-item { margin: 0; grid-column: auto; }
+    .traces .code-block { margin: 0; max-height: max(160px, 100dvh - 370px); }
 
     .detail-item label {
       display: block;

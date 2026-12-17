@@ -231,7 +231,7 @@ import { ProductTypePreset, parseOptionTypes, parseAttributeDefs } from '../../.
     </div>
   `,
   styles: [`
-    .ptp-page { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .ptp-page { padding: 2rem 2rem 4rem; }
     .ptp-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; }
     .ptp-header h1 { font-size:1.5rem; font-weight:700; color:var(--adm-ink); margin:.25rem 0; }
     .ptp-header p { color:var(--adm-muted); margin:0; }

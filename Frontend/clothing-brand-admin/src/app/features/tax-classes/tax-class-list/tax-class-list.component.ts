@@ -25,7 +25,6 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4">
         <div class="mb-3 mb-sm-0">
           <h1 class="h3 fw-bold text-dark mb-1">
-            <i class="bi bi-percent text-primary me-2"></i>
             Tax Classes
           </h1>
           <p class="text-muted mb-0">
@@ -401,8 +400,9 @@ export class TaxClassListComponent implements OnInit {
 
   openDialog(taxClass?: TaxClassDto): void {
     const ref = this.dialog.open(TaxClassFormDialogComponent, {
-      width: '560px',
-      maxWidth: '90vw',
+      width: '720px',
+      maxWidth: 'calc(100vw - 2rem)',
+      maxHeight: 'calc(100dvh - 2rem)',
       panelClass: 'custom-dialog-container',
       data: taxClass
     });

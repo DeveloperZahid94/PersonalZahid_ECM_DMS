@@ -263,27 +263,28 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       @if (showPayModal()) {
         <div class="modal-backdrop fade show" (click)="closePayModal()"></div>
         <div class="modal fade show d-block" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-dialog modal-dialog-centered adm-dialog" style="--w: 1080px">
             <div class="modal-content">
-              <div class="modal-header bg-success text-white">
+              <div class="modal-header">
                 <h5 class="modal-title">
                   <i class="bi bi-cash-stack me-2"></i>Process Payment
                 </h5>
-                <button type="button" class="btn-close btn-close-white" (click)="closePayModal()"></button>
+                <button type="button" class="btn-close" (click)="closePayModal()"></button>
               </div>
               <div class="modal-body">
                 @if (selectedAgent()) {
-                  <div class="row g-3">
+                  <div class="adm-cols adm-cols--side">
+                  <div class="adm-stack">
                     <!-- Agent Info -->
-                    <div class="col-md-6">
+                    <div>
                       <div class="p-3 bg-light rounded h-100">
-                        <h6 class="fw-bold text-primary mb-3">
+                        <h6 class="fw-bold text-primary mb-2">
                           <i class="bi bi-person me-2"></i>Agent Details
                         </h6>
-                        <p class="mb-2"><strong>Name:</strong> {{ selectedAgent()!.agentName }}</p>
-                        <p class="mb-2"><strong>Email:</strong> {{ selectedAgent()!.email }}</p>
-                        <p class="mb-2"><strong>Phone:</strong> {{ selectedAgent()!.phoneNumber || 'N/A' }}</p>
-                        <div class="mt-3 pt-3 border-top">
+                        <p class="mb-1"><strong>Name:</strong> {{ selectedAgent()!.agentName }}</p>
+                        <p class="mb-1"><strong>Email:</strong> {{ selectedAgent()!.email }}</p>
+                        <p class="mb-1"><strong>Phone:</strong> {{ selectedAgent()!.phoneNumber || 'N/A' }}</p>
+                        <div class="mt-2 pt-2 border-top">
                           <div class="d-flex justify-content-between">
                             <span class="text-muted">Pending Amount:</span>
                             <span class="fw-bold text-warning fs-5">Rs. {{ selectedAgent()!.pendingEarnings | number:'1.2-2' }}</span>
@@ -293,9 +294,9 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                     </div>
 
                     <!-- Payment Details -->
-                    <div class="col-md-6">
+                    <div>
                       <div class="p-3 bg-light rounded h-100">
-                        <h6 class="fw-bold text-primary mb-3">
+                        <h6 class="fw-bold text-primary mb-2">
                           <i class="bi bi-credit-card me-2"></i>Payment Details
                         </h6>
                         @if (selectedAgent()!.paymentMethod) {
@@ -383,8 +384,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                   </div>
 
                   <!-- Payment Options -->
-                  <div class="mt-4">
-                    <h6 class="fw-bold mb-3">Payment Options</h6>
+                  <div>
 
                     <!-- Payment Type Selection -->
                     <div class="btn-group w-100 mb-3" role="group">
@@ -475,7 +475,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                     </div>
 
                     <!-- Payment Summary -->
-                    <div class="alert alert-info d-flex justify-content-between align-items-center">
+                    <div class="alert alert-info d-flex justify-content-between align-items-center mb-0 py-2">
                       <span>
                         <i class="bi bi-info-circle me-2"></i>
                         @if (paymentType === 'all') {
@@ -488,6 +488,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                       </span>
                       <strong class="fs-5 text-success">Rs. {{ getPaymentAmount() | number:'1.2-2' }}</strong>
                     </div>
+                  </div>
                   </div>
                 }
               </div>
@@ -510,7 +511,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       @if (showHistoryModal()) {
         <div class="modal-backdrop fade show" (click)="closeHistoryModal()"></div>
         <div class="modal fade show d-block" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-dialog modal-dialog-centered adm-dialog" style="--w: 960px">
             <div class="modal-content">
               <div class="modal-header">
                 <h5 class="modal-title">
@@ -529,7 +530,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                     <p class="text-muted mb-0">No earnings history found</p>
                   </div>
                 } @else {
-                  <div class="table-responsive" style="max-height: 400px;">
+                  <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                       <thead class="bg-light sticky-top">
                         <tr>
@@ -647,9 +648,16 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     .payment-detail-box {
       background: white;
       border-radius: 8px;
-      padding: 0.75rem;
+      padding: 0.6rem 0.75rem;
       margin-top: 0.5rem;
     }
+    /* Bank and wallet details: two facts per line. */
+    .payment-detail-box:has(> .mb-2) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.4rem 0.75rem;
+    }
+    .payment-detail-box:has(> .mb-2) > div { margin: 0 !important; min-width: 0; overflow-wrap: anywhere; }
     code {
       background: var(--adm-surface-3);
       padding: 0.25rem 0.5rem;

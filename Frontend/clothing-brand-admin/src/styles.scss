@@ -139,13 +139,6 @@ img {
     border-radius: 8px !important;
   }
 
-  // Ensure text is visible in dialog
-  h2, span, button, label {
-    visibility: visible !important;
-    display: inline-block !important;
-    opacity: 1 !important;
-  }
-
   .modal-title {
     color: #111827 !important;
     font-size: 1.25rem !important;
@@ -330,8 +323,6 @@ img {
 // Page Container
 .page-container {
   padding: 24px;
-  max-width: 1600px;
-  margin: 0 auto;
 }
 
 // Stats Cards

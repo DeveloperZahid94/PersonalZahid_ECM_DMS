@@ -24,7 +24,7 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     <div class="inbox-page">
       <header class="inbox-header">
         <div>
-          <h1><i class="bi bi-chat-dots"></i> Chat Inbox</h1>
+          <h1>Chat Inbox</h1>
           <p class="subtitle">
             {{ filteredConversations().length }} conversation(s)
             @if (totalUnread() > 0) {
@@ -195,15 +195,10 @@ import { ChatConversation, ChatMessage } from '../../core/models/chat.model';
     </div>
   `,
   styles: [`
-    .inbox-page { padding: 1.25rem; max-width: 1400px; margin: 0 auto; }
-
     .inbox-header {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 1rem;
     }
-    .inbox-header h1 { font-size: 1.5rem; font-weight: 600; color: var(--adm-ink); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
-    .inbox-header h1 i { color: var(--adm-accent); }
-    .subtitle { color: var(--adm-muted); font-size: 0.875rem; margin: 0; }
     .unread-pill {
       display: inline-block; padding: 0.0625rem 0.5rem; border-radius: 999px;
       background: #fef2f2; color: #b91c1c; font-weight: 600; font-size: 0.75rem;

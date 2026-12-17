@@ -24,7 +24,7 @@ import {
     <div class="charts-page">
       <header class="page-header">
         <div>
-          <h1><i class="bi bi-rulers"></i> Size Charts</h1>
+          <h1>Size Charts</h1>
           <p class="subtitle">Reusable measurement tables that products can share.</p>
         </div>
         <button class="btn btn-primary" (click)="startNewChart()">
@@ -206,18 +206,10 @@ import {
     </div>
   `,
   styles: [`
-    .charts-page { padding: 1.25rem; max-width: 1400px; margin: 0 auto; }
     .page-header {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 1rem;
     }
-    .page-header h1 {
-      font-size: 1.5rem; font-weight: 600; color: var(--adm-ink);
-      margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.5rem;
-    }
-    .page-header h1 i { color: var(--primary-color, var(--adm-accent)); }
-    .subtitle { color: var(--adm-muted); font-size: 0.875rem; margin: 0; }
-
     .layout {
       display: grid;
       grid-template-columns: 320px 1fr;

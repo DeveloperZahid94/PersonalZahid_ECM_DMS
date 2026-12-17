@@ -23,7 +23,7 @@ import { ProductSizeDto } from '../../core/models';
     <div class="page">
       <header class="page-header">
         <div>
-          <h1><i class="bi bi-bell-fill"></i> Stock Alerts</h1>
+          <h1>Stock Alerts</h1>
           <p class="subtitle">
             {{ totalPending() }} pending request(s) across {{ groups().length }} product(s)
           </p>
@@ -150,12 +150,6 @@ import { ProductSizeDto } from '../../core/models';
     </div>
   `,
   styles: [`
-    .page {
-      padding: 1.5rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
     .meta-link {
       display: inline-flex;
       align-items: center;
@@ -220,26 +214,6 @@ import { ProductSizeDto } from '../../core/models';
       justify-content: space-between;
       gap: 1rem;
       margin-bottom: 1.5rem;
-    }
-
-    .page-header h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--adm-ink);
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-    }
-
-    .page-header h1 i {
-      color: #f59e0b;
-    }
-
-    .subtitle {
-      margin: 0.25rem 0 0;
-      color: var(--adm-muted);
-      font-size: 0.875rem;
     }
 
     .header-actions {
@@ -308,13 +282,14 @@ import { ProductSizeDto } from '../../core/models';
     }
 
     .cards {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
       gap: 0.75rem;
     }
 
     .card {
       display: flex;
+      flex-direction: row;
       align-items: center;
       gap: 1rem;
       padding: 1rem;

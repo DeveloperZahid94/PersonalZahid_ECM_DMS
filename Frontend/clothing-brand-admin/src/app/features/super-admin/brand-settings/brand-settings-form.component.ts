@@ -505,8 +505,6 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
       grid-template-columns: 1fr 400px;
       gap: 2rem;
       padding: 2rem;
-      max-width: 1600px;
-      margin: 0 auto;
     }
 
     @media (max-width: 1200px) {
@@ -560,6 +558,11 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
 
     .form-group.full-width {
       grid-column: 1 / -1;
+    }
+
+    /* A full-width item keeps empty columns open, which would leave the fields narrow. */
+    .form-grid:has(> .full-width) {
+      grid-template-columns: repeat(auto-fit, minmax(max(200px, 34%), 1fr));
     }
 
     .form-group label {

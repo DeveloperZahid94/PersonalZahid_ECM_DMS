@@ -205,10 +205,12 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                       <i class="bi bi-chevron-left"></i>
                     </a>
                   </li>
-                  @for (page of totalPagesArray; track page) {
-                    <li class="page-item" [class.active]="currentPage === page">
-                      <a class="page-link" href="javascript:void(0)" (click)="goToPage(page)">{{ page }}</a>
-                    </li>
+                  @for (page of pages; track $index) {
+                    @if (page) {
+                      <li class="page-item" [class.active]="currentPage === page">
+                        <a class="page-link" href="javascript:void(0)" (click)="goToPage(page)">{{ page }}</a>
+                      </li>
+                    } @else { <li class="page-item disabled"><span class="page-link">…</span></li> }
                   }
                   <li class="page-item" [class.disabled]="currentPage === totalPages">
                     <a class="page-link" href="javascript:void(0)" (click)="goToPage(currentPage + 1)">
@@ -354,8 +356,11 @@ export class OrderListComponent implements OnInit {
     return Math.ceil(this.filteredOrders().length / this.pageSize);
   }
 
-  get totalPagesArray(): number[] {
-    return Array.from({ length: this.totalPages }, (_, i) => i + 1);
+  /** First, last and the pages around the current one; null is a gap. */
+  get pages(): (number | null)[] {
+    const last = this.totalPages;
+    const near = [...new Set([1, this.currentPage - 1, this.currentPage, this.currentPage + 1, last])].filter((p) => p >= 1 && p <= last);
+    return near.flatMap((p, i) => (i && p - near[i - 1] === 2 ? [p - 1, p] : i && p - near[i - 1] > 2 ? [null, p] : [p]));
   }
 
   get startIndex(): number {

@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, computed } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -255,7 +255,7 @@ type ResetMode = 'generate' | 'manual';
       <!-- Create/Edit Admin Modal -->
       @if (showModal()) {
         <div class="modal-overlay" (click)="closeModal()">
-          <div class="modal-content" (click)="$event.stopPropagation()">
+          <div class="modal-content adm-modal" style="--w: 760px" (click)="$event.stopPropagation()">
             <div class="modal-header">
               <h2>{{ editingAdmin() ? 'Edit Admin' : 'Create Admin' }}</h2>
               <button class="btn-close" (click)="closeModal()">
@@ -263,6 +263,7 @@ type ResetMode = 'generate' | 'manual';
               </button>
             </div>
             <form class="modal-body" (ngSubmit)="saveAdmin()">
+              <div class="adm-cols">
               <div class="form-group">
                 <label for="email">Email *</label>
                 <input
@@ -288,7 +289,7 @@ type ResetMode = 'generate' | 'manual';
                   />
                 </div>
               }
-              <div class="form-row">
+              <div class="form-row wide">
                 <div class="form-group">
                   <label for="firstName">First Name *</label>
                   <input
@@ -334,6 +335,7 @@ type ResetMode = 'generate' | 'manual';
                   </label>
                 </div>
               }
+              </div>
               <div class="modal-actions">
                 <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
                 <button type="submit" class="btn-save" [disabled]="saving()">
@@ -352,7 +354,7 @@ type ResetMode = 'generate' | 'manual';
       <!-- Reset Password Modal (works for both admins & customers) -->
       @if (showResetPasswordModal()) {
         <div class="modal-overlay" (click)="closeResetPasswordModal()">
-          <div class="modal-content" (click)="$event.stopPropagation()">
+          <div class="modal-content adm-modal" style="--w: 800px" (click)="$event.stopPropagation()">
             <div class="modal-header">
               <h2>Reset Password</h2>
               <button class="btn-close" (click)="closeResetPasswordModal()">
@@ -388,6 +390,7 @@ type ResetMode = 'generate' | 'manual';
               </div>
 
               @if (resetMode() === 'manual') {
+                <div class="adm-cols mb-3">
                 <div class="form-group">
                   <label for="newPassword">New Password *</label>
                   <input
@@ -412,8 +415,9 @@ type ResetMode = 'generate' | 'manual';
                   />
                 </div>
                 @if (newPassword && confirmPassword && newPassword !== confirmPassword) {
-                  <p class="error-text">Passwords do not match</p>
+                  <p class="error-text wide">Passwords do not match</p>
                 }
+                </div>
               }
 
               <p class="note">
@@ -731,7 +735,7 @@ type ResetMode = 'generate' | 'manual';
     .checkbox-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: #e2e8f0; }
     .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--adm-accent); }
 
-    .reset-mode-group { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .reset-mode-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
     .reset-mode-option {
       display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.9rem 1rem;
       background: rgba(255, 255, 255, 0.03);
@@ -772,7 +776,7 @@ type ResetMode = 'generate' | 'manual';
       border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50%;
       border-top-color: white; animation: spin 1s linear infinite;
     }
-    .reset-info, .delete-warning { color: #e2e8f0; margin-bottom: 1.25rem; }
+    .reset-info, .delete-warning { color: #e2e8f0; margin-bottom: 1rem; }
     .delete-note { color: var(--adm-night-muted); font-size: 0.875rem; margin-bottom: 1rem; }
     .error-text { color: #ef4444; font-size: 0.875rem; margin-top: 0.5rem; }
     .note {
@@ -886,12 +890,11 @@ export class AdminManagementComponent implements OnInit {
   toastMessage = signal<string | null>(null);
   toastType = signal<'success' | 'error'>('success');
 
-  isResetReady = computed(() => {
+  /** A plain method: the two passwords are not signals, so a computed() would never notice them change. */
+  isResetReady(): boolean {
     if (this.resetMode() === 'generate') return true;
-    return !!this.newPassword
-        && this.newPassword.length >= 6
-        && this.newPassword === this.confirmPassword;
-  });
+    return this.newPassword.length >= 6 && this.newPassword === this.confirmPassword;
+  }
 
   ngOnInit(): void {
     if (!this.superAdminService.isAuthenticated()) {

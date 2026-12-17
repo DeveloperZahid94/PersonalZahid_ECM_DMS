@@ -83,7 +83,7 @@ import { AdminAlert } from '../../../core/models';
     </div>
   `,
   styles: [`
-    .aa-page { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .aa-page { padding: 2rem 2rem 4rem; }
     .aa-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--adm-ink); margin: .25rem 0; }
     .aa-header p { color: var(--adm-muted); margin: 0 0 1.25rem; }
     .back-link { color: var(--adm-accent); text-decoration: none; font-size: .8125rem; font-weight: 600; }

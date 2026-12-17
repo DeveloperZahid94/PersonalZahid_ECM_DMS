@@ -203,7 +203,7 @@ const PROVIDER_CATALOG: ProviderTemplate[] = [
       <!-- Create / Edit modal -->
       @if (showFormModal()) {
         <div class="modal-overlay" (click)="closeFormModal()">
-          <div class="modal-content" (click)="$event.stopPropagation()">
+          <div class="modal-content adm-modal" style="--w: 1080px" (click)="$event.stopPropagation()">
             <div class="modal-header">
               <h2>{{ editing() ? 'Edit Payment Gateway' : 'Add Payment Gateway' }}</h2>
               <button class="btn-close" (click)="closeFormModal()"><i class="bi bi-x-lg"></i></button>
@@ -240,7 +240,7 @@ const PROVIDER_CATALOG: ProviderTemplate[] = [
                 </div>
               }
 
-              <div class="form-row">
+              <div class="adm-cols adm-cols--3">
                 <div class="form-group">
                   <label>Display name *</label>
                   <input type="text" name="displayName" [(ngModel)]="form.displayName" required
@@ -253,8 +253,16 @@ const PROVIDER_CATALOG: ProviderTemplate[] = [
                     <option value="live">Live</option>
                   </select>
                 </div>
+              <div class="adm-stack align-self-center">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="isEnabled" [(ngModel)]="form.isEnabled" />
+                  <span>Enabled (visible at checkout)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="isDefault" [(ngModel)]="form.isDefault" />
+                  <span>Default gateway</span>
+                </label>
               </div>
-
               <div class="form-group">
                 <label>{{ keyIdLabel() }} *</label>
                 <input type="text" name="keyId" [(ngModel)]="form.keyId" required
@@ -283,16 +291,6 @@ const PROVIDER_CATALOG: ProviderTemplate[] = [
                   refund / async event handling.
                 </small>
               </div>
-
-              <div class="form-row">
-                <label class="checkbox-label">
-                  <input type="checkbox" name="isEnabled" [(ngModel)]="form.isEnabled" />
-                  <span>Enabled (visible at checkout)</span>
-                </label>
-                <label class="checkbox-label">
-                  <input type="checkbox" name="isDefault" [(ngModel)]="form.isDefault" />
-                  <span>Default gateway</span>
-                </label>
               </div>
 
               <div class="modal-actions">
@@ -408,7 +406,7 @@ const PROVIDER_CATALOG: ProviderTemplate[] = [
     }
     .warn i { margin-right: 0.4rem; }
     .loading-state, .empty-state { text-align: center; padding: 4rem 2rem; color: var(--adm-night-muted); }
-    .empty-state i { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .empty-state > i { font-size: 3rem; margin-bottom: 1rem; display: block; }
     .empty-state h3 { color: white; margin-bottom: 0.5rem; }
     .spinner {
       width: 48px; height: 48px;
@@ -513,7 +511,7 @@ const PROVIDER_CATALOG: ProviderTemplate[] = [
     .checkbox-label { display: flex; align-items: center; gap: 0.5rem; color: #e2e8f0; cursor: pointer; }
     .checkbox-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--adm-accent); }
 
-    .provider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .provider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.6rem; }
     .provider-choice {
       display: flex; gap: 0.6rem; align-items: flex-start;
       padding: 0.85rem; border-radius: 8px;

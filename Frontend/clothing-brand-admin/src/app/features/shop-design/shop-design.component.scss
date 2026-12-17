@@ -1,8 +1,6 @@
-.page { max-width: 1180px; margin: 0 auto; padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 2.5vw, 1.5rem) 7rem; }
+.page { padding-bottom: 6rem; }
 header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;
-  h1 { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
-  p { margin: 0.2rem 0 0; color: var(--adm-muted); }
 }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; @media (min-width: 1000px) { grid-template-columns: 210px minmax(0, 1fr); align-items: start; } }
 nav {

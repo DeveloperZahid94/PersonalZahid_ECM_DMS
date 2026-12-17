@@ -14,7 +14,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       <!-- Header -->
       <header class="page-header">
         <div class="header-title">
-          <h1><i class="bi bi-images"></i> Banner Management</h1>
+          <h1>Banner Management</h1>
           <p class="subtitle">Manage your homepage hero banners and carousel settings</p>
         </div>
         <div class="header-actions">
@@ -167,78 +167,84 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
       <!-- Modal -->
       @if (showModal()) {
         <div class="modal-backdrop" (click)="closeModal()">
-          <div class="modal-content" (click)="$event.stopPropagation()">
+          <div class="modal-content adm-modal" style="--w: 1000px" (click)="$event.stopPropagation()">
             <div class="modal-header">
               <h2>{{ editingBanner() ? 'Edit Banner' : 'Add New Banner' }}</h2>
               <button class="close-btn" (click)="closeModal()">
                 <i class="bi bi-x-lg"></i>
               </button>
             </div>
-            <div class="modal-body">
-              <div class="form-group">
-                <label>Title *</label>
-                <input type="text" [(ngModel)]="formData.title" placeholder="Banner title">
-              </div>
-              <div class="form-group">
-                <label>Subtitle</label>
-                <input type="text" [(ngModel)]="formData.subtitle" placeholder="Optional subtitle">
-              </div>
-              <div class="form-group">
-                <label>Description</label>
-                <textarea [(ngModel)]="formData.description" rows="2" placeholder="Optional description"></textarea>
-              </div>
-              <div class="form-group">
-                <label>Banner Image *</label>
-                <div class="image-upload">
-                  @if (formData.imageUrl) {
-                    <div class="preview-container">
-                      <img [src]="formData.imageUrl" class="image-preview" alt="Preview">
-                      <button class="remove-image" (click)="removeImage()">
-                        <i class="bi bi-x"></i>
-                      </button>
-                    </div>
-                  }
-                  <input type="file" id="bannerImage" accept="image/*" (change)="onImageSelected($event)" hidden>
-                  <label for="bannerImage" class="upload-btn">
-                    <i class="bi bi-cloud-upload"></i>
-                    {{ formData.imageUrl ? 'Change Image' : 'Upload Image' }}
-                  </label>
-                  @if (uploading()) {
-                    <span class="upload-status">Uploading...</span>
-                  }
-                </div>
-              </div>
-              <div class="form-row">
+            <div class="modal-body adm-cols">
+              <div class="adm-stack">
                 <div class="form-group">
-                  <label>Primary Button Text</label>
-                  <input type="text" [(ngModel)]="formData.buttonText" placeholder="e.g., Shop Now">
+                  <label>Banner Image *</label>
+                  <div class="image-upload">
+                    @if (formData.imageUrl) {
+                      <div class="preview-container">
+                        <img [src]="formData.imageUrl" class="image-preview" alt="Preview">
+                        <button class="remove-image" (click)="removeImage()">
+                          <i class="bi bi-x"></i>
+                        </button>
+                      </div>
+                    }
+                    <input type="file" id="bannerImage" accept="image/*" (change)="onImageSelected($event)" hidden>
+                    <label for="bannerImage" class="upload-btn">
+                      <i class="bi bi-cloud-upload"></i>
+                      {{ formData.imageUrl ? 'Change Image' : 'Upload Image' }}
+                    </label>
+                    @if (uploading()) {
+                      <span class="upload-status">Uploading...</span>
+                    }
+                  </div>
                 </div>
-                <div class="form-group">
-                  <label>Primary Button Link</label>
-                  <input type="text" [(ngModel)]="formData.buttonLink" placeholder="e.g., /shop/products">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Display Order</label>
+                    <input type="number" [(ngModel)]="formData.displayOrder" min="0" max="99">
+                  </div>
+                  <div class="form-group toggle-group">
+                    <label>Active</label>
+                    <label class="toggle-switch">
+                      <input type="checkbox" [(ngModel)]="formData.isActive">
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
                 </div>
               </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Secondary Button Text</label>
-                  <input type="text" [(ngModel)]="formData.secondaryButtonText" placeholder="e.g., View Lookbook">
+              <div class="adm-stack">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" [(ngModel)]="formData.title" placeholder="Banner title">
+                  </div>
+                  <div class="form-group">
+                    <label>Subtitle</label>
+                    <input type="text" [(ngModel)]="formData.subtitle" placeholder="Optional subtitle">
+                  </div>
                 </div>
                 <div class="form-group">
-                  <label>Secondary Button Link</label>
-                  <input type="text" [(ngModel)]="formData.secondaryButtonLink" placeholder="e.g., /shop/featured">
+                  <label>Description</label>
+                  <textarea [(ngModel)]="formData.description" rows="2" placeholder="Optional description"></textarea>
                 </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Display Order</label>
-                  <input type="number" [(ngModel)]="formData.displayOrder" min="0" max="99">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Primary Button Text</label>
+                    <input type="text" [(ngModel)]="formData.buttonText" placeholder="e.g., Shop Now">
+                  </div>
+                  <div class="form-group">
+                    <label>Primary Button Link</label>
+                    <input type="text" [(ngModel)]="formData.buttonLink" placeholder="e.g., /shop/products">
+                  </div>
                 </div>
-                <div class="form-group toggle-group">
-                  <label>Active</label>
-                  <label class="toggle-switch">
-                    <input type="checkbox" [(ngModel)]="formData.isActive">
-                    <span class="toggle-slider"></span>
-                  </label>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Secondary Button Text</label>
+                    <input type="text" [(ngModel)]="formData.secondaryButtonText" placeholder="e.g., View Lookbook">
+                  </div>
+                  <div class="form-group">
+                    <label>Secondary Button Link</label>
+                    <input type="text" [(ngModel)]="formData.secondaryButtonLink" placeholder="e.g., /shop/featured">
+                  </div>
                 </div>
               </div>
             </div>
@@ -285,37 +291,11 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
     </div>
   `,
   styles: [`
-    .banner-management {
-      padding: 1.5rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
     .page-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 1.5rem;
-    }
-
-    .header-title h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--adm-ink);
-      margin: 0 0 0.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .header-title h1 i {
-      color: var(--adm-accent);
-    }
-
-    .subtitle {
-      color: var(--adm-muted);
-      font-size: 0.875rem;
-      margin: 0;
     }
 
     .alert {
@@ -765,7 +745,7 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
 
     .form-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
     }
 
@@ -789,7 +769,8 @@ import { BannerDto, BannerSaveDto, BannerSettingsDto, BannerSettingsSaveDto } fr
 
     .image-preview {
       width: 100%;
-      max-height: 180px;
+      aspect-ratio: 16 / 9;
+      max-height: max(130px, 100dvh - 420px);
       object-fit: cover;
       border-radius: 8px;
     }

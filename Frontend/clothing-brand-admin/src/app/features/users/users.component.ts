@@ -237,7 +237,7 @@ interface CustomerStats {
       <!-- View Customer Modal -->
       @if (showViewModal()) {
         <div class="modal-overlay" (click)="closeViewModal()">
-          <div class="modal-content large" (click)="$event.stopPropagation()">
+          <div class="modal-content adm-modal" style="--w: 960px" (click)="$event.stopPropagation()">
             <div class="modal-header">
               <h2>Customer Details</h2>
               <button class="btn-close" (click)="closeViewModal()">
@@ -250,7 +250,8 @@ interface CustomerStats {
                 <p>Loading customer details...</p>
               </div>
             } @else if (selectedCustomer()) {
-              <div class="modal-body">
+              <div class="modal-body adm-cols">
+                <div class="adm-stack">
                 <div class="customer-profile">
                   <div class="profile-avatar">{{ getInitials(selectedCustomer()!) }}</div>
                   <div class="profile-info">
@@ -279,6 +280,8 @@ interface CustomerStats {
                     <label>Total Spent</label>
                     <span>{{ formatCurrency(selectedCustomer()!.totalSpent || 0) }}</span>
                   </div>
+                </div>
+
                 </div>
 
                 <!-- Order History -->
@@ -388,25 +391,8 @@ interface CustomerStats {
     </div>
   `,
   styles: [`
-    .users-container {
-      padding: 1.5rem;
-    }
-
     .page-header {
       margin-bottom: 1.5rem;
-    }
-
-    .page-header h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-primary, var(--adm-ink));
-      margin: 0;
-    }
-
-    .page-header p {
-      color: var(--text-secondary, var(--adm-muted));
-      font-size: 0.875rem;
-      margin: 0.25rem 0 0;
     }
 
     /* Stats Grid */
@@ -554,7 +540,7 @@ interface CustomerStats {
       background: var(--card-bg, white);
       border-radius: 12px;
       border: 1px solid var(--border-color, var(--adm-line));
-      overflow: hidden;
+      overflow-x: auto;
     }
 
     .data-table {
@@ -768,10 +754,6 @@ interface CustomerStats {
       overflow-y: auto;
     }
 
-    .modal-content.large {
-      max-width: 600px;
-    }
-
     .modal-content.small {
       max-width: 400px;
     }
@@ -907,7 +889,7 @@ interface CustomerStats {
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-primary, var(--adm-ink));
-      margin: 0 0 1rem;
+      margin: 0 0 0.6rem;
     }
 
     .loading-orders,
@@ -943,7 +925,7 @@ interface CustomerStats {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.75rem;
+      padding: 0.5rem 0.85rem;
       background: var(--hover-bg, var(--adm-surface-2));
       border-radius: 8px;
     }

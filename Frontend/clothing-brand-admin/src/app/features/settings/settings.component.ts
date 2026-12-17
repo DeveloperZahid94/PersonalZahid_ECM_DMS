@@ -15,7 +15,7 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
       <!-- Header -->
       <header class="page-header">
         <div class="header-title">
-          <h1><i class="bi bi-gear"></i> Store Settings</h1>
+          <h1>Store Settings</h1>
           <p class="subtitle">Manage your store information, contact details, and content</p>
         </div>
         <div class="header-actions">
@@ -406,37 +406,11 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     </div>
   `,
   styles: [`
-    .settings-page {
-      padding: 1.5rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
     .page-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 1.5rem;
-    }
-
-    .header-title h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--adm-ink);
-      margin: 0 0 0.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .header-title h1 i {
-      color: var(--adm-accent);
-    }
-
-    .subtitle {
-      color: var(--adm-muted);
-      font-size: 0.875rem;
-      margin: 0;
     }
 
     .alert {
@@ -730,10 +704,6 @@ import { AdminSettingsSave } from '../../core/models/brand-settings.model';
     }
 
     @media (max-width: 768px) {
-      .settings-page {
-        padding: 1rem;
-      }
-
       .page-header {
         flex-direction: column;
         gap: 1rem;

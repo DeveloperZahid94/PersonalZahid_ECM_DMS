@@ -41,8 +41,8 @@ import { tintOf } from './tint';
   styles: `
     :host { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: var(--sh-r); background: var(--sh-surface); transition: background-color 0.35s ease; }
     .shot { position: relative; display: block; overflow: hidden; background: var(--tint); }
-    .photo { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; font-size: 2rem; }
-    img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--sh-ease); }
+    .photo { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; font-size: 2rem; }
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--sh-ease); }
     .flag { position: absolute; left: 0.6rem; top: 0.6rem; padding: 0.2rem 0.7rem; border-radius: 99px; background: #fff; color: #1c0d15; font-size: 0.8rem; font-weight: 700; }
     .body { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 0.85rem; }
     h3 { font-size: clamp(1.9rem, 1.2rem + 2.3vw, 2.9rem); font-weight: 900; line-height: 0.84; text-transform: uppercase; overflow-wrap: anywhere; }

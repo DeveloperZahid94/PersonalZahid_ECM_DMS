@@ -234,12 +234,12 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       <!-- Approve Modal -->
       @if (showApproveModal()) {
         <div class="modal-overlay" (click)="closeModals()"></div>
-        <div class="custom-modal">
+        <div class="custom-modal adm-modal" style="--w: 620px">
           <div class="modal-header">
             <h5><i class="bi bi-check-circle text-success me-2"></i>Approve Claim</h5>
             <button class="modal-close" (click)="closeModals()"><i class="bi bi-x-lg"></i></button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body adm-stack">
             <div class="claim-summary">
               <div class="summary-row">
                 <span class="label">Claim Number</span>
@@ -273,12 +273,12 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       <!-- Reject Modal -->
       @if (showRejectModal()) {
         <div class="modal-overlay" (click)="closeModals()"></div>
-        <div class="custom-modal">
+        <div class="custom-modal adm-modal" style="--w: 620px">
           <div class="modal-header">
             <h5><i class="bi bi-x-circle text-danger me-2"></i>Reject Claim</h5>
             <button class="modal-close" (click)="closeModals()"><i class="bi bi-x-lg"></i></button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body adm-stack">
             <div class="claim-summary">
               <div class="summary-row">
                 <span class="label">Claim Number</span>
@@ -312,12 +312,13 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       <!-- Payment Modal -->
       @if (showPaymentModal()) {
         <div class="modal-overlay" (click)="closeModals()"></div>
-        <div class="custom-modal">
+        <div class="custom-modal adm-modal" style="--w: 920px">
           <div class="modal-header">
             <h5><i class="bi bi-cash text-success me-2"></i>Complete Payment</h5>
             <button class="modal-close" (click)="closeModals()"><i class="bi bi-x-lg"></i></button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body adm-cols adm-cols--side">
+            <div class="adm-stack">
             <div class="claim-summary">
               <div class="summary-row">
                 <span class="label">Claim Number</span>
@@ -346,7 +347,9 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
               }
             </div>
 
-            <div class="form-group mt-3">
+            </div>
+            <div class="adm-cols">
+            <div class="form-group">
               <label>Payment Method Used <span class="text-danger">*</span></label>
               <select class="form-select" [(ngModel)]="paymentMethod" required>
                 <option value="">Select...</option>
@@ -363,10 +366,11 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
               <input type="text" class="form-control" [(ngModel)]="transactionId"
                      placeholder="e.g., UTR number, reference ID">
             </div>
-            <div class="form-group">
+            <div class="form-group wide">
               <label>Payment Notes</label>
               <textarea class="form-control" rows="2" [(ngModel)]="paymentNotes"
                         placeholder="Any additional notes..."></textarea>
+            </div>
             </div>
           </div>
           <div class="modal-footer">
@@ -382,14 +386,12 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       <!-- Details Modal -->
       @if (showDetailsModal()) {
         <div class="modal-overlay" (click)="closeModals()"></div>
-        <div class="custom-modal modal-lg">
+        <div class="custom-modal adm-modal" style="--w: 960px">
           <div class="modal-header">
             <h5><i class="bi bi-info-circle me-2"></i>Claim Details</h5>
             <button class="modal-close" (click)="closeModals()"><i class="bi bi-x-lg"></i></button>
           </div>
-          <div class="modal-body">
-            <div class="row">
-              <div class="col-md-6">
+          <div class="modal-body adm-cols">
                 <div class="detail-section">
                   <h6>Claim Information</h6>
                   <p><strong>Claim #:</strong> {{ selectedClaim()?.claimNumber }}</p>
@@ -400,8 +402,6 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                     <p><strong>Agent Notes:</strong> {{ selectedClaim()?.agentNotes }}</p>
                   }
                 </div>
-              </div>
-              <div class="col-md-6">
                 <div class="detail-section">
                   <h6>Agent Information</h6>
                   <p><strong>Name:</strong> {{ selectedClaim()?.agentName }}</p>
@@ -409,8 +409,6 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                   <p><strong>Phone:</strong> {{ selectedClaim()?.agentPhone || 'N/A' }}</p>
                   <p><strong>Payment Method:</strong> {{ selectedClaim()?.agentPaymentMethod || 'Not set' }}</p>
                 </div>
-              </div>
-            </div>
 
             @if (selectedClaim()?.status === 'Approved' || selectedClaim()?.status === 'Processing' || selectedClaim()?.status === 'Paid') {
               <div class="detail-section mt-3">
@@ -537,7 +535,6 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       background: white; border-radius: 16px; width: 100%; max-width: 500px;
       z-index: 1001; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     }
-    .custom-modal.modal-lg { max-width: 700px; }
     .custom-modal .modal-header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--adm-line);
@@ -569,7 +566,8 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
     .payment-details-box p { margin: 0.25rem 0; font-size: 0.875rem; color: var(--adm-ink); }
     .detail-section { background: var(--adm-surface-2); border-radius: 8px; padding: 1rem; }
     .detail-section h6 { font-size: 0.875rem; font-weight: 600; color: var(--adm-accent); margin-bottom: 0.75rem; }
-    .detail-section p { font-size: 0.875rem; margin-bottom: 0.5rem; }
+    .detail-section { height: 100%; }
+    .detail-section p { font-size: 0.875rem; margin-bottom: 0.35rem; }
   `]
 })
 export class AccountsComponent implements OnInit {

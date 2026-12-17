@@ -364,14 +364,14 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       <!-- Claim Modal -->
       @if (showClaimModal()) {
         <div class="modal-overlay" (click)="closeClaimModal()"></div>
-        <div class="custom-modal">
+        <div class="custom-modal adm-modal" style="--w: 620px">
           <div class="modal-header">
             <h5><i class="bi bi-send me-2"></i>Request Payout</h5>
             <button class="modal-close" (click)="closeClaimModal()">
               <i class="bi bi-x-lg"></i>
             </button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body adm-stack">
             <div class="claim-summary">
               <div class="summary-row">
                 <span class="label">Available Balance</span>

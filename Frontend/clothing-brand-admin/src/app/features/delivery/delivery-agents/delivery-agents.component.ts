@@ -169,13 +169,13 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       @if (showModal()) {
         <div class="modal-backdrop fade show"></div>
         <div class="modal fade show d-block" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-dialog modal-dialog-centered adm-dialog" style="--w: 720px">
             <div class="modal-content">
               <div class="modal-header">
                 <h5 class="modal-title">{{ isEditing() ? 'Edit' : 'Add' }} Delivery Agent</h5>
                 <button type="button" class="btn-close" (click)="closeModal()"></button>
               </div>
-              <div class="modal-body">
+              <div class="modal-body adm-cols">
                 <div class="mb-3">
                   <label class="form-label">First Name</label>
                   <input type="text" class="form-control" [(ngModel)]="agentForm.firstName"
@@ -209,7 +209,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                 </div>
 
                 @if (isEditing()) {
-                  <div class="form-check">
+                  <div class="form-check form-switch align-self-end pb-2">
                     <input type="checkbox" class="form-check-input" id="isActive"
                            [(ngModel)]="agentForm.isActive">
                     <label class="form-check-label" for="isActive">Active</label>

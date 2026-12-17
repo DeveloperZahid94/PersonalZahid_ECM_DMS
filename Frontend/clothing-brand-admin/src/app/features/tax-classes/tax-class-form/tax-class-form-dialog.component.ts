@@ -19,14 +19,13 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
     <div class="dialog-container">
       <div class="dialog-header">
         <h2 class="modal-title mb-0">
-          <i class="bi bi-percent me-2 text-primary"></i>
           {{ isEdit ? 'Edit Tax Class' : 'Add Tax Class' }}
         </h2>
         <button type="button" class="btn-close" mat-dialog-close aria-label="Close"></button>
       </div>
 
       <div class="dialog-body">
-        <form [formGroup]="form">
+        <form [formGroup]="form" class="adm-cols">
           <div class="form-group mb-3">
             <label class="form-label">
               Name <span class="text-danger">*</span>
@@ -67,7 +66,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
             </small>
           </div>
 
-          <div class="form-group mb-3">
+          <div class="form-group wide">
             <label class="form-label">Description</label>
             <textarea class="form-control"
                       formControlName="description"
@@ -75,7 +74,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
                       placeholder="Optional notes about what this tax class applies to..."></textarea>
           </div>
 
-          <div class="status-section">
+          <div class="status-section wide">
             <div class="form-check form-switch d-flex align-items-center">
               <input class="form-check-input me-2"
                      type="checkbox"
@@ -133,15 +132,16 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 1.75rem;
+      padding: 0.85rem 1.4rem;
       border-bottom: 1px solid var(--adm-line);
       background: #ffffff;
       flex-shrink: 0;
     }
 
     .modal-title {
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--adm-ink);
       margin: 0;
     }
@@ -149,7 +149,6 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
     .btn-close {
       opacity: 0.4;
       padding: 0;
-      background: none;
       border: none;
       transition: opacity 0.2s ease;
     }
@@ -159,7 +158,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
     .dialog-body {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 1.75rem;
+      padding: 1.15rem 1.4rem;
       background: #ffffff;
     }
 
@@ -187,7 +186,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       outline: none;
     }
 
-    .input-group .form-control { border-right: none; }
+    .input-group .form-control { width: 1%; border-right: none; }
     .input-group-text {
       background: var(--adm-surface-3);
       border: 1px solid var(--adm-line-strong);
@@ -241,7 +240,7 @@ import { TaxClassDto, TaxClassSaveDto } from '../../../core/models';
       display: flex;
       justify-content: flex-end;
       gap: 0.75rem;
-      padding: 1rem 1.75rem;
+      padding: 0.75rem 1.4rem;
       border-top: 1px solid var(--adm-line);
       background: var(--adm-surface-2);
       flex-shrink: 0;

@@ -22,7 +22,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     MatSnackBarModule
   ],
   template: `
-    <div class="container-fluid" style="max-width: 1100px;">
+    <div class="container-fluid">
       <!-- Page Header -->
       <div class="d-flex align-items-center mb-4">
         <a routerLink="/orders" class="btn btn-link text-dark p-0 me-3">

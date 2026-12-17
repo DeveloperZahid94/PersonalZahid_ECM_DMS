@@ -25,7 +25,6 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
       <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4">
         <div class="mb-3 mb-sm-0">
           <h1 class="h3 fw-bold text-dark mb-1">
-            <i class="bi bi-grid text-primary me-2"></i>
             Categories
           </h1>
           <p class="text-muted mb-0">
@@ -404,10 +403,9 @@ export class CategoryListComponent implements OnInit {
 
   openCategoryDialog(category?: CategoryDto): void {
     const dialogRef = this.dialog.open(CategoryFormDialogComponent, {
-      width: '800px',
-      maxWidth: '90vw',
-      height: 'auto',
-      maxHeight: '85vh',
+      width: '1160px',
+      maxWidth: 'calc(100vw - 2rem)',
+      maxHeight: 'calc(100dvh - 2rem)',
       disableClose: false,
       panelClass: 'custom-dialog-container',
       data: category

@@ -432,7 +432,7 @@ type TabType = 'settings' | 'templates' | 'logs';
         <!-- Preview Modal -->
         @if (showPreview()) {
           <div class="modal-overlay" (click)="showPreview.set(false)">
-            <div class="modal preview-modal" (click)="$event.stopPropagation()">
+            <div class="modal adm-modal" style="--w: 1000px" (click)="$event.stopPropagation()">
               <div class="modal-header">
                 <h3>Template Preview</h3>
                 <button class="close-btn" (click)="showPreview.set(false)">
@@ -531,8 +531,6 @@ type TabType = 'settings' | 'templates' | 'logs';
     .tabs {
       display: flex;
       gap: 0.5rem;
-      max-width: 900px;
-      margin: 0 auto;
     }
 
     .tab {
@@ -559,8 +557,6 @@ type TabType = 'settings' | 'templates' | 'logs';
     }
 
     .page-main {
-      max-width: 900px;
-      margin: 0 auto;
       padding: 2rem;
     }
 
@@ -725,7 +721,7 @@ type TabType = 'settings' | 'templates' | 'logs';
     /* Form Elements */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -1250,8 +1246,6 @@ type TabType = 'settings' | 'templates' | 'logs';
       background: white;
       border-radius: 8px;
       padding: 1rem;
-      max-height: 400px;
-      overflow-y: auto;
     }
 
     @media (max-width: 768px) {

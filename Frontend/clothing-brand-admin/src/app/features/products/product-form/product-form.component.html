@@ -1,0 +1,293 @@
+<div class="page">
+  <header>
+    <a class="back" routerLink="/products" aria-label="Back to products"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+    <div>
+      <h1>{{ isEdit ? 'Edit product' : 'New product' }}</h1>
+      <p>{{ isEdit ? 'Changes reach the shop when you save.' : 'The shop card fills in as you type.' }}</p>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="card wait"><span class="spinner-border"></span> Loading</div>
+  } @else if (failed()) {
+    <div class="card wait">
+      <p>{{ isEdit ? 'This product' : 'The category list' }} did not load.</p>
+      <button type="button" class="btn btn-primary" (click)="load()">Try again</button>
+    </div>
+  } @else {
+    <div class="cols">
+      <aside>
+        <nav class="stepper" aria-label="Steps">
+          @for (s of steps; track s.id; let i = $index) {
+            <button type="button" [class.on]="step() === i" [class.done]="stateOf(i) === 'done'" [class.bad]="stateOf(i) === 'bad'" [attr.aria-current]="step() === i ? 'step' : null" (click)="go(i)">
+              <span class="dot"><i class="bi" [class]="stateOf(i) === 'bad' ? 'bi-exclamation-lg' : stateOf(i) === 'done' && step() !== i ? 'bi-check-lg' : 'bi-' + s.icon" aria-hidden="true"></i></span>
+              <span class="what"><strong>{{ s.name }}</strong><small>{{ stateOf(i) === 'bad' ? 'Something is missing' : s.about }}</small></span>
+            </button>
+          }
+        </nav>
+        <div class="stage">
+          <p class="cap">In your shop</p>
+          <app-product-card inert [product]="preview()" [eager]="true" />
+        </div>
+      </aside>
+      <div class="work">
+        <div class="steps">
+          <div class="step" [hidden]="step() !== 0">
+            <section class="card">
+              <h2 tabindex="-1">Photos</h2>
+              <app-product-photos [photos]="d().photos" (photosChange)="set({ photos: $event })" (uploading)="uploading.set($event)" [invalid]="!!error('photos')" />
+            </section>
+
+          </div>
+
+          <div class="step duo" [hidden]="step() !== 1">
+            <section class="card fields">
+              <h2 tabindex="-1">What it is</h2>
+              <div class="field wide">
+                <label for="f-name">Name</label>
+                <input id="f-name" class="form-control big" maxlength="300" autocomplete="off" placeholder="Kashmiri Almonds" [ngModel]="d().name" (ngModelChange)="set({ name: $event })" (blur)="touch('name')" [class.is-invalid]="error('name')" [attr.aria-invalid]="!!error('name')" aria-describedby="e-name">
+                <p class="err" id="e-name">{{ error('name') }}</p>
+              </div>
+
+              <div class="field wide">
+                @if (!categories().length) {
+                  <p class="hint">You have no categories yet. <a routerLink="/categories">Add a category</a> first, then come back.</p>
+                } @else if (fewCategories()) {
+                  <fieldset>
+                    <legend>Category</legend>
+                    <div class="picks">
+                      @for (c of categories(); track c.id; let first = $first) {
+                        <label class="pick" [class.on]="d().categoryId === c.id">
+                          <input type="radio" name="category" [id]="first ? 'f-category' : 'cat-' + c.id" [value]="c.id" [ngModel]="d().categoryId" (ngModelChange)="chooseCategory(c.id)">
+                          @if (d().categoryId === c.id) { <i class="bi bi-check-lg" aria-hidden="true"></i> } {{ c.name }}
+                        </label>
+                      }
+                    </div>
+                  </fieldset>
+                } @else {
+                  <label for="f-category">Category</label>
+                  <select id="f-category" class="form-select" [ngModel]="d().categoryId" (ngModelChange)="chooseCategory($event)" (blur)="touch('category')" [class.is-invalid]="error('category')" aria-describedby="e-category">
+                    <option value="" disabled>Choose one</option>
+                    @for (c of categories(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+                  </select>
+                }
+                <p class="err" id="e-category">{{ error('category') }}</p>
+              </div>
+
+              <div class="field">
+                <label for="f-sku">SKU</label>
+                <div class="with">
+                  <input id="f-sku" class="form-control" maxlength="100" autocomplete="off" placeholder="KA101" [ngModel]="d().sku" (ngModelChange)="set({ sku: $event }); touch('sku')" (blur)="touch('sku')" [class.is-invalid]="error('sku')" [attr.aria-invalid]="!!error('sku')" aria-describedby="e-sku h-sku">
+                  @if (!d().sku && d().name.trim()) { <button type="button" class="btn btn-outline-secondary" (mousedown)="$event.preventDefault()" (click)="suggestSku()">Suggest</button> }
+                </div>
+                <p class="err" id="e-sku">{{ error('sku') }}</p>
+                <p class="hint" id="h-sku">Your own code for this product. Shown on orders.</p>
+              </div>
+
+              <div class="field">
+                <label for="f-short">One line about it <em>optional</em></label>
+                <input id="f-short" class="form-control" maxlength="200" placeholder="Hand sorted, from this year's harvest" [ngModel]="d().shortDescription" (ngModelChange)="set({ shortDescription: $event })">
+                <p class="hint">Shown next to the name. {{ 200 - d().shortDescription.length }} characters left.</p>
+              </div>
+
+              <div class="field wide">
+                <label for="f-description">Full description <em>optional</em></label>
+                <textarea id="f-description" class="form-control" rows="4" placeholder="Taste, origin, how to store it" [ngModel]="d().description" (ngModelChange)="set({ description: $event })"></textarea>
+              </div>
+            </section>
+
+            @if (showSizeChart() || attributes().length) {
+              <section class="card fields">
+                <h2>Details</h2>
+                @for (a of attributes(); track a.name; let i = $index) {
+                  <div class="field" [class.mid]="a.dataType === 'bool'">
+                    @if (a.dataType === 'bool') {
+                      <label class="switch"><input type="checkbox" role="switch" [ngModel]="d().attributes[a.name]" (ngModelChange)="setAttribute(a.name, $event)"><span><strong>{{ a.name }}</strong></span></label>
+                    } @else {
+                      <label [for]="'attr-' + i">{{ a.name }}</label>
+                      @switch (a.dataType) {
+                        @case ('select') { <select [id]="'attr-' + i" class="form-select" [ngModel]="d().attributes[a.name] ?? ''" (ngModelChange)="setAttribute(a.name, $event)"><option value="">Not set</option>@for (o of a.options; track o) { <option [value]="o">{{ o }}</option> }</select> }
+                        @case ('number') { <input [id]="'attr-' + i" type="number" class="form-control" inputmode="decimal" [ngModel]="d().attributes[a.name]" (ngModelChange)="setAttribute(a.name, $event ?? '')"> }
+                        @default { <input [id]="'attr-' + i" class="form-control" [ngModel]="d().attributes[a.name]" (ngModelChange)="setAttribute(a.name, $event)"> }
+                      }
+                    }
+                  </div>
+                }
+                @if (showSizeChart()) {
+                  <div class="field">
+                    <label for="f-chart">Size chart</label>
+                    <select id="f-chart" class="form-select" [ngModel]="d().sizeChartId" (ngModelChange)="set({ sizeChartId: $event })"><option [ngValue]="null">None</option>@for (c of sizeCharts(); track c.id) { <option [ngValue]="c.id">{{ c.name }}</option> }</select>
+                    <p class="hint">Adds a size guide to the product page. <a routerLink="/size-charts" target="_blank">Manage charts</a></p>
+                  </div>
+                }
+              </section>
+            }
+          </div>
+
+          <div class="step duo" [hidden]="step() !== 2">
+            <section class="card">
+              <h2 tabindex="-1">{{ showPacks() ? 'Sizes, price and stock' : 'Price and stock' }}</h2>
+
+              @if (!category()) {
+                <p class="blank"><i class="bi bi-box-seam" aria-hidden="true"></i> Choose a category first. Its usual sizes then appear here.</p>
+              } @else {
+                @if (unit() && d().packs.length) {
+                  <div class="rate">
+                    <label for="f-rate">Price per {{ unit() }}</label>
+                    <div class="money"><span>₹</span><input id="f-rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" [ngModel]="d().rate" (ngModelChange)="set({ rate: $event })"><span>/ {{ unit() }}</span></div>
+                    <p>Every size below is priced from this. You can still change any of them.</p>
+                  </div>
+                }
+
+                @if (strayPacks()) { <p class="note"><i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ category()!.name }} products usually have no sizes. Remove these if you do not need them.</p> }
+
+                @if (d().packs.length) {
+                  <div class="packs" [class.flat]="!packsPriced()" [class.plain]="!unit()">
+                    <div class="head" aria-hidden="true"><span>{{ sizeName() }}</span>@if (packsPriced()) { <span>Price</span> }<span>In stock</span></div>
+                    @for (p of d().packs; track p.id) {
+                      <div class="pack">
+                        @if (unit()) { <span class="pouch" aria-hidden="true"><svg viewBox="0 0 40 48" [style.scale]="pouch(p)"><path d="M9 5h22l-1.5 6.5C35 18 37 26 37 34c0 8-4 11-17 11S3 42 3 34c0-8 2-16 7.5-22.5z"/><path class="lid" d="M8 3.5h24v5H8z"/><rect class="tag" x="11" y="24" width="18" height="11" rx="2"/></svg></span> }
+                        <div class="cell name">
+                          <input [id]="'f-pack-name-' + p.id" class="form-control" maxlength="50" autocomplete="off" [placeholder]="unit() ? '250g' : sizeName()" [ngModel]="p.name" (ngModelChange)="setPack(p.id, { name: $event })" (blur)="touch('pack-name-' + p.id)" [class.is-invalid]="error('pack-name-' + p.id)" [attr.aria-label]="sizeName()">
+                          <p class="err">{{ error('pack-name-' + p.id) }}</p>
+                        </div>
+                        @if (packsPriced()) {
+                          <div class="cell price">
+                            <div class="input-group"><span class="input-group-text">₹</span>
+                              <input [id]="'f-pack-price-' + p.id" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" placeholder="0" [ngModel]="priceOf(p)" (ngModelChange)="setPack(p.id, { price: $event, ownPrice: true })" (blur)="leavePrice(p, $event)" [class.is-invalid]="error('pack-price-' + p.id)" [attr.aria-label]="'Price of ' + (p.name || 'this size')"></div>
+                            @if (rateOffer(p); as by) { <button type="button" class="use" (click)="setPack(p.id, { price: null, ownPrice: false })">Use {{ by | rupee }} from the rate</button> }
+                            <p class="err">{{ error('pack-price-' + p.id) }}</p>
+                          </div>
+                        }
+                        <div class="cell stock">
+                          <input [id]="'f-pack-stock-' + p.id" type="number" class="form-control" min="0" step="1" inputmode="numeric" placeholder="0" [ngModel]="p.stock" (ngModelChange)="setPack(p.id, { stock: $event })" (blur)="touch('pack-stock-' + p.id)" [class.is-invalid]="error('pack-stock-' + p.id)" [attr.aria-label]="'Stock of ' + (p.name || 'this size')">
+                          <p class="err">{{ error('pack-stock-' + p.id) }}</p>
+                        </div>
+                        <button type="button" class="icon" (click)="removePack(p.id)" [attr.aria-label]="'Remove ' + (p.name || 'this size')"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                      </div>
+                    }
+                  </div>
+                }
+
+                @if (showPacks()) {
+                  <div class="adders">
+                    @for (x of morePresets(); track x) { <button type="button" class="chip" (click)="addPack(x)"><i class="bi bi-plus" aria-hidden="true"></i>{{ x }}</button> }
+                    <button type="button" class="chip" (click)="addPack()"><i class="bi bi-plus" aria-hidden="true"></i>{{ d().packs.length ? 'Another size' : 'Add a size' }}</button>
+                    @if (d().packs.length) { <span class="sum">{{ totalStock() }} in stock altogether</span> }
+                  </div>
+                  @if (!d().packs.length) { <p class="hint">Without sizes, the product is sold as one item at the price below.</p> }
+                }
+
+                @if (showPrice() || showStock()) {
+                  <div class="fields">
+                    @if (showPrice()) {
+                      <div class="field">
+                        <label for="f-price">Price</label>
+                        <div class="input-group"><span class="input-group-text">₹</span><input id="f-price" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" placeholder="0" [ngModel]="d().price" (ngModelChange)="set({ price: $event })" (blur)="touch('price')" [class.is-invalid]="error('price')" aria-describedby="e-price"></div>
+                        <p class="err" id="e-price">{{ error('price') }}</p>
+                        @if (d().packs.length) { <p class="hint">The same for every size.</p> }
+                      </div>
+                    }
+                    @if (showStock()) {
+                      <div class="field">
+                        <label for="f-stock">In stock</label>
+                        <input id="f-stock" type="number" class="form-control" min="0" step="1" inputmode="numeric" placeholder="0" [ngModel]="d().stock" (ngModelChange)="set({ stock: $event })" (blur)="touch('stock')" [class.is-invalid]="error('stock')" aria-describedby="e-stock">
+                        <p class="err" id="e-stock">{{ error('stock') }}</p>
+                      </div>
+                    }
+                  </div>
+                }
+
+              }
+            </section>
+
+            @if (category()) {
+              <section class="card">
+                <h2>Discount and stock alert</h2>
+                <div class="fields">
+                  <div class="field">
+                    <label for="f-was">Old price{{ unit() && d().packs.length ? ' per ' + unit() : '' }} <em>optional</em></label>
+                    <div class="input-group"><span class="input-group-text">₹</span><input id="f-was" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" placeholder="0" [ngModel]="d().compareAtPrice" (ngModelChange)="set({ compareAtPrice: $event })" (blur)="touch('was')" [class.is-invalid]="error('was')" aria-describedby="e-was h-was"></div>
+                    <p class="err" id="e-was">{{ error('was') }}</p>
+                    @if (!d().compareAtPrice) { <p class="hint" id="h-was">Fill this in to show a discount.</p> }
+                    @else if (discounts().length) {
+                      <ul class="hint cuts" id="h-was">@for (p of discounts(); track p.name) { <li><span>{{ p.name || 'Shown as' }}</span> <s>{{ p.was! | rupee }}</s> {{ p.price | rupee }} <b>{{ p.percentOff }}% off</b></li> }</ul>
+                    } @else { <p class="hint" id="h-was">No discount shows yet. The old price must be higher than the price now{{ unit() && d().packs.length ? ' for a whole ' + unit() : '' }}.</p> }
+                  </div>
+                  <div class="field">
+                    <label for="f-low">Warn me when stock falls to</label>
+                    <input id="f-low" type="number" class="form-control" min="0" step="1" inputmode="numeric" placeholder="10" [ngModel]="d().lowStockThreshold" (ngModelChange)="set({ lowStockThreshold: $event })" (blur)="touch('low')" [class.is-invalid]="error('low')" aria-describedby="e-low">
+                    <p class="err" id="e-low">{{ error('low') }}</p>
+                    @if (d().packs.length) { <p class="hint">Counted over all sizes together.</p> }
+                  </div>
+                </div>
+              </section>
+            }
+
+            @if (showColors()) {
+              <section class="card">
+                <h2>Colours</h2>
+                @for (c of d().colors; track c.id) {
+                  <div class="color">
+                    <input type="color" class="form-control form-control-color" [ngModel]="c.colorCode" (ngModelChange)="setColor(c.id, { colorCode: $event })" [attr.aria-label]="'Shade of ' + (c.name || 'this colour')">
+                    <div class="cell"><input [id]="'f-color-' + c.id" class="form-control" maxlength="50" placeholder="Navy blue" [ngModel]="c.name" (ngModelChange)="setColor(c.id, { name: $event })" (blur)="touch('color-' + c.id)" [class.is-invalid]="error('color-' + c.id)" aria-label="Colour name"><p class="err">{{ error('color-' + c.id) }}</p></div>
+                    <button type="button" class="icon" (click)="removeColor(c.id)" [attr.aria-label]="'Remove ' + (c.name || 'this colour')"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                  </div>
+                }
+                <div class="adders"><button type="button" class="chip" (click)="addColor()"><i class="bi bi-plus" aria-hidden="true"></i>Add a colour</button></div>
+              </section>
+            }
+
+          </div>
+
+          <div class="step duo" [hidden]="step() !== 3">
+            <section class="card">
+              <h2 tabindex="-1">Tax</h2>
+              <label class="switch"><input type="checkbox" role="switch" [ngModel]="d().isTaxable" (ngModelChange)="set({ isTaxable: $event })"><span><strong>Charge GST on this product</strong><small>Added at checkout, at the rate of its tax class.</small></span></label>
+              @if (d().isTaxable) {
+                <div class="fields">
+                  <div class="field">
+                    <label for="f-tax">Tax class</label>
+                    <select id="f-tax" class="form-select" [ngModel]="d().taxClassId" (ngModelChange)="set({ taxClassId: $event })"><option [ngValue]="null">None, so no GST is added</option>@for (t of taxClasses(); track t.id) { <option [ngValue]="t.id">{{ t.name }} ({{ t.ratePercent }}%)</option> }</select>
+                    <p class="hint"><a routerLink="/tax-classes" target="_blank">{{ taxClasses().length ? 'Manage tax classes' : 'Add your first tax class' }}</a></p>
+                  </div>
+                  <div class="field">
+                    <label for="f-hsn">HSN code <em>optional</em></label>
+                    <input id="f-hsn" class="form-control" maxlength="20" placeholder="0802" [ngModel]="d().hsnCode" (ngModelChange)="set({ hsnCode: $event })">
+                  </div>
+                </div>
+              }
+            </section>
+
+            <section class="card fields">
+              <h2>In the shop</h2>
+              <label class="switch"><input type="checkbox" role="switch" [ngModel]="d().isActive" (ngModelChange)="set({ isActive: $event })"><span><strong>Show in the shop</strong><small>{{ d().isActive ? 'Customers see it as soon as you save.' : 'Saved, but hidden from customers.' }}</small></span></label>
+              <label class="switch"><input type="checkbox" role="switch" [ngModel]="d().isFeatured" (ngModelChange)="set({ isFeatured: $event })"><span><strong>Add to Our picks</strong><small>The shop page with your favourites.</small></span></label>
+              @if (notes().length) { <ul class="notes">@for (n of notes(); track n) { <li>{{ n }}</li> }</ul> }
+            </section>
+
+            @if (productId) {
+              <section class="card">
+                <h2>Promo codes</h2>
+                <p class="hint">These save by themselves, separately from the rest of this page.</p>
+                <app-product-promos [productId]="productId" />
+              </section>
+            }
+          </div>
+        </div>
+
+        <div class="savebar">
+          <div class="state" aria-live="polite">
+            @if (saveError()) { <p class="bad">{{ saveError() }}</p> }
+            @else if (problems().length && (changed() || !isEdit)) { <button type="button" (click)="showProblems()"><small>Still needed</small>{{ missing() }}</button> }
+            @else if (changed()) { <p>{{ isEdit ? 'You have changes that are not saved.' : 'Everything is in. Ready to save.' }}</p> }
+            @else { <p>No changes yet.</p> }
+          </div>
+          @if (step() > 0) { <button type="button" class="btn btn-outline-secondary" (click)="go(step() - 1, true)" aria-label="Back one step"><i class="bi bi-arrow-left" aria-hidden="true"></i><span class="wide-only"> Back</span></button> }
+          @if (step() < steps.length - 1) { <button type="button" class="btn" [class.btn-primary]="!saveReady()" [class.btn-outline-secondary]="saveReady()" (click)="go(step() + 1, true)">Next <i class="bi bi-arrow-right" aria-hidden="true"></i></button> }
+          @if (saveReady()) { <button type="button" class="btn btn-primary" [disabled]="saving() || (isEdit && !changed())" (click)="save()">@if (saving()) { <span class="spinner-border spinner-border-sm"></span> } {{ isEdit ? 'Save' : 'Save product' }}</button> }
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -20,7 +20,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     <div class="inbox-page">
       <header class="inbox-header">
         <div>
-          <h1><i class="bi bi-envelope-paper"></i> Contact Messages</h1>
+          <h1>Contact Messages</h1>
           <p class="subtitle">
             {{ totalCount() }} message(s)
             @if (unreadCount() > 0) {
@@ -173,7 +173,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
       <!-- Reply composer -->
       @if (replyTo()) {
         <div class="modal-backdrop" (click)="cancelReply()">
-          <div class="modal-card reply-modal" (click)="$event.stopPropagation()">
+          <div class="modal-card reply-modal adm-modal" style="--w: 940px" (click)="$event.stopPropagation()">
             <header class="reply-modal-header">
               <div>
                 <h3>Reply to {{ replyTo()!.name }}</h3>
@@ -184,6 +184,8 @@ import { ContactMessage } from '../../core/models/contact-message.model';
               </button>
             </header>
 
+            <div class="reply-cols">
+            <div>
             <div class="reply-modal-meta">
               <span class="meta-chip"><i class="bi bi-tag"></i> Re: {{ replyTo()!.subject }}</span>
             </div>
@@ -193,17 +195,20 @@ import { ContactMessage } from '../../core/models/contact-message.model';
               <blockquote>{{ replyTo()!.message }}</blockquote>
             </div>
 
+            </div>
+
             <div class="reply-modal-compose">
               <label for="reply-textarea">Your reply</label>
               <textarea
                 id="reply-textarea"
                 class="reply-textarea"
-                rows="6"
+                rows="9"
                 placeholder="Type your reply here. The customer will receive this as an email from your configured sender."
                 [(ngModel)]="replyDraft"
                 [disabled]="sendingReply()"
                 maxlength="5000"></textarea>
               <div class="reply-counter">{{ replyDraft.length }} / 5000</div>
+            </div>
             </div>
 
             @if (replyError()) {
@@ -250,18 +255,10 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     </div>
   `,
   styles: [`
-    .inbox-page { padding: 1.25rem; max-width: 1400px; margin: 0 auto; }
-
     .inbox-header {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;
     }
-    .inbox-header h1 {
-      font-size: 1.5rem; font-weight: 600; color: var(--adm-ink);
-      margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.5rem;
-    }
-    .inbox-header h1 i { color: var(--primary-color, var(--adm-accent)); }
-    .subtitle { color: var(--adm-muted); font-size: 0.875rem; margin: 0; }
     .unread-pill {
       display: inline-block; padding: 0.0625rem 0.5rem; border-radius: 999px;
       background: #fef2f2; color: #b91c1c; font-weight: 600; font-size: 0.75rem;
@@ -482,7 +479,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     .reply-modal-header {
       display: flex; align-items: flex-start; justify-content: space-between;
       gap: 1rem;
-      padding: 1.25rem 1.5rem 0.875rem;
+      padding: 0.9rem 1.5rem 0.8rem;
       border-bottom: 1px solid var(--adm-line);
     }
     .reply-modal-header h3 {
@@ -490,7 +487,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
       font-size: 1.0625rem;
       color: var(--adm-ink);
     }
-    .reply-modal-sub { margin: 0; font-size: 0.8125rem; color: var(--adm-muted); }
+    .reply-modal .reply-modal-sub { margin: 0; font-size: 0.8125rem; color: var(--adm-muted); }
     .modal-close {
       width: 32px; height: 32px;
       border: none; background: transparent;
@@ -500,6 +497,11 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     .modal-close:hover:not(:disabled) { background: var(--adm-surface-3); color: var(--adm-ink); }
     .modal-close:disabled { opacity: 0.4; cursor: not-allowed; }
 
+    .reply-cols { min-height: 0; overflow-y: auto; }
+    @media (min-width: 700px) {
+      .reply-cols { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+      .reply-modal-original blockquote { max-height: max(180px, 100dvh - 330px); }
+    }
     .reply-modal-meta {
       display: flex; gap: 0.5rem; flex-wrap: wrap;
       padding: 0.75rem 1.5rem 0;
@@ -532,7 +534,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
     }
 
     .reply-modal-compose {
-      padding: 0.5rem 1.5rem 0;
+      padding: 0.75rem 1.5rem 0;
       display: flex; flex-direction: column; gap: 0.4375rem;
     }
     .reply-modal-compose label {
@@ -579,7 +581,7 @@ import { ContactMessage } from '../../core/models/contact-message.model';
 
     .reply-modal-actions {
       display: flex; justify-content: flex-end; gap: 0.625rem;
-      padding: 1rem 1.5rem 1.25rem;
+      padding: 0.75rem 1.5rem 0.85rem;
       border-top: 1px solid var(--adm-line);
       margin-top: 1rem;
     }

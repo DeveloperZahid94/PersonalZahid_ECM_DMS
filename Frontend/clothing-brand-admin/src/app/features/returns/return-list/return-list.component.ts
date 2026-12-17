@@ -226,7 +226,7 @@ import { ReturnRequest, ReturnStatus, ReturnStatusUpdate } from '../../../core/m
     <!-- Full Detail Modal -->
     @if (detailReturn(); as d) {
       <div class="modal d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-dialog modal-dialog-centered adm-dialog" style="--w: 960px">
           <div class="modal-content">
             <div class="modal-header">
               <h5 class="modal-title">Return {{ d.returnNumber }}</h5>
@@ -245,15 +245,15 @@ import { ReturnRequest, ReturnStatus, ReturnStatusUpdate } from '../../../core/m
               </div>
 
               <dl class="row small mb-3">
-                <dt class="col-sm-4 text-muted">Order</dt><dd class="col-sm-8">{{ d.orderNumber }}</dd>
-                <dt class="col-sm-4 text-muted">Customer</dt><dd class="col-sm-8">{{ d.customerName || 'N/A' }}</dd>
-                <dt class="col-sm-4 text-muted">Email</dt><dd class="col-sm-8">{{ d.customerEmail || '—' }}</dd>
-                <dt class="col-sm-4 text-muted">Requested On</dt><dd class="col-sm-8">{{ d.createdAt | date:'MMM d, y, h:mm a' }}</dd>
+                <dt class="col-sm-2 text-muted">Order</dt><dd class="col-sm-4">{{ d.orderNumber }}</dd>
+                <dt class="col-sm-2 text-muted">Customer</dt><dd class="col-sm-4">{{ d.customerName || 'N/A' }}</dd>
+                <dt class="col-sm-2 text-muted">Email</dt><dd class="col-sm-4">{{ d.customerEmail || '—' }}</dd>
+                <dt class="col-sm-2 text-muted">Requested On</dt><dd class="col-sm-4">{{ d.createdAt | date:'MMM d, y, h:mm a' }}</dd>
                 @if (d.pickupScheduledDate) {
-                  <dt class="col-sm-4 text-muted">Pickup Scheduled</dt><dd class="col-sm-8">{{ d.pickupScheduledDate | date:'MMM d, y' }}</dd>
+                  <dt class="col-sm-2 text-muted">Pickup Scheduled</dt><dd class="col-sm-4">{{ d.pickupScheduledDate | date:'MMM d, y' }}</dd>
                 }
                 @if (d.processedAt) {
-                  <dt class="col-sm-4 text-muted">Last Updated</dt><dd class="col-sm-8">{{ d.processedAt | date:'MMM d, y, h:mm a' }}</dd>
+                  <dt class="col-sm-2 text-muted">Last Updated</dt><dd class="col-sm-4">{{ d.processedAt | date:'MMM d, y, h:mm a' }}</dd>
                 }
               </dl>
 

@@ -445,13 +445,14 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       @if (showStatusModal()) {
         <div class="modal-backdrop fade show"></div>
         <div class="modal fade show d-block" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-dialog modal-dialog-centered adm-dialog" style="--w: 860px">
             <div class="modal-content">
               <div class="modal-header">
                 <h5 class="modal-title">Update Delivery Status</h5>
                 <button type="button" class="btn-close" (click)="closeStatusModal()"></button>
               </div>
-              <div class="modal-body">
+              <div class="modal-body adm-cols">
+                <div class="adm-stack">
                 <div class="mb-3 p-3 bg-light rounded">
                   <div class="row">
                     <div class="col-6">
@@ -505,6 +506,8 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                   </div>
                 </div>
 
+                </div>
+                <div class="adm-stack">
                 @if (statusUpdate.status === 'Delivered' && isCOD(selectedDelivery()?.paymentMethod || '')) {
                   <div class="alert alert-info mb-3">
                     <i class="bi bi-cash-coin me-2"></i>
@@ -541,6 +544,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
                     </select>
                   </div>
                 }
+                </div>
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" (click)="closeStatusModal()">Cancel</button>

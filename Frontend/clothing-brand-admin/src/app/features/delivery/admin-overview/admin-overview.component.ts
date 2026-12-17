@@ -445,14 +445,14 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
       <!-- Assignment Modal -->
       @if (showAssignModal()) {
         <div class="modal-overlay" (click)="closeAssignModal()"></div>
-        <div class="custom-modal">
+        <div class="custom-modal adm-modal" style="--w: 860px">
           <div class="modal-header">
             <h5><i class="bi bi-person-plus me-2"></i>Assign Delivery</h5>
             <button class="modal-close" (click)="closeAssignModal()">
               <i class="bi bi-x-lg"></i>
             </button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body adm-cols adm-cols--side">
             <div class="order-summary">
               <div class="summary-row">
                 <span class="label">Order</span>
@@ -468,6 +468,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
               </div>
             </div>
 
+            <div class="adm-stack">
             <div class="form-group">
               <label>Select Delivery Agent</label>
               <select class="form-select" [(ngModel)]="assignmentForm.deliveryAgentId">
@@ -500,6 +501,7 @@ import { BreadcrumbComponent, BreadcrumbItem } from '../../../shared/components/
               <label>Notes (optional)</label>
               <textarea class="form-control" rows="2" [(ngModel)]="assignmentForm.notes"
                         placeholder="Special instructions for delivery..."></textarea>
+            </div>
             </div>
           </div>
           <div class="modal-footer">
