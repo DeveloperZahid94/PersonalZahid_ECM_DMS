@@ -21,7 +21,7 @@ import { RupeePipe } from '../../../shared/shop/rupee.pipe';
 import { tintOf } from '../../../shared/shop/tint';
 import { TaxLine, TotalsComponent } from '../../../shared/shop/totals.component';
 
-/** Offered as suggestions, so the GST split matches the store's own state reliably. */
+/** The State dropdown: India's states and union territories, so the GST split matches the store's own state reliably. */
 const INDIAN_STATES = [
   'Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh',
   'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand',
@@ -253,7 +253,7 @@ export class CheckoutComponent implements OnInit {
       this.shippingForm.markAllAsTouched();
       this.snackBar.open('Some delivery details are missing.', 'Close', { duration: 4000 });
       // Take the shopper to the first field that needs them.
-      setTimeout(() => document.querySelector<HTMLElement>('app-checkout input.ng-invalid')?.focus());
+      setTimeout(() => document.querySelector<HTMLElement>('app-checkout :is(input, select).ng-invalid')?.focus());
       return;
     }
 

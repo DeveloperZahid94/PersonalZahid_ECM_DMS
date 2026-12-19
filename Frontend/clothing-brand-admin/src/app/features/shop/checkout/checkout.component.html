@@ -54,12 +54,21 @@
             </div>
             <div class="sh-field">
               <label for="co-state">State</label>
-              <input id="co-state" class="sh-input" formControlName="state" autocomplete="address-level1" list="co-states">
-              <datalist id="co-states">@for (s of states; track s) { <option [value]="s"></option> }</datalist>
-              @if (bad('state')) { <span class="sh-error">Enter the state</span> }
+              <select id="co-state" class="sh-input" formControlName="state" autocomplete="address-level1">
+                <option value="" disabled>Choose your state</option>
+                @for (s of states; track s) { <option [value]="s">{{ s }}</option> }
+              </select>
+              @if (bad('state')) { <span class="sh-error">Choose the state</span> }
+            </div>
+            <div class="sh-field">
+              <label for="co-country">Country</label>
+              <div class="locked">
+                <input id="co-country" class="sh-input" formControlName="country" autocomplete="country-name" aria-describedby="co-country-note">
+                <i class="bi bi-lock-fill" aria-hidden="true"></i>
+              </div>
             </div>
           </div>
-          <p class="sh-muted sh-small">We deliver within India.</p>
+          <p id="co-country-note" class="sh-muted sh-small">We deliver within India only.</p>
         </form>
 
         <fieldset>

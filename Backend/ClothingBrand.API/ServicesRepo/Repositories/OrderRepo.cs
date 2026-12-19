@@ -502,7 +502,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     checkout.ShippingAddress.City,
                     checkout.ShippingAddress.State,
                     checkout.ShippingAddress.PostalCode,
-                    checkout.ShippingAddress.Country,
+                    Country = "India", // The shop delivers only within India.
                     AddressType = "Shipping"
                 }, transaction);
 
@@ -1120,7 +1120,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     guestCheckout.ShippingAddress.City,
                     guestCheckout.ShippingAddress.State,
                     guestCheckout.ShippingAddress.PostalCode,
-                    guestCheckout.ShippingAddress.Country,
+                    Country = "India", // The shop delivers only within India.
                     AddressType = "Shipping"
                 }, transaction);
 
