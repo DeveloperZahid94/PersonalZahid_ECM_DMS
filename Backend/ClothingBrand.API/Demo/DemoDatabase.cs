@@ -63,6 +63,7 @@ namespace ClothingBrand.API.Demo
                 {
                     await AddAdminAsync(demo, admin);
                 }
+                await CopyBrandAsync(demo);
                 return true;
             }
             finally
@@ -101,6 +102,33 @@ namespace ClothingBrand.API.Demo
             await AddAdminAsync(demo, admin);
             await demo.ExecuteAsync("SELECT set_config('demo.assets', @assets, false)", new { assets = $"{assetBaseUrl}/demo/" });
             await RunScriptAsync(demo, "demo-seed.sql");
+        }
+
+        /// <summary>The demo store carries the real shop's name and logo, not the schema's placeholder brand.</summary>
+        private async Task CopyBrandAsync(NpgsqlConnection demo)
+        {
+            BrandCopy? brand;
+            await using (var real = new NpgsqlConnection(_realConnectionString))
+            {
+                brand = await real.QueryFirstOrDefaultAsync<BrandCopy>(
+                    @"SELECT BrandName, BrandTagline, LogoUrl, FaviconUrl, FooterText, CopyrightText
+                      FROM BrandSettings ORDER BY IsActive DESC, UpdatedAt DESC LIMIT 1");
+            }
+            if (brand == null) return;
+
+            await demo.ExecuteAsync(
+                @"UPDATE BrandSettings SET BrandName = @BrandName, BrandTagline = @BrandTagline, LogoUrl = @LogoUrl,
+                         FaviconUrl = @FaviconUrl, FooterText = @FooterText, CopyrightText = @CopyrightText", brand);
+        }
+
+        private sealed class BrandCopy
+        {
+            public string BrandName { get; set; } = string.Empty;
+            public string? BrandTagline { get; set; }
+            public string? LogoUrl { get; set; }
+            public string? FaviconUrl { get; set; }
+            public string? FooterText { get; set; }
+            public string? CopyrightText { get; set; }
         }
 
         private static Task AddAdminAsync(NpgsqlConnection demo, AdminUser admin)

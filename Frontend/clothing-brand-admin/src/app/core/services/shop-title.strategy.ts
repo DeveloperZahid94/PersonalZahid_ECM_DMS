@@ -18,7 +18,9 @@ export class ShopTitleStrategy extends TitleStrategy {
     effect(() => {
       const page = this.page();
       this.theme.theme();
-      if (page) this.title.setTitle(page.includes(' - ') ? page : `${page} | ${this.theme.getBrandName()}`);
+      const brand = this.theme.getBrandName();
+      if (page === 'Home') this.title.setTitle(brand);
+      else if (page) this.title.setTitle(page.includes(' - ') ? page : `${page} | ${brand}`);
     });
   }
 

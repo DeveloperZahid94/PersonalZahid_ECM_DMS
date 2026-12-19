@@ -17,7 +17,7 @@ export class DemoModeService {
   private readonly auth = inject(AuthService);
   private readonly demoUserId = signal(localStorage.getItem(STORAGE_KEY));
 
-  readonly available = computed(() => this.auth.user()?.role === UserRole.Admin);
+  readonly available = computed(() => environment.demoMode && this.auth.user()?.role === UserRole.Admin);
   readonly active = computed(() => this.available() && this.demoUserId() === this.auth.user()?.id);
   readonly busy = signal(false);
   readonly error = signal('');
