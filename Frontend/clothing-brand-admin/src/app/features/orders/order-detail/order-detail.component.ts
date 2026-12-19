@@ -11,6 +11,7 @@ import { OrderDto } from '../../../core/models';
 import { DeliveryAgent } from '../../../core/models/delivery.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { BillPreviewComponent } from '../../../shared/bill/bill-preview.component';
+import { LabelPreviewComponent } from '../../../shared/label/label-preview.component';
 import { CounterSaleService } from '../../../core/services/counter-sale.service';
 import { OrderBill } from '../../../core/models/counter-sale.model';
 import { ProfitService } from '../../../core/services/profit.service';
@@ -25,7 +26,8 @@ import { OrderProfitDetail } from '../../../core/models/profit.model';
     FormsModule,
     MatDialogModule,
     MatSnackBarModule,
-    BillPreviewComponent
+    BillPreviewComponent,
+    LabelPreviewComponent
   ],
   template: `
     <div class="container-fluid">
@@ -50,10 +52,16 @@ import { OrderProfitDetail } from '../../../core/models/profit.model';
             </span>
             <button type="button" class="btn btn-outline-primary" (click)="openBill()" [disabled]="billBusy()">
               <i class="bi bi-printer me-1"></i>{{ billBusy() ? 'Opening…' : 'Print bill' }}</button>
+            <!-- A courier label only makes sense for an order that is sent; a store sale is handed over. -->
+            @if (order()!.source !== 'Store' && order()!.status !== 'Cancelled') {
+              <button type="button" class="btn btn-outline-primary" (click)="openLabel()" [disabled]="billBusy()">
+                <i class="bi bi-tag me-1"></i>Print label</button>
+            }
           </div>
         }
       </div>
       @if (bill(); as b) { <app-bill-preview [bill]="b" (closed)="bill.set(null)" /> }
+      @if (label(); as l) { <app-label-preview [bills]="[l]" (closed)="label.set(null)" /> }
 
       @if (loading()) {
         <div class="d-flex justify-content-center align-items-center py-5">
@@ -513,6 +521,22 @@ export class OrderDetailComponent implements OnInit {
   readonly billBusy = signal(false);
 
   /** The printable bill of this order: A4 or receipt printer. */
+  readonly label = signal<OrderBill | null>(null);
+
+  /** The courier label of this order: 4×6 label printer or A4. */
+  openLabel(): void {
+    const id = this.order()?.id;
+    if (!id) return;
+    this.billBusy.set(true);
+    this.counterSales.bill(id).subscribe({
+      next: b => { this.billBusy.set(false); this.label.set(b); },
+      error: e => {
+        this.billBusy.set(false);
+        this.snackBar.open(e?.error?.message || e?.message || 'Could not open the label.', 'Close', { duration: 5000 });
+      }
+    });
+  }
+
   openBill(): void {
     const id = this.order()?.id;
     if (!id) return;

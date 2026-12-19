@@ -119,6 +119,14 @@ export interface OrderBill {
   customerPhone: string | null;
   customerEmail: string | null;
   address: string | null;
+  /** The delivery address in parts, for the courier label. */
+  shipName?: string | null;
+  shipPhone?: string | null;
+  shipLine1?: string | null;
+  shipLine2?: string | null;
+  shipCity?: string | null;
+  shipState?: string | null;
+  shipPostalCode?: string | null;
   notes: string | null;
   seller: {
     name: string; logoUrl: string | null; address: string | null; phone: string | null; email: string | null;

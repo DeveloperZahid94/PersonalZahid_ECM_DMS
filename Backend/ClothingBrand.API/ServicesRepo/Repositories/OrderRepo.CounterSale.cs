@@ -289,7 +289,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                             ELSE u.Email END AS CustomerEmail,
                        CASE WHEN o.Source = 'Store' THEN NULL
                             ELSE concat_ws(', ', a.AddressLine1, NULLIF(a.AddressLine2, ''), a.City, btrim(COALESCE(a.State, '') || ' ' || COALESCE(a.PostalCode, ''))) END AS Address,
-                       NULLIF(btrim(regexp_replace(COALESCE(o.Notes, ''), '\[GUEST:[^\]]*\]', '')), '') AS Notes
+                       NULLIF(btrim(regexp_replace(COALESCE(o.Notes, ''), '\[GUEST:[^\]]*\]', '')), '') AS Notes,
+                       a.FullName AS ShipName, NULLIF(a.PhoneNumber, '') AS ShipPhone, a.AddressLine1 AS ShipLine1,
+                       NULLIF(a.AddressLine2, '') AS ShipLine2, a.City AS ShipCity, a.State AS ShipState, NULLIF(a.PostalCode, '') AS ShipPostalCode
                 FROM Orders o
                 LEFT JOIN Users u ON u.Id = o.CustomerId
                 LEFT JOIN Addresses a ON a.Id = o.ShippingAddressId

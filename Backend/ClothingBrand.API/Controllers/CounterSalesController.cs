@@ -54,6 +54,19 @@ namespace ClothingBrand.API.Controllers
                 ? Ok(new { success = true, data = bill })
                 : NotFound(new { success = false, message = "That order was not found." }));
 
+        /// <summary>Everything the courier labels of several orders need, in the order asked for (up to 100).</summary>
+        [HttpPost("~/api/orders/labels")]
+        public Task<IActionResult> Labels([FromBody] LabelRequestDto body) => Run("preparing the labels", gated: false, async () =>
+        {
+            var ids = (body?.OrderIds ?? new()).Distinct().ToList();
+            if (ids.Count == 0) return BadRequest(new { success = false, message = "Choose at least one order." });
+            if (ids.Count > 100) return BadRequest(new { success = false, message = "Print up to 100 labels at a time." });
+            var bills = new List<OrderBillDto>();
+            foreach (var id in ids)
+                if (await _orders.GetBillAsync(id) is { } bill) bills.Add(bill);
+            return Ok(new { success = true, data = bills });
+        });
+
         private Guid UserId() => HttpContext.Items["UserId"] as Guid? ?? Guid.Empty;
 
         private async Task<IActionResult> Run(string doing, bool gated, Func<Task<IActionResult>> action)

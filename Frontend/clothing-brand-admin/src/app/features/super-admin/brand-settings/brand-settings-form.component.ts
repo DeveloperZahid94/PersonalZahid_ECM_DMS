@@ -5,6 +5,7 @@ import { Router, RouterModule } from '@angular/router';
 import { SuperAdminService } from '../../../core/services/super-admin.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../core/models/brand-settings.model';
+import { ADMIN_THEMES, AdminTheme, DEFAULT_ADMIN_THEME, accentColors, hasOwnAccent, themeOf } from '../../../core/models/admin-themes';
 
 @Component({
   selector: 'app-brand-settings-form',
@@ -86,6 +87,49 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
             </div>
           </div>
 
+          <!-- Theme: a ready-made look, like DineCore's -->
+          <div class="form-card">
+            <h2><i class="bi bi-palette2"></i> Theme</h2>
+            <p class="card-hint">Pick a look for the admin panel and the shop. It sets the sidebar, buttons and background together. Save to apply it.</p>
+            <div class="theme-grid" role="radiogroup" aria-label="Theme">
+              @for (t of themes; track t.id) {
+                <button type="button" role="radio" class="theme-card" [class.on]="currentTheme()?.id === t.id" [attr.aria-checked]="currentTheme()?.id === t.id" (click)="pickTheme(t)">
+                  <span class="mock" aria-hidden="true" [style.background]="t.colors.bodyBgColor">
+                    <span class="m-side" [style.background]="t.colors.sidebarBgColor">
+                      <i [style.background]="t.colors.primaryColor"></i><i [style.background]="t.colors.sidebarTextColor"></i><i [style.background]="t.colors.sidebarTextColor"></i>
+                    </span>
+                    <span class="m-main">
+                      <span class="m-card"><b [style.background]="t.colors.primaryColor"></b><b [style.background]="t.colors.accentColor"></b></span>
+                      <span class="m-btn" [style.background]="t.colors.primaryColor"></span>
+                    </span>
+                  </span>
+                  <span class="t-name">{{ t.name }} @if (t.id === defaultTheme) { <small>default</small> }</span>
+                  <span class="t-mood">{{ t.mood }}</span>
+                  @if (currentTheme()?.id === t.id) { <span class="tick" aria-hidden="true"><i class="bi bi-check-lg"></i></span> }
+                </button>
+              }
+            </div>
+            @if (!currentTheme()) {
+              <p class="custom-note"><i class="bi bi-sliders"></i> You are using your own colours (under Fine-tune every colour). Pick a theme to replace them.</p>
+            }
+            <div class="own">
+              <label class="own-check"><input type="checkbox" [checked]="ownAccent" (change)="setOwnAccent($any($event.target).checked)" [disabled]="!currentTheme()">
+                <span>Use your own main colour</span></label>
+              @if (ownAccent) {
+                <div class="color-input own-color">
+                  <input type="color" [value]="settings.primaryColor" (input)="setAccent($any($event.target).value)" aria-label="Main colour">
+                  <input type="text" [value]="settings.primaryColor" maxlength="7" (change)="setAccent($any($event.target).value)" aria-label="Main colour code">
+                </div>
+                <small>Replaces the theme's main colour (buttons, links, highlights). The rest of the theme stays. Text on it is adjusted to stay readable.</small>
+              } @else {
+                <small>Off: the theme's own main colour is used.</small>
+              }
+            </div>
+          </div>
+
+          <details class="fine">
+            <summary><i class="bi bi-sliders"></i> Fine-tune every colour <small>for designers: each colour on its own</small></summary>
+            <div class="fine-body">
           <!-- Theme Colors -->
           <div class="form-card">
             <h2><i class="bi bi-palette"></i> Theme Colors</h2>
@@ -239,6 +283,9 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
               </div>
             </div>
           </div>
+
+            </div>
+          </details>
 
           <!-- Footer & Contact -->
           <div class="form-card">
@@ -517,6 +564,10 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
       }
     }
 
+    /* The header stays on top while scrolling: it needs a solid background so the page does not show through. */
+    .settings-header { background: var(--adm-night); box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.6); }
+
+
     .form-section {
       display: flex;
       flex-direction: column;
@@ -543,6 +594,48 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     .form-card h2 i {
       color: var(--adm-accent-bright);
     }
+
+    /* Theme picker */
+    .card-hint { margin: -0.5rem 0 1rem; color: var(--adm-night-muted); font-size: 0.88rem; }
+    .theme-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .theme-card { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.6rem 0.6rem 0.8rem; text-align: left;
+      border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); color: white; cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+    .theme-card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.3); }
+    .theme-card:focus-visible { outline: 2px solid var(--adm-accent-bright); outline-offset: 3px; }
+    .theme-card.on { border-color: var(--adm-accent-bright); box-shadow: 0 0 0 1px var(--adm-accent-bright), 0 10px 24px -12px var(--adm-accent-bright); }
+    .mock { display: grid; grid-template-columns: 26% 1fr; height: 74px; border-radius: 8px; overflow: hidden; margin-bottom: 0.3rem;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+    .m-side { display: flex; flex-direction: column; gap: 5px; padding: 8px 6px; }
+    .m-side i { display: block; height: 5px; border-radius: 3px; opacity: 0.75; }
+    .m-side i:first-child { height: 8px; width: 8px; border-radius: 50%; opacity: 1; margin-bottom: 3px; }
+    .m-main { display: flex; flex-direction: column; justify-content: space-between; padding: 8px; }
+    .m-card { display: flex; gap: 4px; padding: 6px; border-radius: 5px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+    .m-card b { display: block; height: 6px; border-radius: 3px; flex: 1; }
+    .m-card b:last-child { flex: 0.5; }
+    .m-btn { align-self: flex-end; width: 46%; height: 12px; border-radius: 4px; }
+    .t-name { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem; }
+    .t-name small { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--adm-night-muted); }
+    .t-mood { font-size: 0.76rem; line-height: 1.35; color: var(--adm-night-muted); }
+    .tick { position: absolute; top: 0.9rem; right: 0.9rem; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+      background: var(--adm-accent-bright); color: #1a0911; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+    .custom-note { margin: 0.9rem 0 0; color: #fcd34d; font-size: 0.86rem; display: flex; gap: 0.4rem; align-items: center; }
+    .own { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .own small { color: var(--adm-night-muted); font-size: 0.8rem; }
+    .own-check { display: flex; align-items: center; gap: 0.5rem; color: white; font-weight: 600; cursor: pointer; }
+    .own-check input { width: 18px; height: 18px; accent-color: var(--adm-accent-bright); }
+    .own-check:has(input:disabled) { opacity: 0.5; cursor: default; }
+    .own-color { max-width: 260px; }
+
+    /* Every colour on its own, folded away */
+    .fine { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; background: rgba(255, 255, 255, 0.015); }
+    .fine > summary { list-style: none; cursor: pointer; padding: 1rem 1.5rem; color: white; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+    .fine > summary::-webkit-details-marker { display: none; }
+    .fine > summary::after { content: '\\F282'; font-family: bootstrap-icons; margin-left: auto; transition: transform 0.2s; color: var(--adm-night-muted); }
+    .fine[open] > summary::after { transform: rotate(180deg); }
+    .fine > summary i { color: var(--adm-accent-bright); }
+    .fine > summary small { color: var(--adm-night-muted); font-weight: 500; font-size: 0.8rem; }
+    .fine-body { display: flex; flex-direction: column; gap: 1.5rem; padding: 0 1rem 1rem; }
 
     .form-grid {
       display: grid;
@@ -808,6 +901,24 @@ import { BrandSettings, BrandSettingsSave, DEFAULT_BRAND_THEME } from '../../../
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+
+    /* Stacked (tablets, phones): the preview sits above the form instead of following it down. Kept last so it wins. */
+    @media (max-width: 1200px) {
+      .preview-section { position: static; }
+    }
+    @media (max-width: 700px) {
+      .settings-header { flex-wrap: wrap; gap: 0.75rem; padding: 0.75rem 1rem; }
+      .header-right { width: 100%; gap: 0.5rem; }
+      .admin-info { display: none; }
+      .btn-reset, .btn-save { flex: 1; justify-content: center; padding-inline: 0.5rem; }
+      .settings-content { padding: 1rem; gap: 1rem; }
+      .form-card { padding: 1rem; }
+      .colors-preview { display: none; }
+      .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+      .mock { height: 58px; }
+      .t-mood { font-size: 0.72rem; }
+      .tick { top: 0.75rem; right: 0.75rem; }
+    }
   `]
 })
 export class BrandSettingsFormComponent implements OnInit {
@@ -821,6 +932,36 @@ export class BrandSettingsFormComponent implements OnInit {
   errorMessage = signal<string | null>(null);
 
   settings: BrandSettingsSave = { ...DEFAULT_BRAND_THEME };
+
+  readonly themes = ADMIN_THEMES;
+  readonly defaultTheme = DEFAULT_ADMIN_THEME;
+  /** The main colour is the owner's own, over the theme's. */
+  ownAccent = false;
+
+  /** The theme the colours match, or null when they were set one by one. */
+  currentTheme(): AdminTheme | null {
+    return themeOf(this.settings);
+  }
+
+  /** A new theme brings its own colours: a main colour picked for the old one would clash. */
+  pickTheme(t: AdminTheme): void {
+    this.settings = { ...this.settings, ...t.colors };
+    this.ownAccent = false;
+  }
+
+  setOwnAccent(on: boolean): void {
+    this.ownAccent = on;
+    const t = this.currentTheme();
+    if (!on && t) {
+      const { primaryColor, primaryDark, primaryLight, buttonPrimaryBg } = t.colors;
+      this.settings = { ...this.settings, primaryColor, primaryDark, primaryLight, buttonPrimaryBg };
+    }
+  }
+
+  setAccent(hex: string): void {
+    const c = accentColors(hex.trim());
+    if (c) this.settings = { ...this.settings, ...c };
+  }
 
   ngOnInit(): void {
     this.loadSettings();
@@ -887,6 +1028,7 @@ export class BrandSettingsFormComponent implements OnInit {
             chatRetentionHours: d.chatRetentionHours,
             idleTimeoutMinutes: d.idleTimeoutMinutes
           };
+          this.ownAccent = hasOwnAccent(this.settings, this.currentTheme());
         }
         this.loading.set(false);
       },
@@ -942,6 +1084,7 @@ export class BrandSettingsFormComponent implements OnInit {
       ...this.settings,
       ...DEFAULT_BRAND_THEME
     };
+    this.ownAccent = false;
   }
 
   onLogoSelected(event: Event): void {

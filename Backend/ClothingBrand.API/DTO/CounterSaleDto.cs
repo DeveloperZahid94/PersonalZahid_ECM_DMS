@@ -117,9 +117,23 @@ namespace ClothingBrand.API.DTO
         public string? CustomerEmail { get; set; }
         /// <summary>The delivery address of an online order; empty for a counter sale.</summary>
         public string? Address { get; set; }
+        // The same address in parts, for the courier label (PIN code on its own).
+        public string? ShipName { get; set; }
+        public string? ShipPhone { get; set; }
+        public string? ShipLine1 { get; set; }
+        public string? ShipLine2 { get; set; }
+        public string? ShipCity { get; set; }
+        public string? ShipState { get; set; }
+        public string? ShipPostalCode { get; set; }
         public string? Notes { get; set; }
         public BillSellerDto Seller { get; set; } = new();
         public List<OrderItemDto> Items { get; set; } = new();
+    }
+
+    /// <summary>Orders to print courier labels for.</summary>
+    public class LabelRequestDto
+    {
+        public List<Guid> OrderIds { get; set; } = new();
     }
 
     public class BillSellerDto

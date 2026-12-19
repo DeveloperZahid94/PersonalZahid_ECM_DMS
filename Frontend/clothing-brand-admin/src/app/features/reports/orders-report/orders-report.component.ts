@@ -7,16 +7,17 @@ import { saveAs } from 'file-saver';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { OrderService } from '../../../core/services/order.service';
-import { ThemeService } from '../../../core/services/theme.service';
 import { OrderDto } from '../../../core/models';
 
 import { CounterSaleService } from '../../../core/services/counter-sale.service';
 import { payLabel } from '../../../shared/bill/bill-html';
+import { LabelPreviewComponent } from '../../../shared/label/label-preview.component';
+import { OrderBill } from '../../../core/models/counter-sale.model';
 
 @Component({
   selector: 'app-orders-report',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatPaginatorModule],
+  imports: [CommonModule, FormsModule, MatPaginatorModule, LabelPreviewComponent],
   template: `
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
       <h5 class="fw-semibold mb-0">Orders Report</h5>
@@ -168,9 +169,11 @@ import { payLabel } from '../../../shared/bill/bill-html';
                   <td class="text-center">{{ countItems(o) }}</td>
                   <td class="text-end fw-medium text-success">{{ o.totalAmount | currency:'INR' }}</td>
                   <td class="text-center">
-                    <button class="btn btn-sm btn-outline-secondary" title="Print shipping label" (click)="printLabel(o)">
-                      <i class="bi bi-printer"></i>
-                    </button>
+                    @if (o.source !== 'Store') {
+                      <button class="btn btn-sm btn-outline-secondary" title="Print courier label" (click)="printLabel(o)" [disabled]="labelBusy()">
+                        <i class="bi bi-tag"></i>
+                      </button>
+                    }
                   </td>
                 </tr>
               }
@@ -191,6 +194,7 @@ import { payLabel } from '../../../shared/bill/bill-html';
         </div>
       }
     }
+    @if (label(); as l) { <app-label-preview [bills]="l" (closed)="label.set(null)" /> }
   `,
   styles: [`
     .table th {
@@ -205,7 +209,6 @@ import { payLabel } from '../../../shared/bill/bill-html';
 })
 export class OrdersReportComponent implements OnInit {
   private orderService = inject(OrderService);
-  private themeService = inject(ThemeService);
   /** The Online / Store filter and split show only to admins who bill at the counter. */
   readonly counterSales = inject(CounterSaleService);
 
@@ -263,8 +266,6 @@ export class OrdersReportComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadOrders();
-    // Populate store info (logo/brand/from-address) for the shipping label.
-    this.themeService.getStoreInfo().subscribe();
   }
 
   /** Single-line composed shipping address (line1, line2, city, state, pincode, country). */
@@ -400,101 +401,16 @@ export class OrdersReportComponent implements OnInit {
     doc.save(`${this.fileBaseName()}.pdf`);
   }
 
-  // ---- Per-order shipping label (sticker) ----
+  // ---- Courier label: the same labels as on the order page (label printer or A4) ----
+  readonly label = signal<OrderBill[] | null>(null);
+  readonly labelBusy = signal(false);
 
-  private esc(v: unknown): string {
-    return String(v ?? '')
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  /** Open a print window with a 4x6 shipping-label sticker for a single order. */
   printLabel(o: OrderDto): void {
-    const theme = this.themeService.theme();
-    const store = this.themeService.storeInfo();
-    const brandName = theme?.brandName || store?.brandName || 'ARN-ME';
-    const logoUrl = theme?.logoUrl || store?.logoUrl || '';
-    const a = o.shippingAddress;
-
-    const isCOD = (o.paymentMethod || '').toUpperCase().includes('COD');
-    const amount = (o.totalAmount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const itemRows = (o.items ?? []).map(i => {
-      const variant = [i.size, i.color].filter(Boolean).join(' / ');
-      return `<tr>
-        <td>${this.esc(i.productName)}${variant ? ` <span class="muted">(${this.esc(variant)})</span>` : ''}</td>
-        <td class="qty">x${this.esc(i.quantity)}</td>
-      </tr>`;
-    }).join('');
-
-    const fromBits = [store?.storeAddress, store?.supportPhone ? 'Ph: ' + store.supportPhone : '']
-      .filter(Boolean).map(b => this.esc(b)).join(' &middot; ');
-
-    const html = `<!doctype html>
-<html><head><meta charset="utf-8"><title>Label ${this.esc(o.orderNumber)}</title>
-<style>
-  @page { size: 100mm 150mm; margin: 4mm; }
-  * { box-sizing: border-box; }
-  body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #111; }
-  .label { width: 92mm; padding: 4mm; border: 2px solid #111; border-radius: 4px; }
-  .brand { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 6px; }
-  .brand img { max-height: 42px; max-width: 120px; object-fit: contain; }
-  .brand .name { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
-  .row { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; }
-  .section-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #555; margin: 6px 0 2px; }
-  .ship-to { font-size: 13px; line-height: 1.35; }
-  .ship-to .who { font-weight: 700; font-size: 14px; }
-  .cod { display: inline-block; margin-top: 4px; padding: 3px 8px; border: 2px solid #111; border-radius: 4px; font-weight: 800; font-size: 13px; }
-  .prepaid { display: inline-block; margin-top: 4px; padding: 3px 8px; border: 1px dashed #555; border-radius: 4px; font-weight: 600; font-size: 12px; color: #555; }
-  table.items { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 2px; }
-  table.items td { border-bottom: 1px dotted #bbb; padding: 2px 0; vertical-align: top; }
-  table.items td.qty { text-align: right; white-space: nowrap; width: 36px; font-weight: 700; }
-  .muted { color: #777; }
-  .from { border-top: 1px solid #999; margin-top: 8px; padding-top: 4px; font-size: 9px; color: #555; }
-  .meta { border-top: 1px dashed #999; margin-top: 6px; padding-top: 4px; }
-</style></head>
-<body>
-  <div class="label">
-    <div class="brand">
-      ${logoUrl ? `<img src="${this.esc(logoUrl)}" alt="logo">` : ''}
-      <span class="name">${this.esc(brandName)}</span>
-    </div>
-
-    <div class="row">
-      <span><strong>Order:</strong> ${this.esc(o.orderNumber)}</span>
-      <span>${this.esc(this.formatDate(o.createdAt))}</span>
-    </div>
-
-    <div class="section-title">Ship To</div>
-    <div class="ship-to">
-      <div class="who">${this.esc(a?.fullName || o.customerName || '')}</div>
-      <div>${this.esc(this.addressLine(o))}</div>
-      ${a?.phone ? `<div><strong>Ph:</strong> ${this.esc(a.phone)}</div>` : ''}
-    </div>
-
-    ${isCOD
-      ? `<div class="cod">COD: collect ₹${this.esc(amount)}</div>`
-      : `<div class="prepaid">PREPAID &middot; ₹${this.esc(amount)}</div>`}
-
-    <div class="meta">
-      <div class="section-title">Contents (${this.esc(this.countItems(o))} item${this.countItems(o) === 1 ? '' : 's'})</div>
-      <table class="items">${itemRows || '<tr><td class="muted">No item details</td><td></td></tr>'}</table>
-    </div>
-
-    ${fromBits ? `<div class="from"><strong>From:</strong> ${fromBits}</div>` : ''}
-  </div>
-  <script>
-    window.onload = function () { window.focus(); window.print(); };
-    window.onafterprint = function () { window.close(); };
-  </script>
-</body></html>`;
-
-    const w = window.open('', '_blank', 'width=420,height=640');
-    if (!w) {
-      alert('Please allow pop-ups to print the shipping label.');
-      return;
-    }
-    w.document.open();
-    w.document.write(html);
-    w.document.close();
+    if (this.labelBusy()) return;
+    this.labelBusy.set(true);
+    this.counterSales.labels([o.id]).subscribe({
+      next: bills => { this.labelBusy.set(false); this.label.set(bills); },
+      error: () => { this.labelBusy.set(false); alert('Could not prepare the label. Please try again.'); }
+    });
   }
 }

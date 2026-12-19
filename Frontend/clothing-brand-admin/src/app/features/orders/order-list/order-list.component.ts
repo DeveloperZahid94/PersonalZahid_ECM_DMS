@@ -8,6 +8,8 @@ import { OrderService } from '../../../core/services/order.service';
 import { CounterSaleService } from '../../../core/services/counter-sale.service';
 import { OrderDto, OrderStatus } from '../../../core/models';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { LabelPreviewComponent } from '../../../shared/label/label-preview.component';
+import { OrderBill } from '../../../core/models/counter-sale.model';
 
 @Component({
   selector: 'app-order-list',
@@ -17,7 +19,8 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     FormsModule,
     RouterLink,
     MatDialogModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    LabelPreviewComponent
   ],
   template: `
     <div class="container-fluid">
@@ -95,12 +98,17 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 
           <!-- Bulk actions bar -->
           @if (selectedIds().size > 0) {
-            <div class="d-flex align-items-center justify-content-between bg-danger-subtle border border-danger-subtle rounded px-3 py-2 mb-3">
-              <span class="fw-medium text-danger-emphasis">
+            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between bg-light border rounded px-3 py-2 mb-3">
+              <span class="fw-medium">
                 <i class="bi bi-check2-square me-1"></i>{{ selectedIds().size }} selected
               </span>
-              <div class="d-flex gap-2">
+              <div class="d-flex flex-wrap gap-2">
                 <button class="btn btn-sm btn-outline-secondary" (click)="clearSelection()" [disabled]="deleting()">Clear</button>
+                <button class="btn btn-sm btn-primary" (click)="printLabels()" [disabled]="deleting() || labelBusy() || !sendable().length"
+                        [title]="sendable().length ? 'Courier labels for the selected orders' : 'Store sales and cancelled orders do not need a courier label'">
+                  @if (labelBusy()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+                  <i class="bi bi-tag me-1"></i>Print {{ sendable().length }} label{{ sendable().length === 1 ? '' : 's' }}
+                </button>
                 <button class="btn btn-sm btn-danger" (click)="bulkDelete()" [disabled]="deleting()">
                   @if (deleting()) { <span class="spinner-border spinner-border-sm me-1"></span> }
                   <i class="bi bi-trash me-1"></i>Delete selected
@@ -198,6 +206,12 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                              title="View Details">
                             <i class="bi bi-eye"></i>
                           </a>
+                          @if (needsLabel(order)) {
+                            <button type="button" class="btn btn-sm btn-outline-secondary me-2" (click)="printLabels([order.id])" [disabled]="labelBusy()"
+                                    title="Print courier label" [attr.aria-label]="'Print courier label for ' + order.orderNumber">
+                              <i class="bi bi-tag"></i>
+                            </button>
+                          }
                           <button class="btn btn-sm btn-outline-danger"
                                   (click)="deleteOrder(order)"
                                   [disabled]="deleting()"
@@ -243,6 +257,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
         </div>
       </div>
     </div>
+    @if (labels(); as l) { <app-label-preview [bills]="l" (closed)="labels.set(null)" /> }
   `,
   styles: [`
     .table > :not(caption) > * > * {
@@ -318,6 +333,38 @@ export class OrderListComponent implements OnInit {
   }
 
   clearSelection(): void { this.selectedIds.set(new Set<string>()); }
+
+  // ---- Courier labels ----
+  readonly labels = signal<OrderBill[] | null>(null);
+  readonly labelBusy = signal(false);
+
+  /** A store sale is handed over, and a cancelled order is not sent: neither needs a courier label. */
+  needsLabel(o: OrderDto): boolean {
+    return o.source !== 'Store' && o.status !== 'Cancelled';
+  }
+
+  /** The selected orders that are sent by courier, oldest first (the order they are usually packed in). */
+  sendable(): string[] {
+    const ids = this.selectedIds();
+    return this.orders().filter(o => ids.has(o.id) && this.needsLabel(o))
+      .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt))).map(o => o.id);
+  }
+
+  printLabels(ids = this.sendable()): void {
+    if (!ids.length || this.labelBusy()) return;
+    if (ids.length > 100) {
+      this.snackBar.open('Print up to 100 labels at a time.', 'Close', { duration: 5000 });
+      return;
+    }
+    this.labelBusy.set(true);
+    this.counterSales.labels(ids).subscribe({
+      next: bills => { this.labelBusy.set(false); this.labels.set(bills); },
+      error: e => {
+        this.labelBusy.set(false);
+        this.snackBar.open(e?.error?.message || e?.message || 'Could not prepare the labels.', 'Close', { duration: 5000 });
+      }
+    });
+  }
 
   /** Delete a single order (with confirmation). */
   deleteOrder(order: OrderDto): void {

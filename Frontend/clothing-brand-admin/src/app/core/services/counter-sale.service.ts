@@ -31,4 +31,8 @@ export class CounterSaleService {
   bill(orderId: string): Observable<OrderBill> {
     return this.api.get<Answer<OrderBill>>(`orders/${orderId}/bill`).pipe(map(r => r.data));
   }
+  /** What the courier labels of these orders need (up to 100). */
+  labels(orderIds: string[]): Observable<OrderBill[]> {
+    return this.api.post<Answer<OrderBill[]>>('orders/labels', { orderIds }).pipe(map(r => r.data));
+  }
 }
