@@ -8,7 +8,8 @@ keys, updates) happens by itself. The settings are in `render.yaml` in the proje
 
 ### 1. Database (Neon)
 1. Go to **neon.com** and sign up (the GitHub button is quickest).
-2. Create a project: any name, region **AWS Asia Pacific (Singapore)**, leave the rest as it is.
+2. Create a project: any name, any region, leave the rest as it is. `region` in `render.yaml` must be the
+   same place (now `ohio`, next to Neon's US East 2 / Ohio).
 3. Click **Connect**, show the password, then **copy** the connection string. It starts with `postgresql://`; keep it for step 2.
 
 ### 2. Shop (Render)

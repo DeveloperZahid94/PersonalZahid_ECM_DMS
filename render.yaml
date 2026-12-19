@@ -5,7 +5,7 @@ services:
     name: crimson-n-nuts
     runtime: docker
     plan: free
-    region: singapore
+    region: ohio  # next to the Neon database (us-east-2); both must be in the same place
     branch: main
     # Installs a push to main only after its build on GitHub (.github/workflows/deploy.yml) has passed.
     autoDeployTrigger: checksPass
