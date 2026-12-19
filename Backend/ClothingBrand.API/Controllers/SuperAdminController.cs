@@ -235,7 +235,7 @@ namespace ClothingBrand.API.Controllers
         [HttpPost("upload-logo")]
         [SuperAdminAuthorization]
         [RequestSizeLimit(5_242_880)] // 5 MB limit
-        public async Task<IActionResult> UploadLogo(IFormFile file)
+        public async Task<IActionResult> UploadLogo(IFormFile file, [FromServices] Services.UploadStore store)
         {
             try
             {
@@ -278,6 +278,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     await file.CopyToAsync(fileStream);
                 }
+                await store.KeepAsync(filePath);
 
                 var logoUrl = $"/uploads/brand/{uniqueFileName}";
 
@@ -303,7 +304,7 @@ namespace ClothingBrand.API.Controllers
         [HttpPost("upload-favicon")]
         [SuperAdminAuthorization]
         [RequestSizeLimit(1_048_576)] // 1 MB limit
-        public async Task<IActionResult> UploadFavicon(IFormFile file)
+        public async Task<IActionResult> UploadFavicon(IFormFile file, [FromServices] Services.UploadStore store)
         {
             try
             {
@@ -346,6 +347,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     await file.CopyToAsync(fileStream);
                 }
+                await store.KeepAsync(filePath);
 
                 var faviconUrl = $"/uploads/brand/{uniqueFileName}";
 

@@ -112,6 +112,9 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             psi.ArgumentList.Add("--no-privileges");
             psi.ArgumentList.Add("-f"); psi.ArgumentList.Add(tempFile);
             psi.Environment["PGPASSWORD"] = csb.Password ?? "";
+            // Hosted databases such as Neon only accept encrypted connections.
+            if (csb.SslMode is SslMode.Require or SslMode.VerifyCA or SslMode.VerifyFull)
+                psi.Environment["PGSSLMODE"] = csb.SslMode switch { SslMode.VerifyCA => "verify-ca", SslMode.VerifyFull => "verify-full", _ => "require" };
 
             try
             {

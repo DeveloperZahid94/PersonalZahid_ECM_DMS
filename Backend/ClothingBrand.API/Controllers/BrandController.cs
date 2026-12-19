@@ -182,7 +182,7 @@ namespace ClothingBrand.API.Controllers
         [HttpPost("upload-logo")]
         [RoleAuthorization("Admin")]
         [RequestSizeLimit(5_242_880)] // 5 MB limit
-        public async Task<IActionResult> UploadLogo(IFormFile file)
+        public async Task<IActionResult> UploadLogo(IFormFile file, [FromServices] Services.UploadStore store)
         {
             try
             {
@@ -217,6 +217,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     await file.CopyToAsync(fileStream);
                 }
+                await store.KeepAsync(filePath);
 
                 var logoUrl = $"/uploads/brand/{uniqueFileName}";
 

@@ -1,5 +1,7 @@
 # Putting the shop online
 
+> On **Render** instead (free, nothing to install on a server): see [RENDER.md](RENDER.md).
+
 The shop runs on the same server as arn-me.com, next to it and apart from it: its own folder
 (`/var/www/crimson`), service, port, database, nginx site and certificate. Nothing of arn-me is changed.
 

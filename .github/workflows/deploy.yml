@@ -1,6 +1,7 @@
 name: Build and deploy
 
 # Every push is built. A push to main is also installed on the server, once deploy/server.conf exists.
+# On Render (render.yaml), Render installs a push to main itself, once this build has passed.
 on:
   push:
     branches: [main]

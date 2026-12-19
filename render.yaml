@@ -1,49 +1,40 @@
-databases:
-  - name: ecm-db
-    plan: free
-    databaseName: ecm
-    user: ecm_user
-
+# Render Blueprint: the shop (website + API) as one free web service. The database is a free Neon
+# database: Render's free one is deleted after 30 days. Step by step: deploy/RENDER.md.
 services:
-  # Backend API (.NET 10)
   - type: web
-    name: ecm-api
-    plan: free
+    name: crimson-n-nuts
     runtime: docker
-    dockerfilePath: ./Backend/ClothingBrand.API/Dockerfile
-    dockerContext: ./Backend/ClothingBrand.API
-    healthCheckPath: /api/health
+    plan: free
+    region: singapore
+    branch: main
+    # Installs a push to main only after its build on GitHub (.github/workflows/deploy.yml) has passed.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      ignoredPaths:
+        - "**/*.md"
+        - deploy/**
+    healthCheckPath: /api/health/live
     envVars:
-      - key: ConnectionStrings__DefaultConnection
-        fromDatabase:
-          name: ecm-db
-          property: connectionString
+      # The address Neon gives (postgresql://...). Render asks for it once, when the Blueprint is created.
+      - key: DATABASE_URL
+        sync: false
+      # Only for the very first start, on an empty database. Change it after signing in at /super-admin.
+      - key: SuperAdmin__InitialPassword
+        generateValue: true
+      # Private keys made up by Render. Never change them: sign-ins end, and saved email and payment keys
+      # can no longer be read.
       - key: JwtSettings__SecretKey
         generateValue: true
-      - key: JwtSettings__Issuer
-        value: ClothingBrandAPI
-      - key: JwtSettings__Audience
-        value: ClothingBrandClient
-      - key: JwtSettings__ExpirationMinutes
-        value: 60
-      - key: JwtSettings__RefreshTokenExpirationDays
-        value: 7
-      - key: AllowedOrigins
-        value: https://ecm-frontend.onrender.com
+      - key: EmailService__EncryptionKey
+        generateValue: true
+      - key: DataProtection__Secret
+        generateValue: true
+      - key: ShopName
+        value: Crimson N Nuts
       - key: ASPNETCORE_ENVIRONMENT
         value: Production
-
-  # Frontend (Angular Static Site)
-  - type: web
-    name: ecm-frontend
-    plan: static
-    buildCommand: cd Frontend/clothing-brand-admin && npm install && npx ng build --configuration production
-    staticPublishPath: ./Frontend/clothing-brand-admin/dist/clothing-brand-admin/browser
-    headers:
-      - path: /*
-        name: Cache-Control
-        value: public, max-age=0, must-revalidate
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      # Render forgets files on every restart: the database is set up from here and keeps the pictures.
+      - key: Database__AutoSetup
+        value: "true"
+      - key: Storage__Database
+        value: "true"

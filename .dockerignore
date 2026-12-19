@@ -1,0 +1,13 @@
+.git
+.github
+.vs
+.vscode
+deploy
+**/node_modules
+**/bin
+**/obj
+**/.angular
+**/dist
+**/Logs
+Backend/ClothingBrand.API/wwwroot/uploads
+**/*.user

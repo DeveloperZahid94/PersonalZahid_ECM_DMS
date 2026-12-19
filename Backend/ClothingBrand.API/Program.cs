@@ -29,6 +29,9 @@ try
 
     var builder = WebApplication.CreateBuilder(args);
 
+    // Render and Neon give the database as an address; Npgsql needs it as settings.
+    DatabaseAddress.Apply(builder.Configuration);
+
     // Add Serilog
     builder.Host.UseSerilog();
 
@@ -152,12 +155,19 @@ try
     // by adding a new IPaymentProvider implementation here. PaymentProviderFactory
     // discovers all of them automatically by enumerating the DI container.
     var keys = builder.Services.AddDataProtection();
-    if (builder.Configuration["DataProtection:KeysPath"] is { Length: > 0 } keysPath)
+    if (builder.Configuration.GetValue<bool>("Storage:Database"))
+    {
+        // Hosts that forget their files on restart (Render's free plan) keep these in the database.
+        var ring = new DatabaseKeyRing(builder.Configuration.GetConnectionString("DefaultConnection")!, builder.Configuration["DataProtection:Secret"] ?? "");
+        keys.SetApplicationName("ClothingBrand").AddKeyManagementOptions(options => options.XmlRepository = ring);
+    }
+    else if (builder.Configuration["DataProtection:KeysPath"] is { Length: > 0 } keysPath)
     {
         // Saved Razorpay keys are locked with these. Kept outside the app's folder, and under a fixed
         // name, so they still open after the next release is installed in a new folder.
         keys.SetApplicationName("ClothingBrand").PersistKeysToFileSystem(new DirectoryInfo(keysPath));
     }
+    builder.Services.AddSingleton<UploadStore>();
     builder.Services.AddScoped<OnlinePayments>();
     builder.Services.AddSingleton<IPaymentSecretProtector, PaymentSecretProtector>();
     builder.Services.AddScoped<IPaymentGateway, PaymentGatewayRepo>();
@@ -184,11 +194,24 @@ try
 
     var app = builder.Build();
 
+    // Hosts without a shell (Render): the database is created or brought up to date here, before the
+    // shop opens. A failed script stops the start, and the previous version keeps running.
+    if (app.Configuration.GetValue<bool>("Database:AutoSetup"))
+        await DatabaseSetup.RunAsync(app.Configuration, app.Logger);
+
     // ADD THIS: Configure Forwarded Headers //Added on 2024-06-15 to handle reverse proxy scenarios (e.g., Nginx, Apache)
-    app.UseForwardedHeaders(new ForwardedHeadersOptions
+    var forwarded = new ForwardedHeadersOptions
     {
         ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
-    });
+    };
+    if (!string.IsNullOrEmpty(app.Configuration["RENDER"]))
+    {
+        // On Render only Render's own proxy can reach the app, from addresses that are not fixed. The
+        // visitor's address is the one it adds last; earlier ones could be made up by the visitor.
+        forwarded.KnownIPNetworks.Clear();
+        forwarded.KnownProxies.Clear();
+    }
+    app.UseForwardedHeaders(forwarded);
 
     // 1. Get the path to wwwroot/uploads
     // This automatically points to /var/www/dotnet-api/wwwroot/uploads on Linux
@@ -200,6 +223,21 @@ try
         Directory.CreateDirectory(uploadsPath);
     }
 
+    // Pictures kept in the database (Storage:Database) are put back on disk when first asked for.
+    var uploadStore = app.Services.GetRequiredService<UploadStore>();
+    if (uploadStore.Enabled)
+    {
+        app.Use(async (context, next) =>
+        {
+            if ((HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method)) &&
+                context.Request.Path.StartsWithSegments("/uploads", out var rest) && rest.HasValue)
+            {
+                await uploadStore.RestoreAsync(rest.Value!);
+            }
+            await next();
+        });
+    }
+
     // 3. Serve the files from that specific folder
     app.UseStaticFiles(new StaticFileOptions
     {
@@ -208,7 +246,16 @@ try
     });
 
     // Also keep the default UseStaticFiles so your Angular/Static files in wwwroot still work
-    app.UseStaticFiles(); 
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        // The website's script and style files carry a fingerprint in their name, so browsers may keep
+        // them; a new version has new names.
+        OnPrepareResponse = context =>
+        {
+            if (FingerprintedFile().IsMatch(context.File.Name))
+                context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+        }
+    });
 
     // Configure the HTTP request pipeline
     // Add custom middleware for error handling and logging
@@ -275,6 +322,30 @@ try
     .WithName("HealthCheck")
     .WithTags("Health");
 
+    // For Render, which asks every few seconds: answering without the database lets the free database
+    // sleep while nobody shops.
+    app.MapGet("/api/health/live", () => Results.Ok(new { status = "Healthy" })).WithTags("Health");
+
+    // When the website is in the same box as the API (the Render image), every other address is a page
+    // of the website. On a server of your own nginx serves the website, and this stays off.
+    var websiteIndex = Path.Combine(app.Environment.WebRootPath ?? "", "index.html");
+    if (File.Exists(websiteIndex))
+    {
+        app.MapFallback(async context =>
+        {
+            var path = context.Request.Path;
+            if (path.StartsWithSegments("/api") || path.StartsWithSegments("/hubs") || path.StartsWithSegments("/uploads") ||
+                !(HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method)))
+            {
+                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                return;
+            }
+            context.Response.ContentType = "text/html; charset=utf-8";
+            context.Response.Headers.CacheControl = "no-cache";
+            await context.Response.SendFileAsync(websiteIndex);
+        });
+    }
+
     Log.Information("ClothingBrand API started successfully");
 
     app.Run();
@@ -287,4 +358,10 @@ catch (Exception ex)
 finally
 {
     Log.CloseAndFlush();
+}
+
+partial class Program
+{
+    [System.Text.RegularExpressions.GeneratedRegex(@"-[A-Z0-9]{8}\.(js|css)$")]
+    private static partial System.Text.RegularExpressions.Regex FingerprintedFile();
 }

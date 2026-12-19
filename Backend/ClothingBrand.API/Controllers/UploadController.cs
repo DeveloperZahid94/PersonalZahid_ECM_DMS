@@ -20,7 +20,7 @@ namespace ClothingBrand.API.Controllers
         [HttpPost("product-image")]
         [RoleAuthorization("Admin")]
         [RequestSizeLimit(10_485_760)] // 10 MB limit
-        public async Task<IActionResult> UploadProductImage(IFormFile file)
+        public async Task<IActionResult> UploadProductImage(IFormFile file, [FromServices] Services.UploadStore store)
         {
             try
             {
@@ -60,6 +60,7 @@ namespace ClothingBrand.API.Controllers
                 {
                     await file.CopyToAsync(fileStream);
                 }
+                await store.KeepAsync(filePath);
 
                 // Return URL
                 var imageUrl = $"/uploads/products/{uniqueFileName}";
@@ -84,7 +85,7 @@ namespace ClothingBrand.API.Controllers
 
         [HttpDelete("product-image/{filename}")]
         [RoleAuthorization("Admin")]
-        public async Task<IActionResult> DeleteProductImage(string filename)
+        public async Task<IActionResult> DeleteProductImage(string filename, [FromServices] Services.UploadStore store)
         {
             try
             {
@@ -93,6 +94,7 @@ namespace ClothingBrand.API.Controllers
                 if (System.IO.File.Exists(filePath))
                 {
                     System.IO.File.Delete(filePath);
+                    await store.ForgetAsync(filePath);
                     return Ok(new { success = true, message = "Image deleted successfully" });
                 }
 

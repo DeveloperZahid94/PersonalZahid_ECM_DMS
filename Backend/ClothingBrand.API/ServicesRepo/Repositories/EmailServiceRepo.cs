@@ -34,7 +34,8 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             _resendProvider = resendProvider;
             _encryptionKey = configuration["EmailService:EncryptionKey"]
                 ?? "DefaultEncryptionKey32CharsLong!";
-            _shopUrl = (configuration["PublicUrl"] ?? "http://localhost:4200").TrimEnd('/');
+            // RENDER_EXTERNAL_URL is the shop's address on Render, set by Render itself.
+            _shopUrl = (configuration["PublicUrl"] ?? configuration["RENDER_EXTERNAL_URL"] ?? "http://localhost:4200").TrimEnd('/');
         }
 
         #region Core Email Sending
