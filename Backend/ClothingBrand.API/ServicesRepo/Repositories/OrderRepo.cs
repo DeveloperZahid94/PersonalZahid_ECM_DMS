@@ -11,6 +11,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
     {
         private readonly DapperContext _context;
         private readonly IEmailService _emailService;
+        private readonly Services.NewOrderAlert _newOrderAlert;
         private readonly IPromoCode _promoCodeService;
         private readonly IMessaging _messaging;
         private readonly OnlinePayments _payments;
@@ -22,6 +23,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             IPromoCode promoCodeService,
             IMessaging messaging,
             OnlinePayments payments,
+            Services.NewOrderAlert newOrderAlert,
             ILogger<OrderRepo> logger)
         {
             _context = context;
@@ -29,6 +31,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             _promoCodeService = promoCodeService;
             _messaging = messaging;
             _payments = payments;
+            _newOrderAlert = newOrderAlert;
             _logger = logger;
         }
 
@@ -408,6 +411,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
                 transaction.Commit();
                 await _messaging.QueueOrderEventAsync(orderId, OrderEvents.Placed);
+                _newOrderAlert.Raise(orderId);
                 return orderId;
             }
             catch
@@ -613,6 +617,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
                 transaction.Commit();
                 await _messaging.QueueOrderEventAsync(orderId, OrderEvents.Placed);
+                _newOrderAlert.Raise(orderId);
 
                 // Send order confirmation email (fire and forget, don't block the response)
                 _ = Task.Run(async () =>
@@ -1237,6 +1242,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
 
                 transaction.Commit();
                 await _messaging.QueueOrderEventAsync(orderId, OrderEvents.Placed);
+                _newOrderAlert.Raise(orderId);
 
                 // Send order confirmation email for guest checkout (fire and forget)
                 _ = Task.Run(async () =>

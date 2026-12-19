@@ -168,6 +168,7 @@ try
         keys.SetApplicationName("ClothingBrand").PersistKeysToFileSystem(new DirectoryInfo(keysPath));
     }
     builder.Services.AddSingleton<UploadStore>();
+    builder.Services.AddSingleton<NewOrderAlert>();
     builder.Services.AddScoped<OnlinePayments>();
     builder.Services.AddSingleton<IPaymentSecretProtector, PaymentSecretProtector>();
     builder.Services.AddScoped<IPaymentGateway, PaymentGatewayRepo>();

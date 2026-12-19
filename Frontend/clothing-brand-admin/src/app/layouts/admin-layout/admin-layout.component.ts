@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -8,11 +8,12 @@ import { AdminAlertsBannerComponent } from '../../shared/components/admin-alerts
 import { DepthStageDirective } from '../../shared/directives/depth-stage.directive';
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
+import { ChatService, OrderPlacedEvent } from '../../core/services/chat.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { DemoModeService } from '../../core/services/demo-mode.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { MenuAccessService } from '../../core/services/menu-access.service';
-import { UserRole } from '../../core/models';
+import { NotificationDto, UserRole } from '../../core/models';
 
 interface NavItem {
   label: string;
@@ -120,20 +121,31 @@ const NAV_GROUPS: { label: string; routes: string[] }[] = [
         </a>
 
         <div class="dropdown">
-          <button class="top-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+          <button class="top-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications"
+                  [class.ringing]="bellRinging()" (click)="loadBell()">
             <i class="bi bi-bell"></i>
             @if (notificationService.unreadCount() > 0) {
               <span class="top-count">{{ notificationService.unreadCount() > 99 ? '99+' : notificationService.unreadCount() }}</span>
             }
           </button>
           <div class="dropdown-menu dropdown-menu-end bell-menu">
-            @if (notificationService.unreadCount() === 0) {
-              <p class="bell-empty"><i class="bi bi-bell-slash" aria-hidden="true"></i>You're all caught up</p>
+            @if (bellItems().length === 0) {
+              <p class="bell-empty"><i class="bi bi-bell-slash" aria-hidden="true"></i>{{ bellLoading() ? 'Loading…' : "You're all caught up" }}</p>
             } @else {
-              <a class="dropdown-item" [routerLink]="notificationsRoute()">
-                <i class="bi bi-eye me-2"></i>View {{ notificationService.unreadCount() }} unread
-              </a>
+              @for (n of bellItems(); track n.id) {
+                <button type="button" class="dropdown-item bell-item" (click)="openNotification(n)">
+                  <i class="bi" [class]="n.type === 'OrderCreated' ? 'bi-bag-check' : 'bi-bell'" aria-hidden="true"></i>
+                  <span>
+                    <strong>{{ n.title }}</strong>
+                    <small>{{ n.message }}</small>
+                    @if (n.timeAgo) { <em>{{ n.timeAgo }}</em> }
+                  </span>
+                </button>
+              }
             }
+            <a class="dropdown-item bell-all" [routerLink]="notificationsRoute()">
+              <i class="bi bi-eye me-2"></i>See all notifications
+            </a>
           </div>
         </div>
 
@@ -168,6 +180,25 @@ const NAV_GROUPS: { label: string; routes: string[] }[] = [
           <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
           <p>{{ demo.error() }}</p>
           <button type="button" (click)="demo.error.set('')">Dismiss</button>
+        </div>
+      }
+
+      @if (orderToasts().length) {
+        <div class="order-toasts" role="status" aria-live="polite">
+          @for (t of orderToasts(); track t.orderId) {
+            <div class="order-toast">
+              <i class="bi bi-bag-check-fill" aria-hidden="true"></i>
+              <div class="order-toast-text">
+                <strong>New order · {{ t.amount }}</strong>
+                <span>{{ t.orderNumber }}</span>
+                <small>{{ t.customer }} · {{ t.items }} item{{ t.items === 1 ? '' : 's' }} · {{ t.paymentMethod }}</small>
+              </div>
+              <div class="order-toast-actions">
+                <button type="button" class="view" (click)="viewOrder(t)">View</button>
+                <button type="button" class="close-toast" (click)="dismissToast(t)" aria-label="Dismiss"><i class="bi bi-x-lg"></i></button>
+              </div>
+            </div>
+          }
         </div>
       }
 
@@ -301,7 +332,31 @@ const NAV_GROUPS: { label: string; routes: string[] }[] = [
     .top-progress { position: absolute; inset: auto 0 -1px; height: 2px; overflow: hidden; }
     .top-progress::before { content: ''; position: absolute; inset: 0 70% 0 0; border-radius: 2px; background: var(--adm-accent); animation: slide 1s ease-in-out infinite; }
     @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
-    .bell-menu { width: 260px; }
+    .bell-menu { width: 340px; max-width: calc(100vw - 24px); padding: 6px; }
+    .bell-item { display: flex; gap: 10px; align-items: flex-start; white-space: normal; border-radius: 10px; padding: 9px 10px; }
+    .bell-item > i { margin-top: 2px; font-size: 1.1rem; color: var(--adm-accent); }
+    .bell-item span { display: flex; flex-direction: column; min-width: 0; }
+    .bell-item strong { font-size: 0.9rem; }
+    .bell-item small { color: var(--adm-muted); line-height: 1.35; }
+    .bell-item em { font-style: normal; font-size: 0.75rem; color: var(--adm-faint); margin-top: 2px; }
+    .bell-all { border-top: 1px solid var(--adm-line); margin-top: 4px; padding-top: 9px; font-weight: 600; }
+    .top-btn.ringing i { display: inline-block; animation: bell-ring 0.9s ease 2; transform-origin: 50% 0; }
+    @keyframes bell-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+    .order-toasts { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom)); right: 18px; z-index: 1080; display: flex; flex-direction: column-reverse; gap: 10px; width: min(380px, calc(100vw - 24px)); }
+    .order-toast { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 16px; background: var(--adm-surface, #fff); color: var(--adm-ink); border: 1px solid var(--adm-line); border-left: 5px solid var(--adm-accent); box-shadow: 0 18px 40px rgb(50 20 36 / 0.22); animation: toast-in 0.4s var(--adm-ease, ease); }
+    .order-toast > i { font-size: 1.6rem; color: var(--adm-accent); }
+    .order-toast-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .order-toast-text strong { font-size: 0.95rem; }
+    .order-toast-text strong { color: var(--adm-accent); }
+    .order-toast-text span { font-weight: 700; font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .order-toast-text small { color: var(--adm-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .order-toast-actions { display: flex; align-items: center; gap: 6px; }
+    .order-toast .view { padding: 7px 14px; border: 0; border-radius: 10px; font-weight: 700; color: #fff; background: var(--adm-accent); }
+    .order-toast .close-toast { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--adm-muted); }
+    .order-toast .close-toast:hover { background: var(--adm-line); }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+    @media (max-width: 575.98px) { .order-toasts { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); } }
+    @media (prefers-reduced-motion: reduce) { .order-toast, .top-btn.ringing i { animation: none; } }
     .bell-empty { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px; color: var(--adm-muted); font-weight: 600; }
 
     /* ---- Demo mode ---- */
@@ -379,7 +434,15 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
   themeService = inject(ThemeService);
   demo = inject(DemoModeService);
   menuAccessService = inject(MenuAccessService);
+  private chat = inject(ChatService);
   private router = inject(Router);
+
+  /** New orders pushed live from the server, newest first, until the admin dismisses them. */
+  orderToasts = signal<OrderPlacedEvent[]>([]);
+  bellRinging = signal(false);
+  bellItems = signal<NotificationDto[]>([]);
+  bellLoading = signal(false);
+  private isAdmin = computed(() => this.authService.user()?.role === UserRole.Admin);
 
   sidebarCollapsed = signal(false);
   mobileMenuOpen = signal(false);
@@ -519,7 +582,14 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
   private menuSubscription: any;
 
   constructor() {
-    this.notificationSubscription = this.notificationService.startPolling().subscribe();
+    // Every 30 seconds: refresh the bell, and reopen the live connection if it dropped
+    // (for example while the server restarted), so new orders keep popping up.
+    this.notificationSubscription = this.notificationService.startPolling().subscribe(() => this.keepLive());
+
+    effect(() => {
+      const order = this.chat.lastOrderPlaced();
+      if (order) untracked(() => this.showNewOrder(order));
+    });
     this.checkScreenSize();
     window.addEventListener('resize', () => this.checkScreenSize());
   }
@@ -543,6 +613,74 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
     if (this.menuSubscription) {
       this.menuSubscription.unsubscribe();
     }
+    this.chat.disconnect();
+  }
+
+  private keepLive(): void {
+    if (this.isAdmin() && this.chat.connectionState() === 'Disconnected') {
+      this.chat.connect().catch(() => { /* the bell still updates every 30 seconds */ });
+    }
+  }
+
+  private showNewOrder(order: OrderPlacedEvent): void {
+    this.orderToasts.update(list => [order, ...list.filter(t => t.orderId !== order.orderId)].slice(0, 3));
+    this.notificationService.getUnreadCount().subscribe();
+    this.bellRinging.set(false);
+    setTimeout(() => this.bellRinging.set(true));
+    setTimeout(() => this.bellRinging.set(false), 2000);
+    this.playChime();
+  }
+
+  viewOrder(order: OrderPlacedEvent): void {
+    this.dismissToast(order);
+    this.router.navigate(['/orders', order.orderId]);
+  }
+
+  dismissToast(order: OrderPlacedEvent): void {
+    this.orderToasts.update(list => list.filter(t => t.orderId !== order.orderId));
+  }
+
+  /** Fills the bell's menu with the latest unread notifications when it opens. */
+  loadBell(): void {
+    this.bellLoading.set(true);
+    this.notificationService.getUnreadNotifications().subscribe({
+      next: res => {
+        this.bellItems.set((res.data ?? []).slice(0, 6));
+        this.bellLoading.set(false);
+      },
+      error: () => this.bellLoading.set(false)
+    });
+  }
+
+  openNotification(n: NotificationDto): void {
+    this.bellItems.update(list => list.filter(x => x.id !== n.id));
+    this.notificationService.markAsRead(n.id).subscribe();
+    if (n.relatedEntityType === 'Order' && n.relatedEntityId) {
+      this.router.navigate(['/orders', n.relatedEntityId]);
+    } else {
+      this.router.navigateByUrl(this.notificationsRoute());
+    }
+  }
+
+  /** A short two-note chime. Browsers allow sound once the admin has clicked on the page. */
+  private playChime(): void {
+    try {
+      const audio = new AudioContext();
+      [880, 1318.5].forEach((pitch, i) => {
+        const tone = audio.createOscillator();
+        const volume = audio.createGain();
+        const start = audio.currentTime + i * 0.18;
+        tone.type = 'sine';
+        tone.frequency.value = pitch;
+        volume.gain.setValueAtTime(0.0001, start);
+        volume.gain.exponentialRampToValueAtTime(0.25, start + 0.02);
+        volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.6);
+        tone.connect(volume).connect(audio.destination);
+        tone.start(start);
+        tone.stop(start + 0.65);
+      });
+      setTimeout(() => audio.close(), 1500);
+    } catch { /* no sound available */ }
   }
 
   private checkScreenSize(): void {

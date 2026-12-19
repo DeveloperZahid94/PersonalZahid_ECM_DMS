@@ -18,6 +18,10 @@ export interface NotificationDto {
   type: string;
   referenceId?: string;
   referenceType?: string;
+  /** What the server sends: the record the notification is about. */
+  relatedEntityType?: string;
+  relatedEntityId?: string;
+  timeAgo?: string;
   isRead: boolean;
   createdAt: string;
 }

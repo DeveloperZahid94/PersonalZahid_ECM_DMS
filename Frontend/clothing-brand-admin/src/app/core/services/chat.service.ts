@@ -20,6 +20,16 @@ interface ApiResponse<T> {
 
 const GUEST_TOKEN_KEY = 'chat_guest_token';
 
+/** Sent by the server to the admins when a customer places an order. */
+export interface OrderPlacedEvent {
+  orderId: string;
+  orderNumber: string;
+  customer: string;
+  amount: string;
+  items: number;
+  paymentMethod: string;
+}
+
 /**
  * One-stop service for the in-app chat. Wraps:
  *  - REST endpoints under /api/chat
@@ -48,6 +58,8 @@ export class ChatService {
   // Fired when a conversation is removed (admin deleted or auto-purged). Components
   // observe this to drop the row from their list and reset open threads.
   lastDeletedConversation = signal<string | null>(null);
+  /** A new order, pushed to every open admin screen. */
+  lastOrderPlaced = signal<OrderPlacedEvent | null>(null);
 
   // ----- Guest token management -----
 
@@ -153,6 +165,7 @@ export class ChatService {
       .configureLogging(signalR.LogLevel.Warning)
       .build();
 
+    this.connection.on('OrderPlaced', (evt: OrderPlacedEvent) => this.lastOrderPlaced.set({ ...evt }));
     this.connection.on('MessageReceived', (msg: ChatMessage) => this.lastMessage.set(msg));
     this.connection.on('ConversationUpdated', (conv: ChatConversation) => this.lastConversationUpdate.set(conv));
     this.connection.on('MessagesRead', (evt: { conversationId: string; readerRole: 'customer' | 'admin' }) => {
