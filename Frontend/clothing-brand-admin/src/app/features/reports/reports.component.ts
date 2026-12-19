@@ -10,6 +10,8 @@ import { ProductService } from '../../core/services/product.service';
 import { OrdersReportComponent } from './orders-report/orders-report.component';
 import { RefundsReportComponent } from './refunds-report/refunds-report.component';
 import { ExpenseReportComponent } from '../expenses/expense-report.component';
+import { ProfitPageComponent } from '../profit/profit-page.component';
+import { ActivatedRoute } from '@angular/router';
 import {
   MonthlyRevenueReport,
   ProductSalesReport,
@@ -31,7 +33,8 @@ import {
     BaseChartDirective,
     OrdersReportComponent,
     RefundsReportComponent,
-    ExpenseReportComponent
+    ExpenseReportComponent,
+    ProfitPageComponent
   ],
   template: `
     <div class="container-fluid">
@@ -48,6 +51,11 @@ import {
             <li class="nav-item">
               <a class="nav-link" [class.active]="activeTab === 'revenue'" href="javascript:void(0)" (click)="activeTab = 'revenue'">
                 <i class="bi bi-currency-rupee me-2"></i>Revenue
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="activeTab === 'profit'" href="javascript:void(0)" (click)="activeTab = 'profit'">
+                <i class="bi bi-graph-up-arrow me-2"></i>Profit
               </a>
             </li>
             <li class="nav-item">
@@ -545,6 +553,10 @@ import {
           @if (activeTab === 'expenses') {
             <app-expense-report></app-expense-report>
           }
+
+          @if (activeTab === 'profit') {
+            <app-profit-page></app-profit-page>
+          }
         </div>
       </div>
 
@@ -707,7 +719,8 @@ export class ReportsComponent implements OnInit {
   private reportService = inject(ReportService);
   private productService = inject(ProductService);
 
-  activeTab = 'revenue';
+  // ?tab=profit (or any tab) opens that tab.
+  activeTab = inject(ActivatedRoute).snapshot.queryParamMap.get('tab') || 'revenue';
 
   // Inventory by-size modal
   sizeViewOpen = signal(false);

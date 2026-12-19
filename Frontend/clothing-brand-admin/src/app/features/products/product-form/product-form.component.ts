@@ -11,11 +11,13 @@ import { ProductService } from '../../../core/services/product.service';
 import { SizeChartService } from '../../../core/services/size-chart.service';
 import { StorefrontService } from '../../../core/services/storefront.service';
 import { TaxClassService } from '../../../core/services/tax-class.service';
+import { ProfitService } from '../../../core/services/profit.service';
+import { ProductCostRow } from '../../../core/models/profit.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { measureOf, packsOf } from '../../../shared/shop/pack';
 import { ProductCardComponent } from '../../../shared/shop/product-card.component';
 import { RupeePipe } from '../../../shared/shop/rupee.pipe';
-import { DraftColor, DraftPack, EMPTY_DRAFT, ProductDraft, draftOf, inOrder, newPack, nextId, packPrice, ratePrice, saveDto, slugOf } from './product-draft';
+import { DraftColor, DraftPack, EMPTY_DRAFT, ProductDraft, costsOf, draftOf, inOrder, newPack, nextId, packPrice, ratePrice, saveDto, slugOf } from './product-draft';
 import { ProductPhotosComponent } from './product-photos.component';
 import { ProductPromosComponent } from './product-promos.component';
 
@@ -46,6 +48,7 @@ export class ProductFormComponent implements OnInit {
   private readonly taxApi = inject(TaxClassService);
   private readonly chartApi = inject(SizeChartService);
   private readonly storefront = inject(StorefrontService);
+  private readonly profit = inject(ProfitService);
   private readonly router = inject(Router);
   private readonly snack = inject(MatSnackBar);
   private readonly dialog = inject(MatDialog);
@@ -60,6 +63,8 @@ export class ProductFormComponent implements OnInit {
   protected readonly saving = signal(false);
   protected readonly saveError = signal('');
   protected readonly uploading = signal(0);
+  /** False when an existing product's cost prices could not be read: they are then left as they are on save. */
+  private costsKnown = true;
   /** Set by the first attempt to save: from then on every missing field is marked. */
   protected readonly tried = signal(false);
   protected readonly touched = signal(new Set<string>());
@@ -132,6 +137,8 @@ export class ProductFormComponent implements OnInit {
     if (this.showStock() && ((d.stock ?? 0) < 0 || !Number.isInteger(d.stock ?? 0))) need('stock', 'the stock', 'Use a whole number.');
     for (const c of d.colors) if (!c.name.trim()) need(`color-${c.id}`, 'a colour name', 'Name this colour.');
     if ((d.compareAtPrice ?? 0) < 0) need('was', 'the old price', 'The old price cannot be negative.');
+    if (!d.packs.length && (d.cost ?? 0) < 0) need('cost', 'the cost price', 'The cost price cannot be negative.');
+    for (const p of d.packs) if ((p.cost ?? 0) < 0) need(`pack-cost-${p.id}`, `the ${p.name || 'size'} cost`, 'The cost price cannot be negative.');
     if ((d.lowStockThreshold ?? 0) < 0 || !Number.isInteger(d.lowStockThreshold ?? 0)) need('low', 'the stock alert', 'Use a whole number.');
     return out;
   });
@@ -190,8 +197,9 @@ export class ProductFormComponent implements OnInit {
       tax: this.taxApi.getAll(false).pipe(map((r) => r.data ?? []), catchError(() => of([]))),
       charts: this.chartApi.listSummaries(false).pipe(map((c) => c.filter((x) => x.isActive)), catchError(() => of([]))),
       all: this.products.getAll().pipe(map((r) => r.data.products), catchError(() => of([]))),
+      costs: this.productId ? this.profit.costs(this.productId).pipe(catchError(() => of(null))) : of([] as ProductCostRow[]),
     }).subscribe({
-      next: ({ categories, product, tax, charts, all }) => {
+      next: ({ categories, product, tax, charts, all, costs }) => {
         // A product keeps its category even if that category is now hidden.
         this.categories.set(categories.filter((c) => c.isActive || c.id === product?.categoryId));
         this.taxClasses.set(tax);
@@ -199,7 +207,10 @@ export class ProductFormComponent implements OnInit {
         this.others.set(all.filter((p) => p.id !== this.productId));
         if (product) {
           const cat = categories.find((c) => c.id === product.categoryId);
-          this.d.set(draftOf(product, cat?.pricingMode === 'per_measure' ? cat.unitLabel || 'kg' : null));
+          const draft = draftOf(product, cat?.pricingMode === 'per_measure' ? cat.unitLabel || 'kg' : null);
+          this.costsKnown = costs !== null;
+          const costOf = (pack: string) => costs?.find((c) => c.pack === pack)?.cost ?? null;
+          this.d.set({ ...draft, cost: costOf(''), packs: draft.packs.map((k) => ({ ...k, cost: costOf(k.name) })) });
         } else if (this.categories().length === 1) {
           this.chooseCategory(this.categories()[0].id);
         }
@@ -262,6 +273,26 @@ export class ProductFormComponent implements OnInit {
     return p.ownPrice && by !== null && by !== p.price ? by : null;
   }
   private weight(p: DraftPack): number { return measureOf(p.name, this.unit() ?? 'kg'); }
+
+  // ---- Cost price (never shown in the shop) --------------------------------------
+  /** A cost per kg fills every pack's cost by its weight. */
+  protected setCostRate(rate: number | null): void {
+    this.set({ costRate: rate });
+    if (rate === null || !(rate >= 0) || !this.unit()) return;
+    this.set({ packs: this.d().packs.map((p) => {
+      const w = this.weight(p);
+      return w > 0 ? { ...p, cost: Math.round(rate * w * 100) / 100 } : p;
+    }) });
+  }
+  protected readonly packsMeasured = computed(() => !!this.unit() && this.d().packs.length > 0 && this.d().packs.some((p) => this.weight(p) > 0));
+  /** What the product or pack sells for, before GST. */
+  protected sellsFor(p: DraftPack | null): number | null { return p ? (this.packsPriced() ? this.priceOf(p) : this.d().price) : this.d().price; }
+  /** Profit on one, and the margin, from a price and a cost. */
+  protected profitOf(price: number | null, cost: number | null): { each: number; pct: number; tone: string } | null {
+    if (price === null || cost === null || !(price > 0) || cost < 0) return null;
+    const pct = Math.round(((price - cost) / price) * 1000) / 10;
+    return { each: Math.round((price - cost) * 100) / 100, pct, tone: pct < 0 ? 'bad' : pct < 10 ? 'warn' : 'ok' };
+  }
   /** Pouch size next to each row: area follows the weight, so 1 kg looks twice 500 g. */
   protected pouch(p: DraftPack): number {
     const w = this.weight(p);
@@ -303,10 +334,21 @@ export class ProductFormComponent implements OnInit {
     const body = saveDto(this.d(), { unit: this.unit(), packsPriced: this.packsPriced(), hasSizeChart: this.showSizeChart(), attributes: this.attributes(), slug: this.freeSlug(), isEdit: this.isEdit });
     const call: Observable<unknown> = this.productId ? this.products.update(this.productId, body) : this.products.create(body);
     call.subscribe({
-      next: () => {
-        this.saved.set(JSON.stringify(this.d()));
-        this.snack.open(`${body.name} ${this.isEdit ? 'is updated' : 'is added to your products'}`, 'Close', { duration: 3000, horizontalPosition: 'end', verticalPosition: 'top' });
-        this.router.navigate(['/products']);
+      next: (r) => {
+        const done = (note = '') => {
+          this.saved.set(JSON.stringify(this.d()));
+          this.snack.open(`${body.name} ${this.isEdit ? 'is updated' : 'is added to your products'}${note}`, 'Close', { duration: note ? 8000 : 3000, horizontalPosition: 'end', verticalPosition: 'top' });
+          this.router.navigate(['/products']);
+        };
+        // Cost prices are kept apart from the product, so the shop never receives them.
+        const id = this.productId ?? (r as { data?: { id?: string } })?.data?.id;
+        const costs = costsOf(this.d());
+        const any = costs.cost !== null || costs.packs.some((p) => p.cost !== null);
+        if (!id || !this.costsKnown || (!this.isEdit && !any)) return done();
+        this.profit.saveProductCosts(id, costs).subscribe({
+          next: () => done(),
+          error: (e) => done(`, but its cost prices were not saved: ${e?.error?.message || 'please enter them again'}.`),
+        });
       },
       error: (e) => {
         this.saving.set(false);

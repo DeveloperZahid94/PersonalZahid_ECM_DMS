@@ -203,3 +203,21 @@ textarea.form-control { min-height: 110px; @media (min-width: 1200px) { min-heig
   button { padding: 0; border: 0; background: none; color: inherit; font-weight: 700; text-align: left; &:hover { text-decoration: underline; } }
 }
 @media (prefers-reduced-motion: reduce) { .pouch svg, .switch input, .switch input::after, .back, .dot { transition: none; } }
+
+// --- Cost price (only the admin sees it) --------------------------------------------
+.private { margin-left: 0.5rem; padding: 2px 9px; border-radius: 99px; background: var(--adm-surface-3); color: var(--adm-muted); font-size: 0.72rem; font-weight: 700; vertical-align: middle; i { font-size: 0.7rem; } }
+.costs {
+  --cgrid: minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr); display: grid; gap: 0.5rem;
+  input[type='number'] { appearance: textfield; padding-inline: 0.7rem; &::-webkit-inner-spin-button { display: none; } }
+}
+.chead, .cost-row { display: grid; grid-template-columns: var(--cgrid); gap: 0.7rem; align-items: center; }
+.chead { color: var(--adm-muted); font-size: 0.82rem; font-weight: 700; }
+.cost-row { .nm { font-weight: 700; } .num { font-variant-numeric: tabular-nums; } .err:empty { display: none; } }
+.m { margin-left: 0.3rem; padding: 1px 7px; border-radius: 99px; font-size: 0.75rem; font-weight: 800;
+  &.ok { background: #e3f4e6; color: #1f6b33; } &.warn { background: #fff1d6; color: #8a5300; } &.bad { background: #fde7ea; color: #9b1c2c; } }
+.profit-one { margin: 0.45rem 0 0; font-weight: 700; font-size: 1.05rem; }
+@media (max-width: 559.98px) {
+  .chead { display: none; }
+  .cost-row { grid-template-columns: minmax(0, 1fr) auto; padding: 0.7rem; border: 1px solid var(--adm-line); border-radius: 14px; background: var(--adm-surface-2);
+    .cell { grid-column: 1 / -1; } }
+}

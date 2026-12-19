@@ -9,6 +9,8 @@ export interface DraftPack {
   stock: number | null;
   /** False while the price follows the rate per kg (or litre…). */
   ownPrice: boolean;
+  /** What one pack costs the shop. Saved apart from the product; never shown in the shop. */
+  cost: number | null;
 }
 export interface DraftColor { id: number; name: string; colorCode: string }
 export interface DraftPhoto { url: string; alt: string }
@@ -36,17 +38,22 @@ export interface ProductDraft {
   hsnCode: string;
   isActive: boolean;
   isFeatured: boolean;
+  /** What the product costs the shop, when it has no packs. */
+  cost: number | null;
+  /** Typed to fill every pack's cost by its weight; not saved itself. */
+  costRate: number | null;
 }
 
 export const EMPTY_DRAFT: ProductDraft = {
   name: '', sku: '', slug: '', categoryId: '', shortDescription: '', description: '', photos: [],
   rate: null, packs: [], price: null, stock: null, compareAtPrice: null, colors: [], sizeChartId: null, attributes: {},
   lowStockThreshold: 10, isTaxable: true, taxClassId: null, hsnCode: '', isActive: true, isFeatured: false,
+  cost: null, costRate: null,
 };
 
 let lastId = 0;
 export const nextId = (): number => ++lastId;
-export const newPack = (name = ''): DraftPack => ({ id: nextId(), name, price: null, stock: null, ownPrice: false });
+export const newPack = (name = ''): DraftPack => ({ id: nextId(), name, price: null, stock: null, ownPrice: false, cost: null });
 
 const cents = (n: number): number => Math.round(n * 100) / 100;
 export const slugOf = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -90,7 +97,7 @@ export function inOrder(packs: DraftPack[], unit: string | null): DraftPack[] {
 }
 
 export function draftOf(p: ProductDto, unit: string | null): ProductDraft {
-  let packs: DraftPack[] = p.sizes.map((s) => ({ id: nextId(), name: s.name, price: s.price || null, stock: s.stock ?? 0, ownPrice: true }));
+  let packs: DraftPack[] = p.sizes.map((s) => ({ id: nextId(), name: s.name, price: s.price || null, stock: s.stock ?? 0, ownPrice: true, cost: null }));
   const rate = unit ? rateFrom(packs, unit) : null;
   packs = packs.map((k) => {
     const byRate = ratePrice(k, rate, unit);
@@ -107,6 +114,7 @@ export function draftOf(p: ProductDto, unit: string | null): ProductDraft {
     sizeChartId: p.sizeChartId ?? null, attributes,
     lowStockThreshold: p.lowStockThreshold, isTaxable: p.isTaxable ?? true, taxClassId: p.taxClassId ?? null, hsnCode: p.hsnCode ?? '',
     isActive: p.isActive, isFeatured: p.isFeatured,
+    cost: null, costRate: null,
   };
 }
 
@@ -139,4 +147,10 @@ export function saveDto(
     colors: colors.length || o.isEdit ? colors : undefined,
     sizes: sizes.length || o.isEdit ? sizes : undefined,
   };
+}
+
+/** The cost prices to save for the product: its own, or one per named pack. */
+export function costsOf(d: ProductDraft): { cost: number | null; packs: { pack: string; cost: number | null }[] } {
+  const packs = d.packs.filter((p) => p.name.trim()).map((p) => ({ pack: p.name.trim(), cost: p.cost ?? null }));
+  return { cost: packs.length ? null : (d.cost ?? null), packs };
 }

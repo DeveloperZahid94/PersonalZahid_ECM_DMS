@@ -192,6 +192,7 @@ try
     builder.Services.AddSingleton<MessageSignal>();
     builder.Services.AddScoped<IMessaging, MessagingRepo>();
     builder.Services.AddScoped<IExpense, ExpenseRepo>();
+    builder.Services.AddScoped<IProfit, ProfitRepo>();
     builder.Services.AddHostedService<MessageDispatcher>();
 
     var app = builder.Build();

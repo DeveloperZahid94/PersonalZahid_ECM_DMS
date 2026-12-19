@@ -3556,7 +3556,58 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_orders_salekey ON Orders (SaleKey) WHERE Sa
 CREATE INDEX IF NOT EXISTS ix_orders_source ON Orders (Source);
 
 
+-- Cost prices and profit (also in 2026-12-20_AddProductCosts.sql).
+CREATE TABLE IF NOT EXISTS ProductCosts (
+    ProductId UUID          NOT NULL REFERENCES Products (Id) ON DELETE CASCADE,
+    Pack      VARCHAR(50)   NOT NULL DEFAULT '',
+    UnitCost  NUMERIC(10,2) NOT NULL CHECK (UnitCost >= 0),
+    UpdatedBy UUID,
+    UpdatedAt TIMESTAMP     NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC'),
+    PRIMARY KEY (ProductId, Pack)
+);
+
+ALTER TABLE OrderItems ADD COLUMN IF NOT EXISTS UnitCost NUMERIC(10,2);
+
+-- Every order line takes the cost of its product or pack at the moment it is sold,
+-- whichever part of the app saves it (checkout, counter sale…).
+CREATE OR REPLACE FUNCTION orderitem_cost() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.UnitCost IS NULL THEN
+        SELECT c.UnitCost INTO NEW.UnitCost FROM ProductCosts c
+         WHERE c.ProductId = NEW.ProductId AND c.Pack = COALESCE(btrim(NEW.Size), '');
+    END IF;
+    RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS orderitems_cost ON OrderItems;
+CREATE TRIGGER orderitems_cost BEFORE INSERT ON OrderItems
+    FOR EACH ROW EXECUTE FUNCTION orderitem_cost();
+
+-- Stock bought for sale. Categories named like it start as such; the admin can change it.
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                    WHERE table_name = 'expensecategories' AND column_name = 'isstockpurchase') THEN
+        ALTER TABLE ExpenseCategories ADD COLUMN IsStockPurchase BOOLEAN NOT NULL DEFAULT FALSE;
+        UPDATE ExpenseCategories SET IsStockPurchase = TRUE
+         WHERE Name ~* '(stock|purchase|inventory|raw material|goods for sale)';
+    END IF;
+END $$;
+
+CREATE OR REPLACE FUNCTION expensecategory_stock() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.Name ~* '(stock|purchase|inventory|raw material|goods for sale)' THEN
+        NEW.IsStockPurchase := TRUE;
+    END IF;
+    RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS expensecategories_stock ON ExpenseCategories;
+CREATE TRIGGER expensecategories_stock BEFORE INSERT ON ExpenseCategories
+    FOR EACH ROW EXECUTE FUNCTION expensecategory_stock();
+
+
 COMMIT;
 
--- Check: should show 53 tables
+-- Check: should show 54 tables
 SELECT COUNT(*) AS tables_created FROM pg_tables WHERE schemaname = 'public';

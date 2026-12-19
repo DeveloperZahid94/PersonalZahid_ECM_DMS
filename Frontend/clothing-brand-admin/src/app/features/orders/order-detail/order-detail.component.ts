@@ -13,6 +13,8 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 import { BillPreviewComponent } from '../../../shared/bill/bill-preview.component';
 import { CounterSaleService } from '../../../core/services/counter-sale.service';
 import { OrderBill } from '../../../core/models/counter-sale.model';
+import { ProfitService } from '../../../core/services/profit.service';
+import { OrderProfitDetail } from '../../../core/models/profit.model';
 
 @Component({
   selector: 'app-order-detail',
@@ -229,6 +231,44 @@ import { OrderBill } from '../../../core/models/counter-sale.model';
                 </div>
               </div>
             </div>
+
+            <!-- Profit (cost prices are only ever shown to admins) -->
+            @if (profit(); as pf) {
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom d-flex align-items-center justify-content-between">
+                  <h5 class="mb-0 fw-semibold"><i class="bi bi-graph-up-arrow me-2 text-primary"></i>Profit on this order</h5>
+                  <a [routerLink]="['/reports']" [queryParams]="{ tab: 'profit' }" class="small">All profit</a>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between mb-2"><span class="text-muted">Sales, before GST</span><span>{{ pf.netSales | currency:'INR' }}</span></div>
+                  <div class="d-flex justify-content-between mb-2"><span class="text-muted">Cost of goods</span>
+                    <span>{{ pf.unitsWithoutCost ? 'Not known' : (pf.cost | currency:'INR') }}</span></div>
+                  <hr>
+                  <div class="d-flex justify-content-between align-items-baseline">
+                    <span class="fw-bold">Profit</span>
+                    @if (pf.unitsWithoutCost) { <span class="text-muted">—</span> }
+                    @else {
+                      <span class="fw-bold fs-5" [class.text-success]="pf.profit >= 0" [class.text-danger]="pf.profit < 0">{{ pf.profit < 0 ? '−' : '' }}{{ abs(pf.profit) | currency:'INR' }}
+                        @if (pf.netSales > 0) { <small class="fw-semibold ms-1">({{ marginOf(pf) }}%)</small> }</span>
+                    }
+                  </div>
+                  @if (pf.lines.length > 1 && !pf.unitsWithoutCost) {
+                    <ul class="list-unstyled small text-muted mt-2 mb-0">
+                      @for (l of pf.lines; track $index) {
+                        <li class="d-flex justify-content-between"><span>{{ l.product }}{{ l.pack ? ' · ' + l.pack : '' }} × {{ l.quantity }}</span>
+                          <span [class.text-danger]="(l.profit ?? 0) < 0">{{ (l.profit ?? 0) < 0 ? '−' : '' }}{{ abs(l.profit ?? 0) | currency:'INR' }}</span></li>
+                      }
+                    </ul>
+                  }
+                  @if (pf.unitsWithoutCost) {
+                    <p class="small text-warning-emphasis mt-2 mb-0"><i class="bi bi-exclamation-triangle me-1"></i>{{ pf.unitsWithoutCost }} item{{ pf.unitsWithoutCost === 1 ? ' has' : 's have' }} no cost price.
+                      Enter it in Reports → Profit → Cost prices.</p>
+                  }
+                  @if (!pf.counted) { <p class="small text-muted mt-2 mb-0"><i class="bi bi-info-circle me-1"></i>Not counted in profit reports until it is paid or delivered.</p> }
+                  @if (pf.returns) { <p class="small text-muted mt-2 mb-0">{{ pf.returns | currency:'INR' }} was refunded for returned items; their cost stays a cost.</p> }
+                </div>
+              </div>
+            }
 
             <!-- Payment Info -->
             <div class="card border-0 shadow-sm mb-4">
@@ -465,6 +505,10 @@ export class OrderDetailComponent implements OnInit {
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
   private counterSales = inject(CounterSaleService);
+  private profitApi = inject(ProfitService);
+  readonly profit = signal<OrderProfitDetail | null>(null);
+  abs = Math.abs;
+  marginOf(p: OrderProfitDetail): number { return Math.round((p.profit / p.netSales) * 1000) / 10; }
   readonly bill = signal<OrderBill | null>(null);
   readonly billBusy = signal(false);
 
@@ -584,6 +628,8 @@ export class OrderDetailComponent implements OnInit {
         if (response.success) {
           this.order.set(response.data);
           this.newStatus = response.data.status;
+          // Hidden if it cannot be worked out (e.g. the database script has not been run yet).
+          this.profitApi.order(id).subscribe({ next: p => this.profit.set(p), error: () => this.profit.set(null) });
         }
         this.loading.set(false);
       },

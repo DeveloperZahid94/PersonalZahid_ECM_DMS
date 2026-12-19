@@ -222,6 +222,48 @@
                   </div>
                 </div>
               </section>
+
+              <section class="card">
+                <h2>Cost price <span class="private"><i class="bi bi-lock-fill" aria-hidden="true"></i> only you see this</span></h2>
+                <p class="hint mt-0">What one costs you to buy or make. Leave out GST if you claim it back. Used for your profit reports, never shown in the shop. Optional.</p>
+                @if (d().packs.length) {
+                  @if (packsMeasured()) {
+                    <div class="rate">
+                      <label for="f-cost-rate">Cost per {{ unit() }}</label>
+                      <div class="money"><span>₹</span><input id="f-cost-rate" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" [ngModel]="d().costRate" (ngModelChange)="setCostRate($event)"><span>/ {{ unit() }}</span></div>
+                      <p>Fills the cost of every size below by its weight.</p>
+                    </div>
+                  }
+                  <div class="costs">
+                    <div class="chead" aria-hidden="true"><span>{{ sizeName() }}</span><span>Sells for</span><span>Costs you</span><span>Profit on one</span></div>
+                    @for (p of d().packs; track p.id) {
+                      <div class="cost-row">
+                        <span class="nm">{{ p.name || 'New size' }}</span>
+                        <span class="num">{{ (sellsFor(p) ?? 0) | rupee }}</span>
+                        <div class="cell">
+                          <div class="input-group"><span class="input-group-text">₹</span>
+                            <input [id]="'f-pack-cost-' + p.id" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" placeholder="Cost" [ngModel]="p.cost" (ngModelChange)="setPack(p.id, { cost: $event })" (blur)="touch('pack-cost-' + p.id)" [class.is-invalid]="error('pack-cost-' + p.id)" [attr.aria-label]="'Cost of ' + (p.name || 'this size')"></div>
+                          <p class="err">{{ error('pack-cost-' + p.id) }}</p>
+                        </div>
+                        <span class="num">@if (profitOf(sellsFor(p), p.cost); as pr) { {{ pr.each | rupee }} <b class="m" [class]="'m ' + pr.tone">{{ pr.pct }}%</b> }</span>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <div class="fields">
+                    <div class="field">
+                      <label for="f-cost">Costs you</label>
+                      <div class="input-group"><span class="input-group-text">₹</span><input id="f-cost" type="number" class="form-control" min="0" step="0.01" inputmode="decimal" placeholder="0" [ngModel]="d().cost" (ngModelChange)="set({ cost: $event })" (blur)="touch('cost')" [class.is-invalid]="error('cost')" aria-describedby="e-cost"></div>
+                      <p class="err" id="e-cost">{{ error('cost') }}</p>
+                    </div>
+                    <div class="field">
+                      <label>Profit on one</label>
+                      @if (profitOf(sellsFor(null), d().cost); as pr) { <p class="profit-one">{{ pr.each | rupee }} <b class="m" [class]="'m ' + pr.tone">{{ pr.pct }}% margin</b></p> }
+                      @else { <p class="hint">Enter the price and the cost to see it.</p> }
+                    </div>
+                  </div>
+                }
+              </section>
             }
 
             @if (showColors()) {
