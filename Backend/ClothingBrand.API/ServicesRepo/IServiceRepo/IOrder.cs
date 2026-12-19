@@ -29,6 +29,8 @@ namespace ClothingBrand.API.ServicesRepo.IServiceRepo
         Task<CounterSaleResultDto> CreateCounterSaleAsync(CounterSaleDto sale, Guid userId);
         // Everything a printed bill needs, for any order.
         Task<OrderBillDto?> GetBillAsync(Guid orderId);
+        /// <summary>Keeps the email a bill was sent to on a guest order that had none, so it is filled in next time.</summary>
+        Task RememberGuestEmailAsync(Guid orderId, string email);
     }
 
     /// <summary>A counter sale that cannot be saved as it is, and why.</summary>

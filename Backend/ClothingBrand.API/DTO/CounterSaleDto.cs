@@ -130,6 +130,12 @@ namespace ClothingBrand.API.DTO
         public List<OrderItemDto> Items { get; set; } = new();
     }
 
+    /// <summary>Where to email a bill.</summary>
+    public class BillEmailDto
+    {
+        public string? Email { get; set; }
+    }
+
     /// <summary>Orders to print courier labels for.</summary>
     public class LabelRequestDto
     {

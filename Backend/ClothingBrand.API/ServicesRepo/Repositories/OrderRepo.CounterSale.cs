@@ -310,6 +310,16 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
             return bill;
         }
 
+        public async Task RememberGuestEmailAsync(Guid orderId, string email)
+        {
+            using var connection = _context.CreateConnection();
+            // Guest orders keep their contact as [GUEST:email|phone] at the start of Notes; only an empty email is filled.
+            await connection.ExecuteAsync(@"
+                UPDATE Orders SET Notes = '[GUEST:' || @email || substring(Notes from 8), UpdatedAt = @now
+                WHERE Id = @orderId AND CustomerId = @guest AND Notes LIKE '[GUEST:|%'",
+                new { orderId, email, guest = SystemGuestUserId, now = DateTime.UtcNow });
+        }
+
         private static string Pack(string? size) => size == null ? "" : $" ({size})";
 
         private static string? Clip(string? value, int max, string what)

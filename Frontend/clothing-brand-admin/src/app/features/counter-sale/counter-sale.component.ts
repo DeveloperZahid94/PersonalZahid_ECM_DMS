@@ -114,6 +114,8 @@ const DRAFT_KEY = 'counter_sale_draft';
     .give { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; margin-bottom: 14px; text-align: left;
       background: #eef7ee; border: 1px solid #cfe7d2; font-weight: 700; strong { font-size: 1.7rem; color: #1f6b33; }
       &.later { background: #fff4de; border-color: #f2d49a; strong { font-size: 1.1rem; color: #8a5300; } } }
+    .mail { display: flex; gap: 8px; .form-control { height: 46px; border-radius: 12px; } .btn { height: 46px; min-width: 80px; border-radius: 12px; font-weight: 800; } }
+    .mail-note { margin: 0; font-size: 0.86rem; font-weight: 600; color: #1f6b33; &.bad { color: #b3261e; } }
     .done-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; .btn { height: 46px; font-weight: 800; border-radius: 12px; } .wide { grid-column: 1 / -1; } }
     @media (prefers-reduced-motion: reduce) { .tick { animation: none; } }
   `],
@@ -312,6 +314,16 @@ const DRAFT_KEY = 'counter_sale_draft';
                 } @else {
                   <a class="btn btn-outline-secondary" [routerLink]="['/orders', d.orderId]"><i class="bi bi-box-arrow-up-right me-1"></i>Open order</a>
                 }
+                <button type="button" class="btn btn-outline-secondary wide" (click)="toggleMail()" [attr.aria-expanded]="mailOpen()"><i class="bi bi-envelope me-1"></i>Email bill</button>
+                @if (mailOpen()) {
+                  <form class="mail wide" (ngSubmit)="sendMail(d.orderId)">
+                    <input #mailBox class="form-control" type="email" name="to" maxlength="150" placeholder="customer@example.com" aria-label="Customer's email"
+                           [ngModel]="mailTo()" (ngModelChange)="mailTo.set($event)" autocomplete="off">
+                    <button type="submit" class="btn btn-primary" [disabled]="mailBusy() || !mailTo().trim()">
+                      @if (mailBusy()) { <span class="spinner-border spinner-border-sm"></span> } @else { Send }</button>
+                  </form>
+                  @if (mailNote(); as n) { <p class="mail-note wide" [class.bad]="!n.ok" role="status">{{ n.text }}</p> }
+                }
                 <button #newSaleBtn type="button" class="btn btn-outline-primary wide" (click)="newSale()"><i class="bi bi-plus-lg me-1"></i>New sale <small class="fw-normal">(Enter)</small></button>
               </div>
             </div>
@@ -445,6 +457,7 @@ export class CounterSaleComponent implements OnInit {
   onEnter(event: Event): void {
     const on = event.target as HTMLElement | null;
     if (on?.closest('button, a') && on !== this.newSaleBtn()?.nativeElement) return; // Enter presses the focused button itself
+    if (on?.closest('input, textarea, select, form')) return; // Enter in the email box sends the email
     if (this.done() && !this.bill()) {
       event.preventDefault();
       this.newSale();
@@ -595,7 +608,32 @@ export class CounterSaleComponent implements OnInit {
     });
   }
 
+  // ---- Emailing the bill: only when asked, never on its own
+  readonly mailOpen = signal(false);
+  readonly mailTo = signal('');
+  readonly mailBusy = signal(false);
+  readonly mailNote = signal<{ ok: boolean; text: string } | null>(null);
+  readonly mailBox = viewChild<ElementRef<HTMLInputElement>>('mailBox');
+
+  toggleMail(): void {
+    this.mailOpen.set(!this.mailOpen());
+    this.mailNote.set(null);
+    if (this.mailOpen()) setTimeout(() => this.mailBox()?.nativeElement.focus());
+  }
+
+  sendMail(orderId: string): void {
+    const to = this.mailTo().trim();
+    if (!to || this.mailBusy()) return;
+    this.mailBusy.set(true);
+    this.mailNote.set(null);
+    this.service.emailBill(orderId, to).subscribe({
+      next: text => { this.mailBusy.set(false); this.mailNote.set({ ok: true, text }); },
+      error: e => { this.mailBusy.set(false); this.mailNote.set({ ok: false, text: problem(e) }); }
+    });
+  }
+
   newSale(): void {
+    this.mailOpen.set(false); this.mailTo.set(''); this.mailNote.set(null);
     this.done.set(null);
     this.error.set('');
     this.focusSearch();

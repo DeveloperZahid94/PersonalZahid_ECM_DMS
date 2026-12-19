@@ -20,11 +20,13 @@ namespace ClothingBrand.API.Controllers
         private const string ScriptMissing = "Run the script 2026-12-20_AddCounterSales.sql on your database first, then open this page again.";
 
         private readonly IOrder _orders;
+        private readonly IEmailService _email;
         private readonly ILogger<CounterSalesController> _logger;
 
-        public CounterSalesController(IOrder orders, ILogger<CounterSalesController> logger)
+        public CounterSalesController(IOrder orders, IEmailService email, ILogger<CounterSalesController> logger)
         {
             _orders = orders;
+            _email = email;
             _logger = logger;
         }
 
@@ -53,6 +55,37 @@ namespace ClothingBrand.API.Controllers
             await _orders.GetBillAsync(id) is { } bill
                 ? Ok(new { success = true, data = bill })
                 : NotFound(new { success = false, message = "That order was not found." }));
+
+        /// <summary>Emails the bill of an order to the customer. Only when an admin asks: never on its own.</summary>
+        [HttpPost("~/api/orders/{id:guid}/bill/email")]
+        public Task<IActionResult> EmailBill(Guid id, [FromBody] BillEmailDto body) => Run("emailing the bill", gated: false, async () =>
+        {
+            var to = (body?.Email ?? "").Trim();
+            if (to.Length is 0 or > 150 || !System.Text.RegularExpressions.Regex.IsMatch(to, @"^[^@\s|\]\[]+@[^@\s|\]\[]+\.[^@\s|\]\[]+$"))
+                return BadRequest(new { success = false, message = "Enter an email like name@example.com." });
+            if (await _orders.GetBillAsync(id) is not { } bill)
+                return NotFound(new { success = false, message = "That order was not found." });
+
+            var sent = await _email.SendEmailAsync(new SendEmailRequest
+            {
+                To = to, Subject = Services.BillEmail.Subject(bill), HtmlBody = Services.BillEmail.Html(bill),
+                TextBody = Services.BillEmail.Text(bill), EmailType = "Bill"
+            });
+            if (!sent.Success)
+            {
+                _logger.LogWarning("Bill {OrderNumber} was not emailed: {Error}", bill.OrderNumber, sent.ErrorMessage);
+                var why = sent.ErrorMessage ?? "";
+                return StatusCode(why.Contains("disabled", StringComparison.OrdinalIgnoreCase) || why.Contains("not configured", StringComparison.OrdinalIgnoreCase) ? 409 : 502, new
+                {
+                    success = false,
+                    message = why.Contains("disabled", StringComparison.OrdinalIgnoreCase) || why.Contains("not configured", StringComparison.OrdinalIgnoreCase)
+                        ? "Email is not set up yet. The Super Admin can set it up under Email Settings."
+                        : "The email could not be sent. Check the address and try again."
+                });
+            }
+            if (string.IsNullOrWhiteSpace(bill.CustomerEmail)) await _orders.RememberGuestEmailAsync(id, to);
+            return Ok(new { success = true, message = $"Bill INV-{bill.OrderNumber} sent to {to}." });
+        });
 
         /// <summary>Everything the courier labels of several orders need, in the order asked for (up to 100).</summary>
         [HttpPost("~/api/orders/labels")]
