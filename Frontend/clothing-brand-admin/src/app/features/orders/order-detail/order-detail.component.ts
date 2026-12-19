@@ -10,6 +10,9 @@ import { MenuAccessService } from '../../../core/services/menu-access.service';
 import { OrderDto } from '../../../core/models';
 import { DeliveryAgent } from '../../../core/models/delivery.model';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
+import { BillPreviewComponent } from '../../../shared/bill/bill-preview.component';
+import { CounterSaleService } from '../../../core/services/counter-sale.service';
+import { OrderBill } from '../../../core/models/counter-sale.model';
 
 @Component({
   selector: 'app-order-detail',
@@ -19,7 +22,8 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     RouterLink,
     FormsModule,
     MatDialogModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    BillPreviewComponent
   ],
   template: `
     <div class="container-fluid">
@@ -33,11 +37,21 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
           <p class="text-muted mb-0">{{ order()?.createdAt | date:'MMMM d, y h:mm a' }}</p>
         </div>
         @if (order()) {
-          <span class="status-badge fs-6 px-3 py-2" [class]="getStatusClass(order()!.status)">
-            {{ order()!.status }}
-          </span>
+          <div class="d-flex flex-wrap align-items-center gap-2 justify-content-end">
+            @if (order()!.source === 'Store') {
+              <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle fs-6 px-3 py-2"><i class="bi bi-shop-window me-1"></i>Store sale</span>
+            } @else {
+              <span class="badge bg-light text-secondary border fs-6 px-3 py-2"><i class="bi bi-globe2 me-1"></i>Online</span>
+            }
+            <span class="status-badge fs-6 px-3 py-2" [class]="getStatusClass(order()!.status)">
+              {{ order()!.status }}
+            </span>
+            <button type="button" class="btn btn-outline-primary" (click)="openBill()" [disabled]="billBusy()">
+              <i class="bi bi-printer me-1"></i>{{ billBusy() ? 'Opening…' : 'Print bill' }}</button>
+          </div>
         }
       </div>
+      @if (bill(); as b) { <app-bill-preview [bill]="b" (closed)="bill.set(null)" /> }
 
       @if (loading()) {
         <div class="d-flex justify-content-center align-items-center py-5">
@@ -104,7 +118,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                 </div>
                 <div class="card-body">
                   <div class="timeline-wrapper">
-                    @for (step of statusSteps; track step.status) {
+                    @for (step of stepsFor(); track step.status) {
                       <div class="timeline-item"
                            [class.completed]="isStepCompleted(step.status)"
                            [class.active]="order()!.status === step.status">
@@ -140,6 +154,19 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
               </div>
             }
 
+            @if (order()!.source === 'Store') {
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0 fw-semibold"><i class="bi bi-shop-window me-2 text-primary"></i>Bought at the store</h5>
+              </div>
+              <div class="card-body">
+                <p class="fw-medium mb-1">{{ order()!.shippingAddress.fullName }}</p>
+                @if (order()!.shippingAddress.phone) { <p class="text-muted mb-1"><i class="bi bi-telephone me-2"></i>{{ order()!.shippingAddress.phone }}</p> }
+                @if (order()!.customerEmail) { <p class="text-muted mb-1"><i class="bi bi-envelope me-2"></i>{{ order()!.customerEmail }}</p> }
+                <p class="text-muted mb-0 small">Billed at the counter and handed over, so there is nothing to ship.</p>
+              </div>
+            </div>
+            } @else {
             <!-- Shipping Address -->
             <div class="card border-0 shadow-sm">
               <div class="card-header bg-white border-bottom">
@@ -163,6 +190,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                 </p>
               </div>
             </div>
+            }
           </div>
 
           <!-- Sidebar -->
@@ -253,9 +281,11 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
               </div>
               <div class="card-body">
                 <p class="fw-medium mb-1">{{ order()!.customerName || 'Guest Customer' }}</p>
-                <p class="text-muted mb-0">
-                  <i class="bi bi-envelope me-2"></i>{{ order()!.customerEmail }}
-                </p>
+                @if (order()!.customerEmail) {
+                  <p class="text-muted mb-0">
+                    <i class="bi bi-envelope me-2"></i>{{ order()!.customerEmail }}
+                  </p>
+                }
               </div>
             </div>
 
@@ -434,6 +464,23 @@ export class OrderDetailComponent implements OnInit {
   private router = inject(Router);
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
+  private counterSales = inject(CounterSaleService);
+  readonly bill = signal<OrderBill | null>(null);
+  readonly billBusy = signal(false);
+
+  /** The printable bill of this order: A4 or receipt printer. */
+  openBill(): void {
+    const id = this.order()?.id;
+    if (!id) return;
+    this.billBusy.set(true);
+    this.counterSales.bill(id).subscribe({
+      next: b => { this.billBusy.set(false); this.bill.set(b); },
+      error: e => {
+        this.billBusy.set(false);
+        this.snackBar.open(e?.error?.message || e?.message || 'Could not open the bill.', 'Close', { duration: 5000 });
+      }
+    });
+  }
 
   loading = signal(true);
   order = signal<OrderDto | null>(null);
@@ -457,6 +504,16 @@ export class OrderDetailComponent implements OnInit {
     { status: 'Shipped', title: 'Shipped', description: 'On the way', icon: 'bi bi-truck' },
     { status: 'Delivered', title: 'Delivered', description: 'Package delivered', icon: 'bi bi-house-check' }
   ];
+
+  /** A sale at the counter is billed and handed over at once: nothing is shipped. */
+  private readonly storeSteps = [
+    { status: 'Pending', title: 'Billed at the store', description: 'Sold at the counter', icon: 'bi bi-shop-window' },
+    { status: 'Delivered', title: 'Handed to the customer', description: 'Taken away at the store', icon: 'bi bi-bag-check' }
+  ];
+
+  stepsFor() {
+    return this.order()?.source === 'Store' ? this.storeSteps : this.statusSteps;
+  }
 
   ngOnInit(): void {
     const orderId = this.route.snapshot.paramMap.get('id');

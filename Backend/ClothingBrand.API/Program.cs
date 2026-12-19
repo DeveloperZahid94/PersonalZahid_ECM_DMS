@@ -191,6 +191,7 @@ try
     builder.Services.AddHttpClient<MessageSender>(client => client.Timeout = TimeSpan.FromSeconds(20));
     builder.Services.AddSingleton<MessageSignal>();
     builder.Services.AddScoped<IMessaging, MessagingRepo>();
+    builder.Services.AddScoped<IExpense, ExpenseRepo>();
     builder.Services.AddHostedService<MessageDispatcher>();
 
     var app = builder.Build();

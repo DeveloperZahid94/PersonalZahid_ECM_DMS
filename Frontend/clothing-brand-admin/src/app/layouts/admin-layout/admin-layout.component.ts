@@ -9,6 +9,7 @@ import { DepthStageDirective } from '../../shared/directives/depth-stage.directi
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { ChatService, OrderPlacedEvent } from '../../core/services/chat.service';
+import { CounterSaleService } from '../../core/services/counter-sale.service';
 import { LoadingService } from '../../core/services/loading.service';
 import { DemoModeService } from '../../core/services/demo-mode.service';
 import { ThemeService } from '../../core/services/theme.service';
@@ -24,8 +25,8 @@ interface NavItem {
 
 /** Sidebar sections, in display order. Anything not listed lands in "More". */
 const NAV_GROUPS: { label: string; routes: string[] }[] = [
-  { label: 'Overview', routes: ['/dashboard', '/reports', '/delivery/dashboard', '/delivery/earnings'] },
-  { label: 'Orders', routes: ['/orders', '/delivery-management', '/returns'] },
+  { label: 'Overview', routes: ['/dashboard', '/reports', '/expenses', '/delivery/dashboard', '/delivery/earnings'] },
+  { label: 'Orders', routes: ['/orders', '/counter-sale', '/delivery-management', '/returns'] },
   { label: 'Catalogue', routes: ['/products', '/categories', '/stock-notifications', '/tax-classes', '/size-charts'] },
   { label: 'Customers', routes: ['/users', '/reviews', '/chat', '/contact-messages', '/notifications', '/delivery/notifications'] },
   { label: 'Storefront', routes: ['/shop-design', '/banners'] }
@@ -435,6 +436,7 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
   demo = inject(DemoModeService);
   menuAccessService = inject(MenuAccessService);
   private chat = inject(ChatService);
+  private counterSales = inject(CounterSaleService);
   private router = inject(Router);
 
   /** New orders pushed live from the server, newest first, until the admin dismisses them. */
@@ -455,12 +457,14 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
     { label: 'Tax Classes', icon: 'percent', route: '/tax-classes' },
     { label: 'Products', icon: 'box-seam', route: '/products' },
     { label: 'Orders', icon: 'cart3', route: '/orders' },
+    { label: 'Counter Sale', icon: 'shop-window', route: '/counter-sale' },
     { label: 'Delivery', icon: 'truck', route: '/delivery-management' },
     { label: 'Reviews', icon: 'star', route: '/reviews' },
     { label: 'Returns', icon: 'arrow-return-left', route: '/returns' },
     { label: 'Shop Design', icon: 'palette', route: '/shop-design' },
     { label: 'Banners', icon: 'images', route: '/banners' },
     { label: 'Reports', icon: 'graph-up', route: '/reports' },
+    { label: 'Expenses', icon: 'wallet2', route: '/expenses' },
     { label: 'Notifications', icon: 'bell', route: '/notifications' },
     { label: 'Stock Alerts', icon: 'bell-fill', route: '/stock-notifications' }
     // Settings lives in the top toolbar (gear icon), not the sidebar.
@@ -488,11 +492,14 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
     // For Admin/SuperAdmin, use menu access or fallback to defaults
     const userMenus = this.menuAccessService.userMenus();
 
+    // Counter Sale shows only when the Super Admin turned it on and this admin may use it.
+    const counterSale = this.counterSales.usable();
     if (userMenus.length === 0) {
-      return this.menusLoading() ? [] : this.defaultNavItems;
+      return this.menusLoading() ? [] : this.defaultNavItems.filter(i => i.route !== '/counter-sale' || counterSale);
     }
 
     return userMenus
+      .filter(menu => menu.route !== '/counter-sale' || counterSale)
       // Settings now lives in the top toolbar, so keep it out of the sidebar.
       .filter(menu => menu.route !== '/settings')
       .map(menu => ({
@@ -595,6 +602,7 @@ export class AdminLayoutComponent implements OnDestroy, OnInit {
   }
 
   ngOnInit(): void {
+    if (this.isAdmin()) this.counterSales.loadStatus().subscribe({ error: () => { /* the menu simply leaves it out */ } });
     // Load user's accessible menus
     this.menuSubscription = this.menuAccessService.loadMyMenus().subscribe({
       next: () => {

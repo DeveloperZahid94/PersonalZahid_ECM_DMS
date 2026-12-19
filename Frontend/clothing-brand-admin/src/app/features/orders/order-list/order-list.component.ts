@@ -1,10 +1,11 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { OrderService } from '../../../core/services/order.service';
+import { CounterSaleService } from '../../../core/services/counter-sale.service';
 import { OrderDto, OrderStatus } from '../../../core/models';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 
@@ -26,6 +27,9 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
           <h1 class="h3 fw-bold text-dark mb-1">Orders</h1>
           <p class="text-muted mb-0">Manage customer orders</p>
         </div>
+        @if (counterSales.usable()) {
+          <a class="btn btn-primary mt-3 mt-sm-0" routerLink="/counter-sale"><i class="bi bi-shop-window me-1"></i>Counter sale</a>
+        }
       </div>
 
       <!-- Stats Cards -->
@@ -51,7 +55,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
         <div class="card-body">
           <!-- Search & Filters -->
           <div class="row g-3 mb-4">
-            <div class="col-md-6">
+            <div [class]="counterSales.usable() ? 'col-md-5' : 'col-md-9'">
               <div class="input-group">
                 <span class="input-group-text bg-white">
                   <i class="bi bi-search text-muted"></i>
@@ -63,6 +67,19 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                        placeholder="Search by order #, customer...">
               </div>
             </div>
+
+            <!-- Only for admins who bill at the counter (Menu Access: Counter Sale). -->
+            @if (counterSales.usable()) {
+            <div class="col-md-4">
+              <div class="btn-group w-100" role="group" aria-label="Where the order came from">
+                @for (s of sources; track s.code) {
+                  <button type="button" class="btn" [class.btn-primary]="selectedSource === s.code" [class.btn-outline-secondary]="selectedSource !== s.code"
+                          [attr.aria-pressed]="selectedSource === s.code" (click)="selectedSource = s.code; applyFilter()">
+                    <i class="bi bi-{{ s.icon }} me-1"></i>{{ s.label }}</button>
+                }
+              </div>
+            </div>
+            }
 
             <div class="col-md-3">
               <select class="form-select"
@@ -144,13 +161,15 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
                         <td>
                           <p class="fw-medium mb-0 d-flex align-items-center gap-2">
                             {{ order.customerName || 'Guest' }}
-                            @if (order.isGuest) {
+                            @if (order.source === 'Store') {
+                              <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle" title="Billed at the store"><i class="bi bi-shop-window me-1"></i>Store</span>
+                            } @else if (order.isGuest) {
                               <span class="badge bg-warning-subtle text-warning border border-warning-subtle"><i class="bi bi-person-dash me-1"></i>Guest</span>
                             } @else {
                               <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-person-check me-1"></i>Member</span>
                             }
                           </p>
-                          <small class="text-muted">{{ order.customerEmail }}</small>
+                          <small class="text-muted">@if (order.source === 'Store') { Store sale@if (order.customerEmail) { · } } @else if (counterSales.usable()) { Online@if (order.customerEmail) { · } }{{ order.customerEmail }}</small>
                         </td>
                         <td>
                           {{ order.createdAt | date:'MMM d, y h:mm a' }}
@@ -250,6 +269,16 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 })
 export class OrderListComponent implements OnInit {
   private orderService = inject(OrderService);
+  private route = inject(ActivatedRoute);
+  readonly counterSales = inject(CounterSaleService);
+
+  /** Where the order came from: the website, or billed at the store. */
+  readonly sources = [
+    { code: '', label: 'All', icon: 'collection' },
+    { code: 'Online', label: 'Online', icon: 'globe2' },
+    { code: 'Store', label: 'Store', icon: 'shop-window' },
+  ];
+  selectedSource = '';
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
 
@@ -376,6 +405,8 @@ export class OrderListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const source = this.route.snapshot.queryParamMap.get('source');
+    if (source === 'Online' || source === 'Store') this.selectedSource = source;
     this.loadOrders();
   }
 
@@ -387,8 +418,11 @@ export class OrderListComponent implements OnInit {
           // Handle both response formats: response.data.orders or response.data (if array)
           const ordersData = response.data?.orders || (Array.isArray(response.data) ? response.data : []);
           this.orders.set(ordersData);
-          this.filteredOrders.set(ordersData);
           this.updateStats(ordersData);
+          // Keeps the search, status and source chosen before a reload (or arriving from ?source=Store).
+          const page = this.currentPage;
+          this.applyFilter();
+          this.currentPage = page;
         }
         this.loading.set(false);
       },
@@ -457,6 +491,10 @@ export class OrderListComponent implements OnInit {
 
     if (this.selectedStatus) {
       filteredData = filteredData.filter(o => o.status === this.selectedStatus);
+    }
+
+    if (this.selectedSource && this.counterSales.usable()) {
+      filteredData = filteredData.filter(o => (o.source ?? 'Online') === this.selectedSource);
     }
 
     this.filteredOrders.set(filteredData);

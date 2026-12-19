@@ -21,5 +21,19 @@ namespace ClothingBrand.API.ServicesRepo.IServiceRepo
         // Permanently delete one or more orders (and their dependent rows).
         Task<int> DeleteOrdersAsync(IEnumerable<Guid> ids);
         Task<DashboardStatsDto> GetDashboardStatsAsync();
+
+        // Counter sales: billing a customer who came to the store. Problems the admin must fix are thrown as CounterSaleProblem.
+        Task<CounterSaleStatusDto> GetCounterSaleStatusAsync(Guid userId);
+        Task<List<CounterProductDto>> GetCounterProductsAsync();
+        Task<CounterQuoteDto> QuoteCounterSaleAsync(CounterSaleDto sale);
+        Task<CounterSaleResultDto> CreateCounterSaleAsync(CounterSaleDto sale, Guid userId);
+        // Everything a printed bill needs, for any order.
+        Task<OrderBillDto?> GetBillAsync(Guid orderId);
+    }
+
+    /// <summary>A counter sale that cannot be saved as it is, and why.</summary>
+    public class CounterSaleProblem : Exception
+    {
+        public CounterSaleProblem(string message) : base(message) { }
     }
 }

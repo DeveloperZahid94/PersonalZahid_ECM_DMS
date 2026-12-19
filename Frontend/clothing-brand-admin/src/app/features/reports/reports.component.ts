@@ -9,6 +9,7 @@ import { ReportService } from '../../core/services/report.service';
 import { ProductService } from '../../core/services/product.service';
 import { OrdersReportComponent } from './orders-report/orders-report.component';
 import { RefundsReportComponent } from './refunds-report/refunds-report.component';
+import { ExpenseReportComponent } from '../expenses/expense-report.component';
 import {
   MonthlyRevenueReport,
   ProductSalesReport,
@@ -29,7 +30,8 @@ import {
     MatPaginatorModule,
     BaseChartDirective,
     OrdersReportComponent,
-    RefundsReportComponent
+    RefundsReportComponent,
+    ExpenseReportComponent
   ],
   template: `
     <div class="container-fluid">
@@ -76,6 +78,11 @@ import {
             <li class="nav-item">
               <a class="nav-link" [class.active]="activeTab === 'refunds'" href="javascript:void(0)" (click)="activeTab = 'refunds'">
                 <i class="bi bi-cash-stack me-2"></i>Refund Report
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="activeTab === 'expenses'" href="javascript:void(0)" (click)="activeTab = 'expenses'">
+                <i class="bi bi-wallet2 me-2"></i>Expenses
               </a>
             </li>
           </ul>
@@ -533,6 +540,10 @@ import {
 
           @if (activeTab === 'refunds') {
             <app-refunds-report></app-refunds-report>
+          }
+
+          @if (activeTab === 'expenses') {
+            <app-expense-report></app-expense-report>
           }
         </div>
       </div>

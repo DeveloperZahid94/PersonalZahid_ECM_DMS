@@ -70,6 +70,15 @@ export const routes: Routes = [
         loadChildren: () => import('./features/returns/returns.routes').then(m => m.RETURN_ROUTES)
       },
       {
+        path: 'counter-sale',
+        loadComponent: () => import('./features/counter-sale/counter-sale.component').then(m => m.CounterSaleComponent),
+        title: 'Counter sale'
+      },
+      {
+        path: 'expenses',
+        loadChildren: () => import('./features/expenses/expenses.routes').then(m => m.EXPENSE_ROUTES)
+      },
+      {
         path: 'reports',
         loadComponent: () => import('./features/reports/reports.component').then(m => m.ReportsComponent),
         title: 'Reports - Admin Portal'

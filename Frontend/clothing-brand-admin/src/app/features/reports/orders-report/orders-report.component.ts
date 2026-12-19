@@ -10,6 +10,9 @@ import { OrderService } from '../../../core/services/order.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { OrderDto } from '../../../core/models';
 
+import { CounterSaleService } from '../../../core/services/counter-sale.service';
+import { payLabel } from '../../../shared/bill/bill-html';
+
 @Component({
   selector: 'app-orders-report',
   standalone: true,
@@ -29,15 +32,15 @@ import { OrderDto } from '../../../core/models';
 
     <!-- Filters -->
     <div class="row g-3 mb-4">
-      <div class="col-md-3">
+      <div class="col-md-2">
         <label class="form-label small text-muted mb-1">From Date</label>
         <input type="date" class="form-control" [ngModel]="startDate()" (ngModelChange)="startDate.set($event); currentPage.set(1)">
       </div>
-      <div class="col-md-3">
+      <div class="col-md-2">
         <label class="form-label small text-muted mb-1">To Date</label>
         <input type="date" class="form-control" [ngModel]="endDate()" (ngModelChange)="endDate.set($event); currentPage.set(1)">
       </div>
-      <div class="col-md-3">
+      <div [class]="counterSales.usable() ? 'col-md-3' : 'col-md-6'">
         <label class="form-label small text-muted mb-1">Status</label>
         <select class="form-select" [ngModel]="selectedStatus()" (ngModelChange)="selectedStatus.set($event); currentPage.set(1)">
           <option value="">All Statuses</option>
@@ -46,7 +49,18 @@ import { OrderDto } from '../../../core/models';
           }
         </select>
       </div>
-      <div class="col-md-3 d-flex align-items-end">
+      <!-- Only for admins who bill at the counter (Menu Access: Counter Sale). -->
+      @if (counterSales.usable()) {
+      <div class="col-md-3">
+        <label class="form-label small text-muted mb-1">Where from</label>
+        <select class="form-select" [ngModel]="selectedSource()" (ngModelChange)="selectedSource.set($event); currentPage.set(1)">
+          <option value="">Online and store</option>
+          <option value="Online">Online orders</option>
+          <option value="Store">Store sales (counter)</option>
+        </select>
+      </div>
+      }
+      <div class="col-md-2 d-flex align-items-end">
         <button class="btn btn-light border w-100" (click)="resetFilters()">
           <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
         </button>
@@ -62,7 +76,7 @@ import { OrderDto } from '../../../core/models';
     } @else {
       <!-- Summary cards -->
       <div class="row g-3 mb-4">
-        <div class="col-md-4">
+        <div [class]="counterSales.usable() ? 'col-6 col-md-3' : 'col-6 col-md-4'">
           <div class="card border-0 bg-primary bg-opacity-10 text-center">
             <div class="card-body py-3">
               <p class="h3 fw-bold text-primary mb-1">{{ filteredOrders().length }}</p>
@@ -70,7 +84,7 @@ import { OrderDto } from '../../../core/models';
             </div>
           </div>
         </div>
-        <div class="col-md-4">
+        <div [class]="counterSales.usable() ? 'col-6 col-md-3' : 'col-6 col-md-4'">
           <div class="card border-0 bg-success bg-opacity-10 text-center">
             <div class="card-body py-3">
               <p class="h3 fw-bold text-success mb-1">{{ totalRevenue() | currency:'INR' }}</p>
@@ -78,7 +92,7 @@ import { OrderDto } from '../../../core/models';
             </div>
           </div>
         </div>
-        <div class="col-md-4">
+        <div [class]="counterSales.usable() ? 'col-6 col-md-3' : 'col-12 col-md-4'">
           <div class="card border-0 bg-info bg-opacity-10 text-center">
             <div class="card-body py-3">
               <p class="h3 fw-bold text-info mb-1">{{ totalItems() }}</p>
@@ -86,6 +100,17 @@ import { OrderDto } from '../../../core/models';
             </div>
           </div>
         </div>
+        @if (counterSales.usable()) {
+        <div class="col-6 col-md-3">
+          <div class="card border-0 bg-warning bg-opacity-10 text-center">
+            <div class="card-body py-3">
+              <p class="fw-bold mb-1"><i class="bi bi-globe2 me-1"></i>{{ channel().online | currency:'INR' }} <small class="text-muted fw-normal">({{ channel().onlineCount }})</small></p>
+              <p class="fw-bold mb-1"><i class="bi bi-shop-window me-1"></i>{{ channel().store | currency:'INR' }} <small class="text-muted fw-normal">({{ channel().storeCount }})</small></p>
+              <p class="text-muted mb-0">Online · Store</p>
+            </div>
+          </div>
+        </div>
+        }
       </div>
 
       @if (filteredOrders().length === 0) {
@@ -115,11 +140,15 @@ import { OrderDto } from '../../../core/models';
                   <td class="fw-medium">{{ o.orderNumber }}</td>
                   <td>{{ o.createdAt | date:'dd MMM yyyy, hh:mm a' }}</td>
                   <td>
-                    <p class="mb-0">{{ o.customerName || '—' }}</p>
+                    <p class="mb-0">{{ o.customerName || '—' }}
+                      @if (o.source === 'Store') { <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle ms-1"><i class="bi bi-shop-window me-1"></i>Store</span> }
+                      @else if (counterSales.usable()) { <span class="badge bg-light text-secondary border ms-1">Online</span> }</p>
                     <small class="text-muted">{{ o.customerEmail }}</small>
                   </td>
                   <td style="max-width: 240px;">
-                    @if (o.shippingAddress) {
+                    @if (o.source === 'Store') {
+                      <span class="text-muted small">Bought at the store</span>
+                    } @else if (o.shippingAddress) {
                       <p class="mb-0 small">{{ o.shippingAddress.fullName }}</p>
                       <small class="text-muted d-block">{{ addressLine(o) }}</small>
                       @if (o.shippingAddress.phone) {
@@ -133,7 +162,7 @@ import { OrderDto } from '../../../core/models';
                     <span class="badge" [style.background-color]="getStatusColor(o.status)">{{ o.status }}</span>
                   </td>
                   <td>
-                    <span class="d-block">{{ o.paymentMethod }}</span>
+                    <span class="d-block">{{ payLabel(o.paymentMethod) }}</span>
                     <small class="text-muted">{{ o.paymentStatus }}</small>
                   </td>
                   <td class="text-center">{{ countItems(o) }}</td>
@@ -177,6 +206,8 @@ import { OrderDto } from '../../../core/models';
 export class OrdersReportComponent implements OnInit {
   private orderService = inject(OrderService);
   private themeService = inject(ThemeService);
+  /** The Online / Store filter and split show only to admins who bill at the counter. */
+  readonly counterSales = inject(CounterSaleService);
 
   orderStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Refunded'];
 
@@ -187,6 +218,9 @@ export class OrdersReportComponent implements OnInit {
   startDate = signal<string>('');
   endDate = signal<string>('');
   selectedStatus = signal<string>('');
+  /** Online orders, store (counter) sales, or both. */
+  selectedSource = signal<string>('');
+  payLabel = payLabel;
 
   // Pagination
   currentPage = signal(1);
@@ -201,6 +235,7 @@ export class OrdersReportComponent implements OnInit {
 
     return this.orders().filter(o => {
       if (status && o.status !== status) return false;
+      if (this.selectedSource() && this.counterSales.usable() && (o.source ?? 'Online') !== this.selectedSource()) return false;
       if (startTime !== null || endTime !== null) {
         const t = new Date(o.createdAt).getTime();
         if (startTime !== null && t < startTime) return false;
@@ -208,6 +243,14 @@ export class OrdersReportComponent implements OnInit {
       }
       return true;
     });
+  });
+
+  channel = computed(() => {
+    const list = this.filteredOrders();
+    const store = list.filter(o => o.source === 'Store');
+    const online = list.filter(o => o.source !== 'Store');
+    const sum = (l: typeof list) => l.reduce((t, o) => t + (o.totalAmount || 0), 0);
+    return { online: sum(online), store: sum(store), onlineCount: online.length, storeCount: store.length };
   });
 
   totalRevenue = computed(() => this.filteredOrders().reduce((sum, o) => sum + (o.totalAmount || 0), 0));
@@ -251,6 +294,7 @@ export class OrdersReportComponent implements OnInit {
     this.startDate.set('');
     this.endDate.set('');
     this.selectedStatus.set('');
+    this.selectedSource.set('');
     this.currentPage.set(1);
   }
 
@@ -282,26 +326,28 @@ export class OrdersReportComponent implements OnInit {
     return this.filteredOrders().map(o => [
       o.orderNumber,
       this.formatDate(o.createdAt),
+      o.source === 'Store' ? 'Store' : 'Online',
       o.customerName || '',
       o.customerEmail || '',
       o.shippingAddress?.fullName || '',
       o.shippingAddress?.phone || '',
       this.addressLine(o),
       o.status,
-      o.paymentMethod || '',
+      payLabel(o.paymentMethod),
       o.paymentStatus || '',
       this.countItems(o),
       Number((o.totalAmount || 0).toFixed(2))
     ]);
   }
 
-  private headers = ['Order #', 'Date', 'Customer', 'Email', 'Ship To', 'Phone', 'Shipping Address', 'Status', 'Payment Method', 'Payment Status', 'Items', 'Total (INR)'];
+  private headers = ['Order #', 'Date', 'Source', 'Customer', 'Email', 'Ship To', 'Phone', 'Shipping Address', 'Status', 'Payment Method', 'Payment Status', 'Items', 'Total (INR)'];
 
   private fileBaseName(): string {
     const parts = ['orders-report'];
     if (this.startDate()) parts.push('from-' + this.startDate());
     if (this.endDate()) parts.push('to-' + this.endDate());
     if (this.selectedStatus()) parts.push(this.selectedStatus().toLowerCase());
+    if (this.selectedSource()) parts.push(this.selectedSource().toLowerCase());
     return parts.join('_');
   }
 
@@ -348,7 +394,7 @@ export class OrdersReportComponent implements OnInit {
       styles: { fontSize: 7, cellPadding: 3, overflow: 'linebreak' },
       headStyles: { fillColor: [25, 118, 210] },
       alternateRowStyles: { fillColor: [245, 247, 250] },
-      columnStyles: { 6: { cellWidth: 150 }, 10: { halign: 'center' }, 11: { halign: 'right' } }
+      columnStyles: { 7: { cellWidth: 150 }, 11: { halign: 'center' }, 12: { halign: 'right' } }
     });
 
     doc.save(`${this.fileBaseName()}.pdf`);

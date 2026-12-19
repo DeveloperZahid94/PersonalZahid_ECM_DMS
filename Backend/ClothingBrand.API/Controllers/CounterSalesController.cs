@@ -1,0 +1,86 @@
+using ClothingBrand.API.Attributes;
+using ClothingBrand.API.DTO;
+using ClothingBrand.API.ServicesRepo.IServiceRepo;
+using Microsoft.AspNetCore.Mvc;
+using Npgsql;
+
+namespace ClothingBrand.API.Controllers
+{
+    /// <summary>
+    /// Counter sales: an admin bills a customer who came to the store. The Super Admin chooses which
+    /// admins may do it under Menu Access (Counter Sale), as with any other menu.
+    /// The printable bill works for any order.
+    /// </summary>
+    [ApiController]
+    [Route("api/counter-sales")]
+    [Produces("application/json")]
+    [RoleAuthorization("Admin")]
+    public class CounterSalesController : ApiControllerBase
+    {
+        private const string ScriptMissing = "Run the script 2026-12-20_AddCounterSales.sql on your database first, then open this page again.";
+
+        private readonly IOrder _orders;
+        private readonly ILogger<CounterSalesController> _logger;
+
+        public CounterSalesController(IOrder orders, ILogger<CounterSalesController> logger)
+        {
+            _orders = orders;
+            _logger = logger;
+        }
+
+        [HttpGet("status")]
+        public Task<IActionResult> Status() => Run("checking counter sales", gated: false, async () =>
+            Ok(new { success = true, data = await _orders.GetCounterSaleStatusAsync(UserId()) }));
+
+        [HttpGet("products")]
+        public Task<IActionResult> Products() => Run("opening the products", gated: true, async () =>
+            Ok(new { success = true, data = await _orders.GetCounterProductsAsync() }));
+
+        [HttpPost("quote")]
+        public Task<IActionResult> Quote([FromBody] CounterSaleDto sale) => Run("working out the bill", gated: true, async () =>
+            Ok(new { success = true, data = await _orders.QuoteCounterSaleAsync(sale) }));
+
+        [HttpPost]
+        public Task<IActionResult> Create([FromBody] CounterSaleDto sale) => Run("saving the sale", gated: true, async () =>
+        {
+            var result = await _orders.CreateCounterSaleAsync(sale, UserId());
+            return result.Duplicate ? Ok(new { success = true, data = result }) : StatusCode(201, new { success = true, data = result });
+        });
+
+        /// <summary>The printable bill of any order, online or at the store.</summary>
+        [HttpGet("~/api/orders/{id:guid}/bill")]
+        public Task<IActionResult> Bill(Guid id) => Run("opening the bill", gated: false, async () =>
+            await _orders.GetBillAsync(id) is { } bill
+                ? Ok(new { success = true, data = bill })
+                : NotFound(new { success = false, message = "That order was not found." }));
+
+        private Guid UserId() => HttpContext.Items["UserId"] as Guid? ?? Guid.Empty;
+
+        private async Task<IActionResult> Run(string doing, bool gated, Func<Task<IActionResult>> action)
+        {
+            try
+            {
+                if (gated)
+                {
+                    var status = await _orders.GetCounterSaleStatusAsync(UserId());
+                    if (!status.Allowed)
+                        return StatusCode(403, new { success = false, message = "You don't have access to Counter Sale. Ask the Super Admin to give it to you under Menu Access." });
+                }
+                return await action();
+            }
+            catch (CounterSaleProblem problem)
+            {
+                return BadRequest(new { success = false, message = problem.Message });
+            }
+            catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UndefinedColumn)
+            {
+                return Conflict(new { success = false, message = ScriptMissing });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error {Doing}", doing);
+                return await LogErrorAndReturn(ex, $"Something went wrong while {doing}.");
+            }
+        }
+    }
+}

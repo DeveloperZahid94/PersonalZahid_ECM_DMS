@@ -7,7 +7,7 @@ using System.Data;
 
 namespace ClothingBrand.API.ServicesRepo.Repositories
 {
-    public class OrderRepo : IOrder
+    public partial class OrderRepo : IOrder
     {
         private readonly DapperContext _context;
         private readonly IEmailService _emailService;
@@ -113,7 +113,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.Id, o.OrderNumber, o.CustomerId as UserId, o.SubTotal as TotalAmount,
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
-                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
+                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate, o.Source,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     a.FullName as ShippingFullName, a.PhoneNumber as ShippingPhone,
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
@@ -145,7 +145,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.Id, o.OrderNumber, o.CustomerId as UserId, o.SubTotal as TotalAmount,
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
-                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
+                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate, o.Source,
                     o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt, o.DeliveryAgentId,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     a.FullName as ShippingFullName, a.PhoneNumber as ShippingPhone,
@@ -178,7 +178,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.Id, o.OrderNumber, o.CustomerId as UserId, o.SubTotal as TotalAmount,
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
-                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
+                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate, o.Source,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     a.FullName as ShippingFullName, a.PhoneNumber as ShippingPhone,
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
@@ -210,7 +210,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.Id, o.OrderNumber, o.CustomerId as UserId, o.SubTotal as TotalAmount,
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
-                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
+                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate, o.Source,
                     o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt, o.DeliveryAgentId,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     a.FullName as ShippingFullName, a.PhoneNumber as ShippingPhone,
@@ -244,7 +244,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.Id, o.OrderNumber, o.CustomerId as UserId, o.SubTotal as TotalAmount,
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
-                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
+                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate, o.Source,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     a.FullName as ShippingFullName, a.PhoneNumber as ShippingPhone,
                     a.AddressLine1 as ShippingAddressLine1, a.AddressLine2 as ShippingAddressLine2,
@@ -1378,7 +1378,7 @@ namespace ClothingBrand.API.ServicesRepo.Repositories
                     o.Id, o.OrderNumber, o.CustomerId as UserId, o.SubTotal as TotalAmount,
                     o.ShippingCost as ShippingAmount, o.Tax as TaxAmount, o.DiscountAmount, o.PromoCode,
                     o.TotalAmount as FinalAmount, o.Status as OrderStatus,
-                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate,
+                    o.PaymentStatus, o.PaymentMethod, o.Notes as CustomerNotes, o.OrderDate, o.Source,
                     o.ConfirmedAt, o.ProcessingAt, o.ShippedAt, o.DeliveredAt, o.CancelledAt, o.DeliveryAgentId,
                     a.FullName || ', ' || a.AddressLine1 || ', ' || a.City || ', ' || a.State || ' ' || a.PostalCode as ShippingAddress,
                     COALESCE(u.FirstName || ' ' || u.LastName, a.FullName, 'Guest') as UserName,

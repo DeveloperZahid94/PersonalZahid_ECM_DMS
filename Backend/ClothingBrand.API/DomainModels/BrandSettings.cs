@@ -106,6 +106,7 @@ namespace ClothingBrand.API.DomainModels
         public bool EnableReturns { get; set; } = false;
         public int ReturnWindowDays { get; set; } = 7;
 
+
         // Maintenance mode: when on, the public storefront shows a maintenance page.
         // Surfaced publicly via /api/brand/theme. MaintenanceMessage is optional copy.
         public bool MaintenanceMode { get; set; } = false;

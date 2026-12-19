@@ -29,6 +29,8 @@ export interface OrderDto {
   customerName?: string;
   customerEmail?: string;
   isGuest?: boolean;
+  /** Online (the website) or Store (billed at the counter). */
+  source?: 'Online' | 'Store';
   status: string;
   subtotal: number;
   taxAmount: number;

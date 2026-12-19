@@ -3449,7 +3449,114 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_messagelogs_once ON MessageLogs (Reference,
 CREATE INDEX IF NOT EXISTS ix_messagelogs_waiting ON MessageLogs (NextAttemptAt) WHERE Status IN ('Queued', 'Sending');
 CREATE INDEX IF NOT EXISTS ix_messagelogs_created ON MessageLogs (CreatedAt DESC);
 
+
+-- Expense tracker (also in 2026-12-19_AddExpenseTracker.sql): expenses, suppliers, payments and advances.
+CREATE TABLE IF NOT EXISTS ExpenseCategories (
+    Id        UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+    Name      VARCHAR(60) NOT NULL CHECK (length(btrim(Name)) > 0),
+    CreatedAt TIMESTAMP   NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC')
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_expensecategories_name ON ExpenseCategories (LOWER(Name));
+
+CREATE TABLE IF NOT EXISTS Suppliers (
+    Id         UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
+    Name       VARCHAR(120) NOT NULL CHECK (length(btrim(Name)) > 0),
+    Phone      VARCHAR(30),
+    Email      VARCHAR(150),
+    Gstin      VARCHAR(15),
+    Address    VARCHAR(300),
+    Note       VARCHAR(300),
+    IsArchived BOOLEAN      NOT NULL DEFAULT FALSE,
+    Version    INT          NOT NULL DEFAULT 1,
+    CreatedAt  TIMESTAMP    NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC'),
+    UpdatedAt  TIMESTAMP    NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC')
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_suppliers_name ON Suppliers (LOWER(Name)) WHERE NOT IsArchived;
+
+CREATE TABLE IF NOT EXISTS Expenses (
+    Id             UUID          PRIMARY KEY DEFAULT gen_random_uuid(),
+    ExpenseDate    DATE          NOT NULL,
+    CategoryId     UUID          NOT NULL REFERENCES ExpenseCategories (Id),
+    SupplierId     UUID          REFERENCES Suppliers (Id),
+    Amount         NUMERIC(12,2) NOT NULL CHECK (Amount > 0),
+    Description    VARCHAR(300),                      -- remarks
+    Reference      VARCHAR(60),                       -- supplier's bill / invoice number
+    DueDate        DATE,                              -- pay by, when something is owed
+    IdempotencyKey UUID          NOT NULL UNIQUE,     -- a double click saves one expense
+    Version        INT           NOT NULL DEFAULT 1,
+    CreatedBy      UUID,
+    CreatedAt      TIMESTAMP     NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC'),
+    UpdatedAt      TIMESTAMP     NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC'),
+    VoidedAt       TIMESTAMP,
+    VoidedBy       UUID,
+    VoidReason     VARCHAR(300),
+    CHECK ((VoidedAt IS NULL) = (VoidReason IS NULL))
+);
+CREATE INDEX IF NOT EXISTS ix_expenses_date ON Expenses (ExpenseDate DESC, CreatedAt DESC);
+CREATE INDEX IF NOT EXISTS ix_expenses_supplier ON Expenses (SupplierId) WHERE SupplierId IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS ExpensePayments (
+    Id             UUID          PRIMARY KEY DEFAULT gen_random_uuid(),
+    Kind           VARCHAR(10)   NOT NULL CHECK (Kind IN ('payment', 'advance')),
+    ExpenseId      UUID          REFERENCES Expenses (Id),
+    SupplierId     UUID          REFERENCES Suppliers (Id),
+    Method         VARCHAR(10)   NOT NULL CHECK (Method IN ('cash', 'upi', 'bank', 'card', 'cheque', 'advance')),
+    Amount         NUMERIC(12,2) NOT NULL CHECK (Amount > 0),
+    PaidOn         DATE          NOT NULL,
+    TransactionRef VARCHAR(60),                       -- UPI / bank reference, cheque number
+    Note           VARCHAR(200),
+    IdempotencyKey UUID          NOT NULL UNIQUE,
+    CreatedBy      UUID,
+    CreatedAt      TIMESTAMP     NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC'),
+    VoidedAt       TIMESTAMP,
+    VoidedBy       UUID,
+    VoidReason     VARCHAR(300),
+    CHECK (Kind <> 'payment' OR ExpenseId IS NOT NULL),
+    CHECK (Kind <> 'advance' OR (ExpenseId IS NULL AND SupplierId IS NOT NULL AND Method <> 'advance')),
+    CHECK (Method <> 'advance' OR SupplierId IS NOT NULL),
+    CHECK ((VoidedAt IS NULL) = (VoidReason IS NULL))
+);
+CREATE INDEX IF NOT EXISTS ix_expensepayments_expense ON ExpensePayments (ExpenseId) WHERE ExpenseId IS NOT NULL;
+CREATE INDEX IF NOT EXISTS ix_expensepayments_supplier ON ExpensePayments (SupplierId) WHERE SupplierId IS NOT NULL;
+CREATE INDEX IF NOT EXISTS ix_expensepayments_paidon ON ExpensePayments (PaidOn);
+
+-- Payments are a ledger: once written, only voiding may change them, and only once.
+CREATE OR REPLACE FUNCTION expense_payment_immutable() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF (NEW.Kind, NEW.ExpenseId, NEW.SupplierId, NEW.Method, NEW.Amount, NEW.PaidOn, NEW.TransactionRef, NEW.Note,
+        NEW.IdempotencyKey, NEW.CreatedBy, NEW.CreatedAt)
+       IS DISTINCT FROM (OLD.Kind, OLD.ExpenseId, OLD.SupplierId, OLD.Method, OLD.Amount, OLD.PaidOn, OLD.TransactionRef, OLD.Note,
+        OLD.IdempotencyKey, OLD.CreatedBy, OLD.CreatedAt)
+       OR OLD.VoidedAt IS NOT NULL THEN
+        RAISE EXCEPTION 'Expense payments cannot be changed; void and record again';
+    END IF;
+    RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS expensepayments_immutable ON ExpensePayments;
+CREATE TRIGGER expensepayments_immutable BEFORE UPDATE ON ExpensePayments
+    FOR EACH ROW EXECUTE FUNCTION expense_payment_immutable();
+
+
+-- Counter sales (also in 2026-12-20_AddCounterSales.sql): orders billed at the store.
+-- Where the order came from: 'Online' (the website) or 'Store' (billed at the counter).
+ALTER TABLE Orders ADD COLUMN IF NOT EXISTS Source VARCHAR(10) NOT NULL DEFAULT 'Online';
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'orders_source_check') THEN
+        ALTER TABLE Orders ADD CONSTRAINT orders_source_check CHECK (Source IN ('Online', 'Store'));
+    END IF;
+END $$;
+-- The admin who billed it, the cash handed over (for the change on the bill), and a key that
+-- makes a double click on "Complete sale" save one bill.
+ALTER TABLE Orders ADD COLUMN IF NOT EXISTS SoldBy UUID;
+ALTER TABLE Orders ADD COLUMN IF NOT EXISTS AmountReceived NUMERIC(10,2);
+ALTER TABLE Orders ADD COLUMN IF NOT EXISTS SaleKey UUID;
+CREATE UNIQUE INDEX IF NOT EXISTS ux_orders_salekey ON Orders (SaleKey) WHERE SaleKey IS NOT NULL;
+CREATE INDEX IF NOT EXISTS ix_orders_source ON Orders (Source);
+
+
 COMMIT;
 
--- Check: should show 49 tables
+-- Check: should show 53 tables
 SELECT COUNT(*) AS tables_created FROM pg_tables WHERE schemaname = 'public';

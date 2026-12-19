@@ -85,6 +85,7 @@ namespace ClothingBrand.API.DTO
         public bool EnableReturns { get; set; } = false;
         public int ReturnWindowDays { get; set; } = 7;
 
+
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }
     }
@@ -163,6 +164,7 @@ namespace ClothingBrand.API.DTO
         // "Request Return" action and display the window length.
         public bool EnableReturns { get; set; } = false;
         public int ReturnWindowDays { get; set; } = 7;
+
 
         // Exposed publicly so the cart/checkout can compute CGST+SGST vs IGST
         // before the order is placed. GSTIN intentionally not exposed here.
